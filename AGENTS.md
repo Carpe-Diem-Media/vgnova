@@ -18,6 +18,36 @@ This LocalWP site is for development and staging, not production. The owner desc
 
 The Git repository is canonical for source-controlled architecture and code. The local WordPress installation is derived runtime state and may also contain database-managed content and configuration. Inspect the runtime before describing live state; do not treat runtime-only edits as source-controlled architecture.
 
+## Mandatory product vision and foundation authorities
+
+**MANDATORY for every VG Nova agent, implementation session, planning task and independent review.**
+
+Before starting work, orient yourself against the current product vision, cumulative business requirements, existing foundation evidence and the active Plane work item. Do not develop isolated features without understanding how they support the consolidated Voelgoed platform.
+
+### Required entry points
+
+| Authority | Current merged reference | Purpose |
+|---|---|---|
+| Target product vision | [VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md](docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md)) | Owner end goals VISION-01–17, cross-domain journeys, proposed acceptance and dated current-state alignment. |
+| Business requirements | [VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.11.md](docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.11.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.11.md)) | Cumulative owner-confirmed requirements, decision history, unresolved questions and verification obligations. |
+| Current-state reconciliation | [VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md) | Existing component inventory, evidence, contradictions, gaps and requirement-level alignment. |
+| Execution roadmap | [VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md) | Development sequence, work-package boundaries, dependencies and acceptance gates. |
+| Technical evaluation | [00_MASTER_EVALUATION_v0.1.0.md](docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md) | Historical technical baseline; consult the relevant domain reports and parent review corrections under `docs/evaluation/`. |
+| Live project tracking | [Plane VGN-56](https://app.plane.so/symphony-development/browse/VGN-56) and the applicable work item | Current operational state, decisions, blockers, dependencies and execution evidence. |
+
+### Mandatory agent workflow
+
+- Read the Target Product Vision at the start of each new task or session. Identify the relevant VISION and business requirement IDs, then read the applicable sections of the cumulative Business Requirements Register, including unresolved decisions and amendments. For cross-domain tasks, cover every affected domain.
+- Resolve the current applicable merged document versions from the repository before relying on these pinned entry points. Check for explicit successors, amendments and current Plane decisions; a newer filename or an open PR alone does not establish authority. Preserve historical versions and update these references in the same reviewed documentation change whenever a successor becomes the active authority.
+- Use the Foundation Reconciliation Register and relevant evaluation evidence to determine what is already built, configured, verified or missing. Refresh only material evidence within the current authorized scope; do not restart the comprehensive audit, business grilling or roadmap.
+- Use the Foundation Execution Register and live Plane dependencies to select the smallest justified next slice. In plans, PR descriptions, reviews and completion reports, identify the relevant requirements, vision IDs where applicable, Plane item, evidence baseline and acceptance obligations. If no vision ID directly applies, state the governing requirement or technical authority instead.
+- Prefer existing WordPress, Bricks, ACF and specialist plugin capabilities before additional maintained plugins or custom code. Distinguish KEEP, CONFIGURE, CORRECT, INTEGRATE, CREATE, VERIFY, DECIDE and DEFER. A missing test does not establish a missing implementation.
+- Treat source merged, runtime applied, behavior verified, business approved, migration ready and launch ready as distinct evidence states. Dated observations remain dated until refreshed. Never infer runtime success from a merged document or an installed plugin.
+- The Business Requirements Register governs owner-confirmed business scope; the Target Product Vision is its companion, not an independent or competing authority. Proposed technical designs and unresolved policies in either document do not authorize implementation. Detailed approved engineering contracts, explicit amendments, repository governance and task-specific authorization remain binding. Escalate material conflicts rather than silently choosing an authority or changing schema.
+- The current shared semantic taxonomy is `content_topic`; the owner's functional reference to `content_category` does not authorize a second semantic taxonomy, rename or legacy retirement. Preserve existing provider ownership and approved relationship direction.
+- Work on the existing registered LocalWP staging site only. Do not create another staging installation. Defer comprehensive security auditing and broad hardening to F-00 / VGN-71 before foundation acceptance, bulk migration and launch; maintain minimum scope-specific authorization, privacy, integrity, containment and rollback requirements throughout.
+- These documents do not grant permission to mutate runtime, implement unapproved policy, merge, deploy, migrate data or retire legacy components. Keep the independent Master Gate and exact-diff/CI review requirements intact.
+
 ## PHP platform contract
 
 VG Nova is a controlled custom platform.
