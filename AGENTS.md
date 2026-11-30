@@ -131,6 +131,13 @@ Before proposing or implementing custom functionality, the agent MUST first inve
 
 Custom subsystems are the **last option**, not the first.
 
+If WordPress and the installed plugins cannot meet the requirement through
+configuration, evaluate suitable maintained plugins before adding custom code.
+Retain existing reviewed custom code when it reliably meets the requirements
+and is straightforward to maintain. Add custom integration only for a
+demonstrated capability gap, using the smallest change that preserves the
+required behavior.
+
 The required order is:
 
 ```text
@@ -143,6 +150,8 @@ ACF fields / Options / relationships
 Bricks dynamic data / Query Loop
       ↓
 Existing plugin APIs
+      ↓
+Evaluate suitable maintained plugins
       ↓
 Small integration adapter
       ↓
