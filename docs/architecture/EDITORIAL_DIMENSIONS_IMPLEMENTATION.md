@@ -148,3 +148,37 @@ The Platform Core test suite was also run at baseline and passed (`66 content to
 ## Non-goals and legacy status
 
 No production posts were classified or backfilled. No collection terms were proposed or created. `content_topic`, `content_category`, commercial classifications, access/membership systems, URLs, templates, and unrelated entity models were not changed. Editorial flags and campaign context remain deferred. The legacy decommission register was not updated because this implementation did not advance any `content_category` removal gate or make a legacy item newly obsolete.
+
+## Commercial context and explicit partner attribution
+
+VGN-58 adds two ACF Local JSON definitions under `site-code/acf-json/`. The flat,
+post-only `commercial_context` taxonomy has no public query or rewrite route.
+`group_vg_article_commercial_context` supplies a single radio that loads and
+saves native term relationships. Seed exactly `editorial`, `promosie`,
+`leefstyl` and `eie-promosie` through WordPress term management. Leave the
+default unset so existing unclassified Articles remain untouched.
+
+The group also supplies `article_vennoot`, an optional single Vennoot Post
+Object returning an ID. Conditional publication validation must require it
+for Leefstyl and validate a qualifying partner. The legacy
+`manual_vennoot` overrides card selection in the existing shortcode.
+`hide_vennoot_blok` suppresses that block, while
+`linked_vennoot_kategorie` maps a legacy category for display. These controls
+continue to own legacy presentation. The reverse partner list uses a
+published Posts query with an exact `article_vennoot` ID comparison and a
+`commercial_context=leefstyl` taxonomy filter.
+
+The JSON keeps the radio nullable and the Post Object optional at the field
+level so drafts and historical records remain editable. Add and verify the
+publication guard before enabling the new publishing journey. It must handle
+the supported editor write order, reject multiple or unapproved terms,
+preserve existing historical publication and avoid converting missing values
+into editorial. Test direct profile routes and active offers independently
+from Bricks element conditions. Published plus explicitly active is required
+for new partner presentation. A status mismatch must fail closed in new
+consumers. Legacy readers remain governed by the decommission register.
+
+Apply only these exact ACF definitions through the supported Local JSON
+workflow. Verify registration, the four term slugs and unchanged historical
+term relationships. Verify the publication and presentation controls on
+the approved synthetic fixture set before accepting the slice.
