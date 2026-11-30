@@ -35,11 +35,11 @@ Limits:
 - Records were not checked for quality, duplication or test status, apart from the test records noted in the legacy candidates below.
 - The report records no personal data. Author, mentor and presenter names are omitted, even where public.
 
-Working evidence for this report is held outside the repository: raw sitemaps, three per-site inventories and the staging snapshot. A reviewer can repeat every count with the endpoints listed in the appendix.
+Working evidence for this report is held outside the repository: raw sitemaps, three per-site inventories and the staging snapshot. A reviewer can repeat every live count with the endpoints listed in the appendix.
 
 ## Summary
 
-The three live sites expose 8,016 indexed URLs: 2,425 on voelgoed, 152 on winkel and 5,439 on leer. Staging holds temporary test content, as the `AGENTS.md` staging rules allow. So the main gap is not schema. It is content volume, five capability areas with no staging model at all (audio and video formats, mentor content, programmes, help content and the reader app), and the platform services that keep URLs, payments and apps working at cutover.
+The three live sites expose 8,016 indexed URLs: 2,425 on voelgoed, 152 on winkel and 5,439 on leer. Staging holds temporary test content, as the `AGENTS.md` staging rules allow. So the main gap is content volume, plus five capability areas with no staging model at all (audio and video formats, mentor content, programmes, help content and the reader app), and the platform services that keep URLs, payments and apps working at cutover.
 
 | Area | Live public evidence | Staging on 2026-11-30 |
 |---|---|---|
@@ -97,7 +97,7 @@ Requirement IDs are business register v0.2.10 rows, except R-X-04, which is a re
 | LS-12 | WooCommerce extensions: Product Bundles (voelgoed, leer), Name Your Price (voelgoed), All Products for Subscriptions (voelgoed, leer), Gift Cards with R200 and R2,500 vouchers (leer), Follow-Up Emails (leer), wishlist and catalog mode (winkel) | None of these | NOT_IMPLEMENTED | M-02, L-02, C-01 | VGN-27, VGN-60 | Decide per extension: keep, replace natively or drop. Gift cards may serve M-02 and L-02 gifting |
 | LS-13 | Payments and delivery: Payflex widget on winkel product pages. Yoco namespaces registered on winkel and leer, and Pargo on winkel; whether shoppers can use them at checkout is UNKNOWN. The voelgoed gateway was not visible | Woo test gateway only. PMPro uses Paystack, with Payfast installed. One South Africa zone with free shipping | NOT_IMPLEMENTED | C-02, C-03 | VGN-60, VGN-27 | Owner chooses gateways and shipping for VG Nova. No business register row decides a provider |
 | LS-14 | Digital books and reader app: Voelgoed Boeke app instructions; `vg-reader/v1` lists library, signed file delivery and reading progress; `jwt-auth/v1`; Iqonic store, cart and customer API | No reader or mobile store namespace in staging REST | NOT_IMPLEMENTED | C-04, C-05, I-01 | VGN-25, VGN-64, VGN-30 | Inventory app clients and their endpoints before any winkel change. Entitlement source is P1 in §27.7 |
-| LS-15 | Facebook for WooCommerce on winkel and leer, with catalogue and WhatsApp routes | None | UNKNOWN | none recorded | VGN-27 | Decide whether the Meta catalogue feed continues |
+| LS-15 | Facebook for WooCommerce on winkel and leer, with configuration, webhook and WhatsApp routes | None | UNKNOWN | none recorded | VGN-27 | Decide whether the Meta catalogue feed continues |
 
 ### Learning and programmes
 
@@ -105,18 +105,18 @@ Requirement IDs are business register v0.2.10 rows, except R-X-04, which is a re
 |---|---|---|---|---|---|---|
 | LS-16 | Courses: 113 LearnDash courses. 15 course categories in REST, 14 indexed (oudio 45, video 26, mentorklas 19, aanlyn-kursusse 17, uitdagings 10, selfhelp 9, funksies 8, selfoon-program 5, inisiatiewe 4, sondagstilword 3, ouerskap 2, webinare 2, e-bybel 1, video-aantrekgids 1). Access: 102 closed, 6 free, 5 pay-now. 95 linked to Woo products priced R39 to R249 | 7 Masteriyo courses, 6 published | NOT_IMPLEMENTED | L-01, L-02 | VGN-26, VGN-33, VGN-18 | Re-scope VGN-26 to 113 courses. Use the public course-to-product links as the starting map |
 | LS-17 | Curriculum: 4,301 lessons, 39 topics, 1 test quiz, 1 test question. Certificates are 0 on all 113 courses. Exams, essays and assignments are 0 | 3 lessons, 2 sections, 0 quizzes | NOT_IMPLEMENTED | L-03 | VGN-26, VGN-62 | Lesson migration plan. L-03 requires certificates and assessments, but live uses neither, so these would be new |
-| LS-18 | Groups: 545 LearnDash groups with Uncanny Groups management and reporting. Numbered slugs suggest cohorts | None | UNKNOWN | L-03, P-03 | VGN-26, VGN-67 | Authorised read of group purpose and membership before choosing a target |
+| LS-18 | Groups: 545 LearnDash groups (REST) with Uncanny Groups management and reporting. Numbered slugs suggest cohorts | None | UNKNOWN | L-03, P-03 | VGN-26, VGN-67 | Authorised read of group purpose and membership before choosing a target |
 | LS-19 | Learning add-ons: Uncanny Toolkit Pro, Uncanny Automator (1 recipe), course reviews, course grid, student counts, OneSignal web push | None | UNKNOWN | P-05, L-04 | VGN-62, VGN-69 | List which add-on features learners actually see, then check Masteriyo natively |
-| LS-20 | Programmes: `uitdaging` 3 (including Nuwe Jy 60 Dae), leer Inisiatiewe navigation (Eerste5 plans), 10 challenge courses | Nuwe Jy discovery hub template, `nuwe-jy` topic, no programme model | NOT_IMPLEMENTED | P-01 to P-05 | VGN-67 | Owner decides the Nuwe Jy and 60 Dae relationship (open in P-01) |
-| LS-21 | Help content: Helpie FAQ with 142 FAQs, 18 categories and 2 groups. The groups cover the 60 Dae programme and meal plans. FAQ pages on winkel | None | NOT_IMPLEMENTED | P-05 | VGN-67, VGN-29 | Choose a native target, such as pages or an ACF repeater, before adding any FAQ plugin |
+| LS-20 | Programmes: `uitdaging` 3 in REST (including Nuwe Jy 60 Dae), leer Inisiatiewe navigation (Eerste5 plans), 10 challenge courses | Nuwe Jy discovery hub template, `nuwe-jy` topic, no programme model | NOT_IMPLEMENTED | P-01 to P-05 | VGN-67 | Owner decides the Nuwe Jy and 60 Dae relationship (open in P-01) |
+| LS-21 | Help content: Helpie FAQ with 142 FAQs and 18 categories in REST, and 2 groups. The groups cover the 60 Dae programme and meal plans. FAQ pages on winkel | None | NOT_IMPLEMENTED | P-05 | VGN-67, VGN-29 | Choose a native target, such as pages or an ACF repeater, before adding any FAQ plugin |
 
 ### Events, competitions and CRM
 
 | ID | Live capability and volume | Staging | Status | Requirements | Plane | Next action |
 |---|---|---|---|---|---|---|
-| LS-22 | Ticketing: Tickera 14 events, 6 event categories, Seating Charts with mobile zoom, Bridge for WooCommerce, 80 ticket products. The `eventsales/v1` namespace is registered | Tickera, Seating Charts and Bridge active. 17 events, 8 event categories | PARTIAL | EV-01 to EV-05 | VGN-28, VGN-35, VGN-63, VGN-9 | Event and ticket history export. EventSales is F-79 future direction |
-| LS-23 | Legacy event listings: `funksie` 19, `eksterne-funksie` 14, `feeste-markte` 3, `sport-gholfdae` 2, `reisklub-toer` 3 | None | NOT_IMPLEMENTED | EV-01 | VGN-28, VGN-63 | Map each to Tickera events with `event_category`. EV-01 rules out one post type per event type |
-| LS-24 | Competitions: `inspirasievrou` 30 (REST only), `lootjies-kompetisies` 5 with paid raffle entries, 3 paid entry packs on winkel | `kompetisie` and `kompetisie_entry` registered with 0 rows | CONFLICT | K-01 to K-05 | VGN-68 | Resolve the `competition` versus `kompetisie` key conflict (§27.5 row 8), then map entries and results |
+| LS-22 | Ticketing: Tickera 14 events (REST), 6 event categories, Seating Charts with mobile zoom, Bridge for WooCommerce, 80 ticket products. The `eventsales/v1` namespace is registered | Tickera, Seating Charts and Bridge active. 17 events, 8 event categories | PARTIAL | EV-01 to EV-05 | VGN-28, VGN-35, VGN-63, VGN-9 | Event and ticket history export. EventSales is F-79 future direction |
+| LS-23 | Legacy event listings (REST): `funksie` 19, `eksterne-funksie` 14, `feeste-markte` 3, `sport-gholfdae` 2, `reisklub-toer` 3 | None | NOT_IMPLEMENTED | EV-01 | VGN-28, VGN-63 | Map each to Tickera events with `event_category`. EV-01 rules out one post type per event type |
+| LS-24 | Competitions: `inspirasievrou` 30 (REST only), `lootjies-kompetisies` 5 raffle pages, one showing R20, 3 paid entry packs on winkel | `kompetisie` and `kompetisie_entry` registered with 0 rows | CONFLICT | K-01 to K-05 | VGN-68 | Resolve the `competition` versus `kompetisie` key conflict (§27.5 row 8), then map entries and results |
 | LS-25 | Forms and CRM: Fluent Forms, FluentCRM and Brevo on voelgoed. Elementor forms on voelgoed and winkel; the leer form provider is UNKNOWN. Brevo for Woo on leer. Newsletter and unsubscribe pages on winkel | Fluent Forms, FluentCRM, FluentSMTP | PARTIAL | I-03 | VGN-69 | Inventory forms by purpose and Brevo lists. FluentCRM is the owner-selected CRM |
 
 ### Platform services
@@ -125,7 +125,7 @@ Requirement IDs are business register v0.2.10 rows, except R-X-04, which is a re
 |---|---|---|---|---|---|---|
 | LS-26 | SEO: Yoast on all three. Article, Person, Product, Offer, BreadcrumbList and SearchAction schema. Sitemaps and robots | No SEO plugin installed. `AGENTS.md` names Rank Math | NOT_IMPLEMENTED | R-X-04 | VGN-10, VGN-17 | Choose the SEO plugin and plan Yoast metadata transfer |
 | LS-27 | Redirects and URL shape: Redirection on voelgoed and winkel. Articles at `/{slug}/`, courses at `/courses/`, lessons at `/lessons/`, products at `/product/`. 8,016 indexed URLs | No redirect plugin. Permalink structure `/content/%postname%/`. Courses at `/leer/{slug}/` per `AGENTS.md` | NOT_IMPLEMENTED | R-X-04 | VGN-30 | Build the URL map from the sitemaps, then export live redirect rules under authorised access |
-| LS-28 | Analytics and consent: Google Tag Manager and Meta Pixel on all three, a Google Analytics marker on voelgoed. CookieYes observed on leer; consent on voelgoed and winkel UNKNOWN | No consent tool. Tracking not inspected | UNKNOWN | none recorded | VGN-10, VGN-31 | Consent and tag plan. VGN-31 already rejects old GA4 assumptions |
+| LS-28 | Analytics and consent: Google Tag Manager and Meta Pixel on all three, a Google Analytics marker on voelgoed. CookieYes observed on leer; consent on voelgoed and winkel UNKNOWN | No consent tool. Tracking not inspected | UNKNOWN | none recorded | VGN-10, VGN-31 | Consent and tag plan. VGN-31 already tracks the legacy analytics and consent assumptions |
 | LS-29 | Translation: TranslatePress assets on all three | None | UNKNOWN | none recorded | VGN-23 | Check whether any translated content exists |
 | LS-30 | Caching and CDN: Cloudflare on all three, LiteSpeed on voelgoed and winkel, Perfmatters and WP-Optimize on voelgoed | Not inspected | UNKNOWN | none recorded | VGN-10 | Covered by hardening. Measure before adding a cache layer |
 
@@ -149,7 +149,7 @@ The live sites run Elementor with Astra, Urna or eCademy themes. None of that pr
 The live sites hold the following records, which are unlikely to need migration. They are listed only so that VGN-23 and VGN-30 can confirm them. None is approved for removal here.
 
 - Winkel Urna theme records: 26 across six `tbay_*` types. About 16 theme demo pages and 11 alternate storefront layouts.
-- Test records: winkel `testbook` and `test-e-boek`, the leer test quiz and question, demo posts on leer, and `sample-page` on winkel.
+- Test records: winkel `testbook` and `test-e-boek`, the leer test quiz and question, the default sample post on leer, and `sample-page` on winkel.
 - Empty registered types: `aansoeke-aansluiting`, `resensie`, `skrywer`, `elementor_snippet` and `wpcode-blocks`.
 - Six winkel product singles absent from the Store API. Their ownership and visibility must be recorded before anyone calls them obsolete.
 
@@ -159,7 +159,7 @@ The live sites hold the following records, which are unlikely to need migration.
 
 ## Recommended order
 
-1. Owner authorises privacy-safe, read-only extracts for the P0 items this review could not see: customers, orders, subscriptions, members, enrolments, progress, tickets and reader entitlements (VGN-23, VGN-55).
+1. Owner authorises privacy-safe, read-only extracts for the P0 items this review could not see: customers, orders, subscriptions, members, enrolments, progress and tickets. Include reader entitlements, which §27.7 rates P1 (VGN-23, VGN-55).
 2. Re-scope VGN-26 and VGN-33 to 113 courses and 4,301 lessons. Re-scope VGN-24 and VGN-32 to these REST counts: 1,090 articles, 590 audio, video and podcast items, 152 mentor items and 226 promotions.
 3. Inventory reader-app and mobile-app clients before any winkel change (VGN-64).
 4. Settle the open decisions this report surfaces:
@@ -226,4 +226,4 @@ Counts are `<url>` entries per child sitemap on 2026-11-30. The newest `lastmod`
 | leer | helpie_faq_group | 2 | 2026-11-24 |
 | leer | sfwd-quiz, header, author | 1 each | various |
 
-Endpoints for repeating the counts: `https://<site>/sitemap_index.xml`, `https://<site>/wp-json/`, `https://<site>/wp-json/wp/v2/<rest_base>?per_page=1` (read `X-WP-Total`), `https://<site>/wp-json/wc/store/v1/products?per_page=100`, and on leer `https://leer.voelgoed.co.za/wp-json/ldlms/v2/sfwd-courses?per_page=100&_fields=price_type`.
+Endpoints for repeating the counts: `https://<site>/sitemap_index.xml`, `https://<site>/wp-json/`, `https://<site>/wp-json/wp/v2/<rest_base>?per_page=1` (read `X-WP-Total`), `https://<site>/wp-json/wc/store/v1/products?per_page=100`, and on leer `https://leer.voelgoed.co.za/wp-json/ldlms/v2/sfwd-courses?per_page=100&_fields=price_type`. Add `&page=2` where a listing has more than 100 rows.
