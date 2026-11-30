@@ -205,18 +205,50 @@ historical Article needs separate approval.
 | Classic Article editor and ACF 6.8.1 | Save draft, then publish or schedule. ACF saves from `save_post`, after WordPress writes the status. `wp_insert_post_data` requires valid saved facts and checks the submitted ACF fields for changes before that write. An invalid attempt returns an actionable conflict response. |
 | Block editor and WordPress REST posts | `rest_pre_insert_post` returns a structured conflict for a supported status write that conflicts with saved facts. The final core write guard also runs. The taxonomy and field group are not REST controls. Prepare commercial facts through the supported ACF editor before invoking REST publication. |
 | Quick Edit and bulk edit | Native commercial Quick Edit and taxonomy controls are disabled. Core status writes still go through the guard. Bulk operations are per Article. Earlier valid rows may succeed before a later rejected row. |
-| WP-CLI and approved integrations | Use guarded `wp_insert_post` or `wp_update_post`, with a separate draft save for facts, inside PE-007 for administrative operations. Direct `wp_publish_post` and direct database writes have no publication preflight and are outside the supported integration contract. |
-| Scheduled publication | The existing Platform Core future-post dispatcher rechecks status and stored facts before calling WordPress core. A rejected job leaves the Article future and logs its ID. Correct the facts and explicitly reschedule or republish. The guard does not enqueue a retry or run unrelated jobs. |
+| WP-CLI and approved integrations | Use guarded `wp_insert_post` or `wp_update_post`, with a separate draft save for facts, inside PE-007 for administrative operations. Direct `wp_publish_post`, `set_post_type` and raw DB writes bypass the respective guards and are outside this contract. |
+| Scheduled publication | Platform Core dispatches the native `publish_future_post` job through the guard before WordPress calls `wp_publish_post`. Policy conflicts log the post ID and reason and leave it scheduled for manual correction. Recognised transient failures use the same native job identity, retry after at least 60 seconds and stop ten minutes after the saved due time. The dispatcher preserves an existing job and rechecks withdrawal before scheduling and after a successful retry write. An expired window requires explicit correction and rescheduling. |
 | Direct term and attribution mutations | Native pre-write hooks protect public Article relationships and attribution. Vocabulary mutation is limited to exact approved insertions and non-identity term edits. Public term/attribution changes and permanent deletion are rejected before the protected write. Withdraw first. Use ACF or supported APIs instead of rewriting attribution by metadata row ID. |
 
 Publication and the guarded fact writes share an Article lock. A new Leefstyl
 publication also locks the qualifying Vennoot through its eligibility check
-and the status write. Retry if the row is busy. Draft saves may still fail
-partway through separate WordPress operations. Re-read the stored term and
+and the status write. Attribution changes lock the old and new partner IDs
+under the Article lock. Permanent deletion or conversion through supported
+WordPress saves requires an exact no-reference check under that same partner
+lock. Draft, future, published, private and trashed Article references count.
+An inactive partner remains a valid historical identity. Orphaned or
+converted endpoints fail continuing Leefstyl validation. Clear the approved
+Article edges before authorised fixture deletion. Retry if the row is busy.
+Draft saves may still fail partway through separate WordPress operations. Re-read the stored term and
 attribution, correct them in draft, and retry publication. No status write
 depends on a later successful ACF save. Repository tests exercise the hook
 contract. Real editor and concurrent runtime proof remain staging acceptance
 items.
+
+### Native discovery and scheduler boundaries
+
+Read-only preflight on LocalWP site `nAZNpFs99` found a public,
+searchable, REST-enabled Vennoot type with no archive, the native
+`WP_Sitemaps_Posts` provider, no external object cache and `WP_CACHE` off.
+Scope the partner predicate to native main search, REST post search,
+public Vennoot REST queries and the Vennoot sitemap. Mixed search retains
+other entity types. These queries bypass result-ID caching so changes to
+`vennoot_status` take effect on the next query. Authorised editorial
+REST access and existing unmarked legacy placement queries retain their
+own rules. Legacy snippet 3 still permits category fallback to an unset
+status and its manual override can present an external partner link
+without the new active eligibility check. Preserve that display until its
+campaign consumer is migrated under a separately reviewed placement change.
+
+Inspected WordPress 7.1.5 and installed plugin callers. The core
+`check_and_publish_future_post()` path is delegated through the existing
+Platform Core dispatcher. The installed Admin and Site Enhancements
+missed-schedule module also contains a direct `wp_publish_post` call.
+No active callbacks were observed on LocalWP. Reconfirm that module and
+other bypass writers are disabled before applying the commercial release.
+Existing dispatcher behavior for an initial unreadable row, where type and
+due time are unknown, is shared with Product Contribution. The bounded
+commercial retry applies once a commercial row and due time can be identified.
+No unrestricted WP-Cron run is needed for verification.
 
 ### Bricks application and verification
 
@@ -256,3 +288,33 @@ cron, mail and HTTP controls. Restore only touched configuration on failure,
 remove exact owned fixture IDs after the full run, and confirm no remaining
 references, fixture schedules, routes or temporary controls. Do not exercise
 new Event/Product fixture flows without their separate allowance.
+
+
+### Final activation and fixture matrix
+
+1. Verify the reviewed artifact digest and runtime identity. Under PE-008 and
+   PE-007, capture plugin and ACF before-images plus exact Bricks settings,
+   conditions and element trees. Pause Article publication during integration.
+2. Apply the exact reviewed Platform Core artifact and the two keyed ACF
+   synchronizations. Verify registration and seed only the four terms through
+   the coordinated command. Compare effective JSON, native relationships and
+   legacy fingerprints. Abort and restore scoped before-images on a mismatch.
+3. Retain archive 369, Person single 1734 and its seven role sections.
+   Apply the existing Person Product markers and verify native reverse Event
+   query feasibility without new Event or Product fixtures. Create the one
+   Vennoot single and apply the canonical Article link, exact related Leefstyl
+   query and positive editorial query only to their intended consumers.
+4. Reuse the six approved fixtures: one Person, editorial Article, Course,
+   Vennoot, Leefstyl Article and Promosie Article. Reclassify the isolated
+   Promosie fixture to test Eie promosie. Prove supported editor saves,
+   historic attribution on pause and expiry, correct related content, protected
+   deletion and conversion, and the native dispatcher under isolated delivery.
+   Test active, paused, expired, blank, invalid, private despite active and
+   renewed active across cold and repeated WordPress search, REST search,
+   partner REST, core sitemap and anonymous direct routes. Compare unrelated
+   result types and legacy placement fingerprints.
+5. Withdraw fixture Articles, clear their authoritative edges, cancel only
+   fixture-specific jobs and remove exact records in dependency order. Verify
+   routes, native term and attribution references, schedules and temporary
+   controls are clear. Confirm baseline legacy fingerprints and restore any
+   changed configuration if the gate fails.
