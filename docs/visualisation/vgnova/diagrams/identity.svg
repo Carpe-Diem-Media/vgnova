@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1396 780" width="1396" height="780" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>VG Nova: Identity and Mense</title>
+<desc>24 nodes, 17 edges. Data built 2026-11-30 from baseline 050f4af57a; Plane observed 2026-11-30. Derived view, not an authority.</desc>
+<rect width="100%" height="100%" fill="#f8fbfe"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<text x="24" y="22" font-size="14" font-weight="600" fill="#111825">VG Nova: Identity and Mense</text>
+<text x="24" y="40" font-size="10" fill="#5d646e">24 nodes, 17 edges. Data built 2026-11-30 from baseline 050f4af57a; Plane observed 2026-11-30. Derived view, not an authority.</text>
+<rect x="24" y="758" width="12" height="12" rx="3" fill="#dff6e2" stroke="#137738" stroke-width="2"/><text x="41" y="768" font-size="10" fill="#363e49">Verified</text>
+<rect x="98.8" y="758" width="12" height="12" rx="3" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/><text x="115.8" y="768" font-size="10" fill="#363e49">Implemented, not verified</text>
+<rect x="268.8" y="758" width="12" height="12" rx="3" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/><text x="285.8" y="768" font-size="10" fill="#363e49">Partial</text>
+<rect x="338" y="758" width="12" height="12" rx="3" fill="#ffe9e5" stroke="#be2323" stroke-width="2"/><text x="355" y="768" font-size="10" fill="#363e49">Missing</text>
+<rect x="407.2" y="758" width="12" height="12" rx="3" fill="#f5ecff" stroke="#7a41af" stroke-width="2"/><text x="424.2" y="768" font-size="10" fill="#363e49">Decision needed</text>
+<rect x="521.2" y="758" width="12" height="12" rx="3" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/><text x="538.2" y="768" font-size="10" fill="#363e49">Unknown</text>
+<rect x="590.4000000000001" y="758" width="12" height="12" rx="3" fill="none" stroke="#5d646e" stroke-width="2" stroke-dasharray="3 2"/><text x="607.4000000000001" y="768" font-size="10" fill="#363e49">Dashed: legacy, proposed or deferred</text>
+<g transform="translate(0 48)">
+<polyline points="549.7,574.0 587.0,614.0 544.1,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:event_participation--event_participation_person--person (acf_relationship, 1..1)</title></polyline>
+<polyline points="412.6,574.0 516.3,614.0 518.2,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:product_contribution--product_contribution_person--person (acf_relationship, 0..1)</title></polyline>
+<polyline points="546.8,574.0 579.0,614.0 541.1,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:event_participation--relates_to--person (acf_relationship, 1 per junction)</title></polyline>
+<polyline points="526.8,574.0 524.3,614.0 456.7,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:event_participation--relates_to--event_role (taxonomy_assignment, 0..n per Event participation)</title></polyline>
+<polyline points="437.3,448.0 528.3,488.0 528.3,528.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:canonical-person--relates_to--event_participation (logical, 0..n per Person)</title></polyline>
+<polyline points="382.1,574.0 432.6,614.0 487.7,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:product_contribution--relates_to--person (acf_relationship, 1 per junction)</title></polyline>
+<polyline points="322.9,574.0 270.6,614.0 270.6,654.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:product_contribution--relates_to--product_role (taxonomy_assignment, 1..n per Product contribution)</title></polyline>
+<polyline points="373.3,448.0 353.0,488.0 353.0,528.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:canonical-person--relates_to--product_contribution (logical, 0..n per Person)</title></polyline>
+<polyline points="102.0,196.0 102.0,236.0 294.8,284.4" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:woo-customer--links_identity--wp-user (logical, 0..1 user for a Woo customer context)</title></polyline>
+<polyline points="247.6,196.0 247.6,236.0 314.5,276.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:pmpro-member--links_identity--wp-user (native_table, 1 user per membership assignment)</title></polyline>
+<polyline points="383.3,196.0 383.3,236.0 364.1,276.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:masteriyo-learner--links_identity--wp-user (native_table, 1 user per enrolment)</title></polyline>
+<polyline points="557.9,196.0 602.7,236.0 721.9,277.6" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:tickera-attendee--links_identity--ticket-instance (wp_postmeta, 1 instance per attendee record context)</title></polyline>
+<polyline points="506.5,196.0 461.8,236.0 392.7,276.0" fill="none" stroke="#6d7279" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:tickera-attendee--links_identity--wp-user (unknown, UNKNOWN)</title></polyline>
+<polyline points="637.8,322.0 637.8,362.0 449.7,408.9" fill="none" stroke="#9f5d00" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:legacy-medewerker--links_identity--canonical-person (logical, UNKNOWN)</title></polyline>
+<polyline points="353.0,322.0 353.0,362.0 373.3,402.0" fill="none" stroke="#6d7279" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:wp-user--links_identity--canonical-person (unknown, UNKNOWN)</title></polyline>
+<polyline points="681.1,196.0 681.1,236.0 411.2,287.8" fill="none" stroke="#6d7279" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:fluentcrm-contact--links_identity--wp-user (unknown, UNKNOWN)</title></polyline>
+<polyline points="681.1,70.0 681.1,110.0 681.1,150.0" fill="none" stroke="#6d7279" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:vennoot--links_identity--fluentcrm-contact (unknown, UNKNOWN)</title></polyline>
+<g><title>cpt:event_participation</title><rect x="450.3" y="528.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="528.3" y="544.0" font-size="11" text-anchor="middle" fill="#111825">Event Participations</text>
+<text x="528.3" y="558.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:medewerker</title><rect x="443.0" y="24.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="491.3" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Medewerkers</text>
+<text x="491.3" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:person</title><rect x="482.1" y="654.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="519.3" y="670.0" font-size="11" text-anchor="middle" fill="#111825">Mense</text>
+<text x="519.3" y="684.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:product_contribution</title><rect x="271.7" y="528.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="353.0" y="544.0" font-size="11" text-anchor="middle" fill="#111825">Product Contributions</text>
+<text x="353.0" y="558.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:vennoot</title><rect x="555.6" y="24.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="592.8" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Vennote</text>
+<text x="592.8" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>ident:wp-user</title><rect x="294.8" y="276.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="353.0" y="292.0" font-size="11" text-anchor="middle" fill="#111825">WordPress user</text>
+<text x="353.0" y="306.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:woo-customer</title><rect x="24.0" y="150.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="102.0" y="166.0" font-size="11" text-anchor="middle" fill="#111825">WooCommerce customer</text>
+<text x="102.0" y="180.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:pmpro-member</title><rect x="196.0" y="150.0" width="103.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="247.6" y="166.0" font-size="11" text-anchor="middle" fill="#111825">PMPro member</text>
+<text x="247.6" y="180.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:masteriyo-learner</title><rect x="315.2" y="150.0" width="136.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="383.3" y="166.0" font-size="11" text-anchor="middle" fill="#111825">Masteriyo learner</text>
+<text x="383.3" y="180.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:tickera-attendee</title><rect x="467.4" y="150.0" width="129.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="532.2" y="166.0" font-size="11" text-anchor="middle" fill="#111825">Tickera attendee</text>
+<text x="532.2" y="180.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:canonical-person</title><rect x="320.1" y="402.0" width="129.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="384.9" y="418.0" font-size="11" text-anchor="middle" fill="#111825">Canonical Person</text>
+<text x="384.9" y="432.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:legacy-medewerker</title><rect x="569.7" y="276.0" width="136.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="637.8" y="292.0" font-size="11" text-anchor="middle" fill="#111825">Legacy Medewerker</text>
+<text x="637.8" y="306.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:vennoot</title><rect x="646.0" y="24.0" width="70.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="681.1" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Vennoot</text>
+<text x="681.1" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>ident:fluentcrm-contact</title><rect x="613.0" y="150.0" width="136.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="681.1" y="166.0" font-size="11" text-anchor="middle" fill="#111825">FluentCRM contact</text>
+<text x="681.1" y="180.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Identity</text>
+</g>
+<g><title>actor:visitor</title><rect x="732.2" y="24.0" width="70.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="767.3" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Visitor</text>
+<text x="767.3" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:customer</title><rect x="818.4" y="24.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="856.8" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Customer</text>
+<text x="856.8" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:member</title><rect x="911.2" y="24.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="946.2" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Member</text>
+<text x="946.2" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:learner</title><rect x="997.2" y="24.0" width="70.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1032.3" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Learner</text>
+<text x="1032.3" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:attendee</title><rect x="1083.4" y="24.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1121.8" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Attendee</text>
+<text x="1121.8" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:editor</title><rect x="1176.2" y="24.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1211.2" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Editor</text>
+<text x="1211.2" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:administrator</title><rect x="1262.2" y="24.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1317.1" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Administrator</text>
+<text x="1317.1" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>tax:event_role</title><rect x="369.5" y="654.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="417.8" y="670.0" font-size="11" text-anchor="middle" fill="#111825">Event Roles</text>
+<text x="417.8" y="684.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:product_role</title><rect x="215.7" y="654.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="270.6" y="670.0" font-size="11" text-anchor="middle" fill="#111825">Product Roles</text>
+<text x="270.6" y="684.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>entity:ticket-instance</title><rect x="721.9" y="276.0" width="123.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="783.4" y="292.0" font-size="11" text-anchor="middle" fill="#111825">Ticket instance</text>
+<text x="783.4" y="306.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Entity</text>
+</g>
+</g></svg>

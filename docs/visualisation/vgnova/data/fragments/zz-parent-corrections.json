@@ -1,0 +1,549 @@
+{
+ "fragment": "zz-parent-corrections",
+ "agent_notes": [
+  "Parent orchestrator corrections applied after merge review on 2026-11-30.",
+  "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources."
+ ],
+ "sources_read": [
+  {
+   "doc": "AGENTS.md",
+   "sections": "Medewerker section, Bricks MVP line"
+  },
+  {
+   "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+   "sections": "I-05 L1788-1826"
+  }
+ ],
+ "components": [
+  {
+   "id": "tpl:772-medewerker-single",
+   "name": "Bricks template 772: Medewerker Single",
+   "domain": "presentation",
+   "type": "bricks_template",
+   "classification": "theme",
+   "layer": "presentation",
+   "canonical": "legacy",
+   "summary": "Bricks single template for the legacy medewerker profile. Recorded as shipped MVP in AGENTS.md; current rendering not re-verified for this explorer.",
+   "status": {
+    "visual": "implemented",
+    "marker": "legacy",
+    "source_confirmed": "PARTIAL",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "NO",
+    "launch_ready": "UNKNOWN",
+    "note": "Documented in AGENTS.md; Bricks runtime not inspected for this explorer."
+   },
+   "evidence": [
+    {
+     "doc": "AGENTS.md",
+     "loc": "Medewerker section, Bricks (MVP shipped)"
+    },
+    {
+     "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+     "loc": "Entry 12"
+    }
+   ]
+  },
+  {
+   "id": "tpl:component-6b463f",
+   "name": "Bricks component 6b463f: Medewerker Card",
+   "domain": "presentation",
+   "type": "bricks_template",
+   "classification": "theme",
+   "layer": "presentation",
+   "canonical": "legacy",
+   "summary": "Reusable Bricks card component for medewerker profiles. Recorded as shipped MVP in AGENTS.md.",
+   "status": {
+    "visual": "implemented",
+    "marker": "legacy",
+    "source_confirmed": "PARTIAL",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "NO",
+    "launch_ready": "UNKNOWN",
+    "note": "Documented in AGENTS.md; Bricks runtime not inspected for this explorer."
+   },
+   "evidence": [
+    {
+     "doc": "AGENTS.md",
+     "loc": "Medewerker section, Bricks (MVP shipped)"
+    },
+    {
+     "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+     "loc": "Entry 12"
+    }
+   ]
+  },
+  {
+   "id": "ops:monitoring",
+   "name": "Central monitoring and reconciliation",
+   "domain": "operations",
+   "type": "operation",
+   "classification": "logical",
+   "layer": "operations",
+   "canonical": "proposed",
+   "summary": "Owner-confirmed requirement for central monitoring of failed jobs, financial, entitlement and integration reconciliation. Ownership, alerting, SLAs and recovery remain open.",
+   "status": {
+    "visual": "decision",
+    "marker": "proposed",
+    "source_confirmed": "NOT_APPLICABLE",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "NO",
+    "behavior_verified": "NO",
+    "business_approved": "PARTIAL",
+    "migration_ready": "NO",
+    "launch_ready": "NO",
+    "note": "Scope is owner-confirmed; the monitoring authority and alert policy are OPEN."
+   },
+   "plane": [
+    "VGN-23",
+    "VGN-27"
+   ],
+   "evidence": [
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "loc": "I-05 / F-117 L1800; L1826",
+     "date": "2026-11-21"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "id": "rel:772-medewerker-single--renders--medewerker",
+   "source": "tpl:772-medewerker-single",
+   "target": "cpt:medewerker",
+   "type": "renders",
+   "mechanism": "rendering",
+   "status": {
+    "visual": "implemented",
+    "marker": "legacy",
+    "source_confirmed": "PARTIAL",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "NO",
+    "launch_ready": "UNKNOWN"
+   },
+   "views": [
+    "cpt"
+   ],
+   "evidence": [
+    {
+     "doc": "AGENTS.md",
+     "loc": "Medewerker section, Bricks (MVP shipped)"
+    }
+   ]
+  },
+  {
+   "id": "rel:component-6b463f--renders--medewerker",
+   "source": "tpl:component-6b463f",
+   "target": "cpt:medewerker",
+   "type": "renders",
+   "mechanism": "rendering",
+   "status": {
+    "visual": "implemented",
+    "marker": "legacy",
+    "source_confirmed": "PARTIAL",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "NO",
+    "launch_ready": "UNKNOWN"
+   },
+   "views": [
+    "cpt"
+   ],
+   "evidence": [
+    {
+     "doc": "AGENTS.md",
+     "loc": "Medewerker section, Bricks (MVP shipped)"
+    }
+   ]
+  },
+  {
+   "id": "rel:monitoring--depends_on--wp-cron",
+   "source": "ops:monitoring",
+   "target": "ops:wp-cron",
+   "type": "depends_on",
+   "mechanism": "logical",
+   "status": {
+    "visual": "decision",
+    "marker": "proposed",
+    "source_confirmed": "NOT_APPLICABLE",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "NO",
+    "behavior_verified": "NO",
+    "business_approved": "PARTIAL",
+    "migration_ready": "NO",
+    "launch_ready": "NO"
+   },
+   "views": [
+    "overview"
+   ],
+   "note": "Native schedulers exist; central monitoring authority is unresolved.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "loc": "I-05 / F-117 L1800",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "id": "rel:options-vg-site-settings--owns--options-vg-company",
+   "source": "acf:options-vg-site-settings",
+   "target": "acf:options-vg-company",
+   "type": "owns",
+   "mechanism": "wp_options",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "Child options page registered under the Voelgoed Site Settings menu."
+   },
+   "views": [
+    "plugins"
+   ],
+   "note": "Child options page registered under the Voelgoed Site Settings menu.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.6 options pages L845-850",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:options-vg-site-settings--owns--options-vg-newsletter",
+   "source": "acf:options-vg-site-settings",
+   "target": "acf:options-vg-newsletter",
+   "type": "owns",
+   "mechanism": "wp_options",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "Child options page registered under the Voelgoed Site Settings menu."
+   },
+   "views": [
+    "plugins"
+   ],
+   "note": "Child options page registered under the Voelgoed Site Settings menu.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.6 options pages L845-850",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:options-vg-site-settings--owns--options-featured-content-manager",
+   "source": "acf:options-vg-site-settings",
+   "target": "acf:options-featured-content-manager",
+   "type": "owns",
+   "mechanism": "wp_options",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "Child options page registered under the Voelgoed Site Settings menu."
+   },
+   "views": [
+    "plugins"
+   ],
+   "note": "Child options page registered under the Voelgoed Site Settings menu.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.6 options pages L845-850",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:core--owns--posts",
+   "source": "wp:core",
+   "target": "wp:posts",
+   "type": "owns",
+   "mechanism": "native_table",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "WordPress core owns this native store."
+   },
+   "views": [
+    "erd",
+    "overview"
+   ],
+   "note": "WordPress core owns this native store.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.1 WordPress core",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:core--owns--postmeta",
+   "source": "wp:core",
+   "target": "wp:postmeta",
+   "type": "owns",
+   "mechanism": "native_table",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "WordPress core owns this native store."
+   },
+   "views": [
+    "erd",
+    "overview"
+   ],
+   "note": "WordPress core owns this native store.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.1 WordPress core",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:core--owns--usermeta",
+   "source": "wp:core",
+   "target": "wp:usermeta",
+   "type": "owns",
+   "mechanism": "native_table",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "WordPress core owns this native store."
+   },
+   "views": [
+    "erd",
+    "overview"
+   ],
+   "note": "WordPress core owns this native store.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.1 WordPress core",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:core--owns--options",
+   "source": "wp:core",
+   "target": "wp:options",
+   "type": "owns",
+   "mechanism": "native_table",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "WordPress core owns this native store."
+   },
+   "views": [
+    "erd",
+    "overview"
+   ],
+   "note": "WordPress core owns this native store.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.1 WordPress core",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:platform-core-journeyintent--stores--usermeta",
+   "source": "code:platform-core-journeyintent",
+   "target": "wp:usermeta",
+   "type": "stores",
+   "mechanism": "wp_usermeta",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "Authenticated Journey Intent data is stored in user meta."
+   },
+   "views": [
+    "code",
+    "erd"
+   ],
+   "note": "Authenticated Journey Intent data is stored in user meta.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.15 Mail and integration boundaries",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:woocommerce--depends_on--action-scheduler",
+   "source": "plugin:woocommerce",
+   "target": "ops:action-scheduler",
+   "type": "depends_on",
+   "mechanism": "plugin_dependency",
+   "status": {
+    "visual": "partial",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "WooCommerce jobs (fetch_patterns) run through Action Scheduler; seven failed jobs were sampled."
+   },
+   "views": [
+    "plugins"
+   ],
+   "note": "WooCommerce jobs (fetch_patterns) run through Action Scheduler; seven failed jobs were sampled.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.15 Action Scheduler",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:woocommerce--integrates--paypal",
+   "source": "plugin:woocommerce",
+   "target": "ext:paypal",
+   "type": "integrates",
+   "mechanism": "external_api",
+   "status": {
+    "visual": "unknown",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "The WooCommerce PayPal gateway was disabled in the inspected settings."
+   },
+   "views": [
+    "plugins"
+   ],
+   "note": "The WooCommerce PayPal gateway was disabled in the inspected settings.",
+   "evidence": [
+    {
+     "doc": "docs/evaluation/02_PLUGIN_INVENTORY_v0.1.0.md",
+     "loc": "§4 L149-155",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "rel:github--owns--voelgoed-platform-core",
+   "source": "ext:github",
+   "target": "plugin:voelgoed-platform-core",
+   "type": "owns",
+   "mechanism": "logical",
+   "status": {
+    "visual": "implemented",
+    "marker": null,
+    "source_confirmed": "YES",
+    "source_merged": "NOT_APPLICABLE",
+    "runtime_applied": "UNKNOWN",
+    "behavior_verified": "UNKNOWN",
+    "business_approved": "UNKNOWN",
+    "migration_ready": "UNKNOWN",
+    "launch_ready": "UNKNOWN",
+    "note": "The vgnova repository is the canonical source; the WordPress plugin directory is a deployment copy."
+   },
+   "views": [
+    "code"
+   ],
+   "note": "The vgnova repository is the canonical source; the WordPress plugin directory is a deployment copy.",
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§5.1 Canonical source repository",
+     "date": "2026-11-19"
+    },
+    {
+     "doc": "AGENTS.md",
+     "loc": "Voelgoed Platform Core source ownership"
+    }
+   ]
+  }
+ ],
+ "overrides": [
+  {
+   "kind": "components",
+   "id": "ext:plane",
+   "set": {
+    "details.standalone_reason": "Governance tracker. Linked through Plane references on items and roadmap packages, not graph edges."
+   }
+  }
+ ]
+}

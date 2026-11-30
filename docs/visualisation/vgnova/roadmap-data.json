@@ -1,0 +1,1656 @@
+{
+ "meta": {
+  "generated_at": "2026-11-30T07:39:34.603Z",
+  "repository": "https://github.com/Carpe-Diem-Media/vgnova",
+  "baseline_commit": "050f4af57a0235fee44ac03e7b0d23f213cc9aba",
+  "build_head": "050f4af57a0235fee44ac03e7b0d23f213cc9aba",
+  "plane_observed_at": "2026-11-30",
+  "evidence_snapshot_default": "2026-11-19",
+  "authorities": [
+   "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+   "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+   "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+   "plane:VGN"
+  ],
+  "note": "Derived, dated representation. The business register, reconciliation register and Plane remain the authorities.",
+  "sources": [
+   {
+    "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+    "blob": "e6db44c6c6c8514f30fc56743968db8c5369105d",
+    "citations": 1503
+   },
+   {
+    "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+    "blob": "5ff69e8c356a506c29ee6bded6b145feea1a7633",
+    "citations": 230
+   },
+   {
+    "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+    "blob": "24f3ceb821e3ef4bf4b2ffe557a98f5708f6c0ad",
+    "citations": 133
+   },
+   {
+    "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+    "blob": "fa52334bfb8598278e114d8d91a344852e0b068d",
+    "citations": 63
+   },
+   {
+    "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+    "blob": "7a2972399438222b628492b5a17c56af06e9800d",
+    "citations": 52
+   },
+   {
+    "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+    "blob": "31c9b416ada502a06f904ec07e9f5cfaaf4c3a16",
+    "citations": 34
+   },
+   {
+    "doc": "site-code/voelgoed-platform-core/README.md",
+    "blob": "2231326db3071a03233c420e140bad18098f6d42",
+    "citations": 30
+   },
+   {
+    "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+    "blob": "354c471db0625921848b6c95ecb7fc2588c3461e",
+    "citations": 17
+   },
+   {
+    "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+    "blob": "2fe1d6c7ca7658b4dfcebab9c2c93818191a8ac4",
+    "citations": 17
+   },
+   {
+    "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+    "blob": "ad615e4d62eec0f85c0ca11164aeb8e30b4b8565",
+    "citations": 15
+   },
+   {
+    "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+    "blob": "965d931745286e70776c2a5e69ca012ca80c2a93",
+    "citations": 11
+   },
+   {
+    "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+    "blob": "0282cef093a0d8e4365afccc179b72accadb7a55",
+    "citations": 10
+   },
+   {
+    "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+    "blob": "5b41ca9c6e0940c5ff14139832511d08223c5eda",
+    "citations": 9
+   },
+   {
+    "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+    "blob": "6969f9003df2c6295c1abe25f157115f4ec547bb",
+    "citations": 8
+   },
+   {
+    "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+    "blob": "d1d5b22fa691b0358476a743f48f98ec49c27aae",
+    "citations": 7
+   },
+   {
+    "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+    "blob": "f71ac6d5789c0454ed050c720e384d611dff900d",
+    "citations": 6
+   },
+   {
+    "doc": "docs/architecture/EDITORIAL_DIMENSIONS_ARCHITECTURE.md",
+    "blob": "bd309a22cbcd811f438f0668ed068202c79c2d65",
+    "citations": 5
+   },
+   {
+    "doc": "github:PR",
+    "blob": null,
+    "citations": 5
+   },
+   {
+    "doc": "AGENTS.md",
+    "blob": "1c181e5d41bf8aef624630032b2c1ff6f0c5a5b1",
+    "citations": 5
+   },
+   {
+    "doc": "docs/architecture/SIMPLE_PERSON_RELATIONSHIP_RUNTIME_ACTIVATION_v1.3.0_ACF_JSON_PARITY.json",
+    "blob": "ac52138202164a85deaec3d5bd387782cfa473f9",
+    "citations": 4
+   },
+   {
+    "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+    "blob": "6912b2eeddeeba95eb7e6b9b42b9a28a802a792f",
+    "citations": 4
+   },
+   {
+    "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+    "blob": "2c4418bde4fe9c2050017afd083c238dd3177e3c",
+    "citations": 4
+   },
+   {
+    "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+    "blob": "5d843fbe10fafae92bc9080eeed04c89355e3045",
+    "citations": 4
+   },
+   {
+    "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+    "blob": "c59a6d323f66a019b51b3e92197b637042256776",
+    "citations": 4
+   },
+   {
+    "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+    "blob": "59273d8c62c6dec16987237ded3d61006f8aa29c",
+    "citations": 4
+   },
+   {
+    "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+    "blob": "dfdeb44e29c9343533a1311f6c2d6fa12738260e",
+    "citations": 3
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_editorial_classification.json",
+    "blob": "dddc995e0493e94796968fbd30cd5135c5038541",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_person_details.json",
+    "blob": "abad8ef4ae7846e7f91c13ded06d0d173fd66f60",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_event_participation_details.json",
+    "blob": "88c1ed154e33e8dcf442d3c372913b0dcb335b7a",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_product_contribution_details.json",
+    "blob": "ec996f127e04d0395a9fba3b9c6418f5b59895e7",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_person_related_content.json",
+    "blob": "b5cc00ae1a906e816f2ef84ca34378efa21c4a79",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_article_people.json",
+    "blob": "e8d86635c456444760ad562847d057ae3b6b808d",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/acf-json/group_vg_course_people.json",
+    "blob": "38a13b25ae11eaeabd0d6c5b43c6410512198286",
+    "citations": 2
+   },
+   {
+    "doc": "docs/architecture/CONTENT_TOPIC_ROLE_ARCHITECTURE.md",
+    "blob": "d56268a62cd23355627193a47ba7f442cae3a641",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/bin/check-platform-core-build.py",
+    "blob": "222b587c85fca1f61917ee6103b655099c44e4a9",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/bin/deploy-platform-core.py",
+    "blob": "aeec2bb0b720b0ea16e7e41df39d95c54fc4dac0",
+    "citations": 2
+   },
+   {
+    "doc": "docs/architecture/PLATFORM_CORE_RUNTIME_DEPLOYMENT_v1.0.1.md",
+    "blob": "9fc0fa5053c1bb65b285df5330bd376230e2322b",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/runtime-tools/runtime-mutation-exec.php",
+    "blob": "95cd600d0f48596558f9fb5451ea5a85fb7d60a8",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/runtime-tools/write-bricks-tree.php",
+    "blob": "d177ce869b66c3c68f67e7e9d28162fcc372d37d",
+    "citations": 2
+   },
+   {
+    "doc": "site-code/bin/update-fluent-snippet.php",
+    "blob": "56f52e2c25a389875207f761782d36eaeed0218e",
+    "citations": 2
+   },
+   {
+    "doc": "docs/architecture/PERSON_MIGRATION_ARCHITECTURE_v1.1.0.md",
+    "blob": "2ce4487a09dac74bcbf73ce89e4385ded8a5b8bf",
+    "citations": 2
+   },
+   {
+    "doc": "docs/evaluation/02_PLUGIN_INVENTORY_v0.1.0.md",
+    "blob": "48e5bfff6856e7c639bd871c0a71e916c53cb40a",
+    "citations": 2
+   },
+   {
+    "doc": "docs/architecture/CONTENT_TOPIC_MIGRATION_LIFECYCLE.md",
+    "blob": "378e07ba96778d8c8a7cd6e68926e1b736356a67",
+    "citations": 1
+   },
+   {
+    "doc": "site-code/bin/build-platform-core.py",
+    "blob": "f9a34a05195e321698bc4f258892b40a22abea6a",
+    "citations": 1
+   },
+   {
+    "doc": "docs/evaluation/04_ACF_RELATIONSHIPS_v0.1.0.md",
+    "blob": "e00c686d1ffb4da4e9e33bde96bbf82b5f704800",
+    "citations": 1
+   },
+   {
+    "doc": "docs/evaluation/13_REDUNDANCY_DECOMMISSION_v0.1.0.md",
+    "blob": "2d5b8e1b528b2c69032e247667c98d92b27ec19f",
+    "citations": 1
+   }
+  ]
+ },
+ "packages": [
+  {
+   "id": "F-01",
+   "name": "Canonical content schema and relationship authority",
+   "domain": "content",
+   "plane": [
+    "VGN-57"
+   ],
+   "plane_state": "VGN-57: In Review",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [],
+   "blocked_by_plane": [],
+   "readiness": "in_progress",
+   "scope": "Canonical content schema and relationship authority",
+   "existing_implementation": "Platform Core owns the seven canonical Topic roots. ACF defines seven Article/Course attribution mappings, and contextual Event and Product roles have separate owners.",
+   "next_action": "Obtain independent review, exact-head CI and acceptance of F-01.1. The decision record identifies a documentation gap only.",
+   "owner_decisions": [],
+   "slices": [
+    {
+     "id": "F-01.1",
+     "title": "Canonical model reconciliation",
+     "plane": "VGN-57",
+     "state": "Open PR",
+     "note": "PR #98 is open. Acceptance is the remaining gate for this documentation-only decision."
+    }
+   ],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-01",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§9",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "github:PR#98",
+     "loc": "Remaining F-01 delta",
+     "date": "2026-11-28",
+     "note": "Open decision record. Current runtime parity is unknown."
+    }
+   ],
+   "plane_state_register": "Todo"
+  },
+  {
+   "id": "F-02",
+   "name": "Mense and Vennote identity and role model",
+   "domain": "identity",
+   "plane": [
+    "VGN-58"
+   ],
+   "plane_state": "VGN-58: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-01"
+   ],
+   "blocked_by_plane": [
+    "VGN-57"
+   ],
+   "readiness": "blocked",
+   "scope": "Mense and Vennote identity and role model",
+   "existing_implementation": "Canonical Person coexists with Medewerker. ACF handles Article/Course roles and existing contextual models handle Event/Product roles.",
+   "next_action": "After F-01 acceptance and scoped authorization, verify contributor reuse and visibility and one Vennote placement with fixtures.",
+   "owner_decisions": [
+    "F-45",
+    "F-46"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-02",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    },
+    {
+     "doc": "github:PR#98",
+     "loc": "Proposed first VGN-58 staging slice",
+     "date": "2026-11-28"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-03",
+   "name": "Shared account, permissions and independent entitlement boundaries",
+   "domain": "identity",
+   "plane": [
+    "VGN-59"
+   ],
+   "plane_state": "VGN-59: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-01"
+   ],
+   "blocked_by_plane": [
+    "VGN-57"
+   ],
+   "readiness": "blocked",
+   "scope": "Shared account, permissions and independent entitlement boundaries",
+   "existing_implementation": "WordPress supplies accounts. WooCommerce, PMPro, Masteriyo and Tickera supply native actions alongside My Voelgoed and Journey Intent.",
+   "next_action": "Define verified account linking, guest claiming, scoped permissions and independent grants. Test isolation using two synthetic identities.",
+   "owner_decisions": [
+    "F-119",
+    "F-121",
+    "F-62"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-03",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-04",
+   "name": "Core checkout and order-line fulfilment",
+   "domain": "commerce",
+   "plane": [
+    "VGN-60"
+   ],
+   "plane_state": "VGN-60: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-03"
+   ],
+   "blocked_by_plane": [
+    "VGN-59"
+   ],
+   "readiness": "blocked",
+   "scope": "Core checkout and order-line fulfilment",
+   "existing_implementation": "WooCommerce owns cart, orders and payment. Native bridges exist, including four reciprocal course/product links at the historical baseline.",
+   "next_action": "Resolve checkout and fulfilment policy, then verify guest and account checkout, payment, line fulfilment, reversals and retries in approved test scope.",
+   "owner_decisions": [
+    "F-62",
+    "F-64"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-04",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-05",
+   "name": "Member Perks release and full benefit policy",
+   "domain": "memberships",
+   "plane": [
+    "VGN-61"
+   ],
+   "plane_state": "VGN-61: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-04"
+   ],
+   "blocked_by_plane": [
+    "VGN-60"
+   ],
+   "readiness": "blocked",
+   "scope": "Member Perks release and full benefit policy",
+   "existing_implementation": "WooCommerce Subscriptions bills, PMPro controls access and Member Perks handles benefits. The historical baseline records seven levels, fourteen variations and disabled execution flags.",
+   "next_action": "Verify release and runtime provenance, approve the benefit matrix and test the full billing, access and benefit lifecycle.",
+   "owner_decisions": [
+    "F-53",
+    "F-54",
+    "F-55"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-05",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-06",
+   "name": "Learning and Mentorklas beyond Golden Journey",
+   "domain": "learning",
+   "plane": [
+    "VGN-62"
+   ],
+   "plane_state": "VGN-62: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-05"
+   ],
+   "blocked_by_plane": [
+    "VGN-61"
+   ],
+   "readiness": "blocked",
+   "scope": "Learning and Mentorklas beyond Golden Journey",
+   "existing_implementation": "Masteriyo supplies learning and four stored reciprocal WooCommerce links. Only the synthetic course had curriculum in the historical snapshot.",
+   "next_action": "Review native learning capabilities and define Mentorklas scope. Verify access, progress, completion and recovery for approved offerings.",
+   "owner_decisions": [
+    "F-70",
+    "F-71",
+    "F-72",
+    "F-73"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-06",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-07",
+   "name": "Ticket lifecycle and external event integrations",
+   "domain": "events",
+   "plane": [
+    "VGN-63"
+   ],
+   "plane_state": "VGN-63: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-05"
+   ],
+   "blocked_by_plane": [
+    "VGN-61"
+   ],
+   "readiness": "blocked",
+   "scope": "Ticket lifecycle and external event integrations",
+   "existing_implementation": "Tickera, Woo Bridge and add-ons supply ticketing. Event Participation handles contributors.",
+   "next_action": "Define issuance, admission, refund and organiser reporting rules. Verify external contracts and reconcile ticket and scan identifiers.",
+   "owner_decisions": [
+    "F-80",
+    "F-81",
+    "F-82",
+    "F-121"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-07",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-08",
+   "name": "Digital library, reader and app/web entitlements",
+   "domain": "commerce",
+   "plane": [
+    "VGN-64"
+   ],
+   "plane_state": "VGN-64: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-05"
+   ],
+   "blocked_by_plane": [
+    "VGN-61"
+   ],
+   "readiness": "blocked",
+   "scope": "Digital library, reader and app/web entitlements",
+   "existing_implementation": "The owner reports an existing reader app. WooCommerce supplies commerce and the reader integration still needs inspection.",
+   "next_action": "Approve licence and digital entitlement rules and prove consistent access and reversal in web and app.",
+   "owner_decisions": [
+    "F-63",
+    "F-119"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-08",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-09",
+   "name": "Editorial discovery and commercial placement",
+   "domain": "content",
+   "plane": [
+    "VGN-65"
+   ],
+   "plane_state": "VGN-65: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-02",
+    "F-05"
+   ],
+   "blocked_by_plane": [
+    "VGN-58",
+    "VGN-61"
+   ],
+   "readiness": "blocked",
+   "scope": "Editorial discovery and commercial placement",
+   "existing_implementation": "Canonical Topics, editorial format and collection, Bricks queries, FCM and legacy consumer mappings are available.",
+   "next_action": "Define commercial placement, editorial publication and featured or related precedence. Verify public and member discovery.",
+   "owner_decisions": [
+    "F-39",
+    "F-40",
+    "F-44",
+    "F-46"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-09",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-10",
+   "name": "LIVE, podcasts and media",
+   "domain": "media",
+   "plane": [
+    "VGN-66"
+   ],
+   "plane_state": "VGN-66: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "Medium",
+   "depends_on": [
+    "F-09"
+   ],
+   "blocked_by_plane": [
+    "VGN-65"
+   ],
+   "readiness": "blocked",
+   "scope": "LIVE, podcasts and media",
+   "existing_implementation": "Existing uitsending records use two observed taxonomy generations. The owner reports Restream and YouTube distribution and replay roles.",
+   "next_action": "Reconcile programme and season identity, publication priority and override, episode URLs and podcast rights and feeds.",
+   "owner_decisions": [
+    "F-25",
+    "F-31",
+    "F-32",
+    "F-34",
+    "F-108",
+    "F-109",
+    "F-110",
+    "F-111",
+    "F-112",
+    "S1-Q12B"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-10",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-11A",
+   "name": "Programmes, editions and participants",
+   "domain": "learning",
+   "plane": [
+    "VGN-67"
+   ],
+   "plane_state": "VGN-67: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "Medium",
+   "depends_on": [
+    "F-02",
+    "F-06"
+   ],
+   "blocked_by_plane": [
+    "VGN-58",
+    "VGN-62"
+   ],
+   "readiness": "blocked",
+   "scope": "Programmes, editions and participants",
+   "existing_implementation": "UNKNOWN",
+   "next_action": "Confirm programme boundaries and review native capabilities. Prove an approved dated run and evergreen offering.",
+   "owner_decisions": [
+    "F-89",
+    "F-90",
+    "F-91",
+    "F-92"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-11A",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-11B",
+   "name": "Competitions, selection and results",
+   "domain": "content",
+   "plane": [
+    "VGN-68"
+   ],
+   "plane_state": "VGN-68: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "Medium",
+   "depends_on": [
+    "F-02",
+    "F-04"
+   ],
+   "blocked_by_plane": [
+    "VGN-58",
+    "VGN-60"
+   ],
+   "readiness": "blocked",
+   "scope": "Competitions, selection and results",
+   "existing_implementation": "The historical registry shows kompetisie and kompetisie_entry. The inspected storage scope had no rows.",
+   "next_action": "Reconcile conflicting registration keys before any change and evaluate native forms for entry, consent, selection and results.",
+   "owner_decisions": [
+    "F-98",
+    "F-99",
+    "F-100",
+    "F-101",
+    "F-102"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-11B",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-12A",
+   "name": "FluentCRM and communications",
+   "domain": "crm",
+   "plane": [
+    "VGN-69"
+   ],
+   "plane_state": "VGN-69: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-03"
+   ],
+   "blocked_by_plane": [
+    "VGN-59"
+   ],
+   "readiness": "blocked",
+   "scope": "FluentCRM and communications",
+   "existing_implementation": "The owner selected FluentCRM, Fluent Forms and FluentSMTP or approved transport. VGN-19 already owns course email.",
+   "next_action": "Define event, contact, consent and delivery rules. Test opt-in, suppression, transactional delivery and retries with synthetic data.",
+   "owner_decisions": [
+    "F-120"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-12A",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-12B",
+   "name": "Jobs, monitoring and reconciliation",
+   "domain": "operations",
+   "plane": [
+    "VGN-70"
+   ],
+   "plane_state": "VGN-70: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [
+    "F-04"
+   ],
+   "blocked_by_plane": [
+    "VGN-60"
+   ],
+   "readiness": "blocked",
+   "scope": "Jobs, monitoring and reconciliation",
+   "existing_implementation": "WP-Cron, Action Scheduler and provider jobs exist. Historical aggregates leave job health unknown.",
+   "next_action": "Define job ownership, visibility, safe retries and escalation. Verify reconciliation using stable identifiers and synthetic failures.",
+   "owner_decisions": [
+    "F-122"
+   ],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-12B",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-13",
+   "name": "Bricks templates/components, editorial/admin workflows and browser QA",
+   "domain": "presentation",
+   "plane": [
+    "VGN-29",
+    "VGN-36",
+    "VGN-20",
+    "VGN-46",
+    "VGN-51",
+    "VGN-52",
+    "VGN-44"
+   ],
+   "plane_state": "VGN-29: Backlog; VGN-36: Blocked; VGN-20: Backlog; VGN-46: Blocked; VGN-51: In Review; VGN-52: In Review; VGN-44: Blocked",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High",
+   "depends_on": [],
+   "blocked_by_plane": [],
+   "readiness": "gate",
+   "scope": "Bricks templates/components, editorial/admin workflows and browser QA",
+   "existing_implementation": "Bricks, ACSS, Frames and existing templates, queries and components are available. Historical counts describe saved configuration.",
+   "next_action": "Verify approved templates, editor workflows, accessibility and responsive behavior alongside each domain. Review exact draft PR evidence before any recommendation.",
+   "owner_decisions": [],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-13",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    }
+   ],
+   "plane_state_register": "Existing"
+  },
+  {
+   "id": "F-00",
+   "name": "Comprehensive security and pre-launch hardening",
+   "domain": "operations",
+   "plane": [
+    "VGN-71",
+    "VGN-72",
+    "VGN-73"
+   ],
+   "plane_state": "VGN-71: Backlog; VGN-72: Backlog; VGN-73: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "High (deferred)",
+   "depends_on": [
+    "F-07",
+    "F-08",
+    "F-10",
+    "F-11A",
+    "F-11B",
+    "F-12A",
+    "F-12B",
+    "F-13"
+   ],
+   "blocked_by_plane": [
+    "VGN-63",
+    "VGN-64",
+    "VGN-66",
+    "VGN-67",
+    "VGN-68",
+    "VGN-69",
+    "VGN-70",
+    "VGN-36"
+   ],
+   "readiness": "deferred",
+   "scope": "Comprehensive security and pre-launch hardening",
+   "existing_implementation": "The audit records two distinct tool-output incidents. Containment and compromise remain unverified.",
+   "next_action": "Triage incidents separately where safe use requires it. After functional development, complete the approved security audit and verify remediation and restore.",
+   "owner_decisions": [
+    "F-121",
+    "F-122"
+   ],
+   "slices": [
+    {
+     "id": "F-00 incident A",
+     "title": "Frames tool-output incident",
+     "plane": "VGN-72",
+     "state": "Backlog"
+    },
+    {
+     "id": "F-00 incident B",
+     "title": "Sibling-workspace tool-output incident",
+     "plane": "VGN-73",
+     "state": "Backlog"
+    }
+   ],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-00",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§15 owner decisions"
+    }
+   ],
+   "plane_state_register": "Backlog"
+  },
+  {
+   "id": "F-14",
+   "name": "Redundancy review and migration preparation",
+   "domain": "operations",
+   "plane": [
+    "VGN-55",
+    "VGN-23",
+    "VGN-24",
+    "VGN-25",
+    "VGN-26",
+    "VGN-27",
+    "VGN-28",
+    "VGN-29",
+    "VGN-42",
+    "VGN-21"
+   ],
+   "plane_state": "VGN-55: In Progress; VGN-23: Backlog; VGN-24: Backlog; VGN-25: Backlog; VGN-26: Backlog; VGN-27: Backlog; VGN-28: Backlog; VGN-29: Backlog; VGN-42: Backlog; VGN-21: Todo",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "Gated",
+   "depends_on": [],
+   "blocked_by_plane": [],
+   "readiness": "gate",
+   "scope": "Redundancy review and migration preparation",
+   "existing_implementation": "The reconciliation evaluated 42 legacy candidates and proposed 21 register amendments. It established zero removal candidates and one documentation-only archive candidate.",
+   "next_action": "Review the current Legacy Decommission Register and finish source inventories and mappings. Require proven replacements, reversible steps and owner approval for each disposition.",
+   "owner_decisions": [],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-14",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    }
+   ],
+   "plane_state_register": "Existing"
+  },
+  {
+   "id": "F-15",
+   "name": "Foundation acceptance; VGN-11 remains VS1-only",
+   "domain": "platform",
+   "plane": [
+    "VGN-56",
+    "VGN-11"
+   ],
+   "plane_state": "VGN-56: Backlog; VGN-11: Backlog",
+   "plane_state_observed_at": "2026-11-30",
+   "priority": "Gate",
+   "depends_on": [],
+   "blocked_by_plane": [],
+   "readiness": "gate",
+   "scope": "Foundation acceptance; VGN-11 remains VS1-only",
+   "existing_implementation": "The documentary inventory is complete and all 13 historical domain assessments remain partial.",
+   "next_action": "Complete per-capability evidence and obtain owner acceptance under VGN-56. Keep bounded VS1 acceptance, migration rehearsal and production cutover separately gated.",
+   "owner_decisions": [],
+   "slices": [],
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "loc": "§3–5, F-15",
+     "date": "2026-11-25"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§17 and §19"
+    }
+   ],
+   "plane_state_register": "Existing"
+  }
+ ],
+ "plane": {
+  "source": "Plane project VGN (Voelgoed Nova — Rebuild & Launch), read via Plane API",
+  "observed_at": "2026-11-30",
+  "note": "Read-only snapshot of work item states and parents. Plane remains the authority; refresh before acting.",
+  "items": [
+   {
+    "id": "VGN-1",
+    "name": "VS1-000 — Fresh source/runtime authority, safety & release preflight",
+    "priority": "high",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-1/"
+   },
+   {
+    "id": "VGN-2",
+    "name": "VS1-001 — Pairing approved; source rights, roles and Masteriyo migration pending",
+    "priority": "urgent",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-2/"
+   },
+   {
+    "id": "VGN-3",
+    "name": "VS1-002 — Local synthetic Golden Journey proof in progress (VGN-43)",
+    "priority": "high",
+    "parent": null,
+    "state": "In Progress",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-3/"
+   },
+   {
+    "id": "VGN-4",
+    "name": "VS1-003 — Vriendinne contextual offer, entry and tier comparison",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-4/"
+   },
+   {
+    "id": "VGN-5",
+    "name": "VS1-004 — One-active-intent membership return lifecycle",
+    "priority": "high",
+    "parent": null,
+    "state": "In Progress",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-5/"
+   },
+   {
+    "id": "VGN-6",
+    "name": "VS1-005 — Woo Subscription → PMPro tier → Perks → validated return",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-6/"
+   },
+   {
+    "id": "VGN-7",
+    "name": "VS1-006 — Tier-correct Course sale and checkout",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-7/"
+   },
+   {
+    "id": "VGN-8",
+    "name": "VS1-007 — Course purchase → Masteriyo access → My Voelgoed → email",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-8/"
+   },
+   {
+    "id": "VGN-9",
+    "name": "VS1-008 — Event and ordinary Product regression suite",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-9/"
+   },
+   {
+    "id": "VGN-10",
+    "name": "VS1-009 — SEO/analytics/accessibility/mobile/cache/security hardening",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-10/"
+   },
+   {
+    "id": "VGN-11",
+    "name": "VS1-010 — Golden Journey E2E acceptance (NOT production launch)",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-11/"
+   },
+   {
+    "id": "VGN-12",
+    "name": "QA-003F — PR #82 merged; exact-tree and post-merge CI verified",
+    "priority": "high",
+    "parent": null,
+    "state": "Done",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-12/"
+   },
+   {
+    "id": "VGN-13",
+    "name": "QA-LEGACY — Audit four stale zero-Person QA expectations",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-13/"
+   },
+   {
+    "id": "VGN-14",
+    "name": "PRELAUNCH — Review local test Products before external sharing or release",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-14/"
+   },
+   {
+    "id": "VGN-15",
+    "name": "PRELAUNCH — Preserve and classify Product 846 local test-order history",
+    "priority": "low",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-15/"
+   },
+   {
+    "id": "VGN-16",
+    "name": "SEC-OG — Stop Bricks Shop/Category og:title=Event Test leak",
+    "priority": "medium",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-16/"
+   },
+   {
+    "id": "VGN-17",
+    "name": "SEC-SITEMAP — Verify all public product feeds, REST, sitemaps and robots",
+    "priority": "medium",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-17/"
+   },
+   {
+    "id": "VGN-18",
+    "name": "COMM-COURSE — Decide native Course↔Woo mapping & tier benefit rules",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-18/"
+   },
+   {
+    "id": "VGN-19",
+    "name": "FULFIL-EMAIL — Resolve Course access and transactional-email gaps",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-19/"
+   },
+   {
+    "id": "VGN-20",
+    "name": "FRONT-HALLMARK — Triage shared header and 31 page-quality failures",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-20/"
+   },
+   {
+    "id": "VGN-21",
+    "name": "GOV-LEDGER — Reconcile stale implementation ledger and Person PR status",
+    "priority": "medium",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-21/"
+   },
+   {
+    "id": "VGN-22",
+    "name": "LEGACY-DOCS — Review 40 historical Drive items and obtain owner disposition",
+    "priority": "medium",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-22/"
+   },
+   {
+    "id": "VGN-23",
+    "name": "POST-VS1 — Govern full three-site migration scope and cross-domain data contracts",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-23/"
+   },
+   {
+    "id": "VGN-24",
+    "name": "FULL-ED — Inventory and design migration of Articles, Topics & editorial media",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-24/"
+   },
+   {
+    "id": "VGN-25",
+    "name": "FULL-MEDIA — Plan digital books, audiovisual assets, access and delivery continuity",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-25/"
+   },
+   {
+    "id": "VGN-26",
+    "name": "FULL-LMS — Plan LearnDash→Masteriyo Course, learner, quiz and progress migration",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-26/"
+   },
+   {
+    "id": "VGN-27",
+    "name": "FULL-SHOP — Plan Woo catalogue, order history, customer and subscription continuity",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-27/"
+   },
+   {
+    "id": "VGN-28",
+    "name": "FULL-EVENT — Plan Tickera Events, tickets and attendee/history migration",
+    "priority": "high",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-28/"
+   },
+   {
+    "id": "VGN-29",
+    "name": "FULL-BRAND — Audit reusable Bricks components, brand channels & editorial admin flows",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-29/"
+   },
+   {
+    "id": "VGN-30",
+    "name": "FULL-CUTOVER — Production release, 301 redirects, DNS, rollback & source-site retirement",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-30/"
+   },
+   {
+    "id": "VGN-31",
+    "name": "ANA-LEGACY — Reject obsolete GA4 pseudo-client-ID and unverified consent assumptions",
+    "priority": "medium",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-31/"
+   },
+   {
+    "id": "VGN-32",
+    "name": "FULL-ED-EXEC — Governed article/topic/media migration and reconciliation",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-32/"
+   },
+   {
+    "id": "VGN-33",
+    "name": "FULL-LMS-EXEC — Governed LearnDash→Masteriyo learner/progress cutover",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-33/"
+   },
+   {
+    "id": "VGN-34",
+    "name": "FULL-SHOP-EXEC — Governed product/customer/order/membership migration",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-34/"
+   },
+   {
+    "id": "VGN-35",
+    "name": "FULL-EVENT-EXEC — Governed Tickera ticket and event cutover",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-35/"
+   },
+   {
+    "id": "VGN-36",
+    "name": "FULL-BRAND-EXEC — Implement approved remaining templates and editor workflows",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-36/"
+   },
+   {
+    "id": "VGN-37",
+    "name": "GOV-TRACK — Assign decision owners, review cadence and blocker SLAs",
+    "priority": "high",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-37/"
+   },
+   {
+    "id": "VGN-38",
+    "name": "GOV-SYNC — Specify Plane ↔ GitHub reconciliation and drift detection",
+    "priority": "high",
+    "parent": null,
+    "state": "Todo",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-38/"
+   },
+   {
+    "id": "VGN-39",
+    "name": "DEV AUDIT — Local test Product visibility documented (VGN-39)",
+    "priority": "low",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-39/"
+   },
+   {
+    "id": "VGN-40",
+    "name": "DEV AUDIT — Product 846 local test-ledger documented (VGN-40)",
+    "priority": "low",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-40/"
+   },
+   {
+    "id": "VGN-41",
+    "name": "SEC-003B — External tunnel investigation deferred (local development only)",
+    "priority": "low",
+    "parent": null,
+    "state": "Cancelled",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-41/"
+   },
+   {
+    "id": "VGN-42",
+    "name": "PRELAUNCH — Check whether O01–O06, O09 and O10 are real obligations",
+    "priority": "low",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-42/"
+   },
+   {
+    "id": "VGN-43",
+    "name": "VS1-QA — Local synthetic Article → Person → Masteriyo Course browser proof",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-43/"
+   },
+   {
+    "id": "VGN-44",
+    "name": "VS1-UX — Hide Person Course-role headings when no published Courses render",
+    "priority": "medium",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-44/"
+   },
+   {
+    "id": "VGN-45",
+    "name": "VS1-LMS — Isolate and prove Masteriyo learner enrolment, progress and completion",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-45/"
+   },
+   {
+    "id": "VGN-46",
+    "name": "VS1-UX — Triage page-wide Hallmark failures against Person template baseline",
+    "priority": "high",
+    "parent": null,
+    "state": "Blocked",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-46/"
+   },
+   {
+    "id": "VGN-47",
+    "name": "VGN-5B — Unblock PE-007 database locks and native Bricks dismissal UX (read-only gate)",
+    "priority": "high",
+    "parent": "VGN-5",
+    "state": "Done",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-47/"
+   },
+   {
+    "id": "VGN-48",
+    "name": "VGN-5B — Refresh PR #86 current navigation to v0.1.1 and prepare source gate",
+    "priority": "high",
+    "parent": "VGN-5",
+    "state": "Done",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-48/"
+   },
+   {
+    "id": "VGN-49",
+    "name": "CI blocker — eliminate redundant ShellCheck APT install and bound Canonical Source runtime",
+    "priority": "high",
+    "parent": "VGN-48",
+    "state": "Done",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-49/"
+   },
+   {
+    "id": "VGN-50",
+    "name": "VGN-5C — First guarded PE-008 LocalWP Platform Core deployment (owner execution gate)",
+    "priority": "high",
+    "parent": "VGN-5",
+    "state": "Done",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-50/"
+   },
+   {
+    "id": "VGN-51",
+    "name": "Create separate Frames event landing template for Tickera",
+    "priority": "none",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-51/"
+   },
+   {
+    "id": "VGN-52",
+    "name": "Build Frames homepage draft using approved layout A",
+    "priority": "medium",
+    "parent": null,
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-52/"
+   },
+   {
+    "id": "VGN-53",
+    "name": "Product 1935 permalink returns 404",
+    "priority": "none",
+    "parent": "VGN-18",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-53/"
+   },
+   {
+    "id": "VGN-54",
+    "name": "SEC-CACHE-SALT — Classify local tool-output disclosure and retention",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-54/"
+   },
+   {
+    "id": "VGN-55",
+    "name": "FOUNDATION-AUDIT — Full VG Nova inventory, architecture reconciliation and decommission gates",
+    "priority": "medium",
+    "parent": null,
+    "state": "In Progress",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-55/"
+   },
+   {
+    "id": "VGN-56",
+    "name": "FOUNDATION-READY — Prove integrated VG Nova backend before bulk migration",
+    "priority": "high",
+    "parent": "VGN-23",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-56/"
+   },
+   {
+    "id": "VGN-57",
+    "name": "FOUNDATION F-01 — Complete canonical content schema and relationship authority",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "In Review",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-57/"
+   },
+   {
+    "id": "VGN-58",
+    "name": "FOUNDATION F-02 — Complete Mense and Vennote target identity and role model",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-58/"
+   },
+   {
+    "id": "VGN-59",
+    "name": "FOUNDATION F-03 — Shared account and entitlement boundaries",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-59/"
+   },
+   {
+    "id": "VGN-60",
+    "name": "FOUNDATION F-04 — Core checkout and order-line fulfilment controls",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-60/"
+   },
+   {
+    "id": "VGN-61",
+    "name": "FOUNDATION F-05 — Member Perks release reconciliation and complete benefit policy",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-61/"
+   },
+   {
+    "id": "VGN-62",
+    "name": "FOUNDATION F-06 — Complete learning and Mentorklas capability beyond Golden Journey",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-62/"
+   },
+   {
+    "id": "VGN-63",
+    "name": "FOUNDATION F-07 — Complete target ticket lifecycle and external event integrations",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-63/"
+   },
+   {
+    "id": "VGN-64",
+    "name": "FOUNDATION F-08 — Digital library and app/web reader entitlement continuity",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-64/"
+   },
+   {
+    "id": "VGN-65",
+    "name": "FOUNDATION F-09 — Complete editorial discovery and commercial placements",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-65/"
+   },
+   {
+    "id": "VGN-66",
+    "name": "FOUNDATION F-10 — Complete Voelgoed LIVE, podcasts and media authority",
+    "priority": "medium",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-66/"
+   },
+   {
+    "id": "VGN-67",
+    "name": "FOUNDATION F-11A — Programmes, editions and participant lifecycle",
+    "priority": "medium",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-67/"
+   },
+   {
+    "id": "VGN-68",
+    "name": "FOUNDATION F-11B — Competition entry, selection and results lifecycle",
+    "priority": "medium",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-68/"
+   },
+   {
+    "id": "VGN-69",
+    "name": "FOUNDATION F-12A — FluentCRM and communication integration",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-69/"
+   },
+   {
+    "id": "VGN-70",
+    "name": "FOUNDATION F-12B — Operational jobs, reconciliation and monitoring",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-70/"
+   },
+   {
+    "id": "VGN-71",
+    "name": "FOUNDATION F-00 — Deferred comprehensive security and pre-launch hardening",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-71/"
+   },
+   {
+    "id": "VGN-72",
+    "name": "SEC-READ-SCOPE — Classify reported Frames credential tool-output incident",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-72/"
+   },
+   {
+    "id": "VGN-73",
+    "name": "SEC-READ-SCOPE — Classify reported sibling-workspace tool-output incident",
+    "priority": "high",
+    "parent": "VGN-56",
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-73/"
+   },
+   {
+    "id": "VGN-74",
+    "name": "Topic classification — distinguish taxonomy read failure from empty assignment",
+    "priority": "medium",
+    "parent": null,
+    "state": "Backlog",
+    "url": "https://app.plane.so/symphony-development/browse/VGN-74/"
+   }
+  ]
+ }
+}

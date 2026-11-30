@@ -1,0 +1,934 @@
+{
+ "errors": [],
+ "warnings": [
+  "gap CF-05 cites requirement S1-Q12B not present in requirements",
+  "gap CF-07 cites requirement S1-Q02 not present in requirements"
+ ],
+ "duplicates": [
+  {
+   "kind": "relationships",
+   "id": "rel:post--primary_author--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:post--additional_authors--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:post--expert_contributors--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:post--reviewed_by--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:mto-course--lead_instructor--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:mto-course--additional_instructors--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:mto-course--experts--person",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:uitsending--broadcast_hosts--medewerker",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:uitsending--broadcast_guests--medewerker",
+   "kept": "acf",
+   "dropped": "erd-identity"
+  },
+  {
+   "kind": "gaps",
+   "id": "CF-01",
+   "kept": "cpt-taxonomy",
+   "dropped": "gaps-a"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-woocommerce",
+   "kept": "custom-code",
+   "dropped": "plugins-platform"
+  },
+  {
+   "kind": "relationships",
+   "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-learning-management-system",
+   "kept": "custom-code",
+   "dropped": "plugins-platform"
+  }
+ ],
+ "aliasesApplied": 0,
+ "fragments": [
+  {
+   "file": "acf.json",
+   "fragment": "acf",
+   "counts": {
+    "components": 33,
+    "relationships": 103,
+    "requirements": 0,
+    "gaps": 13,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "Extracted 28 registered groups and 247 field definitions from §5.5. Difference from the historical 28 groups and 247 definitions is +0 groups and +0 fields. The one inactive group and nested Perks definitions are included.",
+    "This checkout contains 15 root JSON files. Member Perks is an empty checkout directory, so the two plugin groups come from the register.",
+    "The historical runtime cutover had 14 files. The November parent audit checked 15 files. The older failed activation did not establish effective field precedence or runtime behaviour.",
+    "Consumer labels describe group-level evidence where field-level bindings are undocumented. Options-backed post selectors have options-page source nodes. The inactive taxonomy-backed promo selector has no source CPT."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§5.5–5.6"
+    },
+    {
+     "doc": "docs/evaluation/04_ACF_RELATIONSHIPS_v0.1.0.md",
+     "sections": "§§4, 5, 8–11"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "ACF and count corrections"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_VALIDATION_v0.1.0.md",
+     "sections": "Report 04 inventory"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_NORMALISATION_v0.1.0.md",
+     "sections": "Report 04 entry"
+    },
+    {
+     "doc": "docs/architecture/ACF_RUNTIME_SOURCE_CUTOVER_v1.0.0.md",
+     "sections": "Result and source verification"
+    },
+    {
+     "doc": "docs/architecture/SIMPLE_PERSON_RELATIONSHIP_RUNTIME_ACTIVATION_v1.3.0.md",
+     "sections": "Source gates and stop state"
+    },
+    {
+     "doc": "docs/architecture/SIMPLE_PERSON_RELATIONSHIP_RUNTIME_ACTIVATION_v1.3.0_ACF_JSON_PARITY.json",
+     "sections": "acf_contracts"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_event_participation_details.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_article_people.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/taxonomy_editorial_collection.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_product_contribution_details.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/taxonomy_product_role.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_editorial_classification.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/taxonomy_editorial_format.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/taxonomy_event_role.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_course_people.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/taxonomy_person_type.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_person_related_content.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/post_type_product_contribution.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/group_vg_person_details.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/post_type_person.json",
+     "sections": "Definition keys and fields"
+    },
+    {
+     "doc": "site-code/acf-json/post_type_event_participation.json",
+     "sections": "Definition keys and fields"
+    }
+   ]
+  },
+  {
+   "file": "cpt-taxonomy.json",
+   "fragment": "cpt-taxonomy",
+   "counts": {
+    "components": 118,
+    "relationships": 75,
+    "requirements": 0,
+    "gaps": 16,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "The registry and counts describe the 2026-11-19 staging snapshot. WordPress post totals exclude provider-owned tables. Configuration and stored flags do not verify route, rendering, authorization or migration behavior.",
+    "ACF list and detail calls use different source labels for byte-matched definitions. Effective load and save precedence remain unresolved. Vendor ownership is inferred where the register uses plugin-family labels.",
+    "Taxonomy attachments to users, links, and the absent mentor post type are retained as raw registered object types. Graph edges cover registered post types.",
+    "PR #98 is open. Its taxonomy read-error finding is recorded as unmerged evidence.",
+    "The 63 registered post types total 852 wp_posts rows. The register-wide total of 873 includes 21 rows with unregistered keys."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§5.4, §5.5 ACF locations, §§5.13–5.14"
+    },
+    {
+     "doc": "docs/evaluation/03_CPT_TAXONOMY_v0.1.0.md",
+     "sections": "§§3, 8–10"
+    },
+    {
+     "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+     "sections": "§§4, 8"
+    },
+    {
+     "doc": "docs/evaluation/11_BRICKS_FRONTEND_v0.1.0.md",
+     "sections": "§5 relationship consumers"
+    },
+    {
+     "doc": "docs/architecture/CONTENT_TOPIC_ROLE_ARCHITECTURE.md",
+     "sections": "§§1–4, 7–8"
+    },
+    {
+     "doc": "docs/architecture/CONTENT_TOPIC_MIGRATION_LIFECYCLE.md",
+     "sections": "Lifecycle decision"
+    },
+    {
+     "doc": "docs/architecture/EDITORIAL_DIMENSIONS_ARCHITECTURE.md",
+     "sections": "Classification boundaries and editorial dimensions"
+    },
+    {
+     "doc": "github:PR#98",
+     "sections": "Model and ownership, lifecycle matrix, taxonomy read finding, remaining F-01 delta"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Reports 03 and 10"
+    },
+    {
+     "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+     "sections": "§14 Team Member and department"
+    }
+   ]
+  },
+  {
+   "file": "custom-code.json",
+   "fragment": "custom-code",
+   "counts": {
+    "components": 39,
+    "relationships": 75,
+    "requirements": 0,
+    "gaps": 14,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "Runtime findings are dated documentary evidence. Current loading, saved consumer bindings and behavior were not checked. The Member Perks submodule was empty in this worktree.",
+    "The snippet evidence covers nine published entries. Unpublished entries are UNKNOWN."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§5.3, §5.7, §5.8, §7 evidence and status rows"
+    },
+    {
+     "doc": "docs/evaluation/05_CUSTOM_CODE_v0.1.0.md",
+     "sections": "Inventory, parity, risks and assessment"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Custom code and dashboard corrections"
+    },
+    {
+     "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+     "sections": "Purpose and source ownership"
+    },
+    {
+     "doc": "docs/architecture/PLATFORM_CORE_RUNTIME_DEPLOYMENT_v1.0.1.md",
+     "sections": "Source and authority status"
+    },
+    {
+     "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+     "sections": "Status and socket classification"
+    },
+    {
+     "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+     "sections": "Goal and architecture"
+    },
+    {
+     "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+     "sections": "Scope and desired journey"
+    },
+    {
+     "doc": "site-code/voelgoed-platform-core/README.md",
+     "sections": "Module documentation"
+    },
+    {
+     "doc": "site-code/",
+     "sections": "Directory inventory and selected hook definitions"
+    }
+   ]
+  },
+  {
+   "file": "erd-identity.json",
+   "fragment": "erd-identity",
+   "counts": {
+    "components": 28,
+    "relationships": 54,
+    "requirements": 0,
+    "gaps": 0,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "The parent review counts one current Event and two legacy profile links. A second stored owner is a revision.",
+    "A stale derived Course reference does not prove a broken Person section. Synthetic links and excluded legacy fixtures do not establish real contributor assignments.",
+    "Both broadcast taxonomy generations have stored evidence. The canonical series model and attribution policy remain open."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§4.3, §4.12, §5.6, §5.9–5.13, §6"
+    },
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "sections": "MP-01–04 and I-01–03"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Reports 04, 08–10 corrections"
+    },
+    {
+     "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+     "sections": "§2–3"
+    },
+    {
+     "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+     "sections": "ACF activation and relationship contract"
+    },
+    {
+     "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+     "sections": "Relationship storage, roles and pair validation"
+    },
+    {
+     "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+     "sections": "Relationship identity, roles and source Event"
+    },
+    {
+     "doc": "docs/architecture/PRODUCT_CONTRIBUTION_HANDOFF.md",
+     "sections": "Role vocabulary and boundaries"
+    },
+    {
+     "doc": "docs/architecture/PERSON_MIGRATION_ARCHITECTURE_v1.1.0.md",
+     "sections": "Profile identity and migration exclusions"
+    },
+    {
+     "doc": "docs/evaluation/04_ACF_RELATIONSHIPS_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+     "sections": "Relationship facts and storage"
+    },
+    {
+     "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-amendment_v0.1.1.md",
+     "sections": "Editor and publication guards"
+    },
+    {
+     "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-amendment_v0.1.2.md",
+     "sections": "Editor and publication guards"
+    }
+   ]
+  },
+  {
+   "file": "gaps-a.json",
+   "fragment": "gaps-a",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 0,
+    "gaps": 148,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "Historical document extraction. Current runtime, commercial behavior, incident containment, approvals and tracker states were outside scope.",
+    "Repeated findings share an entry where the parent reconciliation preserves the same disposition. Sections 15 and 16 were excluded.",
+    "No replacement subsystem had documented native insufficiency. Package references denote roadmap scope."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/visualisation/vgnova/data/EXTRACTION_CONTRACT.md",
+     "sections": "Full"
+    },
+    {
+     "doc": "docs/visualisation/vgnova/architecture-data.schema.json",
+     "sections": "Full"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§8–11, §13, §18–19"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "sections": "§3–5"
+    },
+    {
+     "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+     "sections": "§G, §I–J"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Domain corrections and final reconciliation"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_VALIDATION_v0.1.0.md",
+     "sections": "Document checks, preserved erratum and verification limits"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_NORMALISATION_v0.1.0.md",
+     "sections": "Normalization scope"
+    }
+   ]
+  },
+  {
+   "file": "gaps-b.json",
+   "fragment": "gaps-b",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 0,
+    "gaps": 171,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "Skipped 3 superseded ledger rows covering two distinct IDs (F-12 and F-20). Used only the latest partial row for F-25, F-27 and F-32.",
+    "The C-01, C-03 and C-04 historical conflict entries are outside this decision extraction. C-02 remains open. S1-Q13 through S1-Q17 remain deferred in RECON §15.",
+    "Identical decision IDs in BIZ and RECON appear once. S1-Q12B is an explicit question within the broader F-32 topic.",
+    "The B01–B10 narrative amendments add context to existing rows and supply no separate backlog IDs. §16.2 has fourteen unnumbered table rows, assigned gap-b IDs.",
+    "PR #98 status is supplied by the assignment. The decision text was read from the local remote-tracking ref. No live issue, PR, CI or runtime status was checked.",
+    "Where the source lacks a severity, requirement link or explicit issue mapping, optional fields are omitted. Package associations follow the execution register domain scopes."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§15–17, L3063–3442"
+    },
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "sections": "Opening role question, §3, §16.5 and decision/verification references through §27"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "sections": "Package scopes and §9"
+    },
+    {
+     "doc": "github:PR#98",
+     "sections": "Decision record v0.1.1 from local remote-tracking ref"
+    }
+   ]
+  },
+  {
+   "file": "legacy.json",
+   "fragment": "legacy",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 0,
+    "gaps": 23,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 34,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "LEG IDs normalize the numbered register headings. Lifecycle stages reflect the earliest outstanding documented work where identifiable.",
+    "The register controls dispositions. Reconciliation section 14.2 amendments appear only as evidence notes. Reconciliation candidates outside the ledger, including PMPro PayFast and WC Order Test, remain outside these numbered entries.",
+    "Task 7C is historical. The later approved Person identity and source implementation supersede its zero-Person snapshot and earlier reverse Product design blocker. Active consumer cutover remains pending.",
+    "Runtime and tracker evidence are repository snapshots. Unconfirmed Plane mappings are omitted."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+     "sections": "Entries 1–34, lifecycle rules and totals"
+    },
+    {
+     "doc": "docs/evaluation/13_REDUNDANCY_DECOMMISSION_v0.1.0.md",
+     "sections": "Candidate review and proposed amendments, §§9–10"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§14 through §14.3"
+    },
+    {
+     "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+     "sections": "Classifications, dependency order and recommendation"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Relevant editorial, frontend and report 13 corrections"
+    },
+    {
+     "doc": "AGENTS.md",
+     "sections": "Legacy cleanup obligation"
+    },
+    {
+     "doc": "docs/visualisation/vgnova/data/EXTRACTION_CONTRACT.md",
+     "sections": "Full file"
+    },
+    {
+     "doc": "docs/visualisation/vgnova/architecture-data.schema.json",
+     "sections": "Full file"
+    }
+   ]
+  },
+  {
+   "file": "lifecycles-journeys.json",
+   "fragment": "lifecycles-journeys",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 0,
+    "gaps": 0,
+    "lifecycles": 45,
+    "journeys": 9,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "The older VS1 summaries recorded a placeholder Home link and no Topic assignment. Later evidence records a stored destination and a synthetic Topic assignment. Current render and representative data remain open.",
+    "The curriculum and commerce proofs use different Courses. The documented evidence does not establish a connected Golden Journey.",
+    "Lifecycle placeholders mark missing documented state models, including partnership, programme participation, competition entry and digital rights. Transition fields are limited to documented behavior.",
+    "Parent corrections distinguish tracked dashboard source from rendered bindings, admission from ticket counts and recorded send markers from delivery."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§4.5 field 747 L1088, §5.9–5.12 selected provider evidence, E05–E21, §9.1, §12"
+    },
+    {
+     "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+     "sections": "§F"
+    },
+    {
+     "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+     "sections": "Order, subscription, fulfilment and enrolment lifecycle"
+    },
+    {
+     "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+     "sections": "Membership lifecycle and benefit calculation"
+    },
+    {
+     "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+     "sections": "Enrolment and progress findings"
+    },
+    {
+     "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+     "sections": "§8 ticket issuance, counts and admission gaps"
+    },
+    {
+     "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+     "sections": "Editorial and commercial lifecycle, media delivery"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+     "sections": "Commerce, membership, LMS, events and editorial review notes"
+    },
+    {
+     "doc": "docs/superpowers/specs/2026-10-25-vs1-golden-journey-product-tech-spec_v0.2.0.md",
+     "sections": "§4"
+    },
+    {
+     "doc": "docs/architecture/VS1_MASTER_GATE_v1.1.0.md",
+     "sections": "Current gate summary and Plan A gate table"
+    },
+    {
+     "doc": "docs/architecture/VS1_CURRENT_REALITY_AUDIT_v1.1.0.md",
+     "sections": "Current conclusion"
+    }
+   ]
+  },
+  {
+   "file": "plugins-platform.json",
+   "fragment": "plugins-platform",
+   "counts": {
+    "components": 70,
+    "relationships": 44,
+    "requirements": 0,
+    "gaps": 32,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "All runtime evidence is historical. Plugin activation and configured gateways do not establish successful journeys.",
+    "Seating Charts has conflicting entrypoint references. The inventory identifies no ClassicMonks plugin header or recognized plugin row and no WordPress PHP drop-ins. External caching and monitoring coverage remain unknown.",
+    "The final validation erratum concerns an LMS documentation anchor. Parent corrections govern Member Perks drift, gateway interpretation, configured MCP endpoints and mail evidence."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§5.1 L361–392, §5.2 L393–432, §5.15 L2193–2253 and §13 provider overlap"
+    },
+    {
+     "doc": "docs/evaluation/01_RUNTIME_FOUNDATION_v0.1.0.md",
+     "sections": "§3 and §4 cron/cache and §5 request path"
+    },
+    {
+     "doc": "docs/evaluation/02_PLUGIN_INVENTORY_v0.1.0.md",
+     "sections": "§3–4 inventory, dependencies and gateway settings"
+    },
+    {
+     "doc": "docs/evaluation/12_INTEGRATIONS_OPERATIONS_v0.1.0.md",
+     "sections": "§3, §4 and §12"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Reports 01, 02 and 12 corrections"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_VALIDATION_v0.1.0.md",
+     "sections": "Validation limits and LMS link erratum"
+    },
+    {
+     "doc": "docs/evaluation/REPORT_NORMALISATION_v0.1.0.md",
+     "sections": "Whitespace-only changes"
+    }
+   ]
+  },
+  {
+   "file": "requirements-a.json",
+   "fragment": "requirements-a",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 29,
+    "gaps": 0,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "IDs follow the business register. Its ED, MB, CO and LE sections use E-, M-, C- and L- IDs. The EV-05 addition and nine M-03B capabilities share their parent business IDs. R-ED-TOPICS is a reconciliation trace row rather than a separate business requirement.",
+    "Implementation is based on dated documentary evidence. The M-04A authority conflict remains unresolved. MP-04 confirms the distinction and leaves attribution open. Plane references are inherited domain mappings."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "sections": "§18–23, requirement rows and dated checkpoints"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§4.1–4.7 and §17"
+    },
+    {
+     "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+     "sections": "Selected editorial, Perks, learning and ticketing findings"
+    }
+   ]
+  },
+  {
+   "file": "requirements-b.json",
+   "fragment": "requirements-b",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 60,
+    "gaps": 0,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "The cited matrix uses R-prefixed trace keys, including R-X-01 through R-X-05. No BR-07 or P56-03 keys occur in the cited rows.",
+    "PG uses the content domain for its cross-provider programme experience because programme authority remains unresolved.",
+    "The R-X rows are source-confirmed governance requirements with pending business acceptance. The confirmation enum has no governance-only value, so unresolved refers to acceptance. VGN-30 is referenced separately for cutover in R-X-04.",
+    "S1-Q12A refines the historical default in R-BR-343. The archive requirement remains in scope. Owner-confirmed rows can still contain open implementation or policy qualifications.",
+    "Implementation evidence is historical, generally from 2026-11-19. Business references use the register edition date. Plane references are documentary mappings."
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§4.1, §4.8–4.13, §17"
+    },
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "sections": "§3, §§8–16, §§24–27; matrix BIZ anchors"
+    }
+   ]
+  },
+  {
+   "file": "roadmap.json",
+   "fragment": "roadmap",
+   "counts": {
+    "components": 0,
+    "relationships": 0,
+    "requirements": 0,
+    "gaps": 0,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 18
+   },
+   "agent_notes": [
+    "Plane states are the 25 November execution register snapshot. Existing is the register label for reused issues. Readiness describes package sequencing, with independent planning and approved sub-slices possible.",
+    "F-01 was Todo in the execution register. The later open decision PR puts its bounded reconciliation into review. F-00 security audit follows functional development per the execution register sequencing decision, while the historical audit safety gate remains blocked.",
+    "Some older issues are cited as groups. Notes for those issues describe documented scope context. VGN-74 does not appear in the assigned registers and its purpose is unknown.",
+    "VGN-1 | Runtime identity and preflight",
+    "VGN-2 | Person migration and fixture exclusions",
+    "VGN-3 | Editorial discovery and homepage proof",
+    "VGN-4 | Golden Journey membership offer",
+    "VGN-5 | Journey Intent and bounded VS1 handoff",
+    "VGN-6 | Member Perks release and policy",
+    "VGN-7 | Benefits and cancellation lineage",
+    "VGN-8 | Account learning access and native routes",
+    "VGN-9 | Tickera regression",
+    "VGN-10 | Quality, scoped access and cache",
+    "VGN-11 | Bounded VS1 acceptance",
+    "VGN-13 | Person fixtures and identity exclusions",
+    "VGN-14 | Product 846 and local test ledger",
+    "VGN-15 | Local test ledger and visibility obligations",
+    "VGN-16 | Disclosure and public route evidence",
+    "VGN-17 | SEO visibility and disclosure",
+    "VGN-18 | Representative native course purchase and fulfilment",
+    "VGN-19 | Masteriyo transactional email",
+    "VGN-20 | Shared header and navigation",
+    "VGN-21 | Source custody and stale deployment ledger",
+    "VGN-22 | Historical Drive review",
+    "VGN-23 | Source and target mapping and consolidation",
+    "VGN-24 | Editorial, people and taxonomy source mapping",
+    "VGN-25 | Media source inventory and rights",
+    "VGN-26 | Learning source migration plan",
+    "VGN-27 | Commerce and membership source lineage",
+    "VGN-28 | Event and ticket source plan",
+    "VGN-29 | Frontend and editor design plan",
+    "VGN-30 | Separate production cutover",
+    "VGN-31 | Analytics and consent",
+    "VGN-32 | Controlled editorial migration",
+    "VGN-33 | Controlled learning migration",
+    "VGN-34 | Controlled commerce and membership migration",
+    "VGN-35 | Controlled event migration",
+    "VGN-36 | Approved frontend implementation",
+    "VGN-37 | Governance owners and cadence",
+    "VGN-38 | Source-to-Plane governance",
+    "VGN-39 | Product test or visibility evidence",
+    "VGN-40 | Product test or visibility evidence",
+    "VGN-41 | Deferred tunnel investigation",
+    "VGN-42 | Backups, restore and test data safeguards",
+    "VGN-43 | Person and contextual relationship verification",
+    "VGN-44 | Person headings and role queries",
+    "VGN-45 | Representative course enrolment and progress",
+    "VGN-46 | Page quality and accessibility",
+    "VGN-50 | Historical deployment evidence",
+    "VGN-51 | Draft Event frontend",
+    "VGN-52 | Draft homepage",
+    "VGN-53 | Standalone course-product route review",
+    "VGN-54 | Separate cache-key salt incident",
+    "VGN-55 | Audit evidence and source/runtime parity",
+    "VGN-56 | Integrated foundation acceptance",
+    "VGN-57 | Canonical content schema and relationship authority",
+    "VGN-58 | Mense and Vennote identity and role model",
+    "VGN-59 | Shared account, permissions and independent entitlement boundaries",
+    "VGN-60 | Core checkout and order-line fulfilment",
+    "VGN-61 | Member Perks release and full benefit policy",
+    "VGN-62 | Learning and Mentorklas beyond Golden Journey",
+    "VGN-63 | Ticket lifecycle and external event integrations",
+    "VGN-64 | Digital library, reader and app/web entitlements",
+    "VGN-65 | Editorial discovery and commercial placement",
+    "VGN-66 | LIVE, podcasts and media",
+    "VGN-67 | Programmes, editions and participants",
+    "VGN-68 | Competitions, selection and results",
+    "VGN-69 | FluentCRM and communications",
+    "VGN-70 | Jobs, monitoring and reconciliation",
+    "VGN-71 | Comprehensive security and pre-launch hardening",
+    "VGN-72 | Frames tool-output incident",
+    "VGN-73 | Sibling-workspace tool-output incident",
+    "VGN-74 | UNKNOWN"
+   ],
+   "sources_read": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+     "sections": "Full register"
+    },
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "sections": "§15 owner decision rows, §17 L3306–3442 and §19 L3463–3498"
+    },
+    {
+     "doc": "github:PR#98",
+     "sections": "VGN-57_F-01.1_DECISION_v0.1.1.md, local remote-tracking ref"
+    }
+   ]
+  },
+  {
+   "file": "zz-parent-corrections.json",
+   "fragment": "zz-parent-corrections",
+   "counts": {
+    "components": 3,
+    "relationships": 14,
+    "requirements": 0,
+    "gaps": 0,
+    "lifecycles": 0,
+    "journeys": 0,
+    "legacy": 0,
+    "roadmap": 0
+   },
+   "agent_notes": [
+    "Parent orchestrator corrections applied after merge review on 2026-11-30.",
+    "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources."
+   ],
+   "sources_read": [
+    {
+     "doc": "AGENTS.md",
+     "sections": "Medewerker section, Bricks MVP line"
+    },
+    {
+     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+     "sections": "I-05 L1788-1826"
+    }
+   ]
+  }
+ ],
+ "derivedEdges": 140,
+ "standalone": [
+  "entity:digital-library-item",
+  "plugin:admin-site-enhancements",
+  "plugin:fluent-security",
+  "plugin:fluentform",
+  "plugin:jsm-show-post-meta",
+  "plugin:mcp-adapter",
+  "wp:users",
+  "wp:terms",
+  "wp:media-library",
+  "ext:cloudflare",
+  "ext:gtm",
+  "ext:ga4",
+  "ext:meta-pixel",
+  "ext:plane",
+  "ops:backups"
+ ],
+ "orphans": [],
+ "schema": "validated with Ajv 2020-12",
+ "summary": {
+  "components": 291,
+  "components_by_type": {
+   "options_page": 5,
+   "acf_group": 28,
+   "cpt": 63,
+   "taxonomy": 55,
+   "code_module": 30,
+   "snippet": 9,
+   "entity": 19,
+   "identity": 9,
+   "plugin": 29,
+   "custom_plugin": 2,
+   "theme": 2,
+   "mu_plugin": 1,
+   "storage": 6,
+   "wp_core": 5,
+   "actor": 7,
+   "external": 12,
+   "operation": 7,
+   "bricks_template": 2
+  },
+  "relationships": 494,
+  "requirements": 89,
+  "requirements_by_confirmation": {
+   "owner_confirmed": 82,
+   "partially_confirmed": 1,
+   "superseded": 1,
+   "unresolved": 5
+  },
+  "gaps": 416,
+  "gaps_by_action": {
+   "RECONCILE": 56,
+   "VERIFY": 226,
+   "DECIDE": 64,
+   "LEGACY": 35,
+   "CONFIGURE": 7,
+   "DEFER": 3,
+   "CORRECT": 8,
+   "KEEP": 14,
+   "INTEGRATE": 3
+  },
+  "lifecycles": 45,
+  "journeys": 9,
+  "legacy": 34,
+  "roadmap": 18,
+  "evidence_documents": 46
+ }
+}

@@ -1,0 +1,4461 @@
+{
+  "fragment": "plugins-platform",
+  "agent_notes": [
+    "All runtime evidence is historical. Plugin activation and configured gateways do not establish successful journeys.",
+    "Seating Charts has conflicting entrypoint references. The inventory identifies no ClassicMonks plugin header or recognized plugin row and no WordPress PHP drop-ins. External caching and monitoring coverage remain unknown.",
+    "The final validation erratum concerns an LMS documentation anchor. Parent corrections govern Member Perks drift, gateway interpretation, configured MCP endpoints and mail evidence."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§5.1 L361–392, §5.2 L393–432, §5.15 L2193–2253 and §13 provider overlap"
+    },
+    {
+      "doc": "docs/evaluation/01_RUNTIME_FOUNDATION_v0.1.0.md",
+      "sections": "§3 and §4 cron/cache and §5 request path"
+    },
+    {
+      "doc": "docs/evaluation/02_PLUGIN_INVENTORY_v0.1.0.md",
+      "sections": "§3–4 inventory, dependencies and gateway settings"
+    },
+    {
+      "doc": "docs/evaluation/12_INTEGRATIONS_OPERATIONS_v0.1.0.md",
+      "sections": "§3, §4 and §12"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Reports 01, 02 and 12 corrections"
+    },
+    {
+      "doc": "docs/evaluation/REPORT_VALIDATION_v0.1.0.md",
+      "sections": "Validation limits and LMS link erratum"
+    },
+    {
+      "doc": "docs/evaluation/REPORT_NORMALISATION_v0.1.0.md",
+      "sections": "Whitespace-only changes"
+    }
+  ],
+  "components": [
+    {
+      "id": "plugin:admin-site-enhancements",
+      "name": "Admin and Site Enhancements (ASE)",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Admin and site utility toggles.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L399",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "9.3.3",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "admin-site-enhancements",
+        "entrypoint": "admin-site-enhancements/admin-site-enhancements.php",
+        "author": "wpase.com",
+        "native_responsibility": "Admin and site utility toggles.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Enabled ASE modules and active overlap are unknown."
+        ],
+        "overlaps": [
+          "Possible overlap with other admin and security utilities."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-admin-site-enhancements"
+      ]
+    },
+    {
+      "id": "plugin:advanced-custom-fields-pro",
+      "name": "Advanced Custom Fields PRO",
+      "domain": "platform",
+      "type": "plugin",
+      "layer": "platform",
+      "classification": "third_party",
+      "summary": "Owns the project's custom field and ACF-managed content model, subject to the explicit Platform Core content_topic exception and plugin-owned domain behavior described below.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L400",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "6.8.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "ACF field groups",
+        "ACF-managed content definitions"
+      ],
+      "details": {
+        "slug": "advanced-custom-fields-pro",
+        "entrypoint": "advanced-custom-fields-pro/acf.php",
+        "author": "WP Engine",
+        "native_responsibility": "Owns the project's custom field and ACF-managed content model, subject to the explicit Platform Core content_topic exception and plugin-owned domain behavior described below.",
+        "data_authority": "ACF field groups, ACF-managed content definitions",
+        "related_adapters": [
+          "plugin:voelgoed-member-perks",
+          "plugin:voelgoed-platform-core"
+        ],
+        "config_gaps": [
+          "DB-managed definitions and exported metadata require reconciliation."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-advanced-custom-fields-pro"
+      ]
+    },
+    {
+      "id": "plugin:automatic-css",
+      "name": "Automatic.css",
+      "domain": "presentation",
+      "type": "plugin",
+      "layer": "platform",
+      "classification": "third_party",
+      "summary": "Utility classes, CSS variables, and design tokens.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L401",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "4.0.3",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "automatic-css",
+        "entrypoint": "automatic-css/automatic-css.php",
+        "author": "Kevin Geary, Matteo Greco",
+        "native_responsibility": "Utility classes, CSS variables, and design tokens.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Token configuration and rendered usage are unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-automatic-css"
+      ]
+    },
+    {
+      "id": "plugin:bridge-for-woocommerce",
+      "name": "Tickera Bridge for WooCommerce",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Connects Tickera ticket sales to WooCommerce.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L402",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.8.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "bridge-for-woocommerce",
+        "entrypoint": "bridge-for-woocommerce/bridge-for-woocommerce.php",
+        "author": "Tickera",
+        "native_responsibility": "Connects Tickera ticket sales to WooCommerce.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Ticket product and order behaviour are unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-bridge-for-woocommerce"
+      ]
+    },
+    {
+      "id": "plugin:csv-export",
+      "name": "Tickera CSV Export",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Exports Tickera attendee data to CSV; it is an operational export, not the attendee system of record.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L403",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.3.7",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "csv-export",
+        "entrypoint": "csv-export/index.php",
+        "author": "Tickera.com",
+        "native_responsibility": "Exports Tickera attendee data to CSV; it is an operational export, not the attendee system of record.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Export permissions and consumers are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-csv-export"
+      ]
+    },
+    {
+      "id": "plugin:easy-code-manager",
+      "name": "Fluent Snippets",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Executes and manages site-specific PHP and JavaScript snippets stored as runtime files.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L404",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "10.58",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "easy-code-manager",
+        "entrypoint": "easy-code-manager/easy-code-manager.php",
+        "author": "Fluent Snippets",
+        "native_responsibility": "Executes and manages site-specific PHP and JavaScript snippets stored as runtime files.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Eight published entries lack a repository counterpart. The index reports 10.56 and the header reports 10.58."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-easy-code-manager"
+      ]
+    },
+    {
+      "id": "plugin:fluent-crm",
+      "name": "FluentCRM - Marketing Automation For WordPress",
+      "domain": "crm",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "CRM contacts, lists, campaigns, and automation data.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L405",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "3.3.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "CRM contacts",
+        "lists",
+        "campaigns",
+        "automations"
+      ],
+      "details": {
+        "slug": "fluent-crm",
+        "entrypoint": "fluent-crm/fluent-crm.php",
+        "author": "WP Email Newsletter Team - FluentCRM",
+        "native_responsibility": "CRM contacts, lists, campaigns, and automation data.",
+        "data_authority": "CRM contacts, lists, campaigns, automations",
+        "related_adapters": [],
+        "config_gaps": [
+          "Selected funnel and campaign tables were empty. Active automation connections are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-fluent-crm"
+      ]
+    },
+    {
+      "id": "plugin:fluent-security",
+      "name": "FluentAuth - Auth Security Plugin",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Login security and authentication controls.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L406",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "3.1.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "fluent-security",
+        "entrypoint": "fluent-security/fluent-security.php",
+        "author": "Fluent Auth Team",
+        "native_responsibility": "Login security and authentication controls.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Security settings and protected routes are unknown."
+        ],
+        "overlaps": [
+          "Possible overlap with ASE and WordPress login controls."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-fluent-security"
+      ]
+    },
+    {
+      "id": "plugin:fluentform",
+      "name": "Fluent Forms",
+      "domain": "crm",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Form definitions and form submissions.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L407",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "6.2.17",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "form definitions",
+        "form submissions"
+      ],
+      "details": {
+        "slug": "fluentform",
+        "entrypoint": "fluentform/fluentform.php",
+        "author": "Contact Form - WPManageNinja LLC",
+        "native_responsibility": "Form definitions and form submissions.",
+        "data_authority": "form definitions, form submissions",
+        "related_adapters": [],
+        "config_gaps": [
+          "Active forms, notification actions and submission retention are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-fluentform"
+      ]
+    },
+    {
+      "id": "plugin:fluent-smtp",
+      "name": "FluentSMTP",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Outbound mail transport.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L408",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "2.4.5",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "fluent-smtp",
+        "entrypoint": "fluent-smtp/fluent-smtp.php",
+        "author": "FluentSMTP & WPManageNinja Team",
+        "native_responsibility": "Outbound mail transport.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "The selected FluentSMTP option was absent. Effective transport remains unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-fluent-smtp"
+      ]
+    },
+    {
+      "id": "plugin:frames-plugin",
+      "name": "Frames",
+      "domain": "presentation",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Bricks-adjacent wireframing and component authoring system.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L409",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.5.13",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "frames-plugin",
+        "entrypoint": "frames-plugin/frames-plugin.php",
+        "author": "Kevin Geary, Matteo Greco",
+        "native_responsibility": "Bricks-adjacent wireframing and component authoring system.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Saved design and runtime consumers are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-frames-plugin"
+      ]
+    },
+    {
+      "id": "plugin:happyfiles-pro",
+      "name": "HappyFiles Pro",
+      "domain": "media",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Media library organization and HappyFiles taxonomy/configuration.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L410",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.9",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "HappyFiles folders and settings"
+      ],
+      "details": {
+        "slug": "happyfiles-pro",
+        "entrypoint": "happyfiles-pro/happyfiles-pro.php",
+        "author": "Codeer",
+        "native_responsibility": "Media library organization and HappyFiles taxonomy/configuration.",
+        "data_authority": "HappyFiles folders and settings",
+        "related_adapters": [],
+        "config_gaps": [
+          "Folder settings and legacy category sync consumers require review."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-happyfiles-pro"
+      ]
+    },
+    {
+      "id": "plugin:jsm-show-post-meta",
+      "name": "JSM Show Post Metadata",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Displays post metadata in the editor for debugging.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L411",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "4.9.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "jsm-show-post-meta",
+        "entrypoint": "jsm-show-post-meta/jsm-show-post-meta.php",
+        "author": "JS Morisset",
+        "native_responsibility": "Displays post metadata in the editor for debugging.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Current editor usage is unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-jsm-show-post-meta"
+      ]
+    },
+    {
+      "id": "plugin:learning-management-system",
+      "name": "Masteriyo LMS",
+      "domain": "learning",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Course, lesson, enrollment, and progress authority.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L412",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "3.5.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "courses",
+        "lessons",
+        "enrolments",
+        "learning progress"
+      ],
+      "details": {
+        "slug": "learning-management-system",
+        "entrypoint": "learning-management-system/lms.php",
+        "author": "Masteriyo",
+        "native_responsibility": "Course, lesson, enrollment, and progress authority.",
+        "data_authority": "courses, lessons, enrolments, learning progress",
+        "related_adapters": [
+          "plugin:voelgoed-member-perks",
+          "mu:vg-masteriyo-course-products"
+        ],
+        "config_gaps": [
+          "Enrolment, revocation and email delivery require acceptance evidence."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-learning-management-system"
+      ]
+    },
+    {
+      "id": "plugin:mcp-adapter",
+      "name": "MCP Adapter",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Exposes WordPress Abilities API functions as MCP tools, resources, or prompts.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L413",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "0.7.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "mcp-adapter",
+        "entrypoint": "mcp-adapter/mcp-adapter.php",
+        "author": "WordPress.org Contributors",
+        "native_responsibility": "Exposes WordPress Abilities API functions as MCP tools, resources, or prompts.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Enabled abilities, clients and effective permissions remain unverified."
+        ],
+        "overlaps": [
+          "Potential overlap with Novamira and Novamira Pro. Actual client overlap is unknown."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-mcp-adapter"
+      ]
+    },
+    {
+      "id": "plugin:novamira",
+      "name": "Novamira",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "WordPress MCP server with PHP execution and filesystem operations, documented by its header for development/staging use.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L414",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.12.15",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "novamira",
+        "entrypoint": "novamira/novamira.php",
+        "author": "Dynamic.ooo",
+        "native_responsibility": "WordPress MCP server with PHP execution and filesystem operations, documented by its header for development/staging use.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Configured endpoints are documented. Actual clients, permissions and ingress remain unverified."
+        ],
+        "overlaps": [
+          "Potential overlap with MCP Adapter. Actual client overlap is unknown."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-novamira"
+      ]
+    },
+    {
+      "id": "plugin:novamira-pro",
+      "name": "Novamira Pro",
+      "domain": "operations",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Adds ready-made WordPress abilities and skills for agents.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L415",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.10.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "novamira-pro",
+        "entrypoint": "novamira-pro/novamira-pro.php",
+        "author": "Dynamic.ooo",
+        "native_responsibility": "Adds ready-made WordPress abilities and skills for agents.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Enabled abilities and client permissions remain unverified."
+        ],
+        "overlaps": [
+          "Potential overlap with MCP Adapter. Enabled ability overlap is unknown."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-novamira-pro"
+      ]
+    },
+    {
+      "id": "plugin:paid-memberships-pro",
+      "name": "Paid Memberships Pro",
+      "domain": "memberships",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Membership levels, membership status, and gated access authority.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L416",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "3.9.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "membership levels",
+        "membership status",
+        "gated access"
+      ],
+      "details": {
+        "slug": "paid-memberships-pro",
+        "entrypoint": "paid-memberships-pro/paid-memberships-pro.php",
+        "author": "Paid Memberships Pro",
+        "native_responsibility": "Membership levels, membership status, and gated access authority.",
+        "data_authority": "membership levels, membership status, gated access",
+        "related_adapters": [
+          "plugin:pmpro-payfast",
+          "plugin:pmpro-roles",
+          "plugin:pmpro-woocommerce",
+          "plugin:paystack-gateway-paid-memberships-pro",
+          "plugin:voelgoed-member-perks"
+        ],
+        "config_gaps": [
+          "Paystack was selected. Paid access and cancellation remain unverified."
+        ],
+        "overlaps": [
+          "PMPro owns membership access. WooCommerce Subscriptions owns billing."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-paid-memberships-pro"
+      ]
+    },
+    {
+      "id": "plugin:pmpro-payfast",
+      "name": "Paid Memberships Pro - PayFast Gateway",
+      "domain": "memberships",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Adds PayFast as a PMPro payment gateway.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L417",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.8",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "pmpro-payfast",
+        "entrypoint": "pmpro-payfast/pmpro-payfast.php",
+        "author": "Paid Memberships Pro",
+        "native_responsibility": "Adds PayFast as a PMPro payment gateway.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "PayFast was unselected. Historical and recurring dependencies are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-pmpro-payfast"
+      ]
+    },
+    {
+      "id": "plugin:pmpro-roles",
+      "name": "Paid Memberships Pro - Roles Add On",
+      "domain": "memberships",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Maps PMPro membership levels to WordPress roles.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L418",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.5.4",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "pmpro-roles",
+        "entrypoint": "pmpro-roles/pmpro-roles.php",
+        "author": "Paid Memberships Pro",
+        "native_responsibility": "Maps PMPro membership levels to WordPress roles.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Level-to-role mapping and capability consumers are unknown."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-pmpro-roles"
+      ]
+    },
+    {
+      "id": "plugin:pmpro-woocommerce",
+      "name": "Paid Memberships Pro - WooCommerce Add On",
+      "domain": "memberships",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Integrates WooCommerce product/order events with PMPro membership grants.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L419",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.11",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "pmpro-woocommerce",
+        "entrypoint": "pmpro-woocommerce/pmpro-woocommerce.php",
+        "author": "Paid Memberships Pro",
+        "native_responsibility": "Integrates WooCommerce product/order events with PMPro membership grants.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Product-to-level mappings and order behaviour remain unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-pmpro-woocommerce"
+      ]
+    },
+    {
+      "id": "plugin:paystack-gateway-paid-memberships-pro",
+      "name": "Paystack Gateway for Paid Memberships Pro",
+      "domain": "memberships",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Adds Paystack gateway support to PMPro.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L420",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.9.2",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "paystack-gateway-paid-memberships-pro",
+        "entrypoint": "paystack-gateway-paid-memberships-pro/paystack-gateway-paid-memberships-pro.php",
+        "author": "Paid Memberships Pro, Paystack",
+        "native_responsibility": "Adds Paystack gateway support to PMPro.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Payment completion and billing mode are unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-paystack-gateway-paid-memberships-pro"
+      ]
+    },
+    {
+      "id": "plugin:role-based-prices",
+      "name": "Role based prices for Tickera",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Applies different Tickera ticket prices by WordPress role.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L421",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.4.4",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "role-based ticket pricing rules"
+      ],
+      "details": {
+        "slug": "role-based-prices",
+        "entrypoint": "role-based-prices/roled-based-prices.php",
+        "author": "Tickera.com",
+        "native_responsibility": "Applies different Tickera ticket prices by WordPress role.",
+        "data_authority": "role-based ticket pricing rules",
+        "related_adapters": [],
+        "config_gaps": [
+          "Ticket pricing rules and consumers are unknown."
+        ],
+        "overlaps": [
+          "Role pricing may interact with PMPro Roles and Member Perks ticket benefits."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-role-based-prices"
+      ]
+    },
+    {
+      "id": "plugin:seating-charts",
+      "name": "Tickera Seating Charts",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Defines event seat charts and assignments.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L422",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.2.2",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "seat maps",
+        "seat assignments"
+      ],
+      "details": {
+        "slug": "seating-charts",
+        "entrypoint": "UNKNOWN",
+        "author": "Tickera.com",
+        "native_responsibility": "Defines event seat charts and assignments.",
+        "data_authority": "seat maps, seat assignments",
+        "related_adapters": [],
+        "config_gaps": [
+          "Seat map consumers are unknown. The foundation active list names index.php and the inventory header names seating-charts.php."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-seating-charts"
+      ]
+    },
+    {
+      "id": "plugin:terms-and-conditions",
+      "name": "Tickera Terms & Conditions",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "adapter",
+      "classification": "third_party",
+      "summary": "Adds purchase terms acceptance to Tickera checkout.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L423",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.3.5",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "terms-and-conditions",
+        "entrypoint": "terms-and-conditions/index.php",
+        "author": "Tickera.com",
+        "native_responsibility": "Adds purchase terms acceptance to Tickera checkout.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "Terms content and checkout behaviour are unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-terms-and-conditions"
+      ]
+    },
+    {
+      "id": "plugin:tickera",
+      "name": "Tickera – Sell Tickets & Manage Events (Premium)",
+      "domain": "events",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Event registration, ticket inventory, attendees, tickets, and check-in authority.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L424",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "3.6.0.9",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "events",
+        "ticket inventory",
+        "ticket instances",
+        "attendees",
+        "check-in"
+      ],
+      "details": {
+        "slug": "tickera",
+        "entrypoint": "tickera/tickera.php",
+        "author": "Tickera.com",
+        "native_responsibility": "Event registration, ticket inventory, attendees, tickets, and check-in authority.",
+        "data_authority": "events, ticket inventory, ticket instances, attendees, check-in",
+        "related_adapters": [
+          "plugin:bridge-for-woocommerce",
+          "plugin:csv-export",
+          "plugin:seating-charts",
+          "plugin:role-based-prices",
+          "plugin:terms-and-conditions",
+          "plugin:voelgoed-member-perks"
+        ],
+        "config_gaps": [
+          "Ticket counts and admission behaviour require scoped verification."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-tickera"
+      ]
+    },
+    {
+      "id": "plugin:voelgoed-member-perks",
+      "name": "Voelgoed Member Perks",
+      "domain": "memberships",
+      "type": "custom_plugin",
+      "layer": "domain_plugin",
+      "classification": "custom_plugin",
+      "summary": "Owns perk definitions, benefit targeting, eligibility, claims, redemptions, and associated status and reporting functions.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "0.18.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "perk definitions",
+        "benefit targeting",
+        "perk eligibility",
+        "claims",
+        "redemptions"
+      ],
+      "details": {
+        "slug": "voelgoed-member-perks",
+        "entrypoint": "voelgoed-member-perks/voelgoed-member-perks.php",
+        "author": "Voelgoed",
+        "native_responsibility": "Owns perk definitions, benefit targeting, eligibility, claims, redemptions, and associated status and reporting functions.",
+        "data_authority": "perk definitions, benefit targeting, perk eligibility, claims, redemptions",
+        "related_adapters": [],
+        "config_gaps": [
+          "Substantive source and runtime differences block claim release. Course and ticket claims were disabled."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-voelgoed-member-perks"
+      ]
+    },
+    {
+      "id": "plugin:voelgoed-platform-core",
+      "name": "Voelgoed Platform Core",
+      "domain": "platform",
+      "type": "custom_plugin",
+      "layer": "platform",
+      "classification": "custom_plugin",
+      "summary": "Owns the canonical content_topic taxonomy and source-controlled domain adapters for people, event participation, product contribution, journey intent, and service integration.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L426",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "0.1.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "canonical content_topic taxonomy"
+      ],
+      "details": {
+        "slug": "voelgoed-platform-core",
+        "entrypoint": "voelgoed-platform-core/voelgoed-platform-core.php",
+        "author": "UNKNOWN",
+        "native_responsibility": "Owns the canonical content_topic taxonomy and source-controlled domain adapters for people, event participation, product contribution, journey intent, and service integration.",
+        "data_authority": "canonical content_topic taxonomy",
+        "related_adapters": [],
+        "config_gaps": [
+          "The installed tree matched its deployment journal. Application behaviour and independent artifact reconstruction remain unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-voelgoed-platform-core"
+      ]
+    },
+    {
+      "id": "plugin:woo-order-test",
+      "name": "WC Order Test - WP Fix It",
+      "domain": "commerce",
+      "type": "plugin",
+      "layer": "operations",
+      "classification": "third_party",
+      "summary": "Provides a staging test payment gateway.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L427",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "4.2",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "woo-order-test",
+        "entrypoint": "woo-order-test/wc-ot.php",
+        "author": "WP Fix It",
+        "native_responsibility": "Provides a staging test payment gateway.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "The enabled admin test gateway has a conditional order-write path. Shopper visibility and payment completion are unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-woo-order-test"
+      ]
+    },
+    {
+      "id": "plugin:woocommerce",
+      "name": "WooCommerce",
+      "domain": "commerce",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Product catalog, cart, checkout, orders, and commerce state authority.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L428",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "11.3.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "products",
+        "cart",
+        "checkout",
+        "orders"
+      ],
+      "details": {
+        "slug": "woocommerce",
+        "entrypoint": "woocommerce/woocommerce.php",
+        "author": "Automattic",
+        "native_responsibility": "Product catalog, cart, checkout, orders, and commerce state authority.",
+        "data_authority": "products, cart, checkout, orders",
+        "related_adapters": [
+          "plugin:bridge-for-woocommerce",
+          "plugin:pmpro-woocommerce",
+          "plugin:voelgoed-member-perks",
+          "mu:vg-masteriyo-course-products"
+        ],
+        "config_gaps": [
+          "The enabled admin test gateway and historical empty guest payment list are compatible. Shopper payment remains unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-woocommerce"
+      ]
+    },
+    {
+      "id": "plugin:woocommerce-subscriptions",
+      "name": "WooCommerce Subscriptions",
+      "domain": "commerce",
+      "type": "plugin",
+      "layer": "domain_plugin",
+      "classification": "third_party",
+      "summary": "Recurring billing schedules and subscription lifecycle for Woo products.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L429",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "9.4.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [
+        "subscription lifecycle",
+        "recurring billing schedules"
+      ],
+      "details": {
+        "slug": "woocommerce-subscriptions",
+        "entrypoint": "woocommerce-subscriptions/woocommerce-subscriptions.php",
+        "author": "WooCommerce",
+        "native_responsibility": "Recurring billing schedules and subscription lifecycle for Woo products.",
+        "data_authority": "subscription lifecycle, recurring billing schedules",
+        "related_adapters": [],
+        "config_gaps": [
+          "Renewals, product mappings and cancellation with PMPro remain unverified."
+        ],
+        "overlaps": [
+          "Billing and membership cancellation may diverge. Actual cancellation was not observed."
+        ],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-woocommerce-subscriptions"
+      ]
+    },
+    {
+      "id": "theme:bricks",
+      "name": "Bricks",
+      "domain": "presentation",
+      "type": "theme",
+      "layer": "platform",
+      "classification": "theme",
+      "summary": "Provides template authoring and rendering.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 Active theme and §5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "2.4.5",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "bricks",
+        "entrypoint": "bricks/style.css",
+        "author": "Bricks",
+        "native_responsibility": "Provides template authoring and rendering.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [
+          "plugin:voelgoed-platform-core",
+          "plugin:frames-plugin"
+        ],
+        "config_gaps": [],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      }
+    },
+    {
+      "id": "theme:bricks-child",
+      "name": "Bricks Child Theme",
+      "domain": "presentation",
+      "type": "theme",
+      "layer": "platform",
+      "classification": "theme",
+      "summary": "Extends the Bricks parent theme.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 Active theme and §5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.1",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "bricks-child",
+        "entrypoint": "bricks-child/style.css",
+        "author": "Bricks",
+        "native_responsibility": "Extends the Bricks parent theme.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      }
+    },
+    {
+      "id": "mu:vg-masteriyo-course-products",
+      "name": "Voelgoed Masteriyo Course Products",
+      "domain": "learning",
+      "type": "mu_plugin",
+      "layer": "adapter",
+      "classification": "mu_plugin",
+      "summary": "Filters Masteriyo-linked products from public Woo catalogs and redirects linked product singles to published courses.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "1.0.0",
+      "observed_at": "2026-11-19",
+      "authority_for": [],
+      "details": {
+        "slug": "vg-masteriyo-course-products",
+        "entrypoint": "vg-masteriyo-course-products.php",
+        "author": "UNKNOWN",
+        "native_responsibility": "Filters Masteriyo-linked products from public Woo catalogs and redirects linked product singles to published courses.",
+        "data_authority": "No canonical business records",
+        "related_adapters": [],
+        "config_gaps": [
+          "No repository counterpart was found in the bounded search. Automatic loading was inferred and live query and redirect behaviour remain unverified."
+        ],
+        "overlaps": [],
+        "inspection_date": "2026-11-19"
+      },
+      "gaps": [
+        "gap-plugins-platform-vg-masteriyo-course-products"
+      ]
+    },
+    {
+      "id": "wp:users",
+      "name": "WordPress users",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores WordPress accounts.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Accounts and authentication",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:posts",
+      "name": "WordPress posts",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores WordPress content records.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 WordPress core",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:postmeta",
+      "name": "WordPress post metadata",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores metadata attached to posts.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 JSM",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:usermeta",
+      "name": "WordPress user metadata",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores account metadata, including authenticated Journey Intent data.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Mail and integration boundaries",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:options",
+      "name": "WordPress options",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores site and plugin configuration.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Selected configuration",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:terms",
+      "name": "WordPress terms",
+      "domain": "platform",
+      "type": "storage",
+      "layer": "storage",
+      "classification": "wp_core",
+      "summary": "Stores taxonomy terms.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Platform Core",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:core",
+      "name": "WordPress core",
+      "domain": "platform",
+      "type": "wp_core",
+      "layer": "platform",
+      "classification": "wp_core",
+      "summary": "Runs the CMS, theme and plugin bootstrap.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 WordPress core",
+          "date": "2026-11-19"
+        }
+      ],
+      "version": "7.1.5",
+      "observed_at": "2026-11-19"
+    },
+    {
+      "id": "wp:roles-capabilities",
+      "name": "WordPress roles and capabilities",
+      "domain": "platform",
+      "type": "wp_core",
+      "layer": "platform",
+      "classification": "wp_core",
+      "summary": "Provides account roles and capability checks.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 PMPro Roles",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:cron",
+      "name": "WordPress Cron",
+      "domain": "platform",
+      "type": "wp_core",
+      "layer": "platform",
+      "classification": "wp_core",
+      "summary": "Schedules hooks through the WordPress cron option.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 WordPress Cron",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:media-library",
+      "name": "WordPress media library",
+      "domain": "platform",
+      "type": "wp_core",
+      "layer": "platform",
+      "classification": "wp_core",
+      "summary": "Manages uploaded media.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Media storage",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "wp:rest-api",
+      "name": "WordPress REST API",
+      "domain": "platform",
+      "type": "wp_core",
+      "layer": "platform",
+      "classification": "wp_core",
+      "summary": "Provides endpoint dispatch for plugin routes.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Member Perks REST claims",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:visitor",
+      "name": "Visitor",
+      "domain": "presentation",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Views public site pages.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Journey Intent Bricks adapter",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:customer",
+      "name": "Customer",
+      "domain": "commerce",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Uses WooCommerce checkout.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Selected configuration",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:member",
+      "name": "Member",
+      "domain": "memberships",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Receives gated access according to PMPro membership status.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Paid Memberships Pro",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:learner",
+      "name": "Learner",
+      "domain": "learning",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Uses Masteriyo courses and enrolment.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Masteriyo LMS",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:attendee",
+      "name": "Attendee",
+      "domain": "events",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Uses event registration, tickets and check-in.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Tickera",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:editor",
+      "name": "Editor",
+      "domain": "content",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Uses ACF field groups in the editorial workflow.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 ACF Pro",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "actor:administrator",
+      "name": "Administrator",
+      "domain": "operations",
+      "type": "actor",
+      "layer": "actor",
+      "classification": "logical",
+      "summary": "Uses WordPress administrative capabilities.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 ASE and JSM",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:paystack",
+      "name": "Paystack",
+      "domain": "commerce",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Selected in PMPro. Payment and recurring operation remain unverified.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Paystack",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:payfast",
+      "name": "PayFast",
+      "domain": "commerce",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "The PMPro gateway was unselected. Historical dependencies are unknown.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 PayFast",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:smtp-provider",
+      "name": "SMTP provider",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Effective outbound transport and provider configuration are UNKNOWN.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Mail and integration boundaries",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:mailpit",
+      "name": "Mailpit",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Registered LocalWP mail capture service. Delivery is unverified.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 Mailpit",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:cloudflare",
+      "name": "Cloudflare",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Effective ingress and traffic are UNKNOWN.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Cloudflare",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:gtm",
+      "name": "Google Tag Manager",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Tag configuration and browser execution are UNKNOWN.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Analytics",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:ga4",
+      "name": "Google Analytics 4",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Measurement configuration and browser events are UNKNOWN.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Analytics",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:meta-pixel",
+      "name": "Meta Pixel",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Pixel configuration, consent and browser events are UNKNOWN.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Analytics",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:localwp",
+      "name": "LocalWP",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Hosts the observed WordPress staging runtime.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 LocalWP",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:github",
+      "name": "GitHub",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Hosts the canonical source repository.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 Canonical source repository",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:plane",
+      "name": "Plane",
+      "domain": "operations",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "Tracks project work referenced in the reconciliation.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "NOT_APPLICABLE",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§1 Scope and §17 Plane mapping",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ext:paypal",
+      "name": "PayPal",
+      "domain": "commerce",
+      "type": "external",
+      "layer": "external",
+      "classification": "external",
+      "summary": "WooCommerce PayPal was disabled in the inspected settings.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/02_PLUGIN_INVENTORY_v0.1.0.md",
+          "loc": "§4 L149–155",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:wp-cron",
+      "name": "Scheduled WordPress jobs",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Cron was not disabled by constant. The effective launcher and execution remain unknown.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 WordPress Cron",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:action-scheduler",
+      "name": "Action Scheduler",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Stores persistent queued and recurring jobs. Seven failed jobs in the later sample used WooCommerce fetch_patterns.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Action Scheduler",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:runtime-mutation-coordinator",
+      "name": "Runtime mutation coordinator",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Serializes approved repository-owned writes through site-code/bin/vgnova-runtime-mutate.php.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 PE-007",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:platform-core-deployer",
+      "name": "Platform Core deployment",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Uses a journal and rollback tree for Platform Core file deployment and recovery.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Whole-site monitoring coverage is unknown."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 PE-008",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:backups",
+      "name": "Whole-site backup and restore",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Core file rollback is documented. Database and upload backups and actual restore remain unknown.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Error and recovery paths",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ops:email-delivery",
+      "name": "Email delivery",
+      "domain": "operations",
+      "type": "operation",
+      "layer": "operations",
+      "classification": "logical",
+      "summary": "Masteriyo can request email via wp_mail. Effective transport and delivery remain unknown.",
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Mail and integration boundaries",
+          "date": "2026-11-19"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel:actor-visitor--flows_to--theme-bricks",
+      "source": "actor:visitor",
+      "target": "theme:bricks",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Journey Intent Bricks adapter",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-customer--flows_to--plugin-woocommerce",
+      "source": "actor:customer",
+      "target": "plugin:woocommerce",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 Selected configuration",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-member--flows_to--plugin-paid-memberships-pro",
+      "source": "actor:member",
+      "target": "plugin:paid-memberships-pro",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Paid Memberships Pro",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-learner--flows_to--plugin-learning-management-system",
+      "source": "actor:learner",
+      "target": "plugin:learning-management-system",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Masteriyo LMS",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-attendee--flows_to--plugin-tickera",
+      "source": "actor:attendee",
+      "target": "plugin:tickera",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 Tickera",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-editor--flows_to--plugin-advanced-custom-fields-pro",
+      "source": "actor:editor",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 ACF Pro",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:actor-administrator--flows_to--wp-roles-capabilities",
+      "source": "actor:administrator",
+      "target": "wp:roles-capabilities",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 ASE and JSM",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-woocommerce-subscriptions--depends_on--plugin-woocommerce",
+      "source": "plugin:woocommerce-subscriptions",
+      "target": "plugin:woocommerce",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L429",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-woo-order-test--depends_on--plugin-woocommerce",
+      "source": "plugin:woo-order-test",
+      "target": "plugin:woocommerce",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L427",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:theme-bricks-child--depends_on--theme-bricks",
+      "source": "theme:bricks-child",
+      "target": "theme:bricks",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 Active theme and §5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-bridge-for-woocommerce--integrates--plugin-tickera",
+      "source": "plugin:bridge-for-woocommerce",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L402",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-bridge-for-woocommerce--integrates--plugin-woocommerce",
+      "source": "plugin:bridge-for-woocommerce",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L402",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-csv-export--integrates--plugin-tickera",
+      "source": "plugin:csv-export",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L403",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-seating-charts--integrates--plugin-tickera",
+      "source": "plugin:seating-charts",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L422",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-role-based-prices--integrates--plugin-tickera",
+      "source": "plugin:role-based-prices",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L421",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-terms-and-conditions--integrates--plugin-tickera",
+      "source": "plugin:terms-and-conditions",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L423",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-pmpro-payfast--integrates--plugin-paid-memberships-pro",
+      "source": "plugin:pmpro-payfast",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L417",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-pmpro-roles--integrates--plugin-paid-memberships-pro",
+      "source": "plugin:pmpro-roles",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L418",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-pmpro-woocommerce--integrates--plugin-paid-memberships-pro",
+      "source": "plugin:pmpro-woocommerce",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L419",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-pmpro-woocommerce--integrates--plugin-woocommerce",
+      "source": "plugin:pmpro-woocommerce",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L419",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-paystack-gateway-paid-memberships-pro--integrates--plugin-paid-memberships-pro",
+      "source": "plugin:paystack-gateway-paid-memberships-pro",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L420",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--plugin-advanced-custom-fields-pro",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "The optional adapter exists. Runtime flags gate claim execution."
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--plugin-paid-memberships-pro",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "The optional adapter exists. Runtime flags gate claim execution."
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--plugin-woocommerce",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "The optional adapter exists. Runtime flags gate claim execution."
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--plugin-learning-management-system",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "plugin:learning-management-system",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "The optional adapter exists. Runtime flags gate claim execution."
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--plugin-tickera",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "The optional adapter exists. Runtime flags gate claim execution."
+    },
+    {
+      "id": "rel:plugin-voelgoed-platform-core--integrates--plugin-advanced-custom-fields-pro",
+      "source": "plugin:voelgoed-platform-core",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L426",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-voelgoed-platform-core--integrates--theme-bricks",
+      "source": "plugin:voelgoed-platform-core",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L426",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-learning-management-system--integrates--plugin-woocommerce",
+      "source": "plugin:learning-management-system",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L412",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-frames-plugin--integrates--theme-bricks",
+      "source": "plugin:frames-plugin",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L409",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-automatic-css--integrates--theme-bricks",
+      "source": "plugin:automatic-css",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L401",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-novamira-pro--integrates--plugin-novamira",
+      "source": "plugin:novamira-pro",
+      "target": "plugin:novamira",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L415",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-woocommerce",
+      "source": "mu:vg-masteriyo-course-products",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-learning-management-system",
+      "source": "mu:vg-masteriyo-course-products",
+      "target": "plugin:learning-management-system",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-paystack-gateway-paid-memberships-pro--integrates--ext-paystack",
+      "source": "plugin:paystack-gateway-paid-memberships-pro",
+      "target": "ext:paystack",
+      "type": "integrates",
+      "mechanism": "external_api",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L420",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "Selected in PMPro. Payment was unverified."
+    },
+    {
+      "id": "rel:plugin-pmpro-payfast--integrates--ext-payfast",
+      "source": "plugin:pmpro-payfast",
+      "target": "ext:payfast",
+      "type": "integrates",
+      "mechanism": "external_api",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L417",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "Installed integration with an unselected provider."
+    },
+    {
+      "id": "rel:plugin-fluent-smtp--integrates--ext-smtp-provider",
+      "source": "plugin:fluent-smtp",
+      "target": "ext:smtp-provider",
+      "type": "integrates",
+      "mechanism": "external_api",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L408",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "Effective route was unobserved."
+    },
+    {
+      "id": "rel:plugin-pmpro-roles--integrates--wp-roles-capabilities",
+      "source": "plugin:pmpro-roles",
+      "target": "wp:roles-capabilities",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L418",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-voelgoed-member-perks--integrates--wp-rest-api",
+      "source": "plugin:voelgoed-member-perks",
+      "target": "wp:rest-api",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:plugin-learning-management-system--integrates--ops-email-delivery",
+      "source": "plugin:learning-management-system",
+      "target": "ops:email-delivery",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L412",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:ops-wp-cron--depends_on--wp-cron",
+      "source": "ops:wp-cron",
+      "target": "wp:cron",
+      "type": "depends_on",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.15 WordPress Cron",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:ext-localwp--integrates--wp-core",
+      "source": "ext:localwp",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 LocalWP",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:ext-localwp--integrates--ext-mailpit",
+      "source": "ext:localwp",
+      "target": "ext:mailpit",
+      "type": "integrates",
+      "mechanism": "logical",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 LocalWP",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:ops-platform-core-deployer--depends_on--ops-runtime-mutation-coordinator",
+      "source": "ops:platform-core-deployer",
+      "target": "ops:runtime-mutation-coordinator",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "plugins",
+        "overview"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.1 PE-008",
+          "date": "2026-11-19"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-plugins-platform-admin-site-enhancements",
+      "title": "Enabled ASE modules and active overlap are unknown.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:admin-site-enhancements"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L399",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-advanced-custom-fields-pro",
+      "title": "DB-managed definitions and exported metadata require reconciliation.",
+      "action": "VERIFY",
+      "domain": "platform",
+      "components": [
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L400",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-automatic-css",
+      "title": "Token configuration and rendered usage are unverified.",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "components": [
+        "plugin:automatic-css"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L401",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-bridge-for-woocommerce",
+      "title": "Ticket product and order behaviour are unverified.",
+      "action": "VERIFY",
+      "domain": "events",
+      "components": [
+        "plugin:bridge-for-woocommerce"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L402",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-csv-export",
+      "title": "Export permissions and consumers are unknown.",
+      "action": "VERIFY",
+      "domain": "events",
+      "components": [
+        "plugin:csv-export"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L403",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-easy-code-manager",
+      "title": "Eight published entries lack a repository counterpart. The index reports 10.56 and the header reports 10.58.",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "components": [
+        "plugin:easy-code-manager"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L404",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-fluent-crm",
+      "title": "Selected funnel and campaign tables were empty. Active automation connections are unknown.",
+      "action": "VERIFY",
+      "domain": "crm",
+      "components": [
+        "plugin:fluent-crm"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L405",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-fluent-security",
+      "title": "Security settings and protected routes are unknown.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:fluent-security"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L406",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-fluentform",
+      "title": "Active forms, notification actions and submission retention are unknown.",
+      "action": "VERIFY",
+      "domain": "crm",
+      "components": [
+        "plugin:fluentform"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L407",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-fluent-smtp",
+      "title": "The selected FluentSMTP option was absent. Effective transport remains unknown.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:fluent-smtp"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L408",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-frames-plugin",
+      "title": "Saved design and runtime consumers are unknown.",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "components": [
+        "plugin:frames-plugin"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L409",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-happyfiles-pro",
+      "title": "Folder settings and legacy category sync consumers require review.",
+      "action": "VERIFY",
+      "domain": "media",
+      "components": [
+        "plugin:happyfiles-pro"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L410",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-jsm-show-post-meta",
+      "title": "Current editor usage is unknown.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:jsm-show-post-meta"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L411",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-learning-management-system",
+      "title": "Enrolment, revocation and email delivery require acceptance evidence.",
+      "action": "VERIFY",
+      "domain": "learning",
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L412",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-mcp-adapter",
+      "title": "Enabled abilities, clients and effective permissions remain unverified.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:mcp-adapter"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L413",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-novamira",
+      "title": "Configured endpoints are documented. Actual clients, permissions and ingress remain unverified.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:novamira"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L414",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-novamira-pro",
+      "title": "Enabled abilities and client permissions remain unverified.",
+      "action": "VERIFY",
+      "domain": "operations",
+      "components": [
+        "plugin:novamira-pro"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L415",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-paid-memberships-pro",
+      "title": "Paystack was selected. Paid access and cancellation remain unverified.",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "components": [
+        "plugin:paid-memberships-pro"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L416",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-pmpro-payfast",
+      "title": "PayFast was unselected. Historical and recurring dependencies are unknown.",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "components": [
+        "plugin:pmpro-payfast"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L417",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-pmpro-roles",
+      "title": "Level-to-role mapping and capability consumers are unknown.",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "components": [
+        "plugin:pmpro-roles"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L418",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-pmpro-woocommerce",
+      "title": "Product-to-level mappings and order behaviour remain unverified.",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "components": [
+        "plugin:pmpro-woocommerce"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L419",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-paystack-gateway-paid-memberships-pro",
+      "title": "Payment completion and billing mode are unverified.",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "components": [
+        "plugin:paystack-gateway-paid-memberships-pro"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L420",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-role-based-prices",
+      "title": "Ticket pricing rules and consumers are unknown.",
+      "action": "VERIFY",
+      "domain": "events",
+      "components": [
+        "plugin:role-based-prices"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L421",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-seating-charts",
+      "title": "Seat map consumers are unknown. The foundation active list names index.php and the inventory header names seating-charts.php.",
+      "action": "RECONCILE",
+      "domain": "events",
+      "components": [
+        "plugin:seating-charts"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L422",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-terms-and-conditions",
+      "title": "Terms content and checkout behaviour are unverified.",
+      "action": "VERIFY",
+      "domain": "events",
+      "components": [
+        "plugin:terms-and-conditions"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L423",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-tickera",
+      "title": "Ticket counts and admission behaviour require scoped verification.",
+      "action": "VERIFY",
+      "domain": "events",
+      "components": [
+        "plugin:tickera"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L424",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-voelgoed-member-perks",
+      "title": "Substantive source and runtime differences block claim release. Course and ticket claims were disabled.",
+      "action": "RECONCILE",
+      "domain": "memberships",
+      "components": [
+        "plugin:voelgoed-member-perks"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L425",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-voelgoed-platform-core",
+      "title": "The installed tree matched its deployment journal. Application behaviour and independent artifact reconstruction remain unverified.",
+      "action": "VERIFY",
+      "domain": "platform",
+      "components": [
+        "plugin:voelgoed-platform-core"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L426",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-woo-order-test",
+      "title": "The enabled admin test gateway has a conditional order-write path. Shopper visibility and payment completion are unverified.",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "components": [
+        "plugin:woo-order-test"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L427",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-woocommerce",
+      "title": "The enabled admin test gateway and historical empty guest payment list are compatible. Shopper payment remains unverified.",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L428",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-woocommerce-subscriptions",
+      "title": "Renewals, product mappings and cancellation with PMPro remain unverified.",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "components": [
+        "plugin:woocommerce-subscriptions"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 L429",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-plugins-platform-vg-masteriyo-course-products",
+      "title": "No repository counterpart was found in the bounded search. Automatic loading was inferred and live query and redirect behaviour remain unverified.",
+      "action": "RECONCILE",
+      "domain": "learning",
+      "components": [
+        "mu:vg-masteriyo-course-products"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.2 additional rows",
+          "date": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

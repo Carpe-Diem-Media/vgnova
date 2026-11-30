@@ -1,0 +1,594 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1471 4972" width="1471" height="4972" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>VG Nova: Plugin ecosystem and ownership</title>
+<desc>116 nodes, 114 edges. Data built 2026-11-30 from baseline 050f4af57a; Plane observed 2026-11-30. Derived view, not an authority.</desc>
+<rect width="100%" height="100%" fill="#f8fbfe"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<text x="24" y="22" font-size="14" font-weight="600" fill="#111825">VG Nova: Plugin ecosystem and ownership</text>
+<text x="24" y="40" font-size="10" fill="#5d646e">116 nodes, 114 edges. Data built 2026-11-30 from baseline 050f4af57a; Plane observed 2026-11-30. Derived view, not an authority.</text>
+<rect x="24" y="4950" width="12" height="12" rx="3" fill="#dff6e2" stroke="#137738" stroke-width="2"/><text x="41" y="4960" font-size="10" fill="#363e49">Verified</text>
+<rect x="98.8" y="4950" width="12" height="12" rx="3" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/><text x="115.8" y="4960" font-size="10" fill="#363e49">Implemented, not verified</text>
+<rect x="268.8" y="4950" width="12" height="12" rx="3" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/><text x="285.8" y="4960" font-size="10" fill="#363e49">Partial</text>
+<rect x="338" y="4950" width="12" height="12" rx="3" fill="#ffe9e5" stroke="#be2323" stroke-width="2"/><text x="355" y="4960" font-size="10" fill="#363e49">Missing</text>
+<rect x="407.2" y="4950" width="12" height="12" rx="3" fill="#f5ecff" stroke="#7a41af" stroke-width="2"/><text x="424.2" y="4960" font-size="10" fill="#363e49">Decision needed</text>
+<rect x="521.2" y="4950" width="12" height="12" rx="3" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/><text x="538.2" y="4960" font-size="10" fill="#363e49">Unknown</text>
+<rect x="590.4000000000001" y="4950" width="12" height="12" rx="3" fill="none" stroke="#5d646e" stroke-width="2" stroke-dasharray="3 2"/><text x="607.4000000000001" y="4960" font-size="10" fill="#363e49">Dashed: legacy, proposed or deferred</text>
+<g transform="translate(0 48)">
+<polyline points="584.0,2839.3 624.0,2846.0 769.4,3075.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:mu-vg-masteriyo-course-products--integrates--plugin-learning-management-system (hook)</title></polyline>
+<polyline points="511.2,2796.0 624.0,2741.0 784.0,2741.0 944.0,2741.0 1101.5,1314.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:mu-vg-masteriyo-course-products--integrates--plugin-woocommerce (hook)</title></polyline>
+<polyline points="499.1,4134.0 624.0,4134.0 781.7,2554.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-visitor--flows_to--theme-bricks (logical)</title></polyline>
+<polyline points="822.4,1167.0 944.0,1167.0 1074.3,1268.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-customer--flows_to--plugin-woocommerce (logical)</title></polyline>
+<polyline points="819.0,1229.0 944.0,1229.0 1094.2,876.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-member--flows_to--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="499.1,4196.0 624.0,4196.0 780.6,3121.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-learner--flows_to--plugin-learning-management-system (logical)</title></polyline>
+<polyline points="822.4,1291.0 944.0,1291.0 1099.1,566.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-attendee--flows_to--plugin-tickera (logical)</title></polyline>
+<polyline points="499.0,4413.0 624.0,4413.0 769.2,4188.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-editor--flows_to--plugin-advanced-custom-fields-pro (logical)</title></polyline>
+<polyline points="838.9,1353.0 944.0,1353.0 1095.3,954.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:actor-administrator--flows_to--wp-roles-capabilities (logical)</title></polyline>
+<polyline points="878.5,919.0 944.0,919.0 1094.1,1268.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-woocommerce-subscriptions--depends_on--plugin-woocommerce (plugin_dependency)</title></polyline>
+<polyline points="878.5,857.0 944.0,857.0 1095.5,1268.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-woo-order-test--depends_on--plugin-woocommerce (plugin_dependency)</title></polyline>
+<polyline points="535.4,2706.0 624.0,2706.0 763.0,2554.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:theme-bricks-child--depends_on--theme-bricks (code_dependency)</title></polyline>
+<polyline points="895.0,255.7 944.0,264.0 1090.8,520.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-bridge-for-woocommerce--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="895.0,234.2 944.0,233.0 1100.5,1268.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-bridge-for-woocommerce--integrates--plugin-woocommerce (logical)</title></polyline>
+<polyline points="855.4,299.0 944.0,299.0 1088.9,520.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-csv-export--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="868.6,733.0 944.0,733.0 1084.6,566.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-seating-charts--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="891.7,671.0 944.0,671.0 1075.3,566.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-role-based-prices--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="881.8,795.0 944.0,795.0 1089.4,566.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-terms-and-conditions--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="904.0,443.3 944.0,450.0 1094.9,830.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-pmpro-payfast--integrates--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="904.0,505.3 944.0,512.0 1093.2,830.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-pmpro-roles--integrates--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="904.0,567.3 944.0,574.0 1090.8,830.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-pmpro-woocommerce--integrates--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="904.0,526.8 944.0,520.0 1099.2,1268.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-pmpro-woocommerce--integrates--plugin-woocommerce (logical)</title></polyline>
+<polyline points="904.0,629.3 944.0,636.0 1087.0,830.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-paystack-gateway-paid-memberships-pro--integrates--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="472.9,2234.5 624.0,2626.5 781.6,4142.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--plugin-advanced-custom-fields-pro (logical)</title></polyline>
+<polyline points="473.3,2234.5 624.0,2609.0 784.0,2609.0 944.0,2609.0 1101.9,876.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--plugin-paid-memberships-pro (logical)</title></polyline>
+<polyline points="473.9,2234.5 624.0,2582.0 784.0,2582.0 944.0,2582.0 1101.1,1314.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--plugin-woocommerce (logical)</title></polyline>
+<polyline points="474.2,2234.5 624.0,2574.0 777.0,3075.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--plugin-learning-management-system (logical)</title></polyline>
+<polyline points="474.4,2234.5 624.0,2566.0 784.0,2566.0 944.0,2566.0 1102.2,566.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--plugin-tickera (logical)</title></polyline>
+<polyline points="473.2,3475.0 624.0,3851.0 772.3,4142.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-platform-core--integrates--plugin-advanced-custom-fields-pro (logical)</title></polyline>
+<polyline points="473.4,3475.0 624.0,3843.0 781.2,2554.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-voelgoed-platform-core--integrates--theme-bricks (logical)</title></polyline>
+<polyline points="803.8,3121.0 944.0,3284.0 1102.2,1314.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-learning-management-system--integrates--plugin-woocommerce (logical)</title></polyline>
+<polyline points="499.0,109.0 624.0,109.0 782.5,2508.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-frames-plugin--integrates--theme-bricks (logical)</title></polyline>
+<polyline points="518.9,47.0 624.0,47.0 782.5,2508.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-automatic-css--integrates--theme-bricks (logical)</title></polyline>
+<polyline points="195.6,171.0 304.0,171.0 425.6,171.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-novamira-pro--integrates--plugin-novamira (logical)</title></polyline>
+<polyline points="904.0,588.8 944.0,582.0 1088.2,372.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-paystack-gateway-paid-memberships-pro--integrates--ext-paystack (external_api)</title></polyline>
+<polyline points="847.4,400.0 944.0,365.0 1082.5,217.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-pmpro-payfast--integrates--ext-payfast (external_api)</title></polyline>
+<polyline points="189.0,4010.0 304.0,4010.0 407.2,4010.0" fill="none" stroke="#6d7279" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-fluent-smtp--integrates--ext-smtp-provider (external_api)</title></polyline>
+<polyline points="904.0,482.0 944.0,481.0 1095.8,908.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:plugin-pmpro-roles--integrates--wp-roles-capabilities (logical)</title></polyline>
+<polyline points="478.3,2234.5 624.0,2469.0 712.6,2469.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-voelgoed-member-perks--integrates--wp-rest-api (hook)</title></polyline>
+<polyline points="807.7,3121.0 944.0,3253.0 1048.2,3296.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:plugin-learning-management-system--integrates--ops-email-delivery (hook)</title></polyline>
+<polyline points="555.2,2644.0 624.0,2644.0 725.8,2644.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:ops-wp-cron--depends_on--wp-cron (logical)</title></polyline>
+<polyline points="200.8,3908.0 304.0,3948.0 405.8,3948.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:ext-localwp--integrates--wp-core (logical)</title></polyline>
+<polyline points="200.8,3886.0 304.0,3886.0 407.2,3886.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:ext-localwp--integrates--ext-mailpit (logical)</title></polyline>
+<polyline points="235.2,4072.0 304.0,4072.0 359.6,4072.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:ops-platform-core-deployer--depends_on--ops-runtime-mutation-coordinator (code_dependency)</title></polyline>
+<polyline points="264.0,2644.0 304.0,2644.0 372.8,2644.0" fill="none" stroke="#7a41af" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:monitoring--depends_on--wp-cron (logical)</title></polyline>
+<polyline points="1127.7,1314.0 1264.0,1446.0 1310.6,1446.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--depends_on--action-scheduler (plugin_dependency)</title></polyline>
+<polyline points="1141.9,1268.0 1264.0,1194.0 1318.6,1194.0" fill="none" stroke="#6d7279" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--integrates--paypal (external_api)</title></polyline>
+<polyline points="200.8,3452.0 304.0,3452.0 379.4,3452.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:github--owns--voelgoed-platform-core (logical)</title></polyline>
+<polyline points="485.3,3971.0 624.0,4121.0 773.3,4443.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:core--owns--post (plugin_dependency)</title></polyline>
+<polyline points="522.2,3969.1 624.0,4006.0 773.3,4328.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:core--owns--page (plugin_dependency)</title></polyline>
+<polyline points="522.2,3936.7 624.0,3917.0 774.1,4266.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:core--owns--attachment (plugin_dependency)</title></polyline>
+<polyline points="1118.8,566.0 1264.0,791.0 1338.2,791.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:tickera--owns--tc_events (plugin_dependency)</title></polyline>
+<polyline points="798.2,3075.0 944.0,2838.0 1091.5,3110.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:learning-management-system--owns--mto-course (plugin_dependency)</title></polyline>
+<polyline points="789.2,4188.0 944.0,4869.0 1026.0,4869.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--event_participation (plugin_dependency)</title></polyline>
+<polyline points="789.7,4188.0 944.0,4807.0 1055.7,4807.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--kompetisie (plugin_dependency)</title></polyline>
+<polyline points="790.3,4188.0 944.0,4745.0 1019.4,4745.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--kompetisie_entry (plugin_dependency)</title></polyline>
+<polyline points="791.1,4188.0 944.0,4683.0 1055.7,4683.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--medewerker (plugin_dependency)</title></polyline>
+<polyline points="792.1,4188.0 944.0,4621.0 1066.8,4621.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--person (plugin_dependency)</title></polyline>
+<polyline points="793.3,4188.0 944.0,4559.0 1022.7,4559.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--product_contribution (plugin_dependency)</title></polyline>
+<polyline points="795.1,4188.0 944.0,4497.0 1065.6,4497.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--team_member (plugin_dependency)</title></polyline>
+<polyline points="797.6,4188.0 944.0,4435.0 1052.4,4435.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--testimonial (plugin_dependency)</title></polyline>
+<polyline points="801.7,4188.0 944.0,4373.0 1066.8,4373.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--vennoot (plugin_dependency)</title></polyline>
+<polyline points="809.2,4188.0 944.0,4311.0 1049.1,4311.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--uitsending (plugin_dependency)</title></polyline>
+<polyline points="1127.1,1268.0 1264.0,1132.0 1337.0,1132.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--owns--product (plugin_dependency)</title></polyline>
+<polyline points="482.8,2234.5 624.0,2407.0 732.4,2407.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk (plugin_dependency)</title></polyline>
+<polyline points="1222.7,520.0 1264.0,512.0 1310.6,512.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:tickera--owns--event_category (plugin_dependency)</title></polyline>
+<polyline points="1182.0,853.0 1264.0,853.0 1340.4,853.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:paid-memberships-pro--owns--pmpro_abandoned_signup (plugin_dependency)</title></polyline>
+<polyline points="827.8,4188.0 944.0,4249.0 1039.2,4249.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--broadcast_series (plugin_dependency)</title></polyline>
+<polyline points="881.8,4178.4 944.0,4187.0 1042.5,4187.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--broadcast_type (plugin_dependency)</title></polyline>
+<polyline points="876.0,4142.0 944.0,4125.0 1055.7,4125.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--team_department (plugin_dependency)</title></polyline>
+<polyline points="820.1,4142.0 944.0,4063.0 1055.7,4063.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--event_role (plugin_dependency)</title></polyline>
+<polyline points="806.4,4142.0 944.0,4001.0 1039.2,4001.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--kompetisie_type (plugin_dependency)</title></polyline>
+<polyline points="800.3,4142.0 944.0,3939.0 1039.2,3939.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--medewerker_groep (plugin_dependency)</title></polyline>
+<polyline points="796.8,4142.0 944.0,3877.0 1042.5,3877.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--medewerker_rol (plugin_dependency)</title></polyline>
+<polyline points="794.5,4142.0 944.0,3815.0 1049.1,3815.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--person_type (plugin_dependency)</title></polyline>
+<polyline points="792.9,4142.0 944.0,3753.0 1049.1,3753.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--product_role (plugin_dependency)</title></polyline>
+<polyline points="791.8,4142.0 944.0,3691.0 1026.0,3691.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--editorial_format (plugin_dependency)</title></polyline>
+<polyline points="790.9,4142.0 944.0,3629.0 1009.5,3629.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--editorial_collection (plugin_dependency)</title></polyline>
+<polyline points="790.2,4142.0 944.0,3567.0 1032.6,3567.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--vennoot_kategorie (plugin_dependency)</title></polyline>
+<polyline points="789.6,4142.0 944.0,3505.0 1029.3,3505.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--content_category (plugin_dependency)</title></polyline>
+<polyline points="789.1,4142.0 944.0,3443.0 1022.7,3443.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--uitsending_type (plugin_dependency)</title></polyline>
+<polyline points="788.7,4142.0 944.0,3381.0 1026.0,3381.0" fill="none" stroke="#1c65c8" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a)"><title>rel:advanced-custom-fields-pro--owns--uitsending_series (plugin_dependency)</title></polyline>
+<polyline points="1120.7,1268.0 1264.0,1070.0 1317.2,1070.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--owns--product_brand (plugin_dependency)</title></polyline>
+<polyline points="1117.0,1268.0 1264.0,1008.0 1304.0,1008.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--owns--product_cat (plugin_dependency)</title></polyline>
+<polyline points="1114.7,1268.0 1264.0,946.0 1323.8,946.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:woocommerce--owns--product_tag (plugin_dependency)</title></polyline>
+<polyline points="491.6,2234.5 624.0,2345.0 722.5,2345.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk_programme (plugin_dependency)</title></polyline>
+<polyline points="515.5,2234.5 624.0,2283.0 739.0,2283.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk_type (plugin_dependency)</title></polyline>
+<polyline points="545.3,2216.3 624.0,2221.0 729.1,2221.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk_section (plugin_dependency)</title></polyline>
+<polyline points="534.1,2188.5 624.0,2159.0 702.7,2159.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk_runtime_status (plugin_dependency)</title></polyline>
+<polyline points="496.1,2188.5 624.0,2097.0 725.8,2097.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--vg_perk_campaign (plugin_dependency)</title></polyline>
+<polyline points="474.1,3475.0 624.0,3816.0 775.0,4204.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--content_topic (plugin_dependency)</title></polyline>
+<polyline points="480.0,3429.0 624.0,3222.0 764.2,3385.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-runtime (code_dependency)</title></polyline>
+<polyline points="476.6,3429.0 624.0,3160.0 764.2,3323.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-journeyintent (code_dependency)</title></polyline>
+<polyline points="474.4,3429.0 624.0,3098.0 764.2,3261.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-person (code_dependency)</title></polyline>
+<polyline points="472.8,3429.0 624.0,3036.0 764.2,3199.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-taxonomy (code_dependency)</title></polyline>
+<polyline points="471.7,3429.0 624.0,2974.0 764.2,3137.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-event (code_dependency)</title></polyline>
+<polyline points="470.5,3429.0 624.0,2889.0 664.0,2883.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-product (code_dependency)</title></polyline>
+<polyline points="470.2,3429.0 624.0,2854.0 711.8,2826.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-platform-core--owns--platform-core-dashboard (code_dependency)</title></polyline>
+<polyline points="484.8,2188.5 624.0,2035.0 709.3,2035.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-admin (code_dependency)</title></polyline>
+<polyline points="479.4,2188.5 624.0,1973.0 702.7,1973.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-claims (code_dependency)</title></polyline>
+<polyline points="476.2,2188.5 624.0,1911.0 712.6,1911.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-config (code_dependency)</title></polyline>
+<polyline points="474.2,2188.5 624.0,1849.0 696.1,1849.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-database (code_dependency)</title></polyline>
+<polyline points="472.7,2188.5 624.0,1787.0 715.9,1787.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-display (code_dependency)</title></polyline>
+<polyline points="471.6,2188.5 624.0,1725.0 741.2,1725.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-hub (code_dependency)</title></polyline>
+<polyline points="470.7,2188.5 624.0,1663.0 732.4,1663.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-masteriyo (code_dependency)</title></polyline>
+<polyline points="470.0,2188.5 624.0,1601.0 712.6,1601.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-membership (code_dependency)</title></polyline>
+<polyline points="469.5,2188.5 624.0,1539.0 699.4,1539.0" fill="none" stroke="#1c65c8" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-health (code_dependency)</title></polyline>
+<polyline points="469.0,2188.5 624.0,1477.0 739.0,1477.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-perks (code_dependency)</title></polyline>
+<polyline points="468.6,2188.5 624.0,1415.0 686.2,1415.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-query (code_dependency)</title></polyline>
+<polyline points="467.3,2188.5 624.0,1105.0 732.4,1105.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-tickera (code_dependency)</title></polyline>
+<polyline points="467.1,2188.5 624.0,1043.0 715.9,1043.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-woo (code_dependency)</title></polyline>
+<polyline points="467.0,2188.5 624.0,981.0 719.2,981.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-tools (code_dependency)</title></polyline>
+<polyline points="466.0,2188.5 624.0,361.0 699.4,361.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-performance (code_dependency)</title></polyline>
+<polyline points="465.8,2188.5 624.0,175.0 689.5,175.0" fill="none" stroke="#9f5d00" stroke-width="1.3" marker-end="url(#a)"><title>rel:voelgoed-member-perks--owns--member-perks-support (code_dependency)</title></polyline>
+<g><title>plugin:advanced-custom-fields-pro</title><rect x="686.2" y="4142.0" width="195.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="4158.0" font-size="11" text-anchor="middle" fill="#111825">Advanced Custom Fields PRO</text>
+<text x="784.0" y="4172.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:automatic-css</title><rect x="409.1" y="24.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="40.0" font-size="11" text-anchor="middle" fill="#111825">Automatic.css</text>
+<text x="464.0" y="54.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:bridge-for-woocommerce</title><rect x="673.0" y="214.0" width="222.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="230.0" font-size="11" text-anchor="middle" fill="#111825">Tickera Bridge for WooCommerce</text>
+<text x="784.0" y="244.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:csv-export</title><rect x="712.6" y="276.0" width="142.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="292.0" font-size="11" text-anchor="middle" fill="#111825">Tickera CSV Export</text>
+<text x="784.0" y="306.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:fluent-smtp</title><rect x="99.0" y="3987.0" width="90.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="144.0" y="4003.0" font-size="11" text-anchor="middle" fill="#111825">FluentSMTP</text>
+<text x="144.0" y="4017.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:frames-plugin</title><rect x="429.0" y="86.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="102.0" font-size="11" text-anchor="middle" fill="#111825">Frames</text>
+<text x="464.0" y="116.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:learning-management-system</title><rect x="729.1" y="3075.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3091.0" font-size="11" text-anchor="middle" fill="#111825">Masteriyo LMS</text>
+<text x="784.0" y="3105.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:novamira</title><rect x="425.6" y="148.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="164.0" font-size="11" text-anchor="middle" fill="#111825">Novamira</text>
+<text x="464.0" y="178.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:novamira-pro</title><rect x="92.4" y="148.0" width="103.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="144.0" y="164.0" font-size="11" text-anchor="middle" fill="#111825">Novamira Pro</text>
+<text x="144.0" y="178.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:paid-memberships-pro</title><rect x="1026.0" y="830.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="846.0" font-size="11" text-anchor="middle" fill="#111825">Paid Memberships Pro</text>
+<text x="1104.0" y="860.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:pmpro-payfast</title><rect x="664.0" y="400.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="416.0" font-size="11" text-anchor="middle" fill="#111825">Paid Memberships Pro - PayFast Ga…</text>
+<text x="784.0" y="430.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:pmpro-roles</title><rect x="664.0" y="462.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="478.0" font-size="11" text-anchor="middle" fill="#111825">Paid Memberships Pro - Roles Add …</text>
+<text x="784.0" y="492.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:pmpro-woocommerce</title><rect x="664.0" y="524.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="540.0" font-size="11" text-anchor="middle" fill="#111825">Paid Memberships Pro - WooCommerc…</text>
+<text x="784.0" y="554.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:paystack-gateway-paid-memberships-pro</title><rect x="664.0" y="586.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="602.0" font-size="11" text-anchor="middle" fill="#111825">Paystack Gateway for Paid Members…</text>
+<text x="784.0" y="616.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:role-based-prices</title><rect x="676.3" y="648.0" width="215.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="664.0" font-size="11" text-anchor="middle" fill="#111825">Role based prices for Tickera</text>
+<text x="784.0" y="678.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:seating-charts</title><rect x="699.4" y="710.0" width="169.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="726.0" font-size="11" text-anchor="middle" fill="#111825">Tickera Seating Charts</text>
+<text x="784.0" y="740.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:terms-and-conditions</title><rect x="686.2" y="772.0" width="195.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="788.0" font-size="11" text-anchor="middle" fill="#111825">Tickera Terms &amp; Conditions</text>
+<text x="784.0" y="802.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:tickera</title><rect x="984.0" y="520.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="536.0" font-size="11" text-anchor="middle" fill="#111825">Tickera – Sell Tickets &amp; Manage E…</text>
+<text x="1104.0" y="550.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:voelgoed-member-perks</title><rect x="382.7" y="2188.5" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="2204.5" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Member Perks</text>
+<text x="464.0" y="2218.5" font-size="9.5" text-anchor="middle" fill="#5d646e">Custom plugin</text>
+</g>
+<g><title>plugin:voelgoed-platform-core</title><rect x="379.4" y="3429.0" width="169.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="3445.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Platform Core</text>
+<text x="464.0" y="3459.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Custom plugin</text>
+</g>
+<g><title>plugin:woo-order-test</title><rect x="689.5" y="834.0" width="189.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="850.0" font-size="11" text-anchor="middle" fill="#111825">WC Order Test - WP Fix It</text>
+<text x="784.0" y="864.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:woocommerce</title><rect x="1055.7" y="1268.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="1284.0" font-size="11" text-anchor="middle" fill="#111825">WooCommerce</text>
+<text x="1104.0" y="1298.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>plugin:woocommerce-subscriptions</title><rect x="689.5" y="896.0" width="189.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="912.0" font-size="11" text-anchor="middle" fill="#111825">WooCommerce Subscriptions</text>
+<text x="784.0" y="926.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Plugin</text>
+</g>
+<g><title>theme:bricks</title><rect x="749.0" y="2508.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2524.0" font-size="11" text-anchor="middle" fill="#111825">Bricks</text>
+<text x="784.0" y="2538.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Theme</text>
+</g>
+<g><title>theme:bricks-child</title><rect x="392.6" y="2683.0" width="142.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="2699.0" font-size="11" text-anchor="middle" fill="#111825">Bricks Child Theme</text>
+<text x="464.0" y="2713.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Theme</text>
+</g>
+<g><title>mu:vg-masteriyo-course-products</title><rect x="344.0" y="2796.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="2812.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Masteriyo Course Products</text>
+<text x="464.0" y="2826.0" font-size="9.5" text-anchor="middle" fill="#5d646e">MU plugin</text>
+</g>
+<g><title>wp:core</title><rect x="405.8" y="3925.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="3941.0" font-size="11" text-anchor="middle" fill="#111825">WordPress core</text>
+<text x="464.0" y="3955.0" font-size="9.5" text-anchor="middle" fill="#5d646e">WordPress core</text>
+</g>
+<g><title>wp:roles-capabilities</title><rect x="986.4" y="908.0" width="235.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="924.0" font-size="11" text-anchor="middle" fill="#111825">WordPress roles and capabilities</text>
+<text x="1104.0" y="938.0" font-size="9.5" text-anchor="middle" fill="#5d646e">WordPress core</text>
+</g>
+<g><title>wp:cron</title><rect x="725.8" y="2621.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2637.0" font-size="11" text-anchor="middle" fill="#111825">WordPress Cron</text>
+<text x="784.0" y="2651.0" font-size="9.5" text-anchor="middle" fill="#5d646e">WordPress core</text>
+</g>
+<g><title>wp:rest-api</title><rect x="712.6" y="2446.0" width="142.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2462.0" font-size="11" text-anchor="middle" fill="#111825">WordPress REST API</text>
+<text x="784.0" y="2476.0" font-size="9.5" text-anchor="middle" fill="#5d646e">WordPress core</text>
+</g>
+<g><title>ext:paystack</title><rect x="1047.2" y="326.0" width="113.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="342.0" font-size="11" text-anchor="middle" fill="#111825">Paystack</text>
+<text x="1104.0" y="356.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:payfast</title><rect x="1047.2" y="171.0" width="113.6" height="46" rx="6" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/>
+<text x="1104.0" y="187.0" font-size="11" text-anchor="middle" fill="#111825">PayFast</text>
+<text x="1104.0" y="201.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:smtp-provider</title><rect x="407.2" y="3987.0" width="113.6" height="46" rx="6" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/>
+<text x="464.0" y="4003.0" font-size="11" text-anchor="middle" fill="#111825">SMTP provider</text>
+<text x="464.0" y="4017.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:mailpit</title><rect x="407.2" y="3863.0" width="113.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="3879.0" font-size="11" text-anchor="middle" fill="#111825">Mailpit</text>
+<text x="464.0" y="3893.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:localwp</title><rect x="87.2" y="3863.0" width="113.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="144.0" y="3879.0" font-size="11" text-anchor="middle" fill="#111825">LocalWP</text>
+<text x="144.0" y="3893.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:github</title><rect x="87.2" y="3429.0" width="113.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="144.0" y="3445.0" font-size="11" text-anchor="middle" fill="#111825">GitHub</text>
+<text x="144.0" y="3459.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ext:paypal</title><rect x="1318.6" y="1171.0" width="113.6" height="46" rx="6" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/>
+<text x="1375.4" y="1187.0" font-size="11" text-anchor="middle" fill="#111825">PayPal</text>
+<text x="1375.4" y="1201.0" font-size="9.5" text-anchor="middle" fill="#5d646e">External service</text>
+</g>
+<g><title>ops:wp-cron</title><rect x="372.8" y="2621.0" width="182.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="2637.0" font-size="11" text-anchor="middle" fill="#111825">Scheduled WordPress jobs</text>
+<text x="464.0" y="2651.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>ops:action-scheduler</title><rect x="1310.6" y="1423.0" width="129.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="1439.0" font-size="11" text-anchor="middle" fill="#111825">Action Scheduler</text>
+<text x="1375.4" y="1453.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>ops:runtime-mutation-coordinator</title><rect x="359.6" y="4049.0" width="208.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="4065.0" font-size="11" text-anchor="middle" fill="#111825">Runtime mutation coordinator</text>
+<text x="464.0" y="4079.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>ops:platform-core-deployer</title><rect x="52.8" y="4049.0" width="182.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="144.0" y="4065.0" font-size="11" text-anchor="middle" fill="#111825">Platform Core deployment</text>
+<text x="144.0" y="4079.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>ops:email-delivery</title><rect x="1045.8" y="3296.0" width="116.4" height="46" rx="6" fill="#e9ebef" stroke="#6d7279" stroke-width="2"/>
+<text x="1104.0" y="3312.0" font-size="11" text-anchor="middle" fill="#111825">Email delivery</text>
+<text x="1104.0" y="3326.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>ops:monitoring</title><rect x="24.0" y="2621.0" width="240.0" height="46" rx="6" fill="#f5ecff" stroke="#7a41af" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="144.0" y="2637.0" font-size="11" text-anchor="middle" fill="#111825">Central monitoring and reconcilia…</text>
+<text x="144.0" y="2651.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Operation</text>
+</g>
+<g><title>actor:visitor</title><rect x="428.9" y="4111.0" width="70.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="4127.0" font-size="11" text-anchor="middle" fill="#111825">Visitor</text>
+<text x="464.0" y="4141.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:customer</title><rect x="745.6" y="1144.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="1160.0" font-size="11" text-anchor="middle" fill="#111825">Customer</text>
+<text x="784.0" y="1174.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:member</title><rect x="749.0" y="1206.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="1222.0" font-size="11" text-anchor="middle" fill="#111825">Member</text>
+<text x="784.0" y="1236.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:learner</title><rect x="428.9" y="4173.0" width="70.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="4189.0" font-size="11" text-anchor="middle" fill="#111825">Learner</text>
+<text x="464.0" y="4203.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:attendee</title><rect x="745.6" y="1268.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="1284.0" font-size="11" text-anchor="middle" fill="#111825">Attendee</text>
+<text x="784.0" y="1298.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:editor</title><rect x="429.0" y="4390.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="464.0" y="4406.0" font-size="11" text-anchor="middle" fill="#111825">Editor</text>
+<text x="464.0" y="4420.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>actor:administrator</title><rect x="729.1" y="1330.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="1346.0" font-size="11" text-anchor="middle" fill="#111825">Administrator</text>
+<text x="784.0" y="1360.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Actor</text>
+</g>
+<g><title>cpt:post</title><rect x="746.8" y="4443.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="4459.0" font-size="11" text-anchor="middle" fill="#111825">Posts</text>
+<text x="784.0" y="4473.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:page</title><rect x="746.8" y="4328.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="4344.0" font-size="11" text-anchor="middle" fill="#111825">Pages</text>
+<text x="784.0" y="4358.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:attachment</title><rect x="746.8" y="4266.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="4282.0" font-size="11" text-anchor="middle" fill="#111825">Media</text>
+<text x="784.0" y="4296.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:tc_events</title><rect x="1338.2" y="768.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="784.0" font-size="11" text-anchor="middle" fill="#111825">Events</text>
+<text x="1375.4" y="798.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:mto-course</title><rect x="1066.8" y="3110.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3126.0" font-size="11" text-anchor="middle" fill="#111825">Courses</text>
+<text x="1104.0" y="3140.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:event_participation</title><rect x="1026.0" y="4846.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4862.0" font-size="11" text-anchor="middle" fill="#111825">Event Participations</text>
+<text x="1104.0" y="4876.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:kompetisie</title><rect x="1055.7" y="4784.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4800.0" font-size="11" text-anchor="middle" fill="#111825">Kompetisies</text>
+<text x="1104.0" y="4814.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:kompetisie_entry</title><rect x="1019.4" y="4722.0" width="169.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4738.0" font-size="11" text-anchor="middle" fill="#111825">Kompetisie Inskrywings</text>
+<text x="1104.0" y="4752.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:medewerker</title><rect x="1055.7" y="4660.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="4676.0" font-size="11" text-anchor="middle" fill="#111825">Medewerkers</text>
+<text x="1104.0" y="4690.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:person</title><rect x="1066.8" y="4598.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4614.0" font-size="11" text-anchor="middle" fill="#111825">Mense</text>
+<text x="1104.0" y="4628.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:product_contribution</title><rect x="1022.7" y="4536.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4552.0" font-size="11" text-anchor="middle" fill="#111825">Product Contributions</text>
+<text x="1104.0" y="4566.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:team_member</title><rect x="1065.6" y="4474.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="4490.0" font-size="11" text-anchor="middle" fill="#111825">Our Team</text>
+<text x="1104.0" y="4504.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:testimonial</title><rect x="1052.4" y="4412.0" width="103.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4428.0" font-size="11" text-anchor="middle" fill="#111825">Testimonials</text>
+<text x="1104.0" y="4442.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:vennoot</title><rect x="1066.8" y="4350.0" width="74.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4366.0" font-size="11" text-anchor="middle" fill="#111825">Vennote</text>
+<text x="1104.0" y="4380.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:uitsending</title><rect x="1049.1" y="4288.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4304.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Live</text>
+<text x="1104.0" y="4318.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:product</title><rect x="1337.0" y="1109.0" width="76.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="1125.0" font-size="11" text-anchor="middle" fill="#111825">Products</text>
+<text x="1375.4" y="1139.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>cpt:vg_perk</title><rect x="732.4" y="2384.0" width="103.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2400.0" font-size="11" text-anchor="middle" fill="#111825">Member Perks</text>
+<text x="784.0" y="2414.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Post type</text>
+</g>
+<g><title>tax:event_category</title><rect x="1310.6" y="489.0" width="129.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="505.0" font-size="11" text-anchor="middle" fill="#111825">Event Categories</text>
+<text x="1375.4" y="519.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:pmpro_abandoned_signup</title><rect x="1340.4" y="830.0" width="70.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="846.0" font-size="11" text-anchor="middle" fill="#111825">Tags</text>
+<text x="1375.4" y="860.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:broadcast_series</title><rect x="1039.2" y="4226.0" width="129.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4242.0" font-size="11" text-anchor="middle" fill="#111825">Broadcast Series</text>
+<text x="1104.0" y="4256.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:broadcast_type</title><rect x="1042.5" y="4164.0" width="123.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4180.0" font-size="11" text-anchor="middle" fill="#111825">Broadcast Types</text>
+<text x="1104.0" y="4194.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:team_department</title><rect x="1055.7" y="4102.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="4118.0" font-size="11" text-anchor="middle" fill="#111825">Departments</text>
+<text x="1104.0" y="4132.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:event_role</title><rect x="1055.7" y="4040.0" width="96.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="4056.0" font-size="11" text-anchor="middle" fill="#111825">Event Roles</text>
+<text x="1104.0" y="4070.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:kompetisie_type</title><rect x="1039.2" y="3978.0" width="129.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3994.0" font-size="11" text-anchor="middle" fill="#111825">Kompetisie Types</text>
+<text x="1104.0" y="4008.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:medewerker_groep</title><rect x="1039.2" y="3916.0" width="129.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="3932.0" font-size="11" text-anchor="middle" fill="#111825">Medewerkergroepe</text>
+<text x="1104.0" y="3946.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:medewerker_rol</title><rect x="1042.5" y="3854.0" width="123.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="3870.0" font-size="11" text-anchor="middle" fill="#111825">Medewerkerrolle</text>
+<text x="1104.0" y="3884.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:person_type</title><rect x="1049.1" y="3792.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3808.0" font-size="11" text-anchor="middle" fill="#111825">Persoonstipes</text>
+<text x="1104.0" y="3822.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:product_role</title><rect x="1049.1" y="3730.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3746.0" font-size="11" text-anchor="middle" fill="#111825">Product Roles</text>
+<text x="1104.0" y="3760.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:editorial_format</title><rect x="1026.0" y="3668.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3684.0" font-size="11" text-anchor="middle" fill="#111825">Redaksionele formate</text>
+<text x="1104.0" y="3698.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:editorial_collection</title><rect x="1009.5" y="3606.0" width="189.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3622.0" font-size="11" text-anchor="middle" fill="#111825">Redaksionele versamelings</text>
+<text x="1104.0" y="3636.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vennoot_kategorie</title><rect x="1032.6" y="3544.0" width="142.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1104.0" y="3560.0" font-size="11" text-anchor="middle" fill="#111825">Vennoot Kategorieë</text>
+<text x="1104.0" y="3574.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:content_category</title><rect x="1029.3" y="3482.0" width="149.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="3498.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Kategorieë</text>
+<text x="1104.0" y="3512.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:uitsending_type</title><rect x="1022.7" y="3420.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="3436.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Live Formate</text>
+<text x="1104.0" y="3450.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:uitsending_series</title><rect x="1026.0" y="3358.0" width="156.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1104.0" y="3374.0" font-size="11" text-anchor="middle" fill="#111825">Voelgoed Live Reekse</text>
+<text x="1104.0" y="3388.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:product_brand</title><rect x="1317.2" y="1047.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="1063.0" font-size="11" text-anchor="middle" fill="#111825">Product brands</text>
+<text x="1375.4" y="1077.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:product_cat</title><rect x="1304.0" y="985.0" width="142.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="1001.0" font-size="11" text-anchor="middle" fill="#111825">Product categories</text>
+<text x="1375.4" y="1015.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:product_tag</title><rect x="1323.8" y="923.0" width="103.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="1375.4" y="939.0" font-size="11" text-anchor="middle" fill="#111825">Product tags</text>
+<text x="1375.4" y="953.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vg_perk_programme</title><rect x="722.5" y="2322.0" width="123.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2338.0" font-size="11" text-anchor="middle" fill="#111825">Perk Programmes</text>
+<text x="784.0" y="2352.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vg_perk_type</title><rect x="739.0" y="2260.0" width="90.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2276.0" font-size="11" text-anchor="middle" fill="#111825">Perk Types</text>
+<text x="784.0" y="2290.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vg_perk_section</title><rect x="729.1" y="2198.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2214.0" font-size="11" text-anchor="middle" fill="#111825">Perk Sections</text>
+<text x="784.0" y="2228.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vg_perk_runtime_status</title><rect x="702.7" y="2136.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2152.0" font-size="11" text-anchor="middle" fill="#111825">Perk Runtime Statuses</text>
+<text x="784.0" y="2166.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:vg_perk_campaign</title><rect x="725.8" y="2074.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2090.0" font-size="11" text-anchor="middle" fill="#111825">Perk Campaigns</text>
+<text x="784.0" y="2104.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>tax:content_topic</title><rect x="739.0" y="4204.0" width="90.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="4220.0" font-size="11" text-anchor="middle" fill="#111825">Onderwerpe</text>
+<text x="784.0" y="4234.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Taxonomy</text>
+</g>
+<g><title>code:platform-core-runtime</title><rect x="702.7" y="3385.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3401.0" font-size="11" text-anchor="middle" fill="#111825">Runtime session guard</text>
+<text x="784.0" y="3415.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-journeyintent</title><rect x="725.8" y="3323.0" width="116.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3339.0" font-size="11" text-anchor="middle" fill="#111825">Journey Intent</text>
+<text x="784.0" y="3353.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-person</title><rect x="702.7" y="3261.0" width="162.6" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3277.0" font-size="11" text-anchor="middle" fill="#111825">Person editor adapter</text>
+<text x="784.0" y="3291.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-taxonomy</title><rect x="729.1" y="3199.0" width="109.8" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3215.0" font-size="11" text-anchor="middle" fill="#111825">Content Topic</text>
+<text x="784.0" y="3229.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-event</title><rect x="709.3" y="3137.0" width="149.4" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="3153.0" font-size="11" text-anchor="middle" fill="#111825">Event Participation</text>
+<text x="784.0" y="3167.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-product</title><rect x="664.0" y="2842.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2858.0" font-size="11" text-anchor="middle" fill="#111825">Product Contribution and Product …</text>
+<text x="784.0" y="2872.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:platform-core-dashboard</title><rect x="664.0" y="2780.0" width="240.0" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="2796.0" font-size="11" text-anchor="middle" fill="#111825">Membership and dashboard adapters</text>
+<text x="784.0" y="2810.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-admin</title><rect x="709.3" y="2012.0" width="149.4" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="2028.0" font-size="11" text-anchor="middle" fill="#111825">Perk administration</text>
+<text x="784.0" y="2042.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-claims</title><rect x="702.7" y="1950.0" width="162.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1966.0" font-size="11" text-anchor="middle" fill="#111825">Claims and redemption</text>
+<text x="784.0" y="1980.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-config</title><rect x="712.6" y="1888.0" width="142.8" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1904.0" font-size="11" text-anchor="middle" fill="#111825">Perk configuration</text>
+<text x="784.0" y="1918.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-database</title><rect x="696.1" y="1826.0" width="175.8" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1842.0" font-size="11" text-anchor="middle" fill="#111825">Perk storage and schema</text>
+<text x="784.0" y="1856.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-display</title><rect x="715.9" y="1764.0" width="136.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1780.0" font-size="11" text-anchor="middle" fill="#111825">Perk display data</text>
+<text x="784.0" y="1794.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-hub</title><rect x="741.2" y="1702.0" width="85.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1718.0" font-size="11" text-anchor="middle" fill="#111825">Perk hub</text>
+<text x="784.0" y="1732.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-masteriyo</title><rect x="732.4" y="1640.0" width="103.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1656.0" font-size="11" text-anchor="middle" fill="#111825">Course perks</text>
+<text x="784.0" y="1670.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-membership</title><rect x="712.6" y="1578.0" width="142.8" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1594.0" font-size="11" text-anchor="middle" fill="#111825">Membership mapping</text>
+<text x="784.0" y="1608.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-health</title><rect x="699.4" y="1516.0" width="169.2" height="46" rx="6" fill="#e2f0ff" stroke="#1c65c8" stroke-width="2"/>
+<text x="784.0" y="1532.0" font-size="11" text-anchor="middle" fill="#111825">Perk health projection</text>
+<text x="784.0" y="1546.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-perks</title><rect x="739.0" y="1454.0" width="90.0" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1470.0" font-size="11" text-anchor="middle" fill="#111825">Perk rules</text>
+<text x="784.0" y="1484.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-query</title><rect x="686.2" y="1392.0" width="195.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1408.0" font-size="11" text-anchor="middle" fill="#111825">Perk Bricks query provider</text>
+<text x="784.0" y="1422.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-tickera</title><rect x="732.4" y="1082.0" width="103.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1098.0" font-size="11" text-anchor="middle" fill="#111825">Ticket perks</text>
+<text x="784.0" y="1112.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-woo</title><rect x="715.9" y="1020.0" width="136.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="1036.0" font-size="11" text-anchor="middle" fill="#111825">WooCommerce perks</text>
+<text x="784.0" y="1050.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-tools</title><rect x="719.2" y="958.0" width="129.6" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="974.0" font-size="11" text-anchor="middle" fill="#111825">Perk diagnostics</text>
+<text x="784.0" y="988.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-performance</title><rect x="699.4" y="338.0" width="169.2" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="354.0" font-size="11" text-anchor="middle" fill="#111825">Perk cache diagnostics</text>
+<text x="784.0" y="368.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+<g><title>code:member-perks-support</title><rect x="689.5" y="152.0" width="189.0" height="46" rx="6" fill="#ffeecf" stroke="#9f5d00" stroke-width="2"/>
+<text x="784.0" y="168.0" font-size="11" text-anchor="middle" fill="#111825">Canonical perk identities</text>
+<text x="784.0" y="182.0" font-size="9.5" text-anchor="middle" fill="#5d646e">Code module</text>
+</g>
+</g></svg>
