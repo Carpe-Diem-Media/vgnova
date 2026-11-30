@@ -2,7 +2,9 @@
  "fragment": "zz-parent-corrections",
  "agent_notes": [
   "Parent orchestrator corrections applied after merge review on 2026-11-30.",
-  "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources."
+  "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources.",
+  "Review on 2026-11-30 reclassified CF-42 and CF-59 against their source rows: CF-42 is already corrected by its erratum, and CF-59 asks for provenance investigation, not a correction.",
+  "CF-01 cited K-01 by its register label; the dataset holds that row as R-KT-1610 (register L1610, K-01 / F-93)."
  ],
  "sources_read": [
   {
@@ -543,6 +545,43 @@
    "id": "ext:plane",
    "set": {
     "details.standalone_reason": "Governance tracker. Linked through Plane references on items and roadmap packages, not graph edges."
+   }
+  },
+  {
+   "kind": "gaps",
+   "id": "CF-42",
+   "set": {
+    "action": "KEEP",
+    "owner_action": "None. The erratum corrects the LMS link target, and both heading levels pass the structure check. Historical snapshots stay unchanged."
+   },
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§11 CF-42 L2660: original bad #lms-boundaries corrected by erratum; 01/06 H1 valid"
+    }
+   ]
+  },
+  {
+   "kind": "gaps",
+   "id": "CF-59",
+   "set": {
+    "action": "RECONCILE",
+    "owner_action": "Investigate the provenance of the dated count discrepancy under VGN-24. Do not recount or remove."
+   },
+   "evidence": [
+    {
+     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+     "loc": "§11 CF-59 L2687: confirmed dated count discrepancy; investigate provenance, do not recount/remove"
+    }
+   ]
+  },
+  {
+   "kind": "gaps",
+   "id": "CF-01",
+   "set": {
+    "requirements": [
+     "R-KT-1610"
+    ]
    }
   }
  ]

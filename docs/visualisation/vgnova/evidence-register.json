@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-11-30T07:39:34.603Z",
+  "generated_at": "2026-11-30T07:44:39.757Z",
   "repository": "https://github.com/Carpe-Diem-Media/vgnova",
   "baseline_commit": "050f4af57a0235fee44ac03e7b0d23f213cc9aba",
-  "build_head": "050f4af57a0235fee44ac03e7b0d23f213cc9aba",
+  "build_head": "5d081acc66705bb4c7f3daabfa0ac78c5224055e",
   "plane_observed_at": "2026-11-30",
   "evidence_snapshot_default": "2026-11-19",
   "authorities": [
@@ -17,7 +17,7 @@
    {
     "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
     "blob": "e6db44c6c6c8514f30fc56743968db8c5369105d",
-    "citations": 1503
+    "citations": 1505
    },
    {
     "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
@@ -100,7 +100,7 @@
     "citations": 5
    },
    {
-    "doc": "github:PR",
+    "doc": "github:PR#98",
     "blob": null,
     "citations": 5
    },
@@ -250,7 +250,7 @@
   {
    "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
    "blob": "e6db44c6c6c8514f30fc56743968db8c5369105d",
-   "citations": 1503,
+   "citations": 1505,
    "dates": [
     "2026-11-19",
     "2026-11-25"
@@ -864,6 +864,7 @@
     "gaps:gap-cpt-taxonomy-10",
     "gaps:gap-cpt-taxonomy-12",
     "gaps:gap-cpt-taxonomy-15",
+    "gaps:gap-cpt-taxonomy-17",
     "gaps:gap-custom-code-1-vg-product-card",
     "gaps:gap-custom-code-2-vg-article-dynamic-tags",
     "gaps:gap-custom-code-3-shortcode-voelgoed-vennoot-block",
@@ -2362,7 +2363,7 @@
    ]
   },
   {
-   "doc": "github:PR",
+   "doc": "github:PR#98",
    "blob": null,
    "citations": 5,
    "dates": [

@@ -76,7 +76,7 @@ These rules applied during extraction:
 | DEFER | Parked until a named gate |
 | LEGACY | Retire after consumers move |
 
-The "what still needs to be built?" filter shows CREATE, CONFIGURE, CORRECT and INTEGRATE. At this snapshot it holds 18 items and CREATE holds none. No source records evidence that native tools are insufficient for an open gap.
+The "what still needs to be built?" filter shows CREATE, CONFIGURE, CORRECT and INTEGRATE. At this snapshot it holds 16 items and CREATE holds none. No source records evidence that native tools are insufficient for an open gap.
 
 ## Files
 
@@ -110,17 +110,27 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs `scripts/build-data.mjs` and then `scripts/export-diagrams.mjs`. The build stops with exit code 1 if any check fails. It checks that:
+`npm run build` runs `scripts/build-data.mjs` and then `scripts/export-diagrams.mjs`.
 
-- the merged data validates against the schema with Ajv;
-- every ID is unique, with duplicates merged and reported;
-- every relationship endpoint exists;
-- every component is connected or cited, so no orphans remain;
-- every CREATE gap carries native-insufficiency evidence;
-- Plane references resolve against `data/plane-live.json`;
-- the output contains no email addresses, absolute home paths, credential assignments, IP addresses or payment keys.
+These checks are errors. Any error stops the build with exit code 1, and the build then writes only `data/validation-report.json`, leaving the last good outputs in place:
 
-`npm run check` runs the same build and prints each warning.
+- the merged data fails the schema, checked with Ajv;
+- two fragments use one ID for different records;
+- a relationship endpoint or a component reference in a gap does not exist;
+- a component has no relationship, no citation and no recorded reason to stand alone;
+- an item has no evidence;
+- a CREATE gap has no native-insufficiency evidence;
+- the bundle content, including the Plane snapshot and fragment notes, contains an email address, an absolute home path, a LocalWP path, a credential assignment, an IP address or a payment key.
+
+These checks are warnings and do not stop the build:
+
+- a Plane reference is missing from `data/plane-live.json`;
+- a cited document is missing from the checkout;
+- a gap cites a requirement that is not in the dataset.
+
+Identical records under one ID merge their evidence and appear in the report as duplicates.
+
+`npm run check` runs `scripts/build-data.mjs` alone, without the diagram export, and prints each warning.
 
 The current build reports 0 errors and 2 warnings. Gaps CF-05 and CF-07 cite the business register rows S1-Q12B and S1-Q02, which are not requirement rows in this dataset.
 

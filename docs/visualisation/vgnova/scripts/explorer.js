@@ -117,17 +117,19 @@
   }
   function planeLink(id) {
     const p = planeById.get(id);
-    const url = p?.url || `https://app.plane.so/symphony-development/browse/${id}/`;
+    // Only follow https links from the snapshot; otherwise build the browse URL for the same workspace.
+    const url = /^https:\/\//.test(p?.url || '') ? p.url : `https://app.plane.so/symphony-development/browse/${id}/`;
     return h('a', { href: url, target: '_blank', rel: 'noopener', title: p ? `${p.name} (${p.state}, observed ${D.plane.observed_at})` : 'Not in the Plane snapshot' }, id, p ? ` ${p.state}` : '');
   }
   function docLinks(doc) {
+    // Match GitHub PR references before stripping anchors, since the PR number follows a '#'.
+    if (doc.startsWith('github:')) {
+      const m = doc.match(/PR#(\d+)/);
+      const url = m ? `${REPO}/pull/${m[1]}` : REPO;
+      return [h('a', { href: url, target: '_blank', rel: 'noopener' }, doc.slice(7).trim())];
+    }
     const clean = doc.split('#')[0].trim();
     if (clean.startsWith('plane:')) return [planeLink(clean.slice(6))];
-    if (clean.startsWith('github:')) {
-      const m = clean.match(/PR#(\d+)/);
-      const url = m ? `${REPO}/pull/${m[1]}` : REPO;
-      return [h('a', { href: url, target: '_blank', rel: 'noopener' }, clean.slice(7))];
-    }
     const base = D.meta.baseline_commit && D.meta.baseline_commit !== 'UNKNOWN' ? D.meta.baseline_commit : 'main';
     return [
       h('a', { href: `../../../${clean}`, title: 'Open in this checkout' }, clean),
@@ -392,8 +394,10 @@
     });
     out.push('</svg>');
     const blob = new Blob([out.join('\n')], { type: 'image/svg+xml' });
-    const a = h('a', { href: URL.createObjectURL(blob), download: `vgnova-${name}.svg` });
+    const href = URL.createObjectURL(blob);
+    const a = h('a', { href, download: `vgnova-${name}.svg` });
     document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 0);
   }
   window.VGNExportSvg = exportSvg;
 

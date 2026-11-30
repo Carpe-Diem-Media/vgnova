@@ -10787,8 +10787,9 @@
   ],
   "gaps": [
     {
-      "id": "CF-01",
+      "id": "gap-cpt-taxonomy-17",
       "title": "Competition entry key and archive path",
+      "source_ref": "CF-01",
       "action": "DECIDE",
       "domain": "content",
       "description": "The registry uses kompetisie_entry and /kompetisie/. Project sources also use competition, competition_entry, kompetisie_inskrywing and /kompetisies/. Competition naming and URL approval are pending.",

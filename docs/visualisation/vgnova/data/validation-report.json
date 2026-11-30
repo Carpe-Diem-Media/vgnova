@@ -60,12 +60,6 @@
    "dropped": "erd-identity"
   },
   {
-   "kind": "gaps",
-   "id": "CF-01",
-   "kept": "cpt-taxonomy",
-   "dropped": "gaps-a"
-  },
-  {
    "kind": "relationships",
    "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-woocommerce",
    "kept": "custom-code",
@@ -849,7 +843,9 @@
    },
    "agent_notes": [
     "Parent orchestrator corrections applied after merge review on 2026-11-30.",
-    "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources."
+    "Adds three nodes that other fragments referenced but no fragment defined. No new facts beyond the cited sources.",
+    "Review on 2026-11-30 reclassified CF-42 and CF-59 against their source rows: CF-42 is already corrected by its erratum, and CF-59 asks for provenance investigation, not a correction.",
+    "CF-01 cited K-01 by its register label; the dataset holds that row as R-KT-1610 (register L1610, K-01 / F-93)."
    ],
    "sources_read": [
     {
@@ -913,16 +909,16 @@
    "superseded": 1,
    "unresolved": 5
   },
-  "gaps": 416,
+  "gaps": 417,
   "gaps_by_action": {
-   "RECONCILE": 56,
+   "RECONCILE": 58,
    "VERIFY": 226,
    "DECIDE": 64,
    "LEGACY": 35,
    "CONFIGURE": 7,
    "DEFER": 3,
-   "CORRECT": 8,
-   "KEEP": 14,
+   "CORRECT": 6,
+   "KEEP": 15,
    "INTEGRATE": 3
   },
   "lifecycles": 45,
