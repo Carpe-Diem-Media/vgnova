@@ -12,9 +12,9 @@ The foundation execution register v0.1.0 supplies the roadmap packages. In the 2
 
 ## Open it
 
-Open `VG_NOVA_ARCHITECTURE_EXPLORER.html` straight from disk. It needs no server, no network and no build step. Everything it loads sits in this folder: `data/bundle.js`, `scripts/`, `styles/` and `vendor/`. The page makes no network requests, and the render test confirmed that.
+Open `VG_NOVA_ARCHITECTURE_EXPLORER.html` in a browser. It is one self-contained file of about 2 MB, with the styles, libraries, data and scripts inlined. It needs no server, no network and no build step, and it works from disk or from any viewer that serves the file on its own. The page makes no network requests, and the render test confirmed that.
 
-Links to source documents open the file in your checkout. A second link opens the same file on GitHub at the baseline commit recorded in the data.
+Links to source documents open the file in your checkout, so they work only when the page sits in the repository. A second link opens the same file on GitHub at the baseline commit recorded in the data.
 
 ## What each view answers
 
@@ -82,7 +82,8 @@ The "what still needs to be built?" filter shows CREATE, CONFIGURE, CORRECT and 
 
 | File | Contents |
 |---|---|
-| `VG_NOVA_ARCHITECTURE_EXPLORER.html` | The page shell |
+| `VG_NOVA_ARCHITECTURE_EXPLORER.html` | The generated, self-contained page. Do not edit it by hand |
+| `src/explorer.html` | The page template. It loads the separate files, so it also opens directly while you work on the page |
 | `architecture-data.json` | The merged, validated dataset |
 | `architecture-data.schema.json` | JSON Schema 2020-12 for the dataset |
 | `evidence-register.json` | Every cited source document with its citation count and git blob |
@@ -96,6 +97,7 @@ The "what still needs to be built?" filter shows CREATE, CONFIGURE, CORRECT and 
 | `data/EXTRACTION_CONTRACT.md` | The rules each fragment follows |
 | `scripts/build-data.mjs` | Merges fragments, validates them and writes the outputs |
 | `scripts/export-diagrams.mjs` | Writes `diagrams/*.svg` |
+| `scripts/build-page.mjs` | Inlines the template's styles and scripts into `VG_NOVA_ARCHITECTURE_EXPLORER.html` |
 | `scripts/graph-model.js` | Graph rules shared by the page and the diagram export |
 | `scripts/explorer.js` | Renders the page |
 | `styles/` | Design tokens and page styles |
@@ -110,7 +112,7 @@ npm ci
 npm run build
 ```
 
-`npm run build` runs `scripts/build-data.mjs` and then `scripts/export-diagrams.mjs`.
+`npm run build` runs `scripts/build-data.mjs`, `scripts/export-diagrams.mjs` and `scripts/build-page.mjs` in that order. `npm run page` rebuilds only the page, after a change to the template, styles or page scripts.
 
 These checks are errors. Any error stops the build with exit code 1, and the build then writes only `data/validation-report.json`, leaving the last good outputs in place:
 

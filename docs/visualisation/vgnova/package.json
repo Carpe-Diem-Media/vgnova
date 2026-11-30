@@ -1,10 +1,11 @@
 {
   "name": "vgnova-architecture-explorer",
   "private": true,
-  "description": "Build and validation scripts for the VG Nova Architecture Explorer dataset. Not a runtime dependency of the site.",
+  "description": "Build and validation scripts for the VG Nova Architecture Explorer dataset and page. Not a runtime dependency of the site.",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-data.mjs && node scripts/export-diagrams.mjs",
+    "build": "node scripts/build-data.mjs && node scripts/export-diagrams.mjs && node scripts/build-page.mjs",
+    "page": "node scripts/build-page.mjs",
     "diagrams": "node scripts/export-diagrams.mjs",
     "check": "node scripts/build-data.mjs --warnings"
   },

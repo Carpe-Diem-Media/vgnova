@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-11-30T07:44:39.757Z",
+  "generated_at": "2026-11-30T08:26:31.383Z",
   "repository": "https://github.com/Carpe-Diem-Media/vgnova",
   "baseline_commit": "050f4af57a0235fee44ac03e7b0d23f213cc9aba",
-  "build_head": "5d081acc66705bb4c7f3daabfa0ac78c5224055e",
+  "build_head": "3aee1bba72d5925e433a8904cf5557591c55a2d6",
   "plane_observed_at": "2026-11-30",
   "evidence_snapshot_default": "2026-11-19",
   "authorities": [
