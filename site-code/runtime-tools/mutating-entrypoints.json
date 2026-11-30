@@ -34,6 +34,21 @@
             "classification": "library"
         },
         {
+            "path": "site-code/editorial-dimensions/seed-closed-taxonomy.php",
+            "classification": "library",
+            "mutation_callers": [
+                "site-code/editorial-dimensions/seed-commercial-context-terms.php",
+                "site-code/editorial-dimensions/seed-editorial-format-terms.php"
+            ]
+        },
+        {
+            "path": "site-code/editorial-dimensions/seed-commercial-context-terms.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "seed"
+        },
+        {
             "path": "site-code/editorial-dimensions/seed-editorial-format-terms.php",
             "classification": "mutating",
             "session_guard_required": true,
@@ -399,6 +414,10 @@
             "purpose": "migration"
         },
         {
+            "path": "site-code/voelgoed-platform-core/includes/Taxonomy/CommercialContext.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/voelgoed-platform-core/includes/Taxonomy/ContentTopicRoles.php",
             "classification": "explicit_exemption",
             "reason": "Normal WordPress content editor callbacks remain outside administrative runtime coordination.",
@@ -521,6 +540,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/bootstrap.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-commercial-context-tests.php",
             "classification": "test_only"
         },
         {

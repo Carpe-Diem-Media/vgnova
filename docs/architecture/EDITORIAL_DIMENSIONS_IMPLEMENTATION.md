@@ -151,34 +151,108 @@ No production posts were classified or backfilled. No collection terms were prop
 
 ## Commercial context and explicit partner attribution
 
-VGN-58 adds two ACF Local JSON definitions under `site-code/acf-json/`. The flat,
-post-only `commercial_context` taxonomy has no public query or rewrite route.
-`group_vg_article_commercial_context` supplies a single radio that loads and
-saves native term relationships. Seed exactly `editorial`, `promosie`,
-`leefstyl` and `eie-promosie` through WordPress term management. Leave the
-default unset so existing unclassified Articles remain untouched.
+VGN-58 defines flat, post-only `commercial_context` through ACF Local JSON.
+The single radio reads and writes native term relationships. There is no
+default term, native taxonomy metabox, REST taxonomy control, rewrite or term
+archive. The `article_vennoot` Post Object returns one Vennoot ID. Reverse
+presentation reads this field directly. Legacy `manual_vennoot`,
+`hide_vennoot_blok` and `linked_vennoot_kategorie` retain their display roles.
 
-The group also supplies `article_vennoot`, an optional single Vennoot Post
-Object returning an ID. Conditional publication validation must require it
-for Leefstyl and validate a qualifying partner. The legacy
-`manual_vennoot` overrides card selection in the existing shortcode.
-`hide_vennoot_blok` suppresses that block, while
-`linked_vennoot_kategorie` maps a legacy category for display. These controls
-continue to own legacy presentation. The reverse partner list uses a
-published Posts query with an exact `article_vennoot` ID comparison and a
-`commercial_context=leefstyl` taxonomy filter.
+### Activation sequence
 
-The JSON keeps the radio nullable and the Post Object optional at the field
-level so drafts and historical records remain editable. Add and verify the
-publication guard before enabling the new publishing journey. It must handle
-the supported editor write order, reject multiple or unapproved terms,
-preserve existing historical publication and avoid converting missing values
-into editorial. Test direct profile routes and active offers independently
-from Bricks element conditions. Published plus explicitly active is required
-for new partner presentation. A status mismatch must fail closed in new
-consumers. Legacy readers remain governed by the decommission register.
+Use the reviewed Platform Core artifact and the two exact ACF keys
+`taxonomy_commercial_context` and `group_vg_article_commercial_context`.
+Apply them as one coordinated release while Article publishing is paused.
+Dry-run the targeted ACF JSON syncs and verify effective registration before
+seeding. Run WP-CLI `eval-file site-code/editorial-dimensions/seed-commercial-context-terms.php`
+as a child of the PE-007 coordinator for `vgnova-local-10039`. It uses the
+existing closed-vocabulary seeder pattern to validate the full existing set
+before writing. The approved slug and label pairs are `editorial` /
+Redaksioneel, `promosie` / Promosie, `leefstyl` / Leefstyl and
+`eie-promosie` / Eie promosie. A failed insert can leave a subset of approved
+terms. Correct the reported issue and rerun. Conflicting terms are preserved
+for review. The seeder writes no Article relationships. Verify source/runtime
+parity and unchanged legacy fingerprints before reopening publication.
 
-Apply only these exact ACF definitions through the supported Local JSON
-workflow. Verify registration, the four term slugs and unchanged historical
-term relationships. Verify the publication and presentation controls on
-the approved synthetic fixture set before accepting the slice.
+### Publication contract
+
+An editor saves classification and, for Leefstyl, attribution on an
+unpublished draft first. An actor with the existing WordPress publish
+capability can publish or schedule that saved draft. A governed publication
+must have exactly one approved native commercial term. New Leefstyl
+publication requires one explicit Vennoot that is a published, password-free
+Vennoot with exactly one stored status, `active`. Promosie, Eie promosie and
+Editorial can publish without attribution. A CTA cannot set classification.
+
+The guard validates stored facts before WordPress writes public or future
+status, and rejects a conflicting commercial payload in the same request.
+Pause or expiry makes a Vennoot ineligible for new active links or offers.
+The saved attribution and historical paid Article remain intact, and ordinary
+edits to that Article remain possible. To change commercial facts on a live
+Article, withdraw it to draft, save the changes and publish again. Withdrawal
+and draft preparation do not require classification. Existing posts that are
+already public with no commercial relationship may remain public and receive
+ordinary editorial edits. This exception applies only while public. Historical
+drafts and republication follow the same saved-draft contract as other new
+publication. The rule uses persisted status and relationships, with no date
+cutoff or mutable grandfathering marker. Any exception for a withdrawn
+historical Article needs separate approval.
+
+### Supported write paths
+
+| Path | Guard and recovery |
+| --- | --- |
+| Classic Article editor and ACF 6.8.1 | Save draft, then publish or schedule. ACF saves from `save_post`, after WordPress writes the status. `wp_insert_post_data` requires valid saved facts and checks the submitted ACF fields for changes before that write. An invalid attempt returns an actionable conflict response. |
+| Block editor and WordPress REST posts | `rest_pre_insert_post` returns a structured conflict for a supported status write that conflicts with saved facts. The final core write guard also runs. The taxonomy and field group are not REST controls. Prepare commercial facts through the supported ACF editor before invoking REST publication. |
+| Quick Edit and bulk edit | Native commercial Quick Edit and taxonomy controls are disabled. Core status writes still go through the guard. Bulk operations are per Article. Earlier valid rows may succeed before a later rejected row. |
+| WP-CLI and approved integrations | Use guarded `wp_insert_post` or `wp_update_post`, with a separate draft save for facts, inside PE-007 for administrative operations. Direct `wp_publish_post` and direct database writes have no publication preflight and are outside the supported integration contract. |
+| Scheduled publication | The existing Platform Core future-post dispatcher rechecks status and stored facts before calling WordPress core. A rejected job leaves the Article future and logs its ID. Correct the facts and explicitly reschedule or republish. The guard does not enqueue a retry or run unrelated jobs. |
+| Direct term and attribution mutations | Native pre-write hooks protect public Article relationships and attribution. Vocabulary mutation is limited to exact approved insertions and non-identity term edits. Public term/attribution changes and permanent deletion are rejected before the protected write. Withdraw first. Use ACF or supported APIs instead of rewriting attribution by metadata row ID. |
+
+Publication and the guarded fact writes share an Article lock. A new Leefstyl
+publication also locks the qualifying Vennoot through its eligibility check
+and the status write. Retry if the row is busy. Draft saves may still fail
+partway through separate WordPress operations. Re-read the stored term and
+attribution, correct them in draft, and retry publication. No status write
+depends on a later successful ACF save. Repository tests exercise the hook
+contract. Real editor and concurrent runtime proof remain staging acceptance
+items.
+
+### Bricks application and verification
+
+- Scope ordinary new listings by applying `vg-commercial-editorial-query` to
+  the Posts loop. It opts into exactly one positive `editorial` term. Blank,
+  unknown and multi-term records are excluded. Legacy, unmarked, featured
+  placement and search queries retain their behavior.
+- The staging Vennoot sample matched the native single rewrite under
+  `/content/vennoot/` with Bricks content template ID 0. Prepare one
+  Vennoot-only Bricks single using `vennoot_logo`, `vennoot_short_description`
+  and `vennoot_url`. Add the approved disclosure. Use
+  `vg-vennoot-articles-query` on its related Posts loop. It binds the current
+  Vennoot, requires published Leefstyl and compares the exact stored ID.
+  Use `vg-article-active-vennoot-link` on the canonical Article link populated
+  by the ACF Post Object. Keep historic credit separate from active links.
+  The source removes an ineligible Vennoot from the frontend main singular
+  result and scopes native public Vennoot REST single and collection reads.
+  WordPress still controls authenticated editor access. Anonymous HTTP status, body, link and offer suppression must still
+  be proven after application.
+- The staging `/mense/` rewrite resolved to a Person archive with Bricks
+  content template 369. Preserve that archive until its rendered behavior is
+  verified. Extend Person Single 1734 without replacing its seven native
+  Article/Course loops. Use the existing `vg-person-products-query` and
+  `vg-person-products-section` markers. For Events, evaluate a Bricks Posts
+  Query Editor loop using `EventParticipationRepository::events_for_person()`
+  with the current Person ID, published `tc_events` and a no-results sentinel
+  for an empty ID list. Contextual roles come from owning Participation or
+  Contribution records, not Person Type. No additional reverse data store is
+  needed. Verify this native integration before proposing an adapter.
+
+Approved commercial configuration and the source guard remain one release
+boundary. Apply only after independent review and applicable runtime
+authorisation. Capture current Bricks and ACF before-images. Use the six
+approved synthetic fixtures and reuse a commercial Article to test Eie
+promosie. Test actual editor saves and anonymous routes with request-local
+cron, mail and HTTP controls. Restore only touched configuration on failure,
+remove exact owned fixture IDs after the full run, and confirm no remaining
+references, fixture schedules, routes or temporary controls. Do not exercise
+new Event/Product fixture flows without their separate allowance.
