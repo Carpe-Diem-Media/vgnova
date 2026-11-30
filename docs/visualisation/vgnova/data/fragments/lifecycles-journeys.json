@@ -1,0 +1,3255 @@
+{
+  "fragment": "lifecycles-journeys",
+  "agent_notes": [
+    "The older VS1 summaries recorded a placeholder Home link and no Topic assignment. Later evidence records a stored destination and a synthetic Topic assignment. Current render and representative data remain open.",
+    "The curriculum and commerce proofs use different Courses. The documented evidence does not establish a connected Golden Journey.",
+    "Lifecycle placeholders mark missing documented state models, including partnership, programme participation, competition entry and digital rights. Transition fields are limited to documented behavior.",
+    "Parent corrections distinguish tracked dashboard source from rendered bindings, admission from ticket counts and recorded send markers from delivery."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§4.5 field 747 L1088, §5.9–5.12 selected provider evidence, E05–E21, §9.1, §12"
+    },
+    {
+      "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+      "sections": "§F"
+    },
+    {
+      "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+      "sections": "Order, subscription, fulfilment and enrolment lifecycle"
+    },
+    {
+      "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+      "sections": "Membership lifecycle and benefit calculation"
+    },
+    {
+      "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+      "sections": "Enrolment and progress findings"
+    },
+    {
+      "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+      "sections": "§8 ticket issuance, counts and admission gaps"
+    },
+    {
+      "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+      "sections": "Editorial and commercial lifecycle, media delivery"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+      "sections": "Commerce, membership, LMS, events and editorial review notes"
+    },
+    {
+      "doc": "docs/superpowers/specs/2026-10-25-vs1-golden-journey-product-tech-spec_v0.2.0.md",
+      "sections": "§4"
+    },
+    {
+      "doc": "docs/architecture/VS1_MASTER_GATE_v1.1.0.md",
+      "sections": "Current gate summary and Plan A gate table"
+    },
+    {
+      "doc": "docs/architecture/VS1_CURRENT_REALITY_AUDIT_v1.1.0.md",
+      "sections": "Current conclusion"
+    }
+  ],
+  "lifecycles": [
+    {
+      "id": "LC-01",
+      "name": "Account, claim and session",
+      "domain": "identity",
+      "contract_ref": "LC-01",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "I-01/02: Verified ownership, conflict recovery and unlink."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-01"
+        }
+      ]
+    },
+    {
+      "id": "LC-02",
+      "name": "Order, payment and shipment",
+      "domain": "commerce",
+      "contract_ref": "LC-02",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "provider_native"
+        },
+        {
+          "id": "on-hold",
+          "label": "on-hold",
+          "kind": "provider_native"
+        },
+        {
+          "id": "processing",
+          "label": "processing",
+          "kind": "provider_native"
+        },
+        {
+          "id": "completed",
+          "label": "completed",
+          "kind": "provider_native"
+        },
+        {
+          "id": "cancelled",
+          "label": "cancelled",
+          "kind": "provider_native"
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "kind": "provider_native"
+        },
+        {
+          "id": "refunded",
+          "label": "refunded",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "C-01–05: Mixed-cart eligibility, partial reversals and retry."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-02"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.12 E94"
+        }
+      ],
+      "summary": "Woo status and line fulfilment require separate evidence of payment.",
+      "provider": "WooCommerce"
+    },
+    {
+      "id": "LC-03",
+      "name": "Subscription billing and entitlement",
+      "domain": "memberships",
+      "contract_ref": "LC-03",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "active",
+          "label": "active",
+          "kind": "provider_native"
+        },
+        {
+          "id": "pending-cancel",
+          "label": "pending-cancel",
+          "kind": "provider_native"
+        },
+        {
+          "id": "on-hold",
+          "label": "on-hold",
+          "kind": "provider_native"
+        },
+        {
+          "id": "cancelled",
+          "label": "cancelled",
+          "kind": "provider_native"
+        },
+        {
+          "id": "expired",
+          "label": "expired",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "on-hold",
+          "to": "active",
+          "status": "implemented_unverified",
+          "trigger": "Subscription reactivation",
+          "guards": "Identified user and a mapped subscription item.",
+          "side_effects": "PMPro Woo grants the mapped membership level."
+        }
+      ],
+      "unresolved": [
+        "M-04A/B: Paid-through cancellation is required. Grace timing and independent grants remain open."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-03"
+        },
+        {
+          "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+          "loc": "L150–164",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "WCS owns billing. PMPro projects access.",
+      "provider": "WooCommerce Subscriptions"
+    },
+    {
+      "id": "LC-04",
+      "name": "Digital library rights",
+      "domain": "commerce",
+      "contract_ref": "LC-04",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "C-04/05: Duration, offline use and reversal."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-04"
+        }
+      ]
+    },
+    {
+      "id": "LC-05",
+      "name": "Course enrolment and access",
+      "domain": "learning",
+      "contract_ref": "LC-05",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "active",
+          "label": "active",
+          "kind": "provider_native"
+        },
+        {
+          "id": "inactive",
+          "label": "inactive",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "L-01–05: Independent grants, progress retention and withdrawal."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-05"
+        }
+      ],
+      "summary": "Course access is separate from learning progress. See LC-32 for order hooks.",
+      "provider": "Masteriyo"
+    },
+    {
+      "id": "LC-06",
+      "name": "Event and seat hold",
+      "domain": "events",
+      "contract_ref": "LC-06",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "EV-01–05: Hold expiry, transfer and refund."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-06"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.12"
+        }
+      ],
+      "summary": "These are Event post statuses. Seat holds and business event transitions remain open.",
+      "provider": "Tickera"
+    },
+    {
+      "id": "LC-07",
+      "name": "Article publication and promotion",
+      "domain": "content",
+      "contract_ref": "LC-07",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "persisted"
+        },
+        {
+          "id": "private",
+          "label": "private",
+          "kind": "persisted"
+        },
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E-01–04: Review, timed promotion and fallback."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-07"
+        },
+        {
+          "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+          "loc": "Editorial and commercial lifecycle",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "WordPress status is technical. Editorial review and rights require separate evidence.",
+      "provider": "WordPress"
+    },
+    {
+      "id": "LC-08",
+      "name": "Person profile and partner relationship",
+      "domain": "identity",
+      "contract_ref": "LC-08",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "public",
+          "label": "public",
+          "kind": "persisted"
+        },
+        {
+          "id": "private",
+          "label": "private",
+          "kind": "persisted"
+        },
+        {
+          "id": "noindex",
+          "label": "noindex",
+          "kind": "persisted"
+        },
+        {
+          "id": "archived",
+          "label": "archived",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "MP-01–04: Consent, correction, withdrawal and partnership transitions."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-08"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "L1088 field 747"
+        }
+      ],
+      "summary": "Legacy profile field choices. The audit shows a public default and no populated values for the field. Canonical Person and partnership transitions remain open.",
+      "provider": "ACF"
+    },
+    {
+      "id": "LC-09",
+      "name": "Programme participation",
+      "domain": "learning",
+      "contract_ref": "LC-09",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "P-01–05: Repeat participation, withdrawal, validation and moderation."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-09"
+        }
+      ]
+    },
+    {
+      "id": "LC-10",
+      "name": "Competition entry and judging",
+      "domain": "content",
+      "contract_ref": "LC-10",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "K-01–05: Consent, eligibility, adjudication and appeal."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-10"
+        }
+      ]
+    },
+    {
+      "id": "LC-11",
+      "name": "Broadcast episode",
+      "domain": "media",
+      "contract_ref": "LC-11",
+      "state_kind": "computed",
+      "states": [
+        {
+          "id": "upcoming",
+          "label": "upcoming",
+          "kind": "computed"
+        },
+        {
+          "id": "live",
+          "label": "live",
+          "kind": "computed"
+        },
+        {
+          "id": "replay",
+          "label": "replay",
+          "kind": "computed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "S1-Q12B: Editorial override precedence during live broadcast."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-11"
+        }
+      ],
+      "summary": "The register describes display labels on one episode URL with live priority in automatic mode."
+    },
+    {
+      "id": "LC-12",
+      "name": "Podcast rights and distribution",
+      "domain": "media",
+      "contract_ref": "LC-12",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "A-01–05: Correction, takedown and provider recovery."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-12"
+        }
+      ]
+    },
+    {
+      "id": "LC-13",
+      "name": "CRM consent and scoped roles",
+      "domain": "crm",
+      "contract_ref": "LC-13",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "I-03/04: Retention and permission matrix."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-13"
+        }
+      ]
+    },
+    {
+      "id": "LC-14",
+      "name": "Scheduled job and recovery",
+      "domain": "operations",
+      "contract_ref": "LC-14",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "provider_native"
+        },
+        {
+          "id": "complete",
+          "label": "complete",
+          "kind": "provider_native"
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "I-05: Retry, duplicate prevention, retention and backups."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-14"
+        }
+      ],
+      "summary": "Stored queue counts do not establish execution.",
+      "provider": "Action Scheduler"
+    },
+    {
+      "id": "LC-15",
+      "name": "Foundation acceptance",
+      "domain": "platform",
+      "contract_ref": "LC-15",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "P56/LEG: Owner authorizes stage changes. Verify consumers before removal."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-15"
+        }
+      ]
+    },
+    {
+      "id": "LC-16",
+      "name": "Journey Intent",
+      "domain": "platform",
+      "contract_ref": "LC-16",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "ACTIVE",
+          "label": "ACTIVE",
+          "kind": "persisted"
+        },
+        {
+          "id": "DISMISSED",
+          "label": "DISMISSED",
+          "kind": "persisted"
+        },
+        {
+          "id": "EXPIRED",
+          "label": "EXPIRED",
+          "kind": "persisted"
+        },
+        {
+          "id": "INVALID",
+          "label": "INVALID",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "ACTIVE",
+          "to": "DISMISSED",
+          "status": "implemented_unverified",
+          "trigger": "Explicit dismissal",
+          "guards": "Expected matching 32-character lowercase hexadecimal intent ID.",
+          "idempotency": "Repetition is idempotent."
+        },
+        {
+          "from": "ACTIVE",
+          "to": "EXPIRED",
+          "status": "implemented_unverified",
+          "trigger": "Intent read",
+          "effective_time": "TTL expired."
+        },
+        {
+          "from": "ACTIVE",
+          "to": "INVALID",
+          "status": "implemented_unverified",
+          "trigger": "Intent read",
+          "guards": "Invalid Course target."
+        }
+      ],
+      "unresolved": [
+        "VGN-5/6: Activation completion, retention, concurrency and recovery."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-16"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 B06 E65"
+        }
+      ],
+      "summary": "One current intent is persisted. SUPERSEDED and COMPLETED are declared without persistence in the bounded slice.",
+      "provider": "Platform Core"
+    },
+    {
+      "id": "LC-17",
+      "name": "Deployment and rollback",
+      "domain": "operations",
+      "contract_ref": "LC-17",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "prepared",
+          "label": "prepared",
+          "kind": "persisted"
+        },
+        {
+          "id": "stage_verified",
+          "label": "stage_verified",
+          "kind": "persisted"
+        },
+        {
+          "id": "swap_intent",
+          "label": "swap_intent",
+          "kind": "persisted"
+        },
+        {
+          "id": "swapped",
+          "label": "swapped",
+          "kind": "persisted"
+        },
+        {
+          "id": "health_verified",
+          "label": "health_verified",
+          "kind": "persisted"
+        },
+        {
+          "id": "parity_verified",
+          "label": "parity_verified",
+          "kind": "persisted"
+        },
+        {
+          "id": "finalize_intent",
+          "label": "finalize_intent",
+          "kind": "persisted"
+        },
+        {
+          "id": "finalized",
+          "label": "finalized",
+          "kind": "persisted"
+        },
+        {
+          "id": "rollback_intent",
+          "label": "rollback_intent",
+          "kind": "persisted"
+        },
+        {
+          "id": "rolled_back",
+          "label": "rolled_back",
+          "kind": "persisted"
+        },
+        {
+          "id": "rollback_failed",
+          "label": "rollback_failed",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "prepared",
+          "to": "stage_verified",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "stage_verified",
+          "to": "swap_intent",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "swap_intent",
+          "to": "swapped",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "swapped",
+          "to": "health_verified",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "health_verified",
+          "to": "parity_verified",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "parity_verified",
+          "to": "finalize_intent",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "finalize_intent",
+          "to": "finalized",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer",
+          "guards": "Exact target, approved artifact and active session proof."
+        },
+        {
+          "from": "rollback_intent",
+          "to": "rolled_back",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer"
+        },
+        {
+          "from": "rollback_intent",
+          "to": "rollback_failed",
+          "status": "implemented_unverified",
+          "actor": "Coordinator and authorized deployer"
+        }
+      ],
+      "unresolved": [
+        "PE-007/008: Exact MySQL replay and failure behavior."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-17"
+        }
+      ],
+      "summary": "PE-008 journals deployment state. PE-007 supplies separate host and database exclusion.",
+      "provider": "Platform Core runtime tools"
+    },
+    {
+      "id": "LC-18",
+      "name": "Email notification",
+      "domain": "crm",
+      "contract_ref": "LC-18",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "marker-absent",
+          "label": "marker-absent",
+          "kind": "persisted"
+        },
+        {
+          "id": "marker-present",
+          "label": "marker-present",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "marker-absent",
+          "to": "marker-present",
+          "status": "implemented_unverified",
+          "trigger": "Eligible completed-order email path",
+          "guards": "Order, enrolment, recipient and absent marker.",
+          "side_effects": "Call send and write the marker without verifying delivery."
+        },
+        {
+          "from": "marker-present",
+          "to": "marker-absent",
+          "status": "implemented_unverified",
+          "trigger": "Configured unenrolment",
+          "side_effects": "Delete the marker."
+        }
+      ],
+      "unresolved": [
+        "VGN-19: Transport outcome, retry and deduplication."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-18"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+          "loc": "Commerce report 06",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "These labels describe storage of the Masteriyo marker. Actual email delivery remains unverified.",
+      "provider": "Masteriyo"
+    },
+    {
+      "id": "LC-19",
+      "name": "Course product route",
+      "domain": "commerce",
+      "contract_ref": "LC-19",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "VGN-53: Route exclusions and redirect precedence."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-19"
+        }
+      ]
+    },
+    {
+      "id": "LC-20",
+      "name": "Taxonomy synchronization",
+      "domain": "content",
+      "contract_ref": "LC-20",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E69: Partial failure, competing writers and marker interpretation."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-20"
+        }
+      ]
+    },
+    {
+      "id": "LC-21",
+      "name": "Attendance normalization",
+      "domain": "events",
+      "contract_ref": "LC-21",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "EV-03–05: Atomic writes, preserving history, offline conflicts and recovery."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-21"
+        }
+      ]
+    },
+    {
+      "id": "LC-22",
+      "name": "Audit review and evidence",
+      "domain": "operations",
+      "contract_ref": "LC-22",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "AEL/CB: Retry, duplicate notification and cancellation recovery."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-22"
+        }
+      ]
+    },
+    {
+      "id": "LC-23",
+      "name": "Runtime configuration release",
+      "domain": "operations",
+      "contract_ref": "LC-23",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "LC-23: Activation, concurrency and rollback proof."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-23"
+        }
+      ]
+    },
+    {
+      "id": "LC-24",
+      "name": "Topic classification",
+      "domain": "content",
+      "contract_ref": "LC-24",
+      "state_kind": "computed",
+      "states": [
+        {
+          "id": "UNCLASSIFIED",
+          "label": "UNCLASSIFIED",
+          "kind": "computed"
+        },
+        {
+          "id": "MIGRATION_SEED",
+          "label": "MIGRATION_SEED",
+          "kind": "computed"
+        },
+        {
+          "id": "NEEDS_REVIEW",
+          "label": "NEEDS_REVIEW",
+          "kind": "computed"
+        },
+        {
+          "id": "REVIEWED",
+          "label": "REVIEWED",
+          "kind": "computed"
+        },
+        {
+          "id": "INVALID",
+          "label": "INVALID",
+          "kind": "computed"
+        },
+        {
+          "id": "NOT_APPLICABLE",
+          "label": "NOT_APPLICABLE",
+          "kind": "computed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E54/E56: Review reopening, permissions and migration provenance."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-24"
+        }
+      ],
+      "summary": "Platform Core derives these labels. Removing a direct Topic edge clears its Primary selection.",
+      "provider": "Platform Core"
+    },
+    {
+      "id": "LC-25",
+      "name": "Article and Course contributor links",
+      "domain": "identity",
+      "contract_ref": "LC-25",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E57: Endpoint eligibility, reverse repair and revision restore."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-25"
+        }
+      ]
+    },
+    {
+      "id": "LC-26",
+      "name": "Event Participation",
+      "domain": "events",
+      "contract_ref": "LC-26",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "persisted"
+        },
+        {
+          "id": "private",
+          "label": "private",
+          "kind": "persisted"
+        },
+        {
+          "id": "future",
+          "label": "future",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E67: Edit, restore, retirement and alternate writers."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-26"
+        }
+      ],
+      "summary": "The create path allows publish, draft, pending and private. Uniqueness checks include future. Published records are active for the query and trashed records are retired.",
+      "provider": "Platform Core"
+    },
+    {
+      "id": "LC-27",
+      "name": "Product Contribution",
+      "domain": "commerce",
+      "contract_ref": "LC-27",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "persisted"
+        },
+        {
+          "id": "private",
+          "label": "private",
+          "kind": "persisted"
+        },
+        {
+          "id": "future",
+          "label": "future",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E67: Mode changes, source withdrawal and restoration."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-27"
+        }
+      ],
+      "summary": "The create path allows publish, draft, pending and private. Uniqueness checks include future. Published records are active for the query and trashed records are retired.",
+      "provider": "Platform Core"
+    },
+    {
+      "id": "LC-28",
+      "name": "Benefit claim",
+      "domain": "memberships",
+      "contract_ref": "LC-28",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "reserved",
+          "label": "reserved",
+          "kind": "persisted"
+        },
+        {
+          "id": "claimed",
+          "label": "claimed",
+          "kind": "persisted"
+        },
+        {
+          "id": "completed",
+          "label": "completed",
+          "kind": "persisted"
+        },
+        {
+          "id": "cancelled",
+          "label": "cancelled",
+          "kind": "persisted",
+          "terminal": true
+        },
+        {
+          "id": "refunded",
+          "label": "refunded",
+          "kind": "persisted",
+          "terminal": true
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "kind": "persisted",
+          "terminal": true
+        },
+        {
+          "id": "expired",
+          "label": "expired",
+          "kind": "persisted",
+          "terminal": true
+        },
+        {
+          "id": "voided",
+          "label": "voided",
+          "kind": "persisted",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "reserved",
+          "to": "completed",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "reserved",
+          "to": "cancelled",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "reserved",
+          "to": "failed",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "reserved",
+          "to": "expired",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "reserved",
+          "to": "voided",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "claimed",
+          "to": "completed",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "claimed",
+          "to": "cancelled",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "claimed",
+          "to": "failed",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "claimed",
+          "to": "refunded",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "claimed",
+          "to": "voided",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "completed",
+          "to": "refunded",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        },
+        {
+          "from": "completed",
+          "to": "voided",
+          "status": "implemented_unverified",
+          "guards": "Compare and set against expected status.",
+          "idempotency": "Same-state updates are idempotent.",
+          "side_effects": "Emit the status-specific redemption event after commit."
+        }
+      ],
+      "unresolved": [
+        "E71/E89: Release parity, reservation TTL and provider compensation."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-28"
+        }
+      ],
+      "summary": "These ledger states are documented in source. Runtime execution is disabled and release parity remains open.",
+      "provider": "Member Perks"
+    },
+    {
+      "id": "LC-29",
+      "name": "Course product link",
+      "domain": "learning",
+      "contract_ref": "LC-29",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E76: Atomic relink, rollback and existing rights."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-29"
+        }
+      ]
+    },
+    {
+      "id": "LC-30",
+      "name": "Payment and line fulfilment",
+      "domain": "commerce",
+      "contract_ref": "LC-30",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "provider_native"
+        },
+        {
+          "id": "on-hold",
+          "label": "on-hold",
+          "kind": "provider_native"
+        },
+        {
+          "id": "processing",
+          "label": "processing",
+          "kind": "provider_native"
+        },
+        {
+          "id": "completed",
+          "label": "completed",
+          "kind": "provider_native"
+        },
+        {
+          "id": "cancelled",
+          "label": "cancelled",
+          "kind": "provider_native"
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "kind": "provider_native"
+        },
+        {
+          "id": "refunded",
+          "label": "refunded",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "C-01–05: Authoritative payment, line idempotency and partial failure."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-30"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+          "loc": "Commerce report 06",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "The admin-only test flow can set completed without evidence of provider payment.",
+      "provider": "WooCommerce"
+    },
+    {
+      "id": "LC-31",
+      "name": "Membership access projection",
+      "domain": "memberships",
+      "contract_ref": "LC-31",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "active",
+          "label": "active",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "M-04A/B: Paid-through timing, grace, independent grants and event ordering."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-31"
+        },
+        {
+          "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+          "loc": "L150–164",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "PMPro Woo grants or removes the mapped active access level. A PMPro cancellation action can potentially change access independently of WCS billing.",
+      "provider": "PMPro Woo"
+    },
+    {
+      "id": "LC-32",
+      "name": "Masteriyo enrolment from Woo",
+      "domain": "learning",
+      "contract_ref": "LC-32",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "inactive",
+          "label": "inactive",
+          "kind": "provider_native"
+        },
+        {
+          "id": "active",
+          "label": "active",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "inactive",
+          "to": "active",
+          "status": "implemented_unverified",
+          "trigger": "Woo order reaches completed",
+          "guards": "Known user and valid linked Course product line.",
+          "side_effects": "Activate access, set dates and link the qualifying order when allowed."
+        },
+        {
+          "from": "active",
+          "to": "inactive",
+          "status": "implemented_unverified",
+          "trigger": "Configured cancelled, failed or refunded order status",
+          "side_effects": "Deactivate access and clear dates.",
+          "recovery": "A later completed order can reactivate enrolment."
+        }
+      ],
+      "unresolved": [
+        "L-01–05: Order provenance, independent grants and concurrent retries."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-32"
+        },
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L170–188",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "Masteriyo creates inactive enrolment for eligible known-user product lines.",
+      "provider": "Masteriyo"
+    },
+    {
+      "id": "LC-33",
+      "name": "Programme mapping and hub availability",
+      "domain": "memberships",
+      "contract_ref": "LC-33",
+      "state_kind": "computed",
+      "states": [
+        {
+          "id": "logged_out",
+          "label": "logged_out",
+          "kind": "computed"
+        },
+        {
+          "id": "dependency_missing",
+          "label": "dependency_missing",
+          "kind": "computed"
+        },
+        {
+          "id": "no_membership",
+          "label": "no_membership",
+          "kind": "computed"
+        },
+        {
+          "id": "programme_not_active",
+          "label": "programme_not_active",
+          "kind": "computed"
+        },
+        {
+          "id": "can_view",
+          "label": "can_view",
+          "kind": "computed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "M-01–03: Mapping recovery, stale cache and retirement."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-33"
+        }
+      ],
+      "summary": "Hub results are computed from configuration and membership.",
+      "provider": "Member Perks"
+    },
+    {
+      "id": "LC-34",
+      "name": "Course progress and certificates",
+      "domain": "learning",
+      "contract_ref": "LC-34",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "started",
+          "label": "started",
+          "kind": "provider_native"
+        },
+        {
+          "id": "completed",
+          "label": "completed",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "L-01–05: Completion, correction, assessment retry and certificate revocation."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-34"
+        },
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "Progress and completion",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "The aggregates contain started progress and zero completed rows. Certificates are separate.",
+      "provider": "Masteriyo"
+    },
+    {
+      "id": "LC-35",
+      "name": "Legacy LMS cutover",
+      "domain": "learning",
+      "contract_ref": "LC-35",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "TV-60/83: Identity, rights, rehearsal and rollback."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-35"
+        }
+      ]
+    },
+    {
+      "id": "LC-36",
+      "name": "Ticket issuance",
+      "domain": "events",
+      "contract_ref": "LC-36",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "publish",
+          "to": "trash",
+          "status": "implemented_unverified",
+          "trigger": "Woo order cancelled",
+          "actor": "Woo Bridge",
+          "side_effects": "Trash linked instances."
+        },
+        {
+          "from": "trash",
+          "to": "publish",
+          "status": "implemented_unverified",
+          "trigger": "Woo order changes to a noncancelled status",
+          "actor": "Woo Bridge",
+          "side_effects": "Attempt to restore linked instances."
+        }
+      ],
+      "unresolved": [
+        "EV-02/03: Partial refunds, transfers, duplicate issuance and retention."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-36"
+        }
+      ],
+      "summary": "The Bridge can create a published instance per eligible quantity. Published status does not establish admission.",
+      "provider": "Tickera Woo Bridge"
+    },
+    {
+      "id": "LC-37",
+      "name": "Admission",
+      "domain": "events",
+      "contract_ref": "LC-37",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "pass",
+          "label": "pass",
+          "kind": "provider_native"
+        },
+        {
+          "id": "fail",
+          "label": "fail",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "EV-03–05: Offline disputes, duplicate scans, revocation and retention."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-37"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+          "loc": "Events report 09",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "Scan history includes outcome, direction and time. Woo completed or processing can pass the payment guard. Summary counts can include a pending order through its draft placeholder.",
+      "provider": "Tickera"
+    },
+    {
+      "id": "LC-38",
+      "name": "Editorial provenance and publication",
+      "domain": "content",
+      "contract_ref": "LC-38",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "persisted"
+        },
+        {
+          "id": "private",
+          "label": "private",
+          "kind": "persisted"
+        },
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "TV-36–45: Rights approval, withdrawal, restore and migration race conditions."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-38"
+        }
+      ],
+      "summary": "WordPress state is stored. Placement or rights approval needs separate evidence.",
+      "provider": "WordPress"
+    },
+    {
+      "id": "LC-39",
+      "name": "Media custody and delivery",
+      "domain": "media",
+      "contract_ref": "LC-39",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "C-04/05 and A-01–05: Rights, expiry, withdrawal and delivery recovery."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-39"
+        }
+      ]
+    },
+    {
+      "id": "LC-40",
+      "name": "Event template release",
+      "domain": "events",
+      "contract_ref": "LC-40",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "E98: Placement, rollback and concurrent edits."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-40"
+        }
+      ],
+      "summary": "WordPress state is stored. Placement or rights approval needs separate evidence.",
+      "provider": "WordPress"
+    },
+    {
+      "id": "LC-41",
+      "name": "Frontend and navigation release",
+      "domain": "presentation",
+      "contract_ref": "LC-41",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "draft",
+          "label": "draft",
+          "kind": "persisted"
+        },
+        {
+          "id": "publish",
+          "label": "publish",
+          "kind": "persisted"
+        },
+        {
+          "id": "trash",
+          "label": "trash",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "R-X-01/02/03: Placement, accessibility, rollback and form retention."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-41"
+        }
+      ],
+      "summary": "WordPress state is stored. Placement or rights approval needs separate evidence.",
+      "provider": "WordPress"
+    },
+    {
+      "id": "LC-42",
+      "name": "Scheduler execution",
+      "domain": "operations",
+      "contract_ref": "LC-42",
+      "state_kind": "provider_native",
+      "states": [
+        {
+          "id": "pending",
+          "label": "pending",
+          "kind": "provider_native"
+        },
+        {
+          "id": "complete",
+          "label": "complete",
+          "kind": "provider_native"
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "kind": "provider_native"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "pending",
+          "to": "complete",
+          "status": "implemented_unverified",
+          "trigger": "Run scheduled callback",
+          "actor": "Scheduler",
+          "guards": "Pending job and claim recheck."
+        },
+        {
+          "from": "pending",
+          "to": "failed",
+          "status": "implemented_unverified",
+          "trigger": "Run scheduled callback",
+          "actor": "Scheduler",
+          "guards": "Pending job and claim recheck."
+        }
+      ],
+      "unresolved": [
+        "I-05: Lease expiry, retries, duplicate effects and retention."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-42"
+        }
+      ],
+      "summary": "Action Scheduler claims and rechecks pending work before running the callback.",
+      "provider": "Action Scheduler"
+    },
+    {
+      "id": "LC-43",
+      "name": "Transactional delivery and CRM consent",
+      "domain": "crm",
+      "contract_ref": "LC-43",
+      "state_kind": "persisted",
+      "states": [
+        {
+          "id": "marker-absent",
+          "label": "marker-absent",
+          "kind": "persisted"
+        },
+        {
+          "id": "marker-present",
+          "label": "marker-present",
+          "kind": "persisted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "marker-absent",
+          "to": "marker-present",
+          "status": "implemented_unverified",
+          "trigger": "Eligible completed-order email path",
+          "guards": "Order, enrolment, recipient and absent marker.",
+          "side_effects": "Call send and write the marker without verifying delivery."
+        },
+        {
+          "from": "marker-present",
+          "to": "marker-absent",
+          "status": "implemented_unverified",
+          "trigger": "Configured unenrolment",
+          "side_effects": "Delete the marker."
+        }
+      ],
+      "unresolved": [
+        "I-03/05: Transport outcomes, retry, retention and consent."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-43"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_BASELINE_v0.1.0.md",
+          "loc": "Commerce report 06",
+          "date": "2026-11-19"
+        }
+      ],
+      "summary": "These labels describe storage of the Masteriyo marker. Actual email delivery remains unverified.",
+      "provider": "Masteriyo"
+    },
+    {
+      "id": "LC-44",
+      "name": "Integration and recovery",
+      "domain": "operations",
+      "contract_ref": "LC-44",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "I-04/05: Access rollback, incident scope and restore proof."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-44"
+        }
+      ]
+    },
+    {
+      "id": "LC-45",
+      "name": "Decommission and reversible cutover",
+      "domain": "platform",
+      "contract_ref": "LC-45",
+      "state_kind": "proposed",
+      "states": [
+        {
+          "id": "undocumented",
+          "label": "No documented lifecycle",
+          "kind": "proposed"
+        }
+      ],
+      "transitions": [],
+      "unresolved": [
+        "DC-01–42: Rehearsal, explicit cutover authorization and restore."
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-45"
+        }
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "journey-editorial-discovery",
+      "name": "Editorial discovery",
+      "domain": "content",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Homepage",
+          "components": [
+            "cpt:page"
+          ],
+          "status": "partial",
+          "note": "The posts index remains the front page. The seven-root loop is draft."
+        },
+        {
+          "id": "step-2",
+          "label": "Topic",
+          "components": [
+            "tax:content_topic"
+          ],
+          "status": "partial",
+          "note": "The Topic template is stored."
+        },
+        {
+          "id": "step-3",
+          "label": "Article",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "partial",
+          "note": "A synthetic Article has a canonical Topic assignment."
+        },
+        {
+          "id": "step-4",
+          "label": "Person",
+          "components": [
+            "cpt:person"
+          ],
+          "status": "partial",
+          "note": "The Article has a stored contributor edge."
+        },
+        {
+          "id": "step-5",
+          "label": "related content",
+          "components": [
+            "cpt:post",
+            "cpt:mto-course",
+            "cpt:person"
+          ],
+          "status": "partial",
+          "note": "Native reverse queries are configured."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "The header destination is stored. Current render and draft activation remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E05"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "A saved template and synthetic assignment exist. Current discovery render remains unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E05"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "PARTIAL",
+          "note": "A fixture contributor link and role loops exist. Current render and rights remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E06"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "PARTIAL",
+          "note": "The query can return a valid synthetic Course while excluding a stale missing target.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E06"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E05"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E06"
+        }
+      ]
+    },
+    {
+      "id": "journey-golden",
+      "name": "Golden Journey",
+      "domain": "platform",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Article",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "partial",
+          "note": "A synthetic Article supports bounded discovery."
+        },
+        {
+          "id": "step-2",
+          "label": "Person",
+          "components": [
+            "cpt:person"
+          ],
+          "status": "partial",
+          "note": "The canonical identity and native relationship are present."
+        },
+        {
+          "id": "step-3",
+          "label": "Course",
+          "components": [
+            "cpt:mto-course",
+            "plugin:learning-management-system"
+          ],
+          "status": "partial",
+          "note": "The intent fixture has curriculum and no Woo link."
+        },
+        {
+          "id": "step-4",
+          "label": "membership exploration",
+          "components": [
+            "code:platform-core-journeyintent",
+            "plugin:paid-memberships-pro",
+            "cpt:page"
+          ],
+          "status": "partial",
+          "note": "A stored Course form and historical bounded intent proof exist."
+        },
+        {
+          "id": "step-5",
+          "label": "purchase",
+          "components": [
+            "plugin:woocommerce",
+            "plugin:woocommerce-subscriptions"
+          ],
+          "status": "missing",
+          "note": "Membership offer approval and a usable guest payment path remain open."
+        },
+        {
+          "id": "step-6",
+          "label": "entitlement",
+          "components": [
+            "plugin:paid-memberships-pro",
+            "entity:entitlement",
+            "plugin:voelgoed-member-perks"
+          ],
+          "status": "partial",
+          "note": "Mappings exist and Perks execution is disabled."
+        },
+        {
+          "id": "step-7",
+          "label": "Course access",
+          "components": [
+            "cpt:mto-course",
+            "plugin:learning-management-system"
+          ],
+          "status": "partial",
+          "note": "Masteriyo access hooks and active rows exist."
+        },
+        {
+          "id": "step-8",
+          "label": "My Voelgoed",
+          "components": [
+            "cpt:page",
+            "plugin:learning-management-system"
+          ],
+          "status": "partial",
+          "note": "The dashboard and learning settings exist."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "A fixture contributor edge exists. Current render and real-role acceptance remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E06"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "The reverse query can resolve the synthetic Course. Representative data and render remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E06"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "PARTIAL",
+          "note": "Historical VGN-5B proof covers the bounded intent slice. Current form and explicit-action behavior remain unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E11"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "PARTIAL",
+          "note": "The published exploration page and draft billing products exist. Earlier guest checkout had no payment method.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-5",
+          "to": "step-6",
+          "verified": "PARTIAL",
+          "note": "Native billing/access mapping exists. Activation, grace and compensation remain unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-6",
+          "to": "step-7",
+          "verified": "PARTIAL",
+          "note": "Safe return exists without the authoritative completion handoff. Correct tier price, paid order and enrolment lineage need proof on one Course.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-7",
+          "to": "step-8",
+          "verified": "PARTIAL",
+          "note": "Stored pages and access adapters exist. Current-user access, continuation and progress remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E06"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E09"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E11"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E07"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E08"
+        }
+      ]
+    },
+    {
+      "id": "journey-course-purchase",
+      "name": "Course purchase",
+      "domain": "learning",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Course",
+          "components": [
+            "cpt:mto-course"
+          ],
+          "status": "partial",
+          "note": "Editorial courses and a separate curriculum fixture exist."
+        },
+        {
+          "id": "step-2",
+          "label": "native WooCommerce product",
+          "components": [
+            "cpt:product",
+            "plugin:woocommerce"
+          ],
+          "status": "partial",
+          "note": "Four reciprocal Course product links exist."
+        },
+        {
+          "id": "step-3",
+          "label": "checkout",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "partial",
+          "note": "A historical guest form had no payment method."
+        },
+        {
+          "id": "step-4",
+          "label": "order",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "implemented",
+          "note": "Woo owns order state and payment."
+        },
+        {
+          "id": "step-5",
+          "label": "Masteriyo enrolment",
+          "components": [
+            "cpt:mto-course",
+            "plugin:learning-management-system"
+          ],
+          "status": "partial",
+          "note": "Source hooks map order status to access."
+        },
+        {
+          "id": "step-6",
+          "label": "learner dashboard",
+          "components": [
+            "plugin:learning-management-system",
+            "cpt:page"
+          ],
+          "status": "partial",
+          "note": "Account and learning pages are configured."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "Four mapped courses lack the curriculum of the discovery fixture.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "Stored links exist. Current route and gateway remain unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+              "loc": "Woo order, subscription and membership lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "NO",
+          "note": "The earlier guest checkout did not expose a payment method or produce a paid order.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "PARTIAL",
+          "note": "Native hooks and active rows exist. Order lineage and reversals remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+              "loc": "L170–188 and dashboard configuration",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-5",
+          "to": "step-6",
+          "verified": "PARTIAL",
+          "note": "Pages exist. Current-user dashboard and progress are untested.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E09"
+            },
+            {
+              "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+              "loc": "L170–188 and dashboard configuration",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E08"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E09"
+        },
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Woo order, subscription and membership lifecycle",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E21"
+        },
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L170–188 and dashboard configuration",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "journey-membership",
+      "name": "Membership",
+      "domain": "memberships",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Subscription purchase",
+          "components": [
+            "plugin:woocommerce",
+            "plugin:woocommerce-subscriptions"
+          ],
+          "status": "partial",
+          "note": "Draft product parents have priced variations."
+        },
+        {
+          "id": "step-2",
+          "label": "billing",
+          "components": [
+            "plugin:woocommerce-subscriptions"
+          ],
+          "status": "implemented",
+          "note": "Woo Subscriptions owns recurring billing."
+        },
+        {
+          "id": "step-3",
+          "label": "membership access",
+          "components": [
+            "plugin:paid-memberships-pro"
+          ],
+          "status": "partial",
+          "note": "Native mapped levels exist."
+        },
+        {
+          "id": "step-4",
+          "label": "Member Perks",
+          "components": [
+            "plugin:voelgoed-member-perks"
+          ],
+          "status": "partial",
+          "note": "Hub display is enabled and claim execution is disabled."
+        },
+        {
+          "id": "step-5",
+          "label": "renewal",
+          "components": [
+            "plugin:woocommerce-subscriptions"
+          ],
+          "status": "unknown",
+          "note": "Recurring success and recovery were not observed."
+        },
+        {
+          "id": "step-6",
+          "label": "cancellation or expiry",
+          "components": [
+            "plugin:woocommerce-subscriptions",
+            "plugin:paid-memberships-pro"
+          ],
+          "status": "decision",
+          "note": "Paid-through access is required. Grace and independent grant timing remain open."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "Product and schedule configuration exist. No billing outcome was exercised.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+              "loc": "L150–181",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "The add-on projects native order and subscription events to mapped levels.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+              "loc": "L150–181",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "PARTIAL",
+          "note": "Programme checks exist. Hub behavior and benefit execution remain unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E07"
+            },
+            {
+              "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+              "loc": "L150–181",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "UNKNOWN",
+          "note": "No renewal run shows its effect on Perks.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+              "loc": "L150–181",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-5",
+          "to": "step-6",
+          "verified": "PARTIAL",
+          "note": "Native cancellation paths exist. PMPro access and WCS billing can diverge if the PMPro action is used.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+              "loc": "L150–181",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E07"
+        },
+        {
+          "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+          "loc": "L150–181",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "journey-events",
+      "name": "Events",
+      "domain": "events",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Event",
+          "components": [
+            "cpt:tc_events",
+            "plugin:tickera"
+          ],
+          "status": "implemented",
+          "note": "Tickera events and a published Event template exist."
+        },
+        {
+          "id": "step-2",
+          "label": "ticket product",
+          "components": [
+            "plugin:tickera",
+            "cpt:product"
+          ],
+          "status": "partial",
+          "note": "Stored ticket product mappings exist."
+        },
+        {
+          "id": "step-3",
+          "label": "checkout",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "partial",
+          "note": "Guest payment remains unverified on the event route."
+        },
+        {
+          "id": "step-4",
+          "label": "ticket issuance",
+          "components": [
+            "plugin:tickera",
+            "entity:ticket-instance"
+          ],
+          "status": "partial",
+          "note": "Published ticket instances and line aggregates exist."
+        },
+        {
+          "id": "step-5",
+          "label": "attendee",
+          "components": [
+            "plugin:tickera",
+            "entity:attendee"
+          ],
+          "status": "partial",
+          "note": "Instances exist. Attendee identity and anonymity behavior require verification."
+        },
+        {
+          "id": "step-6",
+          "label": "admission",
+          "components": [
+            "plugin:tickera",
+            "entity:ticket-instance"
+          ],
+          "status": "partial",
+          "note": "The source checks the underlying Woo payment state."
+        },
+        {
+          "id": "step-7",
+          "label": "refund or cancellation",
+          "components": [
+            "plugin:woocommerce",
+            "plugin:tickera"
+          ],
+          "status": "decision",
+          "note": "Refund and cancellation have different source paths. Policy and recovery remain open."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "Event-to-product mappings are stored. Rendering and query exclusion require checks.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E10"
+            },
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "The Bridge is configured. Guest payment is unproven.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E10"
+            },
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "PARTIAL",
+          "note": "Instances reconcile with selected line aggregates. Chronology and duplicate handling are unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E10"
+            },
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "PARTIAL",
+          "note": "Stored instances do not demonstrate the complete attendee workflow.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E10"
+            },
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-5",
+          "to": "step-6",
+          "verified": "PARTIAL",
+          "note": "The scanner gate checks completed or processing. Summary counts may include pending.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E10"
+            },
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-6",
+          "to": "step-7",
+          "verified": "PARTIAL",
+          "note": "The Bridge trashes on cancellation and attempts restore on other status changes. Refund and scanner behavior were not exercised.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+              "loc": "§8",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E10"
+        },
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "§8",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "journey-physical-commerce",
+      "name": "Physical commerce",
+      "domain": "commerce",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Product",
+          "components": [
+            "cpt:product"
+          ],
+          "status": "implemented",
+          "note": "Published Woo products exist."
+        },
+        {
+          "id": "step-2",
+          "label": "cart",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "implemented",
+          "note": "Woo owns cart totals."
+        },
+        {
+          "id": "step-3",
+          "label": "checkout",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "partial",
+          "note": "Native configuration exists. Historic guest methods were absent."
+        },
+        {
+          "id": "step-4",
+          "label": "payment",
+          "components": [
+            "plugin:woocommerce"
+          ],
+          "status": "partial",
+          "note": "The administrator-only test gateway does not prove customer payment."
+        },
+        {
+          "id": "step-5",
+          "label": "fulfilment",
+          "components": [
+            "entity:fulfilment",
+            "plugin:woocommerce"
+          ],
+          "status": "unknown",
+          "note": "Authoritative order and line eligibility require verification."
+        },
+        {
+          "id": "step-6",
+          "label": "delivery",
+          "components": [
+            "entity:fulfilment",
+            "plugin:woocommerce"
+          ],
+          "status": "unknown",
+          "note": "Delivery outcome remains unverified."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "Woo product and cart configuration are present. A public product-to-cart path was not exercised.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "PARTIAL",
+          "note": "Native checkout configuration exists. Totals and shipping/tax decisions remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+              "loc": "Woo order, subscription and membership lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "NO",
+          "note": "The historical guest checkout did not support a verified payment.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E08"
+            },
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E21"
+            }
+          ]
+        },
+        {
+          "from": "step-4",
+          "to": "step-5",
+          "verified": "UNKNOWN",
+          "note": "No physical order proves payment-driven release.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+              "loc": "Woo order, subscription and membership lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-5",
+          "to": "step-6",
+          "verified": "UNKNOWN",
+          "note": "No fulfilment-to-delivery outcome was recorded.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+              "loc": "Woo order, subscription and membership lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E08"
+        },
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Woo order, subscription and membership lifecycle",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E21"
+        }
+      ]
+    },
+    {
+      "id": "journey-digital-library",
+      "name": "Digital library",
+      "domain": "commerce",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Purchase or benefit",
+          "components": [
+            "plugin:woocommerce",
+            "plugin:voelgoed-member-perks"
+          ],
+          "status": "partial",
+          "note": "Woo and Member Perks are present."
+        },
+        {
+          "id": "step-2",
+          "label": "access grant",
+          "components": [
+            "entity:entitlement"
+          ],
+          "status": "decision",
+          "note": "Rights and independent grant authority need a contract."
+        },
+        {
+          "id": "step-3",
+          "label": "reader",
+          "components": [
+            "entity:digital-library-item"
+          ],
+          "status": "unknown",
+          "note": "No reader delivery evidence was recorded."
+        },
+        {
+          "id": "step-4",
+          "label": "expiry or reversal",
+          "components": [
+            "entity:entitlement"
+          ],
+          "status": "decision",
+          "note": "Duration and reversal policy remain open."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "UNKNOWN",
+          "note": "File or price metadata does not establish a library entitlement.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E13"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "UNKNOWN",
+          "note": "No grant-to-reader check was recorded.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E13"
+            },
+            {
+              "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+              "loc": "Editorial and commercial lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "UNKNOWN",
+          "note": "Expiry, offline behavior and reversal remain open.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§9.1 E13"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9.1 E13"
+        },
+        {
+          "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+          "loc": "Editorial and commercial lifecycle",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "journey-editorial-publishing",
+      "name": "Editorial publishing",
+      "domain": "content",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Draft",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "implemented",
+          "note": "WordPress stores draft records."
+        },
+        {
+          "id": "step-2",
+          "label": "applicable review",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "decision",
+          "note": "The review requirement depends on approved editorial policy."
+        },
+        {
+          "id": "step-3",
+          "label": "publication",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "implemented",
+          "note": "Published records exist, including synthetic fixtures."
+        },
+        {
+          "id": "step-4",
+          "label": "archive or withdrawal",
+          "components": [
+            "cpt:post"
+          ],
+          "status": "decision",
+          "note": "Rights withdrawal and terminal retention need approval."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "UNKNOWN",
+          "note": "Draft and pending statuses do not establish the applicable review workflow.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+              "loc": "Editorial and commercial lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "UNKNOWN",
+          "note": "Published records do not identify approval or rights lineage.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+              "loc": "Editorial and commercial lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "UNKNOWN",
+          "note": "Technical trash status does not establish the approved archival or withdrawal policy.",
+          "evidence": [
+            {
+              "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+              "loc": "Editorial and commercial lifecycle",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+          "loc": "Editorial and commercial lifecycle",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "journey-media",
+      "name": "Media",
+      "domain": "media",
+      "steps": [
+        {
+          "id": "step-1",
+          "label": "Voelgoed LIVE",
+          "components": [
+            "cpt:uitsending",
+            "cpt:page"
+          ],
+          "status": "partial",
+          "note": "Broadcast content and route intent are documented."
+        },
+        {
+          "id": "step-2",
+          "label": "episode",
+          "components": [
+            "cpt:uitsending"
+          ],
+          "status": "partial",
+          "note": "The Episode model has stored schema and unresolved overrides."
+        },
+        {
+          "id": "step-3",
+          "label": "replay",
+          "components": [
+            "cpt:uitsending"
+          ],
+          "status": "decision",
+          "note": "A single episode URL is intended for upcoming, live and replay."
+        },
+        {
+          "id": "step-4",
+          "label": "clips or derived podcast content",
+          "components": [
+            "cpt:uitsending",
+            "entity:podcast-episode"
+          ],
+          "status": "unknown",
+          "note": "Derivative rights and distribution are unresolved."
+        }
+      ],
+      "transitions": [
+        {
+          "from": "step-1",
+          "to": "step-2",
+          "verified": "PARTIAL",
+          "note": "Programme and episode scope are documented. The current connected placement requires proof.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§12 LC-11, LC-12, LC-39"
+            }
+          ]
+        },
+        {
+          "from": "step-2",
+          "to": "step-3",
+          "verified": "UNKNOWN",
+          "note": "The single-URL behavior and replay transition are unverified.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§12 LC-11, LC-12, LC-39"
+            }
+          ]
+        },
+        {
+          "from": "step-3",
+          "to": "step-4",
+          "verified": "UNKNOWN",
+          "note": "Distribution, licensing and takedown require separate evidence.",
+          "evidence": [
+            {
+              "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+              "loc": "§12 LC-11, LC-12, LC-39"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§12 LC-11, LC-12, LC-39"
+        }
+      ]
+    }
+  ]
+}

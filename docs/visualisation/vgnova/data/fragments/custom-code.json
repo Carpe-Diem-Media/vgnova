@@ -1,0 +1,4201 @@
+{
+  "fragment": "custom-code",
+  "agent_notes": [
+    "Runtime findings are dated documentary evidence. Current loading, saved consumer bindings and behavior were not checked. The Member Perks submodule was empty in this worktree.",
+    "The snippet evidence covers nine published entries. Unpublished entries are UNKNOWN."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§5.3, §5.7, §5.8, §7 evidence and status rows"
+    },
+    {
+      "doc": "docs/evaluation/05_CUSTOM_CODE_v0.1.0.md",
+      "sections": "Inventory, parity, risks and assessment"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Custom code and dashboard corrections"
+    },
+    {
+      "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+      "sections": "Purpose and source ownership"
+    },
+    {
+      "doc": "docs/architecture/PLATFORM_CORE_RUNTIME_DEPLOYMENT_v1.0.1.md",
+      "sections": "Source and authority status"
+    },
+    {
+      "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+      "sections": "Status and socket classification"
+    },
+    {
+      "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+      "sections": "Goal and architecture"
+    },
+    {
+      "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+      "sections": "Scope and desired journey"
+    },
+    {
+      "doc": "site-code/voelgoed-platform-core/README.md",
+      "sections": "Module documentation"
+    },
+    {
+      "doc": "site-code/",
+      "sections": "Directory inventory and selected hook definitions"
+    }
+  ],
+  "components": [
+    {
+      "id": "code:platform-core-runtime",
+      "name": "Runtime session guard",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Checks the coordinated mutation session for guarded operations.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/Runtime",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "Bootstrap dependency and explicit session checks",
+        "native_dependency": [],
+        "consumers": [
+          "Guarded runtime commands"
+        ],
+        "responsibility": "Checks the coordinated mutation session for guarded operations.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-journeyintent",
+      "name": "Journey Intent",
+      "domain": "learning",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Stores one explicit course return intent and validates its return and dismissal.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "PARTIAL",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+          "loc": "Goal and architecture"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+          "loc": "Desired visitor journey"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/JourneyIntent",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "Bricks Form action, dynamic data, authentication and admin-post hooks",
+        "native_dependency": [
+          "theme:bricks",
+          "wp:core",
+          "cpt:mto-course"
+        ],
+        "consumers": [
+          "Bricks forms 1733 and 933"
+        ],
+        "responsibility": "Stores one explicit course return intent and validates its return and dismissal.",
+        "deployment_status": "Installed in dated Core snapshot. Three recorded module hashes match.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-person",
+      "name": "Person editor adapter",
+      "domain": "identity",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Hides seven ACF-derived relationship fields on the Person editor.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/Person",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "acf/prepare_field/key",
+        "native_dependency": [
+          "plugin:advanced-custom-fields-pro",
+          "cpt:person"
+        ],
+        "consumers": [
+          "Person edit screen"
+        ],
+        "responsibility": "Hides seven ACF-derived relationship fields on the Person editor.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-taxonomy",
+      "name": "Content Topic",
+      "domain": "content",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Registers the canonical taxonomy and maintains direct and primary topic behavior.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/Taxonomy",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "init, ACF save and term hooks, Woo query compatibility",
+        "native_dependency": [
+          "wp:core",
+          "plugin:advanced-custom-fields-pro",
+          "plugin:woocommerce",
+          "tax:content_topic"
+        ],
+        "consumers": [
+          "Editorial classification",
+          "Topic archives"
+        ],
+        "responsibility": "Registers the canonical taxonomy and maintains direct and primary topic behavior.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-event",
+      "name": "Event Participation",
+      "domain": "events",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Validates Event–Person participation and supplies ordered participant IDs.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/Event",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "ACF lifecycle hooks and Bricks Posts query filters",
+        "native_dependency": [
+          "plugin:advanced-custom-fields-pro",
+          "theme:bricks",
+          "cpt:event_participation",
+          "cpt:tc_events"
+        ],
+        "consumers": [
+          "Event Single 774",
+          "Person event queries"
+        ],
+        "responsibility": "Validates Event–Person participation and supplies ordered participant IDs.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-product",
+      "name": "Product Contribution and Product People",
+      "domain": "commerce",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Resolves manual people from Product Contribution and event-mode people from Event Participation.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/voelgoed-platform-core/includes/Product",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "ACF lifecycle hooks and Bricks Posts query filters",
+        "native_dependency": [
+          "plugin:advanced-custom-fields-pro",
+          "theme:bricks",
+          "cpt:product_contribution",
+          "cpt:product"
+        ],
+        "consumers": [
+          "Product Single 124",
+          "Person product lists"
+        ],
+        "responsibility": "Resolves manual people from Product Contribution and event-mode people from Event Participation.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:platform-core-dashboard",
+      "name": "Membership and dashboard adapters",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "platform_core",
+      "layer": "adapter",
+      "summary": "Reads provider state and supplies dashboard data.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-platform-core/includes",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "Bricks dynamic data and query providers",
+        "native_dependency": [
+          "theme:bricks",
+          "plugin:paid-memberships-pro",
+          "plugin:woocommerce",
+          "plugin:woocommerce-subscriptions",
+          "plugin:learning-management-system",
+          "plugin:tickera"
+        ],
+        "consumers": [
+          "My Voelgoed dashboard"
+        ],
+        "responsibility": "Reads provider state and supplies dashboard data.",
+        "deployment_status": "Installed in dated Core snapshot. File presence does not establish hook execution.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "snippet:1-vg-product-card",
+      "name": "Product card WooCommerce hooks",
+      "domain": "commerce",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Updates product card UI after page loads and cart events.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "wp_footer; Bricks AJAX and Woo added_to_cart events",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "theme:bricks",
+          "plugin:woocommerce"
+        ],
+        "consumers": [
+          "Product card UI"
+        ],
+        "responsibility": "Updates product card UI after page loads and cart events.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:2-vg-article-dynamic-tags",
+      "name": "Article featured content tags",
+      "domain": "content",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Selects featured content through legacy category terms and ACF options.",
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "Bricks dynamic data, query and frontend render filters",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "theme:bricks",
+          "plugin:advanced-custom-fields-pro",
+          "tax:content_category"
+        ],
+        "consumers": [
+          "Article templates",
+          "Featured Content Manager"
+        ],
+        "responsibility": "Selects featured content through legacy category terms and ACF options.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "name": "Voelgoed partner block",
+      "domain": "content",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Renders up to three active partner cards.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "Shortcode [voelgoed_vennoot_block]",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "wp:core",
+          "plugin:advanced-custom-fields-pro",
+          "cpt:vennoot",
+          "tax:content_category"
+        ],
+        "consumers": [
+          "Shortcode callers"
+        ],
+        "responsibility": "Renders up to three active partner cards.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:4-taxonomy-posts-hide",
+      "name": "Hide native post categories",
+      "domain": "content",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Changes category administration and redirects editors to the legacy taxonomy.",
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "init, admin_menu and admin_init",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "wp:core",
+          "tax:content_category"
+        ],
+        "consumers": [
+          "WordPress post editor"
+        ],
+        "responsibility": "Changes category administration and redirects editors to the legacy taxonomy.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:6-taxonomy-posts-happyfiles",
+      "name": "HappyFiles and legacy category sync",
+      "domain": "media",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Synchronizes assignments in both directions. A marker-gated backfill can create terms and flatten term parents.",
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "admin_init, set_object_terms and created-term hooks",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "plugin:happyfiles-pro",
+          "tax:content_category"
+        ],
+        "consumers": [
+          "Post term assignments"
+        ],
+        "responsibility": "Synchronizes assignments in both directions. A marker-gated backfill can create terms and flatten term parents.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:7-maintenance-action-scheduler",
+      "name": "Action Scheduler retention",
+      "domain": "operations",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Sets the completed-action retention period to seven days.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "action_scheduler_retention_period",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "wp:core"
+        ],
+        "consumers": [
+          "Action Scheduler cleanup"
+        ],
+        "responsibility": "Sets the completed-action retention period to seven days.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:9-acf-product-copy",
+      "name": "Legacy event people copy",
+      "domain": "commerce",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Copies event_medewerkers into empty produk_medewerkers on product save.",
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "acf/save_post priority 20",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "plugin:advanced-custom-fields-pro",
+          "cpt:product",
+          "cpt:tc_events"
+        ],
+        "consumers": [
+          "Product editor",
+          "Legacy product people queries"
+        ],
+        "responsibility": "Copies event_medewerkers into empty produk_medewerkers on product save.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:9-bricks-tickera-event-date-time",
+      "name": "Tickera event date and time tags",
+      "domain": "events",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Formats Tickera event start and end metadata as Bricks tags.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "Bricks dynamic tag list and render filters",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "theme:bricks",
+          "plugin:tickera",
+          "cpt:tc_events"
+        ],
+        "consumers": [
+          "Event templates"
+        ],
+        "responsibility": "Formats Tickera event start and end metadata as Bricks tags.",
+        "deployment_status": "Published in dated index. Callback execution is UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "snippet:10-vg-bricks-medewerker-queries",
+      "name": "Legacy Medewerker Bricks queries",
+      "domain": "presentation",
+      "type": "snippet",
+      "classification": "snippet",
+      "layer": "adapter",
+      "summary": "Supplies query IDs for legacy profile, event and product lists.",
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/fluent-snippets/10-vg-bricks-medewerker-queries.php",
+        "runtime_location_class": "fluentsnippets",
+        "hook_mechanism": "bricks/posts/query_vars with query.vg_query_type",
+        "native_dependency": [
+          "plugin:easy-code-manager",
+          "theme:bricks",
+          "plugin:advanced-custom-fields-pro",
+          "cpt:medewerker",
+          "cpt:product",
+          "cpt:tc_events"
+        ],
+        "consumers": [
+          "Bricks templates 772, 124, 774 and 1127"
+        ],
+        "responsibility": "Supplies query IDs for legacy profile, event and product lists.",
+        "deployment_status": "Published in dated index. Implementation body matches and the runtime wrapper adds metadata and an ABSPATH guard.",
+        "parity": "BOTH_CONFIRMED"
+      }
+    },
+    {
+      "id": "code:member-perks-admin",
+      "name": "Perk administration",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides administration and programme mapping save code.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Admin",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:advanced-custom-fields-pro"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides administration and programme mapping save code.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-claims",
+      "name": "Claims and redemption",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Validates claims and manages redemption transitions. Runtime adds claim availability services.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Claims",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Validates claims and manages redemption transitions. Runtime adds claim availability services.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-config",
+      "name": "Perk configuration",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Reads perk and programme settings. The settings repository differs despite matching inspected feature-flag logic.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Config",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:advanced-custom-fields-pro"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Reads perk and programme settings. The settings repository differs despite matching inspected feature-flag logic.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-database",
+      "name": "Perk storage and schema",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Manages perk target and redemption storage. Runtime adds cache and health tables.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Database",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Manages perk target and redemption storage. Runtime adds cache and health tables.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-display",
+      "name": "Perk display data",
+      "domain": "presentation",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Formats claim, course and ticket perk data.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Display",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Formats claim, course and ticket perk data.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-hub",
+      "name": "Perk hub",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides hub shortcodes, assets and action resolution.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Hub",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides hub shortcodes, assets and action resolution.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-masteriyo",
+      "name": "Course perks",
+      "domain": "learning",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Integrates course claims with Masteriyo. Source and installed claim checks differ.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Masteriyo",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:learning-management-system"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Integrates course claims with Masteriyo. Source and installed claim checks differ.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-membership",
+      "name": "Membership mapping",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Maps membership identities. Runtime adds mapping coordination.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Membership",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:paid-memberships-pro"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Maps membership identities. Runtime adds mapping coordination.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-health",
+      "name": "Perk health projection",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Projects perk health state in the installed copy.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Projects perk health state in the installed copy.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "code:bricks-child-behavior",
+      "name": "Bricks child theme behavior",
+      "domain": "presentation",
+      "type": "code_module",
+      "classification": "theme",
+      "layer": "adapter",
+      "summary": "Registers a custom title element, loads GSAP and ScrollTrigger, adjusts admin menus and caches or sorts event dates.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "child-theme",
+        "hook_mechanism": "Asset and element registration, admin menu and save_post_tc_events",
+        "native_dependency": [
+          "theme:bricks",
+          "plugin:tickera"
+        ],
+        "consumers": [
+          "Bricks Builder",
+          "Tickera event editor"
+        ],
+        "responsibility": "Registers a custom title element, loads GSAP and ScrollTrigger, adjusts admin menus and caches or sorts event dates.",
+        "deployment_status": "Installed in dated snapshot. Element consumption and hook execution are UNKNOWN.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-build-platform-core",
+      "name": "Build Platform Core",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Assembles the tracked base, six overlays and integration patch from one exact commit.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/build-platform-core.py",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/bin/build-platform-core.py",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Assembles the tracked base, six overlays and integration patch from one exact commit.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-check-platform-core-build",
+      "name": "Verify Platform Core artifact",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Checks the existing archive and manifest against exact source inputs.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/check-platform-core-build.py",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/bin/check-platform-core-build.py",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Checks the existing archive and manifest against exact source inputs.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-deploy-platform-core",
+      "name": "Deploy Platform Core",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Verifies the artifact and session, stages the plugin, and records health and rollback evidence.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/deploy-platform-core.py",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/PLATFORM_CORE_RUNTIME_DEPLOYMENT_v1.0.1.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/bin/deploy-platform-core.py",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Verifies the artifact and session, stages the plugin, and records health and rollback evidence.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-mutation-exec",
+      "name": "Runtime mutation execution",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Runs guarded mutations within coordinated host and database locks.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/runtime-tools/runtime-mutation-exec.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/runtime-tools/runtime-mutation-exec.php",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Runs guarded mutations within coordinated host and database locks.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-write-bricks-tree",
+      "name": "Bricks tree writer",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Provides a controlled Bricks tree write entry point.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/runtime-tools/write-bricks-tree.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/runtime-tools/write-bricks-tree.php",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Provides a controlled Bricks tree write entry point.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:runtime-tools-update-fluent-snippet",
+      "name": "Fluent Snippet updater",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "logical",
+      "layer": "adapter",
+      "summary": "Provides a controlled snippet update entry point.",
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/update-fluent-snippet.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ],
+      "details": {
+        "source_location": "site-code/bin/update-fluent-snippet.php",
+        "runtime_location_class": "runtime-only",
+        "hook_mechanism": "Explicit command invocation",
+        "native_dependency": [],
+        "consumers": [
+          "Project operators"
+        ],
+        "responsibility": "Provides a controlled snippet update entry point.",
+        "deployment_status": "Tracked operator tool. Runtime is a command target.",
+        "parity": "SOURCE_ONLY"
+      }
+    },
+    {
+      "id": "code:member-perks-perks",
+      "name": "Perk rules",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Reads perk rules and configuration identity.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Perks",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Reads perk rules and configuration identity.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-query",
+      "name": "Perk Bricks query provider",
+      "domain": "presentation",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides Bricks queries for perks.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Query",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "theme:bricks"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides Bricks queries for perks.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-tickera",
+      "name": "Ticket perks",
+      "domain": "events",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Integrates ticket claims with Tickera.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Tickera",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:tickera"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Integrates ticket claims with Tickera.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-woo",
+      "name": "WooCommerce perks",
+      "domain": "commerce",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Resolves applicable WooCommerce perks.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Woo",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [
+          "plugin:woocommerce"
+        ],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Resolves applicable WooCommerce perks.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-tools",
+      "name": "Perk diagnostics",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides health and cache diagnostics.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "voelgoed-member-perks/includes/Tools",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides health and cache diagnostics.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "CONFLICT"
+      }
+    },
+    {
+      "id": "code:member-perks-performance",
+      "name": "Perk cache diagnostics",
+      "domain": "operations",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides runtime-only cache diagnostics.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides runtime-only cache diagnostics.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "RUNTIME_ONLY"
+      }
+    },
+    {
+      "id": "code:member-perks-support",
+      "name": "Canonical perk identities",
+      "domain": "memberships",
+      "type": "code_module",
+      "classification": "custom_plugin",
+      "layer": "adapter",
+      "summary": "Provides runtime-only canonical identity support.",
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ],
+      "details": {
+        "source_location": "runtime-only",
+        "runtime_location_class": "plugin",
+        "hook_mechanism": "UNKNOWN",
+        "native_dependency": [],
+        "consumers": [
+          "Voelgoed Member Perks"
+        ],
+        "responsibility": "Provides runtime-only canonical identity support.",
+        "deployment_status": "Installed in dated snapshot. Approved executable provenance is unresolved.",
+        "parity": "RUNTIME_ONLY"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel:code-platform-core-journeyintent--renders--theme-bricks",
+      "source": "code:platform-core-journeyintent",
+      "target": "theme:bricks",
+      "type": "renders",
+      "mechanism": "rendering",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "PARTIAL",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+          "loc": "Goal and architecture"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+          "loc": "Desired visitor journey"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-journeyintent--integrates--wp-core",
+      "source": "code:platform-core-journeyintent",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "PARTIAL",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+          "loc": "Goal and architecture"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+          "loc": "Desired visitor journey"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-journeyintent--integrates--cpt-mto-course",
+      "source": "code:platform-core-journeyintent",
+      "target": "cpt:mto-course",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "PARTIAL",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-09-vgn-5a-journey-intent.md",
+          "loc": "Goal and architecture"
+        },
+        {
+          "doc": "docs/superpowers/plans/2026-11-10-vgn-5b-runtime-binding_v0.1.1.md",
+          "loc": "Desired visitor journey"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-person--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:platform-core-person",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-person--integrates--cpt-person",
+      "source": "code:platform-core-person",
+      "target": "cpt:person",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-taxonomy--integrates--wp-core",
+      "source": "code:platform-core-taxonomy",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-taxonomy--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:platform-core-taxonomy",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-taxonomy--integrates--plugin-woocommerce",
+      "source": "code:platform-core-taxonomy",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-taxonomy--integrates--tax-content_topic",
+      "source": "code:platform-core-taxonomy",
+      "target": "tax:content_topic",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-event--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:platform-core-event",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-event--renders--theme-bricks",
+      "source": "code:platform-core-event",
+      "target": "theme:bricks",
+      "type": "renders",
+      "mechanism": "rendering",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-event--integrates--cpt-event_participation",
+      "source": "code:platform-core-event",
+      "target": "cpt:event_participation",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-event--integrates--cpt-tc_events",
+      "source": "code:platform-core-event",
+      "target": "cpt:tc_events",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-product--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:platform-core-product",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-product--renders--theme-bricks",
+      "source": "code:platform-core-product",
+      "target": "theme:bricks",
+      "type": "renders",
+      "mechanism": "rendering",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-product--integrates--cpt-product_contribution",
+      "source": "code:platform-core-product",
+      "target": "cpt:product_contribution",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-product--integrates--cpt-product",
+      "source": "code:platform-core-product",
+      "target": "cpt:product",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Module documentation"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--renders--theme-bricks",
+      "source": "code:platform-core-dashboard",
+      "target": "theme:bricks",
+      "type": "renders",
+      "mechanism": "rendering",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--integrates--plugin-paid-memberships-pro",
+      "source": "code:platform-core-dashboard",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--integrates--plugin-woocommerce",
+      "source": "code:platform-core-dashboard",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--integrates--plugin-woocommerce-subscriptions",
+      "source": "code:platform-core-dashboard",
+      "target": "plugin:woocommerce-subscriptions",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--integrates--plugin-learning-management-system",
+      "source": "code:platform-core-dashboard",
+      "target": "plugin:learning-management-system",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-dashboard--integrates--plugin-tickera",
+      "source": "code:platform-core-dashboard",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7; §7 Core parity",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Dashboard source correction"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-platform-core-product--depends_on--code-platform-core-event",
+      "source": "code:platform-core-product",
+      "target": "code:platform-core-event",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/voelgoed-platform-core/README.md",
+          "loc": "Product People"
+        }
+      ],
+      "label": "Event-mode membership uses Event Participation"
+    },
+    {
+      "id": "rel:snippet-1-vg-product-card--depends_on--plugin-easy-code-manager",
+      "source": "snippet:1-vg-product-card",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-1-vg-product-card--integrates--theme-bricks",
+      "source": "snippet:1-vg-product-card",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-1-vg-product-card--integrates--plugin-woocommerce",
+      "source": "snippet:1-vg-product-card",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-2-vg-article-dynamic-tags--depends_on--plugin-easy-code-manager",
+      "source": "snippet:2-vg-article-dynamic-tags",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-2-vg-article-dynamic-tags--integrates--theme-bricks",
+      "source": "snippet:2-vg-article-dynamic-tags",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-2-vg-article-dynamic-tags--integrates--plugin-advanced-custom-fields-pro",
+      "source": "snippet:2-vg-article-dynamic-tags",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-2-vg-article-dynamic-tags--integrates--tax-content_category",
+      "source": "snippet:2-vg-article-dynamic-tags",
+      "target": "tax:content_category",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-3-shortcode-voelgoed-vennoot-block--depends_on--plugin-easy-code-manager",
+      "source": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-3-shortcode-voelgoed-vennoot-block--integrates--wp-core",
+      "source": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-3-shortcode-voelgoed-vennoot-block--integrates--plugin-advanced-custom-fields-pro",
+      "source": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-3-shortcode-voelgoed-vennoot-block--integrates--cpt-vennoot",
+      "source": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "target": "cpt:vennoot",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-3-shortcode-voelgoed-vennoot-block--integrates--tax-content_category",
+      "source": "snippet:3-shortcode-voelgoed-vennoot-block",
+      "target": "tax:content_category",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-4-taxonomy-posts-hide--depends_on--plugin-easy-code-manager",
+      "source": "snippet:4-taxonomy-posts-hide",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-4-taxonomy-posts-hide--integrates--wp-core",
+      "source": "snippet:4-taxonomy-posts-hide",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-4-taxonomy-posts-hide--integrates--tax-content_category",
+      "source": "snippet:4-taxonomy-posts-hide",
+      "target": "tax:content_category",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-6-taxonomy-posts-happyfiles--depends_on--plugin-easy-code-manager",
+      "source": "snippet:6-taxonomy-posts-happyfiles",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-6-taxonomy-posts-happyfiles--integrates--plugin-happyfiles-pro",
+      "source": "snippet:6-taxonomy-posts-happyfiles",
+      "target": "plugin:happyfiles-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-6-taxonomy-posts-happyfiles--integrates--tax-content_category",
+      "source": "snippet:6-taxonomy-posts-happyfiles",
+      "target": "tax:content_category",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-7-maintenance-action-scheduler--depends_on--plugin-easy-code-manager",
+      "source": "snippet:7-maintenance-action-scheduler",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-7-maintenance-action-scheduler--integrates--wp-core",
+      "source": "snippet:7-maintenance-action-scheduler",
+      "target": "wp:core",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-acf-product-copy--depends_on--plugin-easy-code-manager",
+      "source": "snippet:9-acf-product-copy",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-acf-product-copy--integrates--plugin-advanced-custom-fields-pro",
+      "source": "snippet:9-acf-product-copy",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-acf-product-copy--integrates--cpt-product",
+      "source": "snippet:9-acf-product-copy",
+      "target": "cpt:product",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-acf-product-copy--integrates--cpt-tc_events",
+      "source": "snippet:9-acf-product-copy",
+      "target": "cpt:tc_events",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-bricks-tickera-event-date-time--depends_on--plugin-easy-code-manager",
+      "source": "snippet:9-bricks-tickera-event-date-time",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-bricks-tickera-event-date-time--integrates--theme-bricks",
+      "source": "snippet:9-bricks-tickera-event-date-time",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-bricks-tickera-event-date-time--integrates--plugin-tickera",
+      "source": "snippet:9-bricks-tickera-event-date-time",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-9-bricks-tickera-event-date-time--integrates--cpt-tc_events",
+      "source": "snippet:9-bricks-tickera-event-date-time",
+      "target": "cpt:tc_events",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--depends_on--plugin-easy-code-manager",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "plugin:easy-code-manager",
+      "type": "depends_on",
+      "mechanism": "plugin_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--integrates--theme-bricks",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--integrates--plugin-advanced-custom-fields-pro",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--integrates--cpt-medewerker",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "cpt:medewerker",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--integrates--cpt-product",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "cpt:product",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:snippet-10-vg-bricks-medewerker-queries--integrates--cpt-tc_events",
+      "source": "snippet:10-vg-bricks-medewerker-queries",
+      "target": "cpt:tc_events",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": "legacy",
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-admin--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:member-perks-admin",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-config--integrates--plugin-advanced-custom-fields-pro",
+      "source": "code:member-perks-config",
+      "target": "plugin:advanced-custom-fields-pro",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-masteriyo--integrates--plugin-learning-management-system",
+      "source": "code:member-perks-masteriyo",
+      "target": "plugin:learning-management-system",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-membership--integrates--plugin-paid-memberships-pro",
+      "source": "code:member-perks-membership",
+      "target": "plugin:paid-memberships-pro",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-bricks-child-behavior--integrates--theme-bricks",
+      "source": "code:bricks-child-behavior",
+      "target": "theme:bricks",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-bricks-child-behavior--integrates--plugin-tickera",
+      "source": "code:bricks-child-behavior",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-bricks-child-behavior--integrates--theme-bricks-child",
+      "source": "code:bricks-child-behavior",
+      "target": "theme:bricks-child",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "NO",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-learning-management-system",
+      "source": "mu:vg-masteriyo-course-products",
+      "target": "plugin:learning-management-system",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ],
+      "label": "Redirects linked product singles to published courses and excludes them from Woo catalogs"
+    },
+    {
+      "id": "rel:mu-vg-masteriyo-course-products--integrates--plugin-woocommerce",
+      "source": "mu:vg-masteriyo-course-products",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "hook",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ],
+      "label": "Redirects linked product singles to published courses and excludes them from Woo catalogs"
+    },
+    {
+      "id": "rel:code-runtime-tools-check-platform-core-build--depends_on--code-runtime-tools-build-platform-core",
+      "source": "code:runtime-tools-check-platform-core-build",
+      "target": "code:runtime-tools-build-platform-core",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/check-platform-core-build.py",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/PLATFORM_CORE_ASSEMBLY_CONTRACT_v1.5.0.md",
+          "loc": "Contract and scope"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-runtime-tools-deploy-platform-core--depends_on--ops-runtime-mutation-coordinator",
+      "source": "code:runtime-tools-deploy-platform-core",
+      "target": "ops:runtime-mutation-coordinator",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/deploy-platform-core.py",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/PLATFORM_CORE_RUNTIME_DEPLOYMENT_v1.0.1.md",
+          "loc": "Contract and scope"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-runtime-tools-mutation-exec--depends_on--ops-runtime-mutation-coordinator",
+      "source": "code:runtime-tools-mutation-exec",
+      "target": "ops:runtime-mutation-coordinator",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/runtime-tools/runtime-mutation-exec.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-runtime-tools-write-bricks-tree--depends_on--ops-runtime-mutation-coordinator",
+      "source": "code:runtime-tools-write-bricks-tree",
+      "target": "ops:runtime-mutation-coordinator",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/runtime-tools/write-bricks-tree.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-runtime-tools-update-fluent-snippet--depends_on--ops-runtime-mutation-coordinator",
+      "source": "code:runtime-tools-update-fluent-snippet",
+      "target": "ops:runtime-mutation-coordinator",
+      "type": "depends_on",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "site-code/bin/update-fluent-snippet.php",
+          "loc": "Repository entry point"
+        },
+        {
+          "doc": "docs/architecture/VGNOVA_RUNTIME_MUTATION_COORDINATION_v1.2.0.md",
+          "loc": "Contract and scope"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-query--renders--theme-bricks",
+      "source": "code:member-perks-query",
+      "target": "theme:bricks",
+      "type": "renders",
+      "mechanism": "rendering",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-tickera--integrates--plugin-tickera",
+      "source": "code:member-perks-tickera",
+      "target": "plugin:tickera",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:code-member-perks-woo--integrates--plugin-woocommerce",
+      "source": "code:member-perks-woo",
+      "target": "plugin:woocommerce",
+      "type": "integrates",
+      "mechanism": "code_dependency",
+      "views": [
+        "code"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "YES",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-custom-code-1-vg-product-card",
+      "title": "Source custody for Product card WooCommerce hooks",
+      "action": "RECONCILE",
+      "domain": "commerce",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:1-vg-product-card"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-2-vg-article-dynamic-tags",
+      "title": "Source custody for Article featured content tags",
+      "action": "RECONCILE",
+      "domain": "content",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:2-vg-article-dynamic-tags"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-3-shortcode-voelgoed-vennoot-block",
+      "title": "Source custody for Voelgoed partner block",
+      "action": "RECONCILE",
+      "domain": "content",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:3-shortcode-voelgoed-vennoot-block"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-4-taxonomy-posts-hide",
+      "title": "Source custody for Hide native post categories",
+      "action": "RECONCILE",
+      "domain": "content",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:4-taxonomy-posts-hide"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-6-taxonomy-posts-happyfiles",
+      "title": "Source custody for HappyFiles and legacy category sync",
+      "action": "RECONCILE",
+      "domain": "media",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:6-taxonomy-posts-happyfiles"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-7-maintenance-action-scheduler",
+      "title": "Source custody for Action Scheduler retention",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:7-maintenance-action-scheduler"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-9-acf-product-copy",
+      "title": "Source custody for Legacy event people copy",
+      "action": "RECONCILE",
+      "domain": "commerce",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:9-acf-product-copy"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-9-bricks-tickera-event-date-time",
+      "title": "Source custody for Tickera event date and time tags",
+      "action": "RECONCILE",
+      "domain": "events",
+      "description": "The published body has no identified root-repository counterpart. Confirm its source, consumers and rollback path.",
+      "components": [
+        "snippet:9-bricks-tickera-event-date-time"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.3; §5.7; §7 E111",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-perks-health",
+      "title": "Runtime-only Perk health projection",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "description": "Identify the approved source and deployment provenance for the installed health module.",
+      "components": [
+        "code:member-perks-health"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8; §7 E84",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-perks-parity",
+      "title": "Member Perks source and runtime differ",
+      "action": "RECONCILE",
+      "domain": "memberships",
+      "description": "Of 205 shared production paths, 156 match and 49 differ. Another 41 exist only at runtime. The broader 59/43 counts include a different file population.",
+      "components": [
+        "code:member-perks-admin",
+        "code:member-perks-claims",
+        "code:member-perks-config",
+        "code:member-perks-database",
+        "code:member-perks-display",
+        "code:member-perks-hub",
+        "code:member-perks-masteriyo",
+        "code:member-perks-membership",
+        "code:member-perks-health",
+        "plugin:voelgoed-member-perks",
+        "code:member-perks-perks",
+        "code:member-perks-query",
+        "code:member-perks-tickera",
+        "code:member-perks-woo",
+        "code:member-perks-tools",
+        "code:member-perks-performance",
+        "code:member-perks-support"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.8",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Production and all-file parity corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-child-theme",
+      "title": "Bricks child theme source custody",
+      "action": "RECONCILE",
+      "domain": "presentation",
+      "description": "Identify canonical source and verify the saved consumers of the custom title, animation assets and event date behavior.",
+      "components": [
+        "code:bricks-child-behavior"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-course-products-mu",
+      "title": "Course-product MU plugin source custody",
+      "action": "RECONCILE",
+      "domain": "learning",
+      "description": "No repository counterpart was identified. Verify catalog and redirect behavior and assess native settings before changing it.",
+      "components": [
+        "mu:vg-masteriyo-course-products"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.7",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-core-acceptance",
+      "title": "Platform Core runtime acceptance",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "The November runtime tree matches the documented assembly. Verify loaded hooks and the remaining Journey Intent accessibility behavior separately.",
+      "components": [
+        "code:platform-core-runtime",
+        "code:platform-core-journeyintent",
+        "code:runtime-tools-deploy-platform-core"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§7 Core evidence and status",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-custom-code-legacy-people",
+      "title": "Legacy people adapters remain in use",
+      "action": "LEGACY",
+      "domain": "identity",
+      "description": "Map and verify remaining Bricks consumers before withdrawing legacy queries or the product copy path. Canonical Product People uses a separate resolution path.",
+      "components": [
+        "snippet:9-acf-product-copy",
+        "snippet:10-vg-bricks-medewerker-queries",
+        "code:platform-core-product"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§7 E111 and E123",
+          "date": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

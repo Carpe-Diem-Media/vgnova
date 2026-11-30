@@ -1,0 +1,1269 @@
+{
+  "fragment": "requirements-a",
+  "agent_notes": [
+    "IDs follow the business register. Its ED, MB, CO and LE sections use E-, M-, C- and L- IDs. The EV-05 addition and nine M-03B capabilities share their parent business IDs. R-ED-TOPICS is a reconciliation trace row rather than a separate business requirement.",
+    "Implementation is based on dated documentary evidence. The M-04A authority conflict remains unresolved. MP-04 confirms the distinction and leaves attribution open. Plane references are inherited domain mappings."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+      "sections": "§18–23, requirement rows and dated checkpoints"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§4.1–4.7 and §17"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Selected editorial, Perks, learning and ticketing findings"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "E-01",
+      "register_domain": "ED",
+      "domain": "content",
+      "title": "Leefstyl classification",
+      "statement": "Treat Leefstyl as a commercial and advertising offering separate from the seven editorial pillars.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Canonical topics are registered. The recorded assignment is synthetic.",
+      "provider": "Platform Core",
+      "supports": [
+        "code:platform-core-taxonomy",
+        "tax:content_topic",
+        "tax:content_category"
+      ],
+      "coverage": "implemented_unverified",
+      "reconciliation_class": "IMPLEMENTED_NOT_BEHAVIOR_VERIFIED",
+      "gap": "Map legacy commercial consumers before migration.",
+      "plane": [
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1004",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 L152",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "E-02",
+      "register_domain": "ED",
+      "domain": "content",
+      "title": "Cross-format topic discovery",
+      "statement": "Use shared topic destinations with format filters for articles, audio, video and relevant podcasts. Preserve existing format archives pending separate approval.",
+      "confirmation": "owner_confirmed",
+      "implementation": "A saved topic template and one fixture relationship exist.",
+      "provider": "Platform Core and Bricks",
+      "supports": [
+        "tax:content_topic",
+        "tax:editorial_format",
+        "theme:bricks"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify cross-format filters, editorial index and legacy URL consumers.",
+      "plane": [
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1005",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 L153",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "E-03",
+      "register_domain": "ED",
+      "domain": "content",
+      "title": "Commercial placement",
+      "statement": "Show commercial content only in Leefstyl and dedicated promotional sections. Internal subject metadata, global search and labelled placements on editorial pages remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Legacy FCM selectors and partner placements are documented.",
+      "provider": "WordPress and Bricks; FCM ownership unverified",
+      "supports": [
+        "tax:content_category",
+        "theme:bricks"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify exclusion from ordinary topic results and settle fallback and placement rules.",
+      "plane": [
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1006",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 L154",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "E-04",
+      "register_domain": "ED",
+      "domain": "content",
+      "title": "Public and paid editorial access",
+      "statement": "Offer public editorial content and paid Vriendinneklub-exclusive content. Entitlement mapping, enforcement and teaser behaviour remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "PMPro and membership levels are configured.",
+      "provider": "PMPro",
+      "supports": [
+        "plugin:paid-memberships-pro",
+        "cpt:post"
+      ],
+      "coverage": "implemented_unverified",
+      "reconciliation_class": "CONFIGURED",
+      "gap": "Verify protection, direct access denial and cache isolation.",
+      "plane": [
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1007",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 L155",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.2 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "MP-01",
+      "register_domain": "MP",
+      "domain": "identity",
+      "title": "Shared contributor identity",
+      "statement": "Use the shared Mense identity for all contributors, including once-off guests.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Canonical and transitional profiles, simple Article and Course relationships and contextual role records exist.",
+      "provider": "Platform Core and ACF",
+      "supports": [
+        "code:platform-core-person",
+        "cpt:person",
+        "cpt:medewerker",
+        "acf:group_vg_article_people",
+        "acf:group_vg_course_people",
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify cross-domain reuse and preserve distinct contextual roles.",
+      "plane": [
+        "VGN-23",
+        "VGN-24",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1084",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 L164",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "MP-02",
+      "register_domain": "MP",
+      "domain": "identity",
+      "title": "Contributor profiles",
+      "statement": "Give every Mense contributor a public profile. Consent, privacy exceptions, drafts, incomplete profiles, withdrawal, archiving and indexing remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Profile infrastructure and saved queries exist.",
+      "provider": "Platform Core and Bricks",
+      "supports": [
+        "code:platform-core-person",
+        "cpt:person",
+        "cpt:medewerker",
+        "theme:bricks"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify approved identity, rights, visibility and transitional profile consumers.",
+      "plane": [
+        "VGN-23",
+        "VGN-24",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1085",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 L165",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "MP-03",
+      "register_domain": "MP",
+      "domain": "identity",
+      "title": "Vennote scope",
+      "statement": "Use Vennote for advertiser and sponsor relationships. A one-off promotion alone does not establish an ongoing partnership.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Legacy commercial relationships and a saved Vennoot shortcode are documented.",
+      "provider": "WordPress and ACF",
+      "supports": [
+        "cpt:vennoot",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify partner consumers and approved attribution.",
+      "plane": [
+        "VGN-23",
+        "VGN-24",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1086",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 L166",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "MP-04",
+      "register_domain": "MP",
+      "domain": "identity",
+      "title": "Promotion attribution",
+      "statement": "Keep Vennote and one-off promotions distinct. Attribution, mandatory partner links and treatment of Voelgoed self-promotion remain open.",
+      "confirmation": "partially_confirmed",
+      "implementation": "Legacy commercial selectors exist.",
+      "provider": "WordPress and ACF; attribution authority unresolved",
+      "supports": [
+        "cpt:vennoot"
+      ],
+      "coverage": "decision",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Confirm attribution and fallback rules before requiring any link.",
+      "plane": [
+        "VGN-23",
+        "VGN-24",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1087",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 L167",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-01",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Separate membership programmes",
+      "statement": "Vriendinneklub and Voelgoednetwerk each have their own tiers. Launch prices, tier names and simultaneous membership policy require confirmation.",
+      "confirmation": "owner_confirmed",
+      "implementation": "PMPro levels and draft subscription parents are mapped.",
+      "provider": "WooCommerce Subscriptions, PMPro and Member Perks",
+      "supports": [
+        "plugin:woocommerce-subscriptions",
+        "plugin:paid-memberships-pro",
+        "plugin:voelgoed-member-perks"
+      ],
+      "coverage": "implemented_unverified",
+      "reconciliation_class": "CONFIGURED",
+      "gap": "Verify programme lineage, tiers and provider actions.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1168",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L175",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-02",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Billing and gifted access",
+      "statement": "Support monthly and annual subscriptions, complimentary memberships and gifted memberships. Billing cadence is separate from entitlement.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Fourteen priced variations were recorded.",
+      "provider": "WooCommerce Subscriptions and PMPro",
+      "supports": [
+        "plugin:woocommerce-subscriptions",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify recurring purchase and approve gift and complimentary grant rules.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1169",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L176",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-03A",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Tier benefit inheritance",
+      "statement": "Higher tiers inherit lower-tier benefit eligibility within their programme. Discount stacking, duplicate claims and duplicate active PMPro levels are outside that rule.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Perks configuration and guards exist. Execution flags were disabled and source/runtime parity is unresolved.",
+      "provider": "Member Perks and PMPro",
+      "supports": [
+        "plugin:voelgoed-member-perks",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify inheritance, conflicts and benefit selection against an approved matrix.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1170",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L177",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-03B",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Membership benefit categories",
+      "statement": "Support premium editorial content, Mentorklas, free course access, course discounts, ticket discounts, free tickets, physical and digital product discounts, and exclusive member offers. Eligibility and amounts vary by programme and tier under the applicable benefit rules.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Benefit configuration exists. Purchase links and benefit targets are distinct, and relevant execution was disabled.",
+      "provider": "Member Perks and PMPro",
+      "supports": [
+        "plugin:voelgoed-member-perks",
+        "plugin:paid-memberships-pro",
+        "plugin:learning-management-system",
+        "plugin:tickera",
+        "plugin:woocommerce"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Confirm the benefit matrix and release provenance, then verify eligibility and grants.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1171 and L1175",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L178",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-04A",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Paid-through cancellation",
+      "statement": "Ordinary cancellation stops future renewal and preserves membership access through the paid period. Refund, chargeback, fraud and administrative termination remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "A conditional PMPro cancellation link conflicts with WooCommerce Subscriptions billing authority.",
+      "provider": "WooCommerce Subscriptions and PMPro",
+      "supports": [
+        "plugin:woocommerce-subscriptions",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "CONFLICT",
+      "gap": "Verify provider actions, fallback and paid-through entitlement.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1172",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L179",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "M-04B",
+      "register_domain": "MB",
+      "domain": "memberships",
+      "title": "Failed-renewal grace",
+      "statement": "Allow a defined grace period during failed-renewal recovery. Duration, access, retries, notices, recovery, expiry and programme exceptions require confirmation.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The register records no demonstrated failed-renewal or grace behaviour.",
+      "provider": "WooCommerce Subscriptions and PMPro",
+      "supports": [
+        "plugin:woocommerce-subscriptions",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Approve the grace policy and verify native renewal, entitlement and notification behaviour.",
+      "plane": [
+        "VGN-27",
+        "VGN-6",
+        "VGN-7",
+        "VGN-8",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1173",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 L180",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.4 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "C-01",
+      "register_domain": "CO",
+      "domain": "commerce",
+      "title": "Central shopping catalogue",
+      "statement": "Provide one shopping catalogue for physical and digital products, courses, tickets and membership offers. Preserve provider ownership and domain landing pages.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Woo products, variations and native mappings exist.",
+      "provider": "WooCommerce and domain providers",
+      "supports": [
+        "plugin:woocommerce",
+        "cpt:product",
+        "cpt:mto-course",
+        "cpt:tc_events"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify catalogue inclusions, routes and card consumers.",
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1257",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 L197",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "register_domain": "CO",
+      "domain": "commerce",
+      "title": "Compatible mixed baskets",
+      "statement": "Allow mixed baskets where technically compatible and handle incompatible combinations explicitly.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Static gateway and access guards were documented.",
+      "provider": "WooCommerce",
+      "supports": [
+        "plugin:woocommerce",
+        "plugin:woocommerce-subscriptions",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify mixed baskets against payment, subscription, fulfilment, shipping and tax constraints.",
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1258",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 L198",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "register_domain": "CO",
+      "domain": "commerce",
+      "title": "Checkout account rules",
+      "statement": "Allow guest checkout for physical goods and tickets, and require accounts for digital access, courses and memberships. Enforce the account requirement when a mixed cart includes any account-required offering.",
+      "confirmation": "owner_confirmed",
+      "implementation": "A historical guest checkout form was observed. Payment, order and required-account behaviour were unproved.",
+      "provider": "WooCommerce and domain providers",
+      "supports": [
+        "plugin:woocommerce",
+        "ident:wp-user",
+        "plugin:tickera",
+        "plugin:learning-management-system",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify guest payment, mixed-cart guards and identity handling.",
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1259",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 L199",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "register_domain": "CO",
+      "domain": "commerce",
+      "title": "Reader app and web access",
+      "statement": "Support eBook and audiobook access in the existing reader app and on the web using shared ownership. Entitlement authority, duration, offline access and delivery rights remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Attachments were observed. Native Masteriyo downloadable flags concern course products.",
+      "provider": "Existing reader app and website; entitlement authority unresolved",
+      "supports": [
+        "entity:entitlement"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify reader rights, ownership and app/web access independently.",
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1260",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 L200",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "C-05",
+      "register_domain": "CO",
+      "domain": "commerce",
+      "title": "Digital fulfilment",
+      "statement": "Automate digital fulfilment, with manual review for selected refunds and exceptions. Verify eligibility, delivery and support recovery, and confirm refund and reversal rules.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Native fulfilment hooks and mappings exist.",
+      "provider": "WooCommerce and domain fulfilment providers",
+      "supports": [
+        "plugin:woocommerce",
+        "entity:fulfilment",
+        "plugin:learning-management-system",
+        "plugin:tickera"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify paid delivery, recovery, retries, reversals and manual review.",
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1261",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 L201",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.5 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "L-01",
+      "register_domain": "LE",
+      "domain": "learning",
+      "title": "Central course catalogue",
+      "statement": "Provide a central discoverable course catalogue. Dedicated programme landing pages can coexist with it, and collection navigation remains open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Published courses and saved queries exist, with a separate MU route adapter.",
+      "provider": "Masteriyo and Bricks",
+      "supports": [
+        "plugin:learning-management-system",
+        "cpt:mto-course",
+        "theme:bricks",
+        "mu:vg-masteriyo-course-products"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify catalogue rendering, route dependencies and source inventory.",
+      "plane": [
+        "VGN-26",
+        "VGN-18",
+        "VGN-45",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1338",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 L209",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "L-02",
+      "register_domain": "LE",
+      "domain": "learning",
+      "title": "Course access routes",
+      "statement": "Support free, purchased, membership-included, tier-discounted and gifted or complimentary course enrolment. Specific pricing, grant duration and entitlement precedence remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Native paid mappings and separate benefit targets exist.",
+      "provider": "Masteriyo, WooCommerce and Member Perks",
+      "supports": [
+        "plugin:learning-management-system",
+        "plugin:woocommerce",
+        "plugin:voelgoed-member-perks",
+        "entity:masteriyo-enrolment"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify each enrolment path and retention of independently purchased access.",
+      "plane": [
+        "VGN-26",
+        "VGN-18",
+        "VGN-45",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1339",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 L210",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "L-03",
+      "register_domain": "LE",
+      "domain": "learning",
+      "title": "Delivery, assessment and certificates",
+      "statement": "Support self-paced and scheduled or cohort learning, assessments and completion certificates. Detailed scheduling, grading and certificate rules remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The register records a synthetic curriculum fixture.",
+      "provider": "Masteriyo",
+      "supports": [
+        "plugin:learning-management-system",
+        "cpt:mto-course",
+        "entity:masteriyo-lesson"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify cohort delivery, assessment, certificates and completion with representative content.",
+      "plane": [
+        "VGN-26",
+        "VGN-18",
+        "VGN-45",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1340",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 L211",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "L-04",
+      "register_domain": "LE",
+      "domain": "learning",
+      "title": "Unified learner dashboard",
+      "statement": "Show enrolled, purchased and membership-included courses in one dashboard with persistent progress and resume. Post-expiry history and legacy learner transfer remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Tracked dashboard projection matched the runtime copy in the historical comparison.",
+      "provider": "Masteriyo and Platform Core",
+      "supports": [
+        "plugin:learning-management-system",
+        "entity:masteriyo-enrolment",
+        "plugin:voelgoed-platform-core"
+      ],
+      "coverage": "implemented_unverified",
+      "reconciliation_class": "IMPLEMENTED_NOT_BEHAVIOR_VERIFIED",
+      "gap": "Verify authenticated parity, cross-user isolation, resume and access.",
+      "plane": [
+        "VGN-26",
+        "VGN-18",
+        "VGN-45",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1341",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 L212",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "L-05",
+      "register_domain": "LE",
+      "domain": "learning",
+      "title": "Mentorklas access",
+      "statement": "Treat Mentorklas primarily as a membership-exclusive offering containing courses and other content. Confirm programme and tier eligibility through the benefit matrix.",
+      "confirmation": "owner_confirmed",
+      "implementation": "General LMS and membership infrastructure exists.",
+      "provider": "Member Perks, PMPro and Masteriyo",
+      "supports": [
+        "plugin:voelgoed-member-perks",
+        "plugin:paid-memberships-pro",
+        "plugin:learning-management-system"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify Mentorklas-specific access and its course and non-course consumers.",
+      "plane": [
+        "VGN-26",
+        "VGN-18",
+        "VGN-45",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1342",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 L213",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.6 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "EV-01",
+      "register_domain": "EV",
+      "domain": "events",
+      "title": "Event catalogue",
+      "statement": "Offer one catalogue for Voelgoed and external organisers across in-person, online and hybrid events. Retain Tickera event identity and event-type classification without granting external organisers automatic admin access.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Tickera Events, categories and saved templates exist.",
+      "provider": "Tickera and Bricks",
+      "supports": [
+        "plugin:tickera",
+        "cpt:tc_events",
+        "tax:event_category",
+        "theme:bricks"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify the directory, organiser workflow and online or hybrid delivery.",
+      "plane": [
+        "VGN-28",
+        "VGN-9",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1430",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 L221",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "EV-02",
+      "register_domain": "EV",
+      "domain": "events",
+      "title": "Ticket capabilities",
+      "statement": "Support paid general admission, free registration, VIP and multiple tiers, reserved seating, group and complimentary tickets, member discounts and free member tickets.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Native ticket types, Woo ticket products and ticket instances exist.",
+      "provider": "Tickera, WooCommerce and Member Perks",
+      "supports": [
+        "plugin:tickera",
+        "plugin:woocommerce",
+        "plugin:bridge-for-woocommerce",
+        "plugin:seating-charts",
+        "plugin:voelgoed-member-perks"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Verify tier, seat, group, complimentary and member paths plus payment and issuance guards.",
+      "plane": [
+        "VGN-28",
+        "VGN-9",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1431",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 L222",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "EV-03",
+      "register_domain": "EV",
+      "domain": "events",
+      "title": "Attendee identity",
+      "statement": "Allow unnamed attendees unless an applicable event or ticket rule requires identification. Keep purchaser, account, attendee, ticket holder and scanner operator distinct.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Line-item and attendee-instance metadata were observed.",
+      "provider": "Tickera and WooCommerce",
+      "supports": [
+        "plugin:tickera",
+        "plugin:woocommerce",
+        "ident:tickera-attendee",
+        "entity:ticket-instance"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Confirm naming rules, conditional metadata, transfers and ticket ownership checks.",
+      "plane": [
+        "VGN-28",
+        "VGN-9",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1432",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 L223",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "EV-04",
+      "register_domain": "EV",
+      "domain": "events",
+      "title": "Attendee sync and scanning",
+      "statement": "Target near-real-time attendee sync, periodic reconciliation by identity and ticket, and offline-safe Fast Check-in scanning where supported.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Tickera ticket counts and payment-sensitive scan guards have different semantics.",
+      "provider": "Tickera and Fast Check-in",
+      "supports": [
+        "plugin:tickera",
+        "entity:ticket-instance",
+        "entity:attendee"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify device scanning, offline conflict handling, sync and reconciliation.",
+      "plane": [
+        "VGN-28",
+        "VGN-9",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1433",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 L224",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "EV-05",
+      "register_domain": "EV",
+      "domain": "events",
+      "title": "Organiser reporting permissions",
+      "statement": "Voelgoed staff administer event changes and refunds, and organisers receive scoped read-only sales and attendance reporting. EventSales is the intended future reporting provider and must preserve data isolation and native provider authority.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The register records no demonstrated organiser permissions or EventSales integration.",
+      "provider": "Tickera and WooCommerce; EventSales planned for reporting",
+      "supports": [
+        "plugin:tickera",
+        "plugin:woocommerce",
+        "entity:attendee"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Verify staff and organiser scope, order and attendance figures, read-only access and data isolation.",
+      "plane": [
+        "VGN-28",
+        "VGN-9",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1434–1435",
+          "date": "2026-11-22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 L225–226",
+          "date": "2026-11-19",
+          "note": "Historical observations as reconciled on 2026-11-25."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.7 Plane mapping and §17",
+          "date": "2026-11-25"
+        }
+      ]
+    }
+  ]
+}
