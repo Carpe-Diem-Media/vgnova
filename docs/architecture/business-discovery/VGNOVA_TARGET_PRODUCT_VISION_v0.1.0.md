@@ -1,12 +1,12 @@
 # VG Nova — Target Product Vision and Current-State Alignment
 
-**Version:** 0.1.0  
-**Date:** 2026-11-30 (Africa/Johannesburg)  
-**Status:** Owner-submitted end goals, consolidated for independent review; engineering proposals and unresolved policies are not approved implementation contracts.  
-**Owner:** Voelgoed business owner  
-**Baseline:** `d4ec17b03aa5352e571c3a941329a01d7bcd858e` (PR #98 merged).  
-**Target:** existing LocalWP `vgnova-local-10039`, `http://localhost:10039`, site ID `nAZNpFs99`.  
-**Tracking:** [VGN-56](https://app.plane.so/symphony-development/browse/VGN-56), existing F-01–F-15 packages.  
+**Version:** 0.1.0
+**Date:** 2026-11-30 (Africa/Johannesburg)
+**Status:** Owner-submitted end goals, consolidated for independent review; engineering proposals and unresolved policies are not approved implementation contracts.
+**Owner:** Voelgoed business owner
+**Baseline:** `d4ec17b03aa5352e571c3a941329a01d7bcd858e` (PR #98 merged).
+**Target:** existing LocalWP `vgnova-local-10039`, `http://localhost:10039`, site ID `nAZNpFs99`.
+**Tracking:** [VGN-56](https://app.plane.so/symphony-development/browse/VGN-56), existing F-01–F-15 packages.
 **Authority:** Companion to the append-only [Business Requirements v0.2.11](VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.11.md), not a competing authority or replacement roadmap. Prior confirmed requirements remain in force unless explicitly superseded by an owner decision. See [reconciliation v0.1.10](../foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md), [execution v0.1.0](../foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md), [F-01.1 decision](../foundation-reconciliation/VGN-57_F-01.1_DECISION_v0.1.1.md), [master evaluation](../../evaluation/00_MASTER_EVALUATION_v0.1.0.md) and [AGENTS](../../../AGENTS.md).
 
 ## 1. Product purpose and governing principles
@@ -107,7 +107,7 @@ No confirmed missing canonical F-01 schema. No new CPT, table or plugin is autho
 
 ## 5. Immediate priorities and change control
 
-Continue VGN-57, not a replacement broad audit. PR #98 merged; GitHub push workflow 46433089898 succeeded on the merge. Latest Plane agent comment f2a63b31-3247-4a64-a148-4391f8ce8d53 reports draft-only partial runtime tests and cleanup, no confirmed schema defect; Course behavior, contextual staging and anonymous Bricks renders remain outstanding. Prior fixture allowance exhausted for Person/Article and web-process WP-Cron isolation unproven. Independently review evidence and obtain amended bounded fixture scope before further writes. Do not close F-01 prematurely. VGN-58/59 dependency gates remain. VGN-74 separate taxonomy-read error. 
+Continue VGN-57, not a replacement broad audit. PR #98 merged; GitHub push workflow 46433089898 succeeded on the merge. Latest Plane agent comment f2a63b31-3247-4a64-a148-4391f8ce8d53 reports draft-only partial runtime tests and cleanup, no confirmed schema defect; Course behavior, contextual staging and anonymous Bricks renders remain outstanding. Prior fixture allowance exhausted for Person/Article and web-process WP-Cron isolation unproven. Independently review evidence and obtain amended bounded fixture scope before further writes. Do not close F-01 prematurely. VGN-58/59 dependency gates remain. VGN-74 separate taxonomy-read error.
 
 Use this vision as a dated input for the Architecture Explorer: target vs built vs verified, nodes/edges/requirements/Plane links, no invented data or replacement roadmap. Reuse existing packages: F-02/03 identities; F-04/05 commerce/memberships; F-06 learning; F-07 events; F-08 reader; F-09 editorial/CTA/search; F-10 media; F-11A/B programmes/competition; F-12 communication/operations; F-13 frontend; F-00 final security; F-14/15 migration preparation/acceptance. Existing Golden Journey issues retained. Independent safe planning may proceed without bypassing dependent implementation gates.
 
