@@ -306,6 +306,39 @@ final class EventParticipationBricksTest
         }
     }
 
+    public function test_person_replay_respects_native_catalog_visibility(): void
+    {
+        $original_time = $_SERVER['REQUEST_TIME'] ?? null;
+        try {
+            foreach ([
+                'no assigned terms' => [false, [101]],
+                'ordinary visible' => [[new WP_Term('free'), new WP_Term('featured')], [101]],
+                'catalog only' => [[new WP_Term('exclude-from-search')], [101]],
+                'search only' => [[new WP_Term('exclude-from-catalog')], [0]],
+                'hidden' => [[new WP_Term('exclude-from-search'), new WP_Term('exclude-from-catalog')], [0]],
+                'malformed terms' => [[new WP_Term('')], [0]],
+                'foreign term' => [[new WP_Term('free', 'other_taxonomy')], [0]],
+                'unavailable terms' => [new WP_Error('visibility_unavailable'), [0]],
+                'unregistered taxonomy' => [false, [0]],
+            ] as $name => [$terms, $expected]) {
+                $this->person_query_fixture();
+                $_SERVER['REQUEST_TIME'] = strtotime('2026-12-01T07:00:00Z');
+                if ($name === 'unregistered taxonomy') {
+                    unset($GLOBALS['vgpc_test_taxonomies']['course_visibility']);
+                }
+                $GLOBALS['vgpc_replay_terms'][301]['course_visibility'] = $terms;
+                $this->assert_person_query($name, $expected, 201, true);
+            }
+        } finally {
+            unset($GLOBALS['vgpc_replay_terms'], $GLOBALS['vgpc_replay_visibility']);
+            if ($original_time === null) {
+                unset($_SERVER['REQUEST_TIME']);
+            } else {
+                $_SERVER['REQUEST_TIME'] = $original_time;
+            }
+        }
+    }
+
     public function test_person_loop_context_rejects_ambiguous_outer_objects(): void
     {
         try {
@@ -336,6 +369,7 @@ final class EventParticipationBricksTest
         foreach ([201 => 'person', 202 => 'person', 101 => 'tc_events', 301 => 'mto-course'] as $id => $type) {
             $GLOBALS['vgpc_test_posts'][$id] = new WP_Post($id, $type);
         }
+        register_taxonomy('course_visibility', ['mto-course']);
         $GLOBALS['vgpc_replay_visibility'] = [301 => true];
         $GLOBALS['vgpc_test_meta'][101] = [
             'event_date_time' => '2026-12-01 08:00',
