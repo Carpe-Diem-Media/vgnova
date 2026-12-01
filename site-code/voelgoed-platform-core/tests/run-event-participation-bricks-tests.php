@@ -11,6 +11,14 @@ namespace Bricks {
     }
 }
 
+namespace Masteriyo\Models {
+    final class Course
+    {
+        public function __construct(private bool $visible) {}
+        public function is_visible(): bool { return $this->visible; }
+    }
+}
+
 namespace {
     require_once __DIR__ . '/bootstrap.php';
 
@@ -73,10 +81,46 @@ namespace {
         }
     }
 
+    final class WP_Post
+    {
+        public function __construct(
+            public int $ID,
+            public string $post_type,
+            public string $post_status = 'publish',
+            public string $post_password = '',
+            public bool $viewable = true
+        ) {}
+    }
+
+    function is_post_publicly_viewable(WP_Post $post): bool
+    {
+        return $post->viewable;
+    }
+
+    function masteriyo_get_course(int $id): ?\Masteriyo\Models\Course
+    {
+        return isset($GLOBALS['vgpc_replay_visibility'][$id])
+            ? new \Masteriyo\Models\Course($GLOBALS['vgpc_replay_visibility'][$id])
+            : null;
+    }
+
     require_once __DIR__ . '/EventParticipationBricksTest.php';
 
     $test = new EventParticipationBricksTest();
     $passed = 0;
+    $schedule = [\Voelgoed\PlatformCore\Event\EventParticipationBricks::class, 'person_event_schedule'];
+    $start = '2026-12-01 09:00';
+    $instant = (new DateTimeImmutable('2026-12-01T07:00:00Z'))->getTimestamp();
+    if ($schedule($start, $start) !== [$instant, $instant]
+        || $schedule($start, '2026-12-02 09:00') !== [$instant, $instant + 86400]
+        || $schedule($start, '2026-12-01 08:59') !== null
+        || $schedule($start, '') !== null
+        || $schedule('2026-02-30 09:00', $start) !== null
+        || $schedule('2026-12-01 09:00Z', $start) !== null) {
+        throw new RuntimeException('Tickera local schedule conversion or validation failed.');
+    }
+    echo "PASS Tickera SAST wall time and schedule validation" . PHP_EOL;
+
     $failed = 0;
     foreach (get_class_methods($test) as $method) {
         if (! str_starts_with($method, 'test_')) {
