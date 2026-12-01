@@ -77,6 +77,19 @@ namespace {
 
     $test = new EventParticipationBricksTest();
     $passed = 0;
+    $schedule = [\Voelgoed\PlatformCore\Event\EventParticipationBricks::class, 'person_event_schedule'];
+    $start = '2026-12-01 09:00';
+    $instant = (new DateTimeImmutable('2026-12-01T07:00:00Z'))->getTimestamp();
+    if ($schedule($start, $start) !== [$instant, $instant]
+        || $schedule($start, '2026-12-02 09:00') !== [$instant, $instant + 86400]
+        || $schedule($start, '2026-12-01 08:59') !== null
+        || $schedule($start, '') !== null
+        || $schedule('2026-02-30 09:00', $start) !== null
+        || $schedule('2026-12-01 09:00Z', $start) !== null) {
+        throw new RuntimeException('Tickera local schedule conversion or validation failed.');
+    }
+    echo "PASS Tickera SAST wall time and schedule validation" . PHP_EOL;
+
     $failed = 0;
     foreach (get_class_methods($test) as $method) {
         if (! str_starts_with($method, 'test_')) {

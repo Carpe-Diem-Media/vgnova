@@ -22,6 +22,86 @@ final class EventParticipationBricks
         $this->repository = $repository ?? new EventParticipationRepository();
     }
 
+    /** Resolve the schedule from Tickera's stored editor wall-clock values. */
+    public static function person_event_schedule(mixed $start, mixed $end): ?array
+    {
+        $timezone = new \DateTimeZone('Africa/Johannesburg');
+        $timestamps = [];
+        foreach ([$start, $end] as $value) {
+            if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/D', $value)) {
+                return null;
+            }
+            $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $value, $timezone);
+            if (!$date || $date->format('Y-m-d H:i') !== $value) {
+                return null;
+            }
+            $timestamps[] = $date->getTimestamp();
+        }
+
+        return $timestamps[0] <= $timestamps[1] ? $timestamps : null;
+    }
+
+    /** Query arguments for the two signed Person profile Posts loops. */
+    public static function person_event_query(int $person_id, bool $previous): array
+    {
+        $ids = [];
+        if (self::profile_post_is_public($person_id, 'person')) {
+            $now = (int) ($_SERVER['REQUEST_TIME'] ?? time());
+            $repository = new EventParticipationRepository();
+            foreach ($repository->events_for_person($person_id) as $event_id) {
+                if (!self::profile_post_is_public($event_id, 'tc_events')) {
+                    continue;
+                }
+                $schedule = self::person_event_schedule(
+                    get_post_meta($event_id, 'event_date_time', true),
+                    get_post_meta($event_id, 'event_end_date_time', true)
+                );
+                if ($schedule === null || ($now >= $schedule[1]) !== $previous) {
+                    continue;
+                }
+                if ($previous && !self::profile_post_is_public(self::replay_course_id($event_id), 'mto-course')) {
+                    continue;
+                }
+                $ids[$event_id] = $schedule[0];
+            }
+        }
+        uksort($ids, static fn (int $a, int $b): int =>
+            ($previous ? $ids[$b] <=> $ids[$a] : $ids[$a] <=> $ids[$b]) ?: ($a <=> $b)
+        );
+
+        return [
+            'post_type' => 'tc_events',
+            'post_status' => 'publish',
+            'has_password' => false,
+            'post__in' => array_keys($ids) ?: [0],
+            'orderby' => 'post__in',
+            'posts_per_page' => -1,
+        ];
+    }
+
+    private static function replay_course_id(int $event_id): int
+    {
+        if (!function_exists('get_field')) {
+            return 0;
+        }
+
+        $course_id = get_field('field_vg_event_replay_course', $event_id, false);
+        return (is_int($course_id) || (is_string($course_id) && ctype_digit($course_id)))
+            ? (int) $course_id
+            : 0;
+    }
+
+    private static function profile_post_is_public(int $id, string $type): bool
+    {
+        $post = $id > 0 ? get_post($id) : null;
+
+        return $post instanceof \WP_Post
+            && $post->post_type === $type
+            && $post->post_status === 'publish'
+            && $post->post_password === ''
+            && is_post_publicly_viewable($post);
+    }
+
     public function register(): void
     {
         add_filter('bricks/posts/query_vars', [$this, 'filter_participation_query_vars'], 10, 4);
