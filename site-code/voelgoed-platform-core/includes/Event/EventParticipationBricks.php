@@ -59,7 +59,7 @@ final class EventParticipationBricks
                 if ($schedule === null || ($now >= $schedule[1]) !== $previous) {
                     continue;
                 }
-                if ($previous && !self::profile_post_is_public(self::replay_course_id($event_id), 'mto-course')) {
+                if ($previous && !self::replay_course_is_public($event_id)) {
                     continue;
                 }
                 $ids[$event_id] = $schedule[0];
@@ -77,6 +77,29 @@ final class EventParticipationBricks
             'orderby' => 'post__in',
             'posts_per_page' => -1,
         ];
+    }
+
+    /** Resolve a signed loop's outer Person without treating an archive ID as a post. */
+    public static function person_event_context_id(): int
+    {
+        if (function_exists('bricks_is_builder_call') && bricks_is_builder_call()
+            && class_exists(\Bricks\Database::class)) {
+            return (int) (\Bricks\Database::$page_data['preview_or_post_id'] ?? 0);
+        }
+
+        $post = is_singular('person') ? get_queried_object() : null;
+        return $post instanceof \WP_Post ? (int) $post->ID : 0;
+    }
+
+    private static function replay_course_is_public(int $event_id): bool
+    {
+        $course_id = self::replay_course_id($event_id);
+        if (!self::profile_post_is_public($course_id, 'mto-course') || !function_exists('masteriyo_get_course')) {
+            return false;
+        }
+
+        $course = masteriyo_get_course($course_id);
+        return $course instanceof \Masteriyo\Models\Course && $course->is_visible();
     }
 
     private static function replay_course_id(int $event_id): int

@@ -11,6 +11,14 @@ namespace Bricks {
     }
 }
 
+namespace Masteriyo\Models {
+    final class Course
+    {
+        public function __construct(private bool $visible) {}
+        public function is_visible(): bool { return $this->visible; }
+    }
+}
+
 namespace {
     require_once __DIR__ . '/bootstrap.php';
 
@@ -71,6 +79,29 @@ namespace {
         {
             return (bool) $GLOBALS['vgpc_bricks_test_is_builder_call'];
         }
+    }
+
+    final class WP_Post
+    {
+        public function __construct(
+            public int $ID,
+            public string $post_type,
+            public string $post_status = 'publish',
+            public string $post_password = '',
+            public bool $viewable = true
+        ) {}
+    }
+
+    function is_post_publicly_viewable(WP_Post $post): bool
+    {
+        return $post->viewable;
+    }
+
+    function masteriyo_get_course(int $id): ?\Masteriyo\Models\Course
+    {
+        return isset($GLOBALS['vgpc_replay_visibility'][$id])
+            ? new \Masteriyo\Models\Course($GLOBALS['vgpc_replay_visibility'][$id])
+            : null;
     }
 
     require_once __DIR__ . '/EventParticipationBricksTest.php';
