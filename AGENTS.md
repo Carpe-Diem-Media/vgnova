@@ -29,7 +29,7 @@ Before starting work, orient yourself against the current product vision, cumula
 | Authority | Current merged reference | Purpose |
 |---|---|---|
 | Target product vision | [VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md](docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md)) | Owner end goals VISION-01–17, cross-domain journeys, proposed acceptance and dated current-state alignment. |
-| Business requirements | [VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.12.md](docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.12.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.12.md)) | Cumulative owner-confirmed requirements, decision history, unresolved questions and verification obligations. |
+| Business requirements | [VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.13.md](docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.13.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.13.md)) | Cumulative owner-confirmed requirements, decision history, unresolved questions and verification obligations. |
 | Current-state reconciliation | [VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md) | Existing component inventory, evidence, contradictions, gaps and requirement-level alignment. |
 | Execution roadmap | [VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md) | Development sequence, work-package boundaries, dependencies and acceptance gates. |
 | Technical evaluation | [00_MASTER_EVALUATION_v0.1.0.md](docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md) | Historical technical baseline; consult the relevant domain reports and parent review corrections under `docs/evaluation/`. |
@@ -131,6 +131,13 @@ Before proposing or implementing custom functionality, the agent MUST first inve
 
 Custom subsystems are the **last option**, not the first.
 
+If WordPress and the installed plugins cannot meet the requirement through
+configuration, evaluate suitable maintained plugins before adding custom code.
+Retain existing reviewed custom code when it reliably meets the requirements
+and is straightforward to maintain. Add custom integration only for a
+demonstrated capability gap, using the smallest change that preserves the
+required behavior.
+
 The required order is:
 
 ```text
@@ -143,6 +150,8 @@ ACF fields / Options / relationships
 Bricks dynamic data / Query Loop
       ↓
 Existing plugin APIs
+      ↓
+Evaluate suitable maintained plugins
       ↓
 Small integration adapter
       ↓
