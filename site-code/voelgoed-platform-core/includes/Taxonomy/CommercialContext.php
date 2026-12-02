@@ -482,10 +482,21 @@ final class CommercialContext
         }
     }
 
+    private function is_article_revision(int $id): bool
+    {
+        $revision = $id > 0 ? get_post($id) : null;
+        if (($revision->post_type ?? '') !== 'revision' || $revision->post_status !== 'inherit') {
+            return false;
+        }
+
+        $parent_id = (int) $revision->post_parent;
+        return $parent_id > 0 && (get_post($parent_id)->post_type ?? '') === 'post';
+    }
+
     public function guard_meta_add(mixed $check, int $id, string $key, mixed $value = null): mixed
     {
         $this->lock_partner_status($id, $key);
-        if ($key === self::PARTNER_META) {
+        if ($key === self::PARTNER_META && !$this->is_article_revision($id)) {
             $this->guard_fact_write($id);
             $this->lock_attribution_endpoints([], $value);
         }
@@ -495,7 +506,9 @@ final class CommercialContext
     public function guard_meta_update(mixed $check, int $id, string $key, mixed $value): mixed
     {
         $this->lock_partner_status($id, $key);
-        if ($key !== self::PARTNER_META) {
+        // ACF copies metadata to a native revision after the canonical save.
+        // Restoring a revision writes to the Article itself and still uses this guard.
+        if ($key !== self::PARTNER_META || $this->is_article_revision($id)) {
             return $check;
         }
 
@@ -521,6 +534,9 @@ final class CommercialContext
         if ($key === self::PARTNER_META) {
             if ($all) {
                 $this->reject('Bulk deletion of Article partner attribution is not supported.');
+            }
+            if ($this->is_article_revision($id)) {
+                return $check;
             }
             if (!$this->lock_post($id)) {
                 $this->reject('This Article is busy. Retry the attribution save.', 503);
@@ -553,7 +569,7 @@ final class CommercialContext
     {
         $meta = get_metadata_by_mid('post', $meta_id);
         $this->lock_partner_status((int) ($meta->post_id ?? 0), (string) ($meta->meta_key ?? ''));
-        if (($meta->meta_key ?? '') === self::PARTNER_META) {
+        if (($meta->meta_key ?? '') === self::PARTNER_META && !$this->is_article_revision((int) $meta->post_id)) {
             $this->guard_fact_write((int) $meta->post_id);
             $this->lock_attribution_endpoints([$meta->meta_value], null);
         }
