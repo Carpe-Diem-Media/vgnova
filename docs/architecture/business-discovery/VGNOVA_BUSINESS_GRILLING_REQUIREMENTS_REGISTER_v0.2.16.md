@@ -1,10 +1,10 @@
 # VG Nova — Business Grilling & Requirements Register
 
-**Document version:** 0.2.14
-**Filename:** `VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.14.md`
+**Document version:** 0.2.16
+**Filename:** `VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.16.md`
 **Created:** 21 November 2026 (Africa/Johannesburg)
 **State:** `DISCOVERY — IN PROGRESS` (business requirements confirmed; implementation not approved)
-**Latest owner decision:** F-02 Person Events and replay presentation (section 31)
+**Latest owner decision:** F-46B WordPress Private status as identity withdrawal
 **Next workstream:** existing Foundation Execution Register; VGN-58 F-02 after F-01 acceptance. S1-Q12B and unresolved detailed policies remain OPEN / DEFERRED.
 **Authoritative business informant:** Voelgoed business owner (responses recorded in this conversation)
 **Persistent tracker:** [Plane VGN-56](https://app.plane.so/symphony-development/browse/VGN-56)
@@ -2025,6 +2025,8 @@ If the existing model cannot establish the required permission distinction, reco
 
 [Master Gate proposal](https://app.plane.so/symphony-development/browse/VGN-58#comment-06f48137-fc4a-4e5b-931f-a264fdc774be) · [Runtime verification](https://app.plane.so/symphony-development/browse/VGN-58#comment-9965c774-9c23-42ae-930b-b573ff810c50)
 
+**Owner approval evidence:** Owner authorization in the VGN-58 Final Vennoot Presentation Decisions and Native Completion instruction, sections 1 and 3. Exact wording and approval recorded in [VGN-58](https://app.plane.so/symphony-development/browse/VGN-58#comment-3f8d0df3-f976-4d50-967c-572d21b5e9c8).
+
 ## v0.2.16 amendment — F-46B identity approval workflow
 
 The owner approved WordPress publication status as the authority for public display of a Vennoot identity. ACF `vennoot_status` remains the authority for commercial partnership lifecycle. Ordinary pause or expiry preserves identity approval.
@@ -2034,3 +2036,5 @@ When identity display permission is withdrawn, the authorized editor makes the V
 A public Leefstyl Article with exact canonical attribution can show the approved plain-text historical credit when the related Vennoot is published, password-free and paused or expired. Suppress historical credit for active partnerships, missing or invalid status, missing, invalid or ambiguous attribution, private, draft or password-protected partners, and non-Leefstyl or non-public Articles. Retain the existing commercial disclosure and canonical attribution.
 
 [Master Gate decision and VGN-58 record](https://app.plane.so/symphony-development/browse/VGN-58#comment-26b1d27f-0641-4eb1-9cbc-d251825fef28)
+
+**Owner approval evidence:** Owner clarification in the VGN-58 Resolve F-46B Natively and Complete Featured Content Verification instruction, section 2. Workflow and authority recorded in [VGN-58](https://app.plane.so/symphony-development/browse/VGN-58#comment-7309c9a6-4e16-4626-86d6-546fbf20f025).

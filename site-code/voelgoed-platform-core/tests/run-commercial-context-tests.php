@@ -6,6 +6,7 @@ define('ABSPATH', __DIR__);
 function add_filter(string $hook, callable $callback, int $priority = 10, int $args = 1): void
 {
     $GLOBALS['hooks'][$hook][] = $callback;
+    $GLOBALS['hook_contracts'][$hook][] = [$callback, $priority, $args];
 }
 
 function add_action(string $hook, callable $callback, int $priority = 10, int $args = 1): void
@@ -51,6 +52,29 @@ function get_metadata_by_mid(string $type, int $id): object|false
 {
     return $GLOBALS['meta_rows'][$id] ?? false;
 }
+
+final class WP_Post
+{
+    public function __construct(
+        public int $ID,
+        public string $post_type,
+        public string $post_status = 'publish',
+        public string $post_password = '',
+        public string $post_title = '',
+        public bool $viewable = true,
+    ) {
+    }
+}
+
+function is_singular(string $type): bool { return $GLOBALS['singular_type'] === $type; }
+function get_queried_object(): mixed { return $GLOBALS['queried_article']; }
+function is_preview(): bool { return $GLOBALS['preview']; }
+function wp_doing_ajax(): bool { return $GLOBALS['ajax']; }
+function wp_is_serving_rest_request(): bool { return $GLOBALS['reading_rest']; }
+function bricks_is_builder_call(): bool { return $GLOBALS['builder']; }
+function is_post_publicly_viewable(WP_Post $post): bool { return $post->viewable; }
+function wp_strip_all_tags(string $text): string { return strip_tags($text); }
+function esc_html(string $text): string { return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
 final class WP_Error
 {
@@ -526,5 +550,86 @@ same([11], $GLOBALS['native_publications'], 'invalid, withdrawn and expired-wind
 $GLOBALS['wpdb']->lockAvailable = true;
 
 $model->release_locks();
+
+$token = '{vg_article_historical_vennoot_credit}';
+$tag_hook = 'bricks/dynamic_data/render_tag';
+$content_hook = 'bricks/dynamic_data/render_content';
+foreach ([
+    'bricks/dynamic_tags_list' => ['register_historical_credit_tag', 1],
+    $tag_hook => ['render_historical_credit_tag', 3],
+    $content_hook => ['render_historical_credit_content', 3],
+    'bricks/frontend/render_data' => ['render_historical_credit_content', 2],
+] as $hook => [$method, $args]) {
+    same([[[$model, $method], 10, $args]], $GLOBALS['hook_contracts'][$hook], "$hook contract");
+}
+$registered = apply_filters('bricks/dynamic_tags_list', [['name' => '{existing}']]);
+same(['{existing}', $token], array_column($registered, 'name'), 'historical token registration preserves other tags');
+
+$article = new WP_Post(701, 'post');
+$partner = new WP_Post(702, 'vennoot', post_title: '<b>Vennoot</b> & Seuns');
+$GLOBALS['posts'][702] = $partner;
+$GLOBALS['queried_article'] = $article;
+$GLOBALS['singular_type'] = 'post';
+foreach (['preview', 'ajax', 'reading_rest', 'builder'] as $flag) {
+    $GLOBALS[$flag] = false;
+}
+$leefstyl = (object) ['taxonomy' => CommercialContext::TAXONOMY, 'slug' => 'leefstyl'];
+$GLOBALS['terms'][701] = [$leefstyl];
+$GLOBALS['meta'][701][CommercialContext::PARTNER_META] = ['702'];
+$GLOBALS['meta'][702]['vennoot_status'] = ['paused'];
+$expected = 'Oorspronklik in samewerking met Vennoot &amp; Seuns gepubliseer.';
+$credit = static fn () => apply_filters($tag_hook, $token, $article, 'text');
+same($expected, $credit(), 'paused publication renders safe plain historical credit');
+same($expected, apply_filters($tag_hook, trim($token, '{}'), $article, 'text'), 'unbraced tag');
+same('', apply_filters($tag_hook, $token, $article, 'link'), 'only text context supported');
+same($token . '_other', apply_filters($tag_hook, $token . '_other', $article), 'unrelated tag preserved');
+same('<p>{post_title} ' . $expected . '</p>', apply_filters($content_hook, '<p>{post_title} ' . $token . '</p>', $article), 'exact token replacement');
+same('{post_title}', apply_filters($content_hook, '{post_title}', $article), 'unrelated content preserved');
+same($expected, apply_filters('bricks/frontend/render_data', $token, $article), 'frontend data callback');
+same('', apply_filters($tag_hook, $token, new WP_Post(703, 'post')), 'incidental Article loop suppressed');
+same('', apply_filters($tag_hook, $token, $partner), 'related object passed as rendering context suppressed');
+
+$probe = static function (&$value, mixed $replacement, string $reason) use ($credit): void {
+    $prior = $value;
+    try {
+        $value = $replacement;
+        same('', $credit(), $reason);
+    } finally {
+        $value = $prior;
+    }
+};
+foreach (['preview', 'ajax', 'reading_rest', 'builder'] as $flag) {
+    $probe($GLOBALS[$flag], true, "unsupported $flag context");
+}
+$probe($GLOBALS['queried_article'], null, 'missing queried object');
+$probe($GLOBALS['singular_type'], 'archive', 'archive cannot use incidental Article');
+foreach (['draft', 'private', 'trash'] as $status) {
+    $probe($article->post_status, $status, "$status Article excluded");
+    $probe($partner->post_status, $status, "$status partner excluded");
+}
+$probe($article->post_type, 'page', 'wrong Article type excluded');
+$probe($article->post_password, 'private', 'password protected Article excluded');
+$probe($partner->post_password, 'private', 'password protected partner excluded');
+$probe($article->viewable, false, 'non-viewable Article excluded');
+$probe($partner->viewable, false, 'non-viewable partner excluded');
+$probe($GLOBALS['posts'][702], null, 'missing partner excluded');
+$probe($partner->post_type, 'person', 'wrong partner type excluded');
+$probe($partner->post_title, '<b> </b>', 'empty partner name excluded');
+foreach ([[], [$leefstyl, $leefstyl], [(object) ['slug' => 'leefstyl']], [(object) ['taxonomy' => CommercialContext::TAXONOMY, 'slug' => 'editorial']], new WP_Error('read', 'term read failed')] as $i => $test_terms) {
+    $probe($GLOBALS['terms'][701], $test_terms, "invalid classification case $i");
+}
+foreach ([[], ['702', '702'], [['702']], ['0702'], ['-1'], ['999']] as $i => $test_ids) {
+    $probe($GLOBALS['meta'][701][CommercialContext::PARTNER_META], $test_ids, "invalid attribution case $i");
+}
+foreach ([[], ['invalid'], ['paused', 'paused'], ['active']] as $i => $test_statuses) {
+    $probe($GLOBALS['meta'][702]['vennoot_status'], $test_statuses, "ineligible partnership case $i");
+}
+$probe($GLOBALS['wpdb']->last_error, 'could not read', 'database read failure suppresses output');
+$GLOBALS['meta'][702]['vennoot_status'] = ['expired'];
+same($expected, $credit(), 'expired partnership renders historical credit');
+$probe($partner->post_status, 'private', 'identity withdrawal suppresses historical credit');
+same($expected, $credit(), 'restored published identity remains expired and earns historical credit');
+$GLOBALS['meta'][702]['vennoot_status'] = ['active'];
+same('', $credit(), 'commercial reactivation suppresses historical credit');
 
 echo "Commercial context tests passed.\n";
