@@ -20,6 +20,16 @@ namespace Masteriyo\Models {
 }
 
 namespace {
+    final class WP_Term
+    {
+        public function __construct(public string $name, public string $taxonomy = 'course_visibility') {}
+    }
+
+    function get_the_terms(int $post_id, string $taxonomy): array|false|WP_Error
+    {
+        return $GLOBALS['vgpc_replay_terms'][$post_id][$taxonomy] ?? false;
+    }
+
     require_once __DIR__ . '/bootstrap.php';
 
     $repository_file = dirname(__DIR__) . '/includes/Event/EventParticipationRepository.php';

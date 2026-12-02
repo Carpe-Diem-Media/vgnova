@@ -99,7 +99,36 @@ final class EventParticipationBricks
         }
 
         $course = masteriyo_get_course($course_id);
-        return $course instanceof \Masteriyo\Models\Course && $course->is_visible();
+        return $course instanceof \Masteriyo\Models\Course
+            && $course->is_visible()
+            && self::replay_course_is_catalog_eligible($course_id);
+    }
+
+    private static function replay_course_is_catalog_eligible(int $course_id): bool
+    {
+        // Masteriyo 3.5.1 reads these terms but lacks the model setter used to hydrate visibility.
+        // A Person replay card is a catalog placement, even if the Course has a direct public URL.
+        $taxonomy = 'course_visibility';
+        if (!taxonomy_exists($taxonomy)) {
+            return false;
+        }
+
+        $terms = get_the_terms($course_id, $taxonomy);
+        if ($terms === false) {
+            return true;
+        }
+        if (!is_array($terms)) {
+            return false;
+        }
+
+        foreach ($terms as $term) {
+            if (!$term instanceof \WP_Term || $term->taxonomy !== $taxonomy || $term->name === ''
+                || $term->name === 'exclude-from-catalog') {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static function replay_course_id(int $event_id): int
