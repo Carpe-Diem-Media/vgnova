@@ -56,7 +56,26 @@ final class Plugin
             }
         }
 
+        add_action('woocommerce_created_customer', [self::class, 'guard_masteriyo_guest_orders'], PHP_INT_MIN, 0);
         $this->registered = true;
+    }
+
+    /** Masteriyo 3.5.1 claims guest orders before WooCommerce verifies account email. */
+    public static function guard_masteriyo_guest_orders(): void
+    {
+        global $wp_filter;
+
+        $hook = 'woocommerce_created_customer';
+        foreach ($wp_filter[$hook]->callbacks ?? [] as $priority => $callbacks) {
+            foreach ($callbacks as $entry) {
+                $callback = $entry['function'];
+                if (is_array($callback)
+                    && ($callback[0] ?? null) instanceof \Masteriyo\Addons\WcIntegration\WcIntegrationAddon
+                    && ($callback[1] ?? null) === 'maybe_enroll_guest_by_email') {
+                    remove_action($hook, $callback, $priority);
+                }
+            }
+        }
     }
 
     /**
