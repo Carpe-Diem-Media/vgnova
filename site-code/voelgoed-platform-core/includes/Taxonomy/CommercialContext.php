@@ -12,6 +12,7 @@ final class CommercialContext
     public const CLASSIFICATION_FIELD = 'field_vg_commercial_context';
     public const PARTNER_FIELD = 'field_vg_article_vennoot';
     public const PARTNER_META = 'article_vennoot';
+    private const HISTORICAL_CREDIT_TAG = 'vg_article_historical_vennoot_credit';
     private const PARTNER_STATUS = 'vennoot_status';
 
     public const TERMS = [
@@ -26,6 +27,10 @@ final class CommercialContext
 
     public function register(): void
     {
+        add_filter('bricks/dynamic_tags_list', [$this, 'register_historical_credit_tag']);
+        add_filter('bricks/dynamic_data/render_tag', [$this, 'render_historical_credit_tag'], 10, 3);
+        add_filter('bricks/dynamic_data/render_content', [$this, 'render_historical_credit_content'], 10, 3);
+        add_filter('bricks/frontend/render_data', [$this, 'render_historical_credit_content'], 10, 2);
         add_filter('wp_insert_post_data', [$this, 'guard_post_data'], PHP_INT_MAX, 2);
         add_filter('rest_pre_insert_post', [$this, 'guard_rest_post'], 10, 2);
         add_filter('rest_request_before_callbacks', [$this, 'guard_partner_rest_single'], 10, 3);
@@ -315,6 +320,75 @@ final class CommercialContext
         return $retryable
             ? 'Could not read current Vennoot eligibility. Retry the save.'
             : 'Leefstyl publication requires a published, active Vennoot. Save that attribution in a draft first.';
+    }
+
+    public function register_historical_credit_tag(array $tags): array
+    {
+        $tags[] = [
+            'name' => '{' . self::HISTORICAL_CREDIT_TAG . '}',
+            'label' => 'Article: Historical Vennoot credit',
+            'group' => 'Voelgoed',
+        ];
+        return $tags;
+    }
+
+    public function render_historical_credit_tag(mixed $tag, mixed $post, string $context = 'text'): mixed
+    {
+        if ($tag !== self::HISTORICAL_CREDIT_TAG && $tag !== '{' . self::HISTORICAL_CREDIT_TAG . '}') {
+            return $tag;
+        }
+        if ($context !== 'text' || is_preview() || wp_doing_ajax() || wp_is_serving_rest_request()
+            || (function_exists('bricks_is_builder_call') && bricks_is_builder_call()) || !is_singular('post')) {
+            return '';
+        }
+
+        $article = get_queried_object();
+        if (!$article instanceof \WP_Post || !$post instanceof \WP_Post
+            || $post->ID !== $article->ID || $post->post_type !== 'post'
+            || $article->post_type !== 'post' || $article->post_status !== 'publish'
+            || $article->post_password !== '' || !is_post_publicly_viewable($article)
+            || $this->database_read_failed()) {
+            return '';
+        }
+
+        $terms = wp_get_object_terms($article->ID, self::TAXONOMY);
+        if ($this->database_read_failed() || !is_array($terms) || count($terms) !== 1
+            || ($terms[0]->taxonomy ?? null) !== self::TAXONOMY || ($terms[0]->slug ?? null) !== 'leefstyl') {
+            return '';
+        }
+
+        $values = get_post_meta($article->ID, self::PARTNER_META);
+        if ($this->database_read_failed() || !is_array($values) || count($values) !== 1) {
+            return '';
+        }
+        $id = $this->positive_id($values[0] ?? null);
+        if ($id === 0) {
+            return '';
+        }
+
+        $partner = get_post($id);
+        if ($this->database_read_failed() || !$partner instanceof \WP_Post
+            || $partner->post_type !== 'vennoot' || $partner->post_status !== 'publish'
+            || $partner->post_password !== '' || !is_post_publicly_viewable($partner)) {
+            return '';
+        }
+
+        $status = get_post_meta($id, self::PARTNER_STATUS);
+        if ($this->database_read_failed() || ($status !== ['paused'] && $status !== ['expired'])) {
+            return '';
+        }
+
+        $name = trim(wp_strip_all_tags($partner->post_title));
+        return $name === '' ? '' : 'Oorspronklik in samewerking met ' . esc_html($name) . ' gepubliseer.';
+    }
+
+    public function render_historical_credit_content(mixed $content, mixed $post, string $context = 'text'): mixed
+    {
+        $token = '{' . self::HISTORICAL_CREDIT_TAG . '}';
+        if (!is_string($content) || !str_contains($content, $token)) {
+            return $content;
+        }
+        return str_replace($token, $this->render_historical_credit_tag($token, $post, $context), $content);
     }
 
     public function partner_is_public(int $id, ?bool &$read_failed = null): bool
