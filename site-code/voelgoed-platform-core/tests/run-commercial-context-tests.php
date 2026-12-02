@@ -47,6 +47,11 @@ function get_post_meta(int $id, string $key, bool $single = false): mixed
     return $single ? ($values[0] ?? '') : $values;
 }
 
+function get_metadata_by_mid(string $type, int $id): object|false
+{
+    return $GLOBALS['meta_rows'][$id] ?? false;
+}
+
 final class WP_Error
 {
     public function __construct(public string $code, public string $message, public array $data = [])
@@ -164,6 +169,31 @@ same('publish', $save('publish', 12)['post_status'], 'historical live blank can 
 same('draft', $save('draft', 12)['post_status'], 'historical withdrawal allowed');
 $GLOBALS['posts'][12]->post_status = 'draft';
 rejects(fn () => $save('publish', 12), 'historical republication requires classification');
+
+$GLOBALS['posts'][13] = $post(13, 'inherit', 'revision');
+$GLOBALS['posts'][13]->post_parent = 11;
+$GLOBALS['posts'][14] = $post(14, 'inherit', 'revision');
+$GLOBALS['posts'][14]->post_parent = 44;
+$GLOBALS['meta_rows'][101] = (object) ['post_id' => 13, 'meta_key' => 'article_vennoot', 'meta_value' => '44'];
+$GLOBALS['meta_rows'][102] = (object) ['post_id' => 14, 'meta_key' => 'article_vennoot', 'meta_value' => '44'];
+
+$locks_before_revision = $GLOBALS['wpdb']->lockAttempts;
+same(null, apply_filters('add_post_metadata', null, 13, 'article_vennoot', ''), 'ACF can add an empty attribution snapshot to a native Article revision');
+same(null, apply_filters('add_post_metadata', null, 13, 'article_vennoot', '44'), 'ACF can copy an attribution snapshot to a native Article revision');
+same(null, apply_filters('update_post_metadata', null, 13, 'article_vennoot', '44'), 'ACF revision snapshot update does not change the canonical Article');
+same(null, apply_filters('delete_post_metadata', null, 13, 'article_vennoot', '', false), 'native Article revision snapshot can be removed');
+same(null, apply_filters('delete_post_metadata_by_mid', null, 101), 'WordPress can delete a native Article revision and its attribution snapshot');
+same($locks_before_revision, $GLOBALS['wpdb']->lockAttempts, 'revision snapshot operations do not acquire Article or partner locks');
+same([], get_post_meta(11, 'article_vennoot'), 'the revision is not canonical Article attribution');
+rejects(fn () => apply_filters('add_post_metadata', null, 14, 'article_vennoot', '44'), 'non-Article revisions do not receive the exception');
+rejects(fn () => apply_filters('delete_post_metadata_by_mid', null, 102), 'non-Article revision row deletion remains guarded');
+rejects(fn () => apply_filters('delete_post_metadata', null, 13, 'article_vennoot', '', true), 'Article revision exception cannot authorize a bulk deletion');
+$GLOBALS['posts'][11]->post_status = 'publish';
+rejects(fn () => apply_filters('update_post_metadata', null, 11, 'article_vennoot', '44'), 'restoring a revision onto a public Article cannot change its attribution');
+$GLOBALS['posts'][11]->post_status = 'draft';
+rejects(fn () => apply_filters('update_post_metadata', null, 11, 'article_vennoot', '987654'), 'restoring an invalid partner onto a draft Article remains guarded');
+same(null, apply_filters('update_post_metadata', null, 11, 'article_vennoot', '44'), 'restoring a valid partner to a withdrawn Article follows the canonical write path');
+unset($GLOBALS['posts'][13], $GLOBALS['posts'][14], $GLOBALS['meta_rows']);
 
 foreach (['editorial', 'promosie', 'eie-promosie'] as $slug) {
     $GLOBALS['terms'][11] = [$term($slug)];
