@@ -16,9 +16,6 @@ final class PersonProductsBricks
 
     private ProductContributionRepository $repository;
 
-    // The section, loop and role tags share one snapshot per Person for this render request.
-    private array $presentable_by_person = [];
-
     public function __construct(?ProductContributionRepository $repository = null)
     {
         $this->repository = $repository ?? new ProductContributionRepository();
@@ -118,24 +115,31 @@ final class PersonProductsBricks
             return '';
         }
 
-        $product_id = $this->positive_id($post->ID ?? 0);
-        if (! $this->is_public_endpoint($product_id, ProductContributionRepository::PRODUCT_POST_TYPE)) {
-            return '';
-        }
-        $association = $this->presentable_associations()[$product_id] ?? null;
-        if ($association === null) {
+        $product_id = $this->positive_id($post->ID);
+        $person_id = $this->resolve_current_person_id();
+        if (! $this->is_public_endpoint($person_id, ProductContributionRepository::PERSON_POST_TYPE)
+            || ! $this->is_presentable_product($product_id)) {
             return '';
         }
 
-        $labels = [];
-        foreach ($association['product_role_ids'] as $role_id) {
-            $term = get_term($role_id, ProductRoleVocabulary::TAXONOMY);
-            if (is_object($term) && ! is_wp_error($term)) {
-                $labels[] = esc_html($term->name);
+        // Use the same canonical association projection as the reverse query, narrowed to this card.
+        foreach ($this->repository->associations_for_product($product_id) as $association) {
+            if ($association['person_id'] !== $person_id) {
+                continue;
             }
+
+            $labels = [];
+            foreach ($association['product_role_ids'] as $role_id) {
+                $term = get_term($role_id, ProductRoleVocabulary::TAXONOMY);
+                if (is_object($term) && ! is_wp_error($term)) {
+                    $labels[] = esc_html($term->name);
+                }
+            }
+
+            return implode(', ', $labels);
         }
 
-        return implode(', ', $labels);
+        return '';
     }
 
     public function render_role_content(mixed $content, mixed $post, string $context = 'text'): mixed
@@ -155,20 +159,21 @@ final class PersonProductsBricks
         if (! $this->is_public_endpoint($person_id, ProductContributionRepository::PERSON_POST_TYPE)) {
             return [];
         }
-        if (isset($this->presentable_by_person[$person_id])) {
-            return $this->presentable_by_person[$person_id];
-        }
-
         $associations = [];
         foreach ($this->repository->associations_for_person($person_id) as $association) {
             $product_id = $association['product_id'];
-            if ($this->is_public_endpoint($product_id, ProductContributionRepository::PRODUCT_POST_TYPE)
-                && $this->is_visible_catalog_product($product_id)) {
+            if ($this->is_presentable_product($product_id)) {
                 $associations[$product_id] = $association;
             }
         }
 
-        return $this->presentable_by_person[$person_id] = $associations;
+        return $associations;
+    }
+
+    private function is_presentable_product(int $id): bool
+    {
+        return $this->is_public_endpoint($id, ProductContributionRepository::PRODUCT_POST_TYPE)
+            && $this->is_visible_catalog_product($id);
     }
 
     private function is_public_endpoint(int $id, string $type): bool

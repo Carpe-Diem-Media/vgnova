@@ -75,6 +75,7 @@ class WC_Product
 
 function wc_get_product(int $id): WC_Product|false
 {
+    $GLOBALS['vgpc_test_product_model_reads'][] = $id;
     $state = $GLOBALS['vgpc_test_product_visibility'][$id] ?? ['visible', true];
     if ($state === 'error') {
         throw new RuntimeException('Provider read error');
@@ -488,6 +489,22 @@ final class PersonProductsBricksTest
         }
     }
 
+    public function test_role_tag_does_not_scan_all_products_for_the_person(): void
+    {
+        $this->fixture();
+        $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE, self::PRODUCT_TWO]);
+        $this->set_outer(self::PERSON_ONE);
+        foreach ([self::PRODUCT_ONE, self::PRODUCT_TWO] as $id) {
+            $GLOBALS['vgpc_test_product_visibility'][$id] = ['visible', true];
+        }
+        $GLOBALS['vgpc_test_product_model_reads'] = [];
+        $adapter = $this->adapter();
+        vgpc_test_same('Aanbieder', $adapter->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_ONE)), 'Canonical card role.');
+        vgpc_test_same([self::PRODUCT_ONE], $GLOBALS['vgpc_test_product_model_reads'], 'A card reads only its Product model.');
+        $GLOBALS['vgpc_test_product_visibility'][self::PRODUCT_ONE] = ['visible', false];
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_ONE)), 'A later native veto is effective in the same request.');
+    }
+
     public function test_stale_preview_cannot_override_the_outer_person_for_a_shared_product(): void
     {
         $this->fixture();
@@ -499,6 +516,9 @@ final class PersonProductsBricksTest
         $this->set_outer(self::PERSON_TWO);
         $adapter = $this->adapter();
         $product = get_post(self::PRODUCT_ONE);
+        $this->set_outer(self::PERSON_ONE);
+        vgpc_test_same('Aanbieder', $adapter->render_role_tag('vg_person_product_roles', $product), 'Person A sees only their own role.');
+        $this->set_outer(self::PERSON_TWO);
         vgpc_test_same('Skrywer', $adapter->render_role_tag('{vg_person_product_roles}', $product), 'The real frontend Person owns the role.');
         vgpc_test_same('Role: Skrywer', $adapter->render_role_content('Role: {vg_person_product_roles}', $product), 'The content callback resolves the registered token.');
         vgpc_test_same('ordinary text', $adapter->render_role_content('ordinary text', $product), 'Unrelated content passes through.');
@@ -559,14 +579,11 @@ final class PersonProductsBricksTest
         vgpc_test_same([self::PRODUCT_ONE], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Active Event membership renders without a Product annotation.');
         vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Unannotated Event membership has no Product role.');
         $this->add_contribution(self::CONTRIBUTION_BASE, self::PRODUCT_ONE, self::PERSON_ONE, 0);
-        $adapter = $this->adapter();
         vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'A canonical Product annotation supplies the label.');
         get_post(801)->post_status = 'draft';
-        $adapter = $this->adapter();
         vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Stale Product annotations cannot render after Event membership withdrawal.');
         vgpc_test_same([0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Stale annotations cannot supply membership.');
         get_post(801)->post_status = 'publish';
-        $adapter = $this->adapter();
         vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Restoring Event membership restores the annotation.');
     }
 
@@ -596,7 +613,6 @@ final class PersonProductsBricksTest
             'model exception' => ['error', false],
         ] as $name => [$state, $expected]) {
             $GLOBALS['vgpc_test_product_visibility'][self::PRODUCT_ONE] = $state;
-            $adapter = $this->adapter();
             vgpc_test_same($expected, $adapter->filter_products_section_render(true, $section), $name);
             vgpc_test_same($expected ? [self::PRODUCT_ONE] : [0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], $name);
         }
@@ -629,6 +645,7 @@ final class PersonProductsBricksTest
         vgpc_test_reset();
         register_taxonomy('product_visibility', ['product']);
         $GLOBALS['vgpc_test_product_visibility'] = [];
+        $GLOBALS['vgpc_test_product_model_reads'] = [];
         VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => 0];
         $GLOBALS['vgpc_person_products_test_is_singular'] = false;
         $GLOBALS['vgpc_person_products_test_queried_object'] = null;
