@@ -12,6 +12,8 @@ final class PersonProductsBricks
 
     private const SECTION_MARKER = 'vg-person-products-section';
 
+    private const ROLE_TAG = 'vg_person_product_roles';
+
     private ProductContributionRepository $repository;
 
     public function __construct(?ProductContributionRepository $repository = null)
@@ -23,6 +25,10 @@ final class PersonProductsBricks
     {
         add_filter('bricks/posts/query_vars', [$this, 'filter_product_query_vars'], 10, 4);
         add_filter('bricks/element/render', [$this, 'filter_products_section_render'], 10, 2);
+        add_filter('bricks/dynamic_tags_list', [$this, 'register_role_tag']);
+        add_filter('bricks/dynamic_data/render_tag', [$this, 'render_role_tag'], 10, 3);
+        add_filter('bricks/dynamic_data/render_content', [$this, 'render_role_content'], 10, 3);
+        add_filter('bricks/frontend/render_data', [$this, 'render_role_content'], 10, 2);
     }
 
     /** Replace only the marked Bricks query with ordered canonical Product IDs. */
@@ -41,6 +47,7 @@ final class PersonProductsBricks
         return [
             'post_type' => ProductContributionRepository::PRODUCT_POST_TYPE,
             'post_status' => ProductContributionRepository::ACTIVE_STATUS,
+            'has_password' => false,
             'post__in' => $product_ids !== [] ? $product_ids : [0],
             'orderby' => 'post__in',
             'posts_per_page' => -1,
@@ -109,8 +116,85 @@ final class PersonProductsBricks
     /** @return list<int> */
     private function products_for_current_person(): array
     {
+        return array_column($this->presentable_associations(), 'product_id');
+    }
+
+    public function register_role_tag(array $tags): array
+    {
+        $tags[] = [
+            'name' => '{' . self::ROLE_TAG . '}',
+            'label' => 'Person: Product roles',
+            'group' => 'Voelgoed',
+        ];
+
+        return $tags;
+    }
+
+    public function render_role_tag(mixed $tag, mixed $post, string $context = 'text'): mixed
+    {
+        if ($tag !== self::ROLE_TAG && $tag !== '{' . self::ROLE_TAG . '}') {
+            return $tag;
+        }
+        if ($context !== 'text' || ! is_object($post)
+            || ($post->post_type ?? null) !== ProductContributionRepository::PRODUCT_POST_TYPE) {
+            return '';
+        }
+
+        $product_id = $this->positive_id($post->ID ?? 0);
+        foreach ($this->presentable_associations() as $association) {
+            if ($association['product_id'] !== $product_id) {
+                continue;
+            }
+
+            $labels = [];
+            foreach ($association['product_role_ids'] as $role_id) {
+                $term = get_term($role_id, ProductRoleVocabulary::TAXONOMY);
+                if (is_object($term) && ! is_wp_error($term)) {
+                    $labels[] = esc_html($term->name);
+                }
+            }
+
+            return implode(', ', $labels);
+        }
+
+        return '';
+    }
+
+    public function render_role_content(mixed $content, mixed $post, string $context = 'text'): mixed
+    {
+        $token = '{' . self::ROLE_TAG . '}';
+        if (! is_string($content) || ! str_contains($content, $token)) {
+            return $content;
+        }
+
+        return str_replace($token, $this->render_role_tag($token, $post, $context), $content);
+    }
+
+    /** @return list<array{product_id:int,person_id:int,product_role_ids:list<int>,display_order:int,membership_source:string}> */
+    private function presentable_associations(): array
+    {
         $person_id = $this->resolve_current_person_id();
-        return $person_id > 0 ? $this->repository->products_for_person($person_id) : [];
+        $person = $person_id > 0 ? get_post($person_id) : null;
+        if (! is_object($person) || ($person->post_password ?? '') !== '') {
+            return [];
+        }
+
+        $associations = [];
+        foreach ($this->repository->associations_for_person($person_id) as $association) {
+            $product_id = $association['product_id'];
+            $product = get_post($product_id);
+            if (! is_object($product) || ($product->post_password ?? '') !== '') {
+                continue;
+            }
+
+            // A Person Product card is a catalog placement. Preserve WooCommerce's catalog exclusion.
+            $terms = wp_get_object_terms($product_id, 'product_visibility', ['fields' => 'slugs']);
+            if (is_array($terms) && ! in_array('exclude-from-catalog', $terms, true)) {
+                $associations[] = $association;
+            }
+        }
+
+        return $associations;
     }
 
     private function is_person_id(int $post_id): bool

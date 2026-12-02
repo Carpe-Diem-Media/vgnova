@@ -444,6 +444,82 @@ final class PersonProductsBricksTest
         vgpc_test_same(2, $GLOBALS['vgpc_test_filters']['bricks/element/render'][0]['accepted_args'] ?? null, 'The section adapter must accept two Bricks arguments.');
     }
 
+    public function test_contextual_roles_use_the_exact_canonical_pair(): void
+    {
+        $this->fixture();
+        $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
+        $this->add_product(self::PRODUCT_TWO, 'manual');
+        $this->add_contribution(self::CONTRIBUTION_BASE + 1, self::PRODUCT_TWO, self::PERSON_TWO, 0);
+
+        $roles = [];
+        foreach (array_slice(ProductRoleVocabulary::approved_terms(), 0, 2, true) as $slug => $name) {
+            $term = get_term_by('slug', $slug, ProductRoleVocabulary::TAXONOMY)
+                ?: vgpc_test_add_term($name, $slug, 0, ProductRoleVocabulary::TAXONOMY);
+            $roles[] = $term->term_id;
+        }
+        wp_set_object_terms(self::CONTRIBUTION_BASE, $roles, 'product_role');
+        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+
+        vgpc_test_same('Aanbieder, Skrywer', $this->adapter()->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_ONE), 'text'), 'Product presentation contract');
+        vgpc_test_same('', $this->adapter()->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_TWO), 'text'), 'Product presentation contract');
+        vgpc_test_same('post_title', $this->adapter()->render_role_tag('post_title', get_post(self::PRODUCT_ONE), 'text'), 'Product presentation contract');
+    }
+
+    public function test_event_role_annotation_cannot_supply_membership(): void
+    {
+        $this->fixture();
+        acf_add_local_field_group([
+            'key' => 'group_person_products_event_test',
+            'fields' => [
+                ['key' => 'field_person_products_event', 'name' => 'event_participation_event'],
+                ['key' => 'field_person_products_event_person', 'name' => 'event_participation_person'],
+                ['key' => 'field_person_products_event_order', 'name' => 'event_participation_display_order'],
+            ],
+        ]);
+        $this->add_post(self::EVENT, 'tc_events');
+        $this->add_product(self::PRODUCT_ONE, 'event', self::EVENT);
+        $this->add_post(801, 'event_participation');
+        $GLOBALS['vgpc_test_meta'][801] = [
+            'event_participation_event' => self::EVENT,
+            'event_participation_person' => self::PERSON_ONE,
+            'event_participation_display_order' => 3,
+        ];
+        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $adapter = $this->adapter();
+        $product = get_post(self::PRODUCT_ONE);
+
+        vgpc_test_same([self::PRODUCT_ONE], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Active Event membership renders without a Product annotation.');
+        vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Unannotated Event membership has no Product role.');
+        $this->add_contribution(self::CONTRIBUTION_BASE, self::PRODUCT_ONE, self::PERSON_ONE, 0);
+        vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'A canonical Product annotation supplies the label.');
+        get_post(801)->post_status = 'draft';
+        vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Stale Product annotations cannot render after Event membership withdrawal.');
+        vgpc_test_same([0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Stale annotations cannot supply membership.');
+        get_post(801)->post_status = 'publish';
+        vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Restoring Event membership restores the annotation.');
+    }
+
+    public function test_password_and_catalog_exclusion_do_not_leave_an_empty_section(): void
+    {
+        $this->fixture();
+        $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
+        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $product = get_post(self::PRODUCT_ONE);
+        $product->post_password = 'protected';
+        $adapter = $this->adapter();
+        $section = $this->section('vg-person-products-section');
+        vgpc_test_same([0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Product presentation contract');
+        vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+        $product->post_password = '';
+        $exclude = vgpc_test_add_term('exclude-from-catalog', 'exclude-from-catalog', 0, 'product_visibility');
+        wp_set_object_terms(self::PRODUCT_ONE, [$exclude->term_id], 'product_visibility');
+        vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+        wp_set_object_terms(self::PRODUCT_ONE, [], 'product_visibility');
+        vgpc_test_same(true, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+        get_post(self::PERSON_ONE)->post_password = 'protected';
+        vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+    }
+
     private function adapter(): PersonProductsBricks
     {
         if (! class_exists(PersonProductsBricks::class)) {
@@ -553,6 +629,7 @@ final class PersonProductsBricksTest
         return [
             'post_type' => 'product',
             'post_status' => 'publish',
+            'has_password' => false,
             'post__in' => $product_ids !== [] ? $product_ids : [0],
             'orderby' => 'post__in',
             'posts_per_page' => -1,
