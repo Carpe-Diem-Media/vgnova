@@ -17,7 +17,7 @@ if (! class_exists('Bricks\\Database')) {
 }
 
 if (! function_exists('is_singular')) {
-    function is_singular(): bool
+    function is_singular(string $type = ''): bool
     {
         return (bool) ($GLOBALS['vgpc_person_products_test_is_singular'] ?? false);
     }
@@ -52,6 +52,37 @@ if (! function_exists('bricks_is_builder_call')) {
     }
 }
 
+final class WP_Post
+{
+    public string $post_password = '';
+    public bool $viewable = true;
+
+    public function __construct(public int $ID, public string $post_type, public string $post_status) {}
+}
+
+function is_post_publicly_viewable(WP_Post $post): bool
+{
+    return $post->viewable;
+}
+
+class WC_Product
+{
+    public function __construct(private int $id, private string $catalog, private bool $visible) {}
+    public function get_id(): int { return $this->id; }
+    public function get_catalog_visibility(): string { return $this->catalog; }
+    public function is_visible(): bool { return $this->visible; }
+}
+
+function wc_get_product(int $id): WC_Product|false
+{
+    $state = $GLOBALS['vgpc_test_product_visibility'][$id] ?? ['visible', true];
+    if ($state === 'error') {
+        throw new RuntimeException('Provider read error');
+    }
+
+    return $state === 'missing' ? false : new WC_Product($id, ...$state);
+}
+
 final class PersonProductsBricksTest
 {
     private const PERSON_ONE = 201;
@@ -66,6 +97,7 @@ final class PersonProductsBricksTest
     public function test_bricks_preview_person_is_accepted(): void
     {
         $this->fixture();
+        $GLOBALS['vgpc_person_products_test_bricks_builder_call'] = true;
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_TWO, self::PRODUCT_ONE]);
         VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => self::PERSON_ONE];
         $GLOBALS['vgpc_person_products_test_is_singular'] = true;
@@ -81,6 +113,7 @@ final class PersonProductsBricksTest
     public function test_bricks_preview_non_person_fails_closed(): void
     {
         $this->fixture();
+        $GLOBALS['vgpc_person_products_test_bricks_builder_call'] = true;
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
         VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => self::PRODUCT_ONE];
         $GLOBALS['vgpc_person_products_test_is_singular'] = true;
@@ -154,16 +187,16 @@ final class PersonProductsBricksTest
         );
     }
 
-    public function test_get_the_id_person_fallback_is_accepted(): void
+    public function test_get_the_id_person_fallback_is_rejected(): void
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
         $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
 
         vgpc_test_same(
-            $this->canonical_query([self::PRODUCT_ONE]),
+            $this->canonical_query([0]),
             $this->adapter()->filter_product_query_vars([], $this->query_settings(), 'loop', 'block'),
-            'get_the_ID Person fallback must work when preview and singular query contexts are absent.'
+            'A loop Person cannot establish an outer context.'
         );
     }
 
@@ -181,16 +214,16 @@ final class PersonProductsBricksTest
         );
     }
 
-    public function test_global_person_fallback_is_used_only_after_higher_contexts_are_absent(): void
+    public function test_global_person_fallback_is_rejected(): void
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_TWO, [self::PRODUCT_TWO]);
         $GLOBALS['post'] = get_post(self::PERSON_TWO);
 
         vgpc_test_same(
-            $this->canonical_query([self::PRODUCT_TWO]),
+            $this->canonical_query([0]),
             $this->adapter()->filter_product_query_vars([], $this->query_settings(), 'loop', 'block'),
-            'Global $post Person is the final fallback when higher-priority IDs are absent.'
+            'A global Person cannot establish an outer context.'
         );
     }
 
@@ -209,6 +242,7 @@ final class PersonProductsBricksTest
     public function test_unresolved_explicit_preview_blocks_lower_person_context(): void
     {
         $this->fixture();
+        $GLOBALS['vgpc_person_products_test_bricks_builder_call'] = true;
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
         VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => 9999];
         $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
@@ -223,7 +257,7 @@ final class PersonProductsBricksTest
     public function test_invalid_person_context_does_not_start_repository_product_queries(): void
     {
         $this->fixture();
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PRODUCT_ONE;
+        $this->set_outer(self::PRODUCT_ONE);
         $query_calls = [];
         $GLOBALS['vgpc_test_get_posts_handler'] = static function (array $args) use (&$query_calls): array {
             $query_calls[] = $args;
@@ -242,7 +276,7 @@ final class PersonProductsBricksTest
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             $this->canonical_query([self::PRODUCT_ONE]),
@@ -285,7 +319,7 @@ final class PersonProductsBricksTest
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_THREE, self::PRODUCT_ONE, self::PRODUCT_TWO]);
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             [self::PRODUCT_ONE, self::PRODUCT_TWO, self::PRODUCT_THREE],
@@ -298,7 +332,7 @@ final class PersonProductsBricksTest
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
         $query = $this->adapter()->filter_product_query_vars([], $this->query_settings(), 'loop', 'block');
 
         vgpc_test_same('product', $query['post_type'] ?? null, 'The marked query must target WooCommerce Products.');
@@ -309,7 +343,7 @@ final class PersonProductsBricksTest
     public function test_empty_repository_result_uses_post_in_zero(): void
     {
         $this->fixture();
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             [0],
@@ -321,7 +355,7 @@ final class PersonProductsBricksTest
     public function test_exact_section_marker_hides_empty_frontend_section(): void
     {
         $this->fixture();
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             false,
@@ -333,7 +367,7 @@ final class PersonProductsBricksTest
     public function test_section_marker_array_token_is_recognized(): void
     {
         $this->fixture();
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             false,
@@ -345,7 +379,7 @@ final class PersonProductsBricksTest
     public function test_similar_section_tokens_do_not_trigger_behavior(): void
     {
         $this->fixture();
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         foreach ([
             'vg-person-products-section-extra',
@@ -405,7 +439,7 @@ final class PersonProductsBricksTest
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             true,
@@ -426,7 +460,7 @@ final class PersonProductsBricksTest
         $GLOBALS['vgpc_test_meta'][self::PRODUCT_TWO]['produk_medewerkers'] = [self::PERSON_ONE];
         $GLOBALS['vgpc_test_meta'][self::EVENT]['event_medewerkers'] = [self::PERSON_ONE];
         $GLOBALS['vgpc_test_meta'][self::EVENT]['medewerker'] = [self::PERSON_ONE];
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same(
             [0],
@@ -442,6 +476,40 @@ final class PersonProductsBricksTest
 
         vgpc_test_same(4, $GLOBALS['vgpc_test_filters']['bricks/posts/query_vars'][0]['accepted_args'] ?? null, 'The query adapter must accept four Bricks arguments.');
         vgpc_test_same(2, $GLOBALS['vgpc_test_filters']['bricks/element/render'][0]['accepted_args'] ?? null, 'The section adapter must accept two Bricks arguments.');
+        foreach ([
+            'bricks/dynamic_tags_list' => ['register_role_tag', 1],
+            'bricks/dynamic_data/render_tag' => ['render_role_tag', 3],
+            'bricks/dynamic_data/render_content' => ['render_role_content', 3],
+            'bricks/frontend/render_data' => ['render_role_content', 2],
+        ] as $hook => [$method, $args]) {
+            $filter = $GLOBALS['vgpc_test_filters'][$hook][0] ?? [];
+            vgpc_test_same($method, $filter['callback'][1] ?? null, $hook . ' callback');
+            vgpc_test_same($args, $filter['accepted_args'] ?? null, $hook . ' arguments');
+        }
+    }
+
+    public function test_stale_preview_cannot_override_the_outer_person_for_a_shared_product(): void
+    {
+        $this->fixture();
+        $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
+        $this->add_contribution(self::CONTRIBUTION_BASE + 1, self::PRODUCT_ONE, self::PERSON_TWO, 0);
+        $role = vgpc_test_add_term('Skrywer', 'skrywer', 0, 'product_role');
+        wp_set_object_terms(self::CONTRIBUTION_BASE + 1, [$role->term_id], 'product_role');
+        VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => self::PERSON_ONE];
+        $this->set_outer(self::PERSON_TWO);
+        $adapter = $this->adapter();
+        $product = get_post(self::PRODUCT_ONE);
+        vgpc_test_same('Skrywer', $adapter->render_role_tag('{vg_person_product_roles}', $product), 'The real frontend Person owns the role.');
+        vgpc_test_same('Role: Skrywer', $adapter->render_role_content('Role: {vg_person_product_roles}', $product), 'The content callback resolves the registered token.');
+        vgpc_test_same('ordinary text', $adapter->render_role_content('ordinary text', $product), 'Unrelated content passes through.');
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', $product, 'link'), 'Roles are text only.');
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', get_post(self::PERSON_TWO)), 'A non-Product tag object fails closed.');
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', (object) ['ID' => self::PRODUCT_ONE, 'post_type' => 'product']), 'An ambiguous tag object fails closed.');
+        $GLOBALS['vgpc_person_products_test_queried_object'] = (object) ['ID' => self::PERSON_TWO, 'post_type' => 'person'];
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', $product), 'An ambiguous queried Person fails closed.');
+        $GLOBALS['vgpc_person_products_test_is_singular'] = false;
+        $GLOBALS['post'] = get_post(self::PERSON_TWO);
+        vgpc_test_same('', $adapter->render_role_tag('vg_person_product_roles', $product), 'Archives and async renders cannot borrow a Person from the global post.');
     }
 
     public function test_contextual_roles_use_the_exact_canonical_pair(): void
@@ -458,7 +526,7 @@ final class PersonProductsBricksTest
             $roles[] = $term->term_id;
         }
         wp_set_object_terms(self::CONTRIBUTION_BASE, $roles, 'product_role');
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
 
         vgpc_test_same('Aanbieder, Skrywer', $this->adapter()->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_ONE), 'text'), 'Product presentation contract');
         vgpc_test_same('', $this->adapter()->render_role_tag('vg_person_product_roles', get_post(self::PRODUCT_TWO), 'text'), 'Product presentation contract');
@@ -484,18 +552,21 @@ final class PersonProductsBricksTest
             'event_participation_person' => self::PERSON_ONE,
             'event_participation_display_order' => 3,
         ];
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
         $adapter = $this->adapter();
         $product = get_post(self::PRODUCT_ONE);
 
         vgpc_test_same([self::PRODUCT_ONE], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Active Event membership renders without a Product annotation.');
         vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Unannotated Event membership has no Product role.');
         $this->add_contribution(self::CONTRIBUTION_BASE, self::PRODUCT_ONE, self::PERSON_ONE, 0);
+        $adapter = $this->adapter();
         vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'A canonical Product annotation supplies the label.');
         get_post(801)->post_status = 'draft';
+        $adapter = $this->adapter();
         vgpc_test_same('', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Stale Product annotations cannot render after Event membership withdrawal.');
         vgpc_test_same([0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Stale annotations cannot supply membership.');
         get_post(801)->post_status = 'publish';
+        $adapter = $this->adapter();
         vgpc_test_same('Aanbieder', $adapter->render_role_content('{vg_person_product_roles}', $product), 'Restoring Event membership restores the annotation.');
     }
 
@@ -503,7 +574,7 @@ final class PersonProductsBricksTest
     {
         $this->fixture();
         $this->add_manual_products(self::PERSON_ONE, [self::PRODUCT_ONE]);
-        $GLOBALS['vgpc_person_products_test_the_id'] = self::PERSON_ONE;
+        $this->set_outer(self::PERSON_ONE);
         $product = get_post(self::PRODUCT_ONE);
         $product->post_password = 'protected';
         $adapter = $this->adapter();
@@ -511,13 +582,37 @@ final class PersonProductsBricksTest
         vgpc_test_same([0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], 'Product presentation contract');
         vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
         $product->post_password = '';
-        $exclude = vgpc_test_add_term('exclude-from-catalog', 'exclude-from-catalog', 0, 'product_visibility');
-        wp_set_object_terms(self::PRODUCT_ONE, [$exclude->term_id], 'product_visibility');
-        vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
-        wp_set_object_terms(self::PRODUCT_ONE, [], 'product_visibility');
-        vgpc_test_same(true, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+        $product->viewable = false;
+        vgpc_test_same(false, $this->adapter()->filter_products_section_render(true, $section), 'A non-viewable Product fails closed.');
+        $product->viewable = true;
+        foreach ([
+            'visible' => [['visible', true], true],
+            'catalog' => [['catalog', true], true],
+            'search despite permissive filter' => [['search', true], false],
+            'hidden despite permissive filter' => [['hidden', true], false],
+            'stock or native filter excludes' => [['visible', false], false],
+            'invalid state' => [['unsupported', true], false],
+            'missing model' => ['missing', false],
+            'model exception' => ['error', false],
+        ] as $name => [$state, $expected]) {
+            $GLOBALS['vgpc_test_product_visibility'][self::PRODUCT_ONE] = $state;
+            $adapter = $this->adapter();
+            vgpc_test_same($expected, $adapter->filter_products_section_render(true, $section), $name);
+            vgpc_test_same($expected ? [self::PRODUCT_ONE] : [0], $adapter->filter_product_query_vars([], $this->query_settings(), 'loop', 'block')['post__in'], $name);
+        }
+        $GLOBALS['vgpc_test_product_visibility'][self::PRODUCT_ONE] = ['visible', true];
+        unset($GLOBALS['vgpc_test_taxonomies']['product_visibility']);
+        vgpc_test_same(false, $this->adapter()->filter_products_section_render(true, $section), 'Unavailable taxonomy must fail closed.');
+        register_taxonomy('product_visibility', ['product']);
+        $adapter = $this->adapter();
         get_post(self::PERSON_ONE)->post_password = 'protected';
         vgpc_test_same(false, $adapter->filter_products_section_render(true, $section), 'Product presentation contract');
+    }
+
+    private function set_outer(int $id): void
+    {
+        $GLOBALS['vgpc_person_products_test_is_singular'] = true;
+        $GLOBALS['vgpc_person_products_test_queried_object'] = get_post($id);
     }
 
     private function adapter(): PersonProductsBricks
@@ -532,6 +627,8 @@ final class PersonProductsBricksTest
     private function fixture(): void
     {
         vgpc_test_reset();
+        register_taxonomy('product_visibility', ['product']);
+        $GLOBALS['vgpc_test_product_visibility'] = [];
         VGPC_TestPersonProductsBricksDatabase::$page_data = ['preview_or_post_id' => 0];
         $GLOBALS['vgpc_person_products_test_is_singular'] = false;
         $GLOBALS['vgpc_person_products_test_queried_object'] = null;
@@ -606,11 +703,7 @@ final class PersonProductsBricksTest
 
     private function add_post(int $id, string $post_type, string $post_status = 'publish'): void
     {
-        $GLOBALS['vgpc_test_posts'][$id] = (object) [
-            'ID' => $id,
-            'post_type' => $post_type,
-            'post_status' => $post_status,
-        ];
+        $GLOBALS['vgpc_test_posts'][$id] = new WP_Post($id, $post_type, $post_status);
     }
 
     private function query_settings(): array
