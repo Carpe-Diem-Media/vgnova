@@ -663,6 +663,10 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserReportAccess.php",
+            "classification": "library"
+        },
+        {
             "path": "voelgoed-platform-core/tests/bootstrap.php",
             "classification": "test_only"
         },
@@ -708,6 +712,10 @@
         },
         {
             "path": "voelgoed-platform-core/tests/services/LearningServiceTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/services/OrganiserReportAccessTest.php",
             "classification": "test_only"
         },
         {
