@@ -10,6 +10,7 @@ if (count($argv) !== 4 || !in_array($argv[3], ['unguarded', 'guarded'], true)) {
     exit(2);
 }
 define('ABSPATH', rtrim($argv[1], '/').'/');
+define('MINUTE_IN_SECONDS',60);
 define('DAY_IN_SECONDS',86400);
 define('YEAR_IN_SECONDS',31536000);
 define('SECURE_AUTH_COOKIE','secure_auth_fixture');
@@ -21,8 +22,21 @@ require ABSPATH.'wp-includes/plugin.php';
 
 final class WP_User {
     public int $ID=17;
+    public string $user_login="fixture";
+    public string $user_activation_key="fixture-activation";
+    public string $user_pass="fixture-password";
     public string $user_email='fixture@example.invalid';
 }
+class WC_Rate_Limiter {
+    public static function retried_too_soon($key): bool { return false; }
+}
+function wp_salt($scheme): string { return "fixture-salt"; }
+function is_email($email): bool { return filter_var($email,FILTER_VALIDATE_EMAIL)!==false; }
+function check_password_reset_key($key,$login): WP_User|false { return $key==="fixture-key" && $login==="fixture" ? new WP_User() : false; }
+function get_transient($key): mixed { return $GLOBALS['transients'][$key] ?? false; }
+function set_transient($key,$value,$expiry): void { $GLOBALS['transients'][$key]=$value; }
+function delete_transient($key): void { unset($GLOBALS['transients'][$key]); }
+function wp_check_password($password,$hash,$id): bool { return $password===$hash; }
 class WP_List_Table {}
 final class Redirected extends RuntimeException {}
 final class Denied extends RuntimeException {}
@@ -33,6 +47,7 @@ function absint($value): int { return abs((int)$value); }
 function sanitize_text_field($value): string { return trim((string)$value); }
 function nocache_headers(): void {}
 function add_query_arg($key,$value,$url): string { return $url.'?'.$key.'='.$value; }
+function wc_get_page_permalink($page): string { return "/my-account/"; }
 function wc_get_account_endpoint_url($endpoint): string { return '/my-account/'.$endpoint.'/'; }
 function wc_add_notice($message,$type): void { $GLOBALS['notices'][]=$message; }
 function __($value,$domain='default'): string { return apply_filters('gettext_'.$domain,$value,$value,$domain); }
@@ -122,18 +137,30 @@ try { do_action('template_redirect'); throw new LogicException('Wrong account no
 catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),'mismatch'),'Wrong-account refusal'); }
 expect81(!$service->is_verified(17) && $service->check_verification_key(17,$key),'Wrong account consumed proof');
 $GLOBALS['vgpc_current_user_id']=17;
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'GET mutated ownership');
+$_POST=['wc_confirm_email'=>'1','woocommerce-confirm-email-nonce'=>'invalid','wc_confirm_password'=>'fixture-password'];
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'Invalid nonce confirmed account');
+$_POST['woocommerce-confirm-email-nonce']='fixture-woocommerce-confirm-email';
+$_POST['wc_confirm_password']='wrong';
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'Wrong password confirmed account');
+$_POST['wc_confirm_password']='fixture-password';
 for ($i=0;$i<2;$i++) {
     try { do_action('template_redirect'); throw new LogicException('Expected native redirect'); }
-    catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),$i===0?'confirmed':'orders'),'Native confirmation/replay redirect'); }
+    catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),$i===0?'confirmed':'my-account'),'Native confirmation/replay redirect'); }
     expect81($service->is_verified(17) && $GLOBALS['owners']===$expected,'Explicit confirmation ownership');
     expect81(!$service->check_verification_key(17,$key),'Consumed verification key remained usable');
 }
+$_POST=[];
 echo "Installed explicit confirmation, wrong account and replay passed.\n";
 
 $service->clear_verification(17);
 $GLOBALS['owners']=$original;
 $GLOBALS['vgpc_current_user_id']=0;
 require $provider."/includes/class-wc-form-handler.php";
+apply_filters("retrieve_password_notification_email",["to"=>$user->user_email],"fixture-key",$user->user_login,$user);
 WC_Shortcode_My_Account::reset_password($user,'fixture-reset-only');
 expect81($GLOBALS['reset_id']===17 && $service->is_verified(17) && $GLOBALS['owners']===$expected,'Native password reset ownership');
 echo "Installed WooCommerce password reset passed.\n";
