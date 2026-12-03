@@ -91,6 +91,7 @@ final class Plugin
             return false;
         }
 
+        $course_provider_registered = post_type_exists('mto-course');
         $product_ids = [];
         foreach ($cart->get_cart() as $item) {
             $product = $item['data'] ?? null;
@@ -108,24 +109,31 @@ final class Plugin
             $parent_id = $product->get_parent_id();
             if ($parent_id > 0) {
                 $parent = wc_get_product($parent_id);
-                if ($parent instanceof \WC_Product && self::is_masteriyo_course_product($parent)) {
+                if ($parent instanceof \WC_Product) {
+                    if (self::is_masteriyo_course_product($parent)) {
+                        return true;
+                    }
+                } elseif ($course_provider_registered) {
+                    // An unresolved parent can carry the course designation.
                     return true;
                 }
                 $product_ids[] = $parent_id;
             }
         }
 
-        if ($product_ids === [] || ! post_type_exists('mto-course')) {
+        if ($product_ids === [] || ! $course_provider_registered) {
             return false;
         }
 
         // Masteriyo also stores the association on the course. Check all remaining
-        // cart products in one query so a reverse-only mapping still requires an account.
+        // cart products in one query. Do not cache an empty result from a failed read.
+        global $wpdb;
         $courses = get_posts([
             'post_type' => 'mto-course',
             'post_status' => 'any',
             'fields' => 'ids',
             'numberposts' => 1,
+            'cache_results' => false,
             'meta_query' => [[
                 'key' => '_wc_product_id',
                 'value' => array_values(array_unique($product_ids)),
@@ -133,7 +141,8 @@ final class Plugin
             ]],
         ]);
 
-        return is_array($courses) && $courses !== [];
+        // WP_Query returns [] both on a clean miss and when its ID query fails.
+        return $wpdb->last_error !== '' || $courses !== [];
     }
 
     private static function is_masteriyo_course_product(\WC_Product $product): bool

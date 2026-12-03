@@ -78,16 +78,19 @@ function post_type_exists(string $type): bool
     return $type === 'mto-course' && !empty($GLOBALS['vgpc_checkout_course_provider']);
 }
 
-function get_posts(array $args): array|false
+function get_posts(array $args): array
 {
     assert_same('mto-course', $args['post_type']);
     assert_same('ids', $args['fields']);
     assert_same(1, $args['numberposts']);
+    assert_same(false, $args['cache_results'], 'Never cache an empty result from a failed read');
     assert_same('_wc_product_id', $args['meta_query'][0]['key']);
     assert_same('IN', $args['meta_query'][0]['compare']);
 
-    if (!empty($GLOBALS['vgpc_checkout_query_failure'])) {
-        return false;
+    // WP_Query's ID query returns an empty array on both no match and SQL failure.
+    $GLOBALS['wpdb']->last_error = $GLOBALS['vgpc_checkout_query_error'] ?? '';
+    if ($GLOBALS['wpdb']->last_error !== '') {
+        return [];
     }
 
     return array_intersect($args['meta_query'][0]['value'], $GLOBALS['vgpc_checkout_reverse_ids'] ?? []) === []
@@ -170,10 +173,23 @@ final class CheckoutAccountRequirementTest
             $GLOBALS['vgpc_checkout_woo']->cart = new WC_Cart([null, ['data' => new stdClass()], ['product_id' => 102]]);
             assert_same(false, $required(false), 'Non-product and malformed lines');
 
+            $this->cart([new WC_Product(107)]);
+            assert_same(false, $required(false), 'Optional Masteriyo absent');
+
             $GLOBALS['vgpc_checkout_course_provider'] = true;
-            $GLOBALS['vgpc_checkout_query_failure'] = true;
+            $GLOBALS['wpdb']->last_error = 'Earlier unrelated database error';
+            assert_same(false, $required(false), 'Successful reverse lookup with no course match');
+            assert_same('', $GLOBALS['wpdb']->last_error);
+
+            $GLOBALS['vgpc_checkout_query_error'] = 'Database read failed';
+            assert_same(true, $required(false), 'A failed reverse lookup cannot establish guest eligibility');
+            assert_same(true, $required(true), 'Preserve incoming provider requirement on lookup failure');
+
+            unset($GLOBALS['vgpc_checkout_query_error']);
+            assert_same(false, $required(false), 'A subsequent successful no-match permits guest checkout');
+
             $this->cart([new WC_Product(301, 'variation', false, 999)]);
-            assert_same(false, $required(false), 'Unavailable parent or reverse lookup does not invent a requirement');
+            assert_same(true, $required(false), 'Unresolved parent may carry a native course designation');
             $this->cart([new WC_Product(301, 'variation', true, 999)]);
             assert_same(true, $required(false), 'Known downloadable survives unavailable parent');
         });
@@ -197,10 +213,11 @@ final class CheckoutAccountRequirementTest
 
     private function with_filter(callable $test): void
     {
-        $globals = array_intersect_key($GLOBALS, array_flip(['vgpc_filters', 'vgpc_actions', 'vgpc_current_user_id']));
+        $globals = array_intersect_key($GLOBALS, array_flip(['vgpc_filters', 'vgpc_actions', 'vgpc_current_user_id', 'wpdb']));
         try {
             unset($GLOBALS['vgpc_filters'][self::HOOK]);
             $GLOBALS['vgpc_current_user_id'] = 0;
+            $GLOBALS['wpdb'] = (object) ['last_error' => ''];
             (new Plugin())->register();
             $callbacks = $GLOBALS['vgpc_filters'][self::HOOK] ?? [];
             assert_same([PHP_INT_MAX], array_keys($callbacks), 'Run after installed priority-10 native providers');
@@ -213,7 +230,7 @@ final class CheckoutAccountRequirementTest
                     unset($GLOBALS[$key]);
                 }
             }
-            foreach (['vgpc_filters', 'vgpc_actions', 'vgpc_current_user_id'] as $key) {
+            foreach (['vgpc_filters', 'vgpc_actions', 'vgpc_current_user_id', 'wpdb'] as $key) {
                 $GLOBALS[$key] = $globals[$key] ?? null;
             }
         }

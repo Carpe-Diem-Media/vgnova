@@ -10,6 +10,8 @@ C-03 allows guest checkout for physical goods and native ticket-only products. I
 - **Tickera.** The Woo bridge delivers ticket documents through its own ticket routes. Native ticket-only products need no special exemption from an ordinary Woo downloadable requirement. A product configured with an independent native download still requires an account.
 - **Bricks and ACF.** This is a server-side Woo decision. It needs neither a template change nor a new field. VGN-64 retains reader-product and entitlement mapping.
 
+An unresolved variation parent while Masteriyo is active or a failed reverse course lookup requires an account. The reverse lookup bypasses the query-result cache so WordPress cannot cache a failed read as a clean no-match. A successful no-match preserves the incoming decision.
+
 The adapter adds a boolean requirement. It grants no course or digital rights and leaves checkout validation, compatibility, registration and email verification in WooCommerce and its providers.
 
 ## Bounded runtime proof after separate authorization
