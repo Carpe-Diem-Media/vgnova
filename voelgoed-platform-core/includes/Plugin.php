@@ -57,6 +57,7 @@ final class Plugin
         }
 
         add_action('woocommerce_created_customer', [self::class, 'guard_masteriyo_guest_orders'], PHP_INT_MIN, 0);
+        add_filter('woocommerce_checkout_registration_required', [self::class, 'require_checkout_account'], PHP_INT_MAX);
         $this->registered = true;
     }
 
@@ -76,6 +77,78 @@ final class Plugin
                 }
             }
         }
+    }
+
+    /** Add course and native downloadable requirements to WooCommerce's checkout decision. */
+    public static function require_checkout_account(bool $required): bool
+    {
+        if ($required || ! function_exists('WC')) {
+            return $required;
+        }
+
+        $cart = WC()->cart ?? null;
+        if (! $cart instanceof \WC_Cart) {
+            return false;
+        }
+
+        $product_ids = [];
+        foreach ($cart->get_cart() as $item) {
+            $product = $item['data'] ?? null;
+            if (! $product instanceof \WC_Product) {
+                continue;
+            }
+
+            if ($product->is_downloadable() || self::is_masteriyo_course_product($product)) {
+                return true;
+            }
+            $product_ids[] = $product->get_id();
+
+            // Woo gives us the effective variation. Its parent can carry the course
+            // mapping, while Woo's downloadable capability belongs to the variation.
+            $parent_id = $product->get_parent_id();
+            if ($parent_id > 0) {
+                $parent = wc_get_product($parent_id);
+                if ($parent instanceof \WC_Product && self::is_masteriyo_course_product($parent)) {
+                    return true;
+                }
+                $product_ids[] = $parent_id;
+            }
+        }
+
+        if ($product_ids === [] || ! post_type_exists('mto-course')) {
+            return false;
+        }
+
+        // Masteriyo also stores the association on the course. Check all remaining
+        // cart products in one query so a reverse-only mapping still requires an account.
+        $courses = get_posts([
+            'post_type' => 'mto-course',
+            'post_status' => 'any',
+            'fields' => 'ids',
+            'numberposts' => 1,
+            'meta_query' => [[
+                'key' => '_wc_product_id',
+                'value' => array_values(array_unique($product_ids)),
+                'compare' => 'IN',
+            ]],
+        ]);
+
+        return is_array($courses) && $courses !== [];
+    }
+
+    private static function is_masteriyo_course_product(\WC_Product $product): bool
+    {
+        if (in_array($product->get_type(), ['mto_course', 'mto_course_recurring'], true)) {
+            return true;
+        }
+
+        $course_id = $product->get_meta('_masteriyo_course_id');
+        if (! is_int($course_id) && ! is_string($course_id)) {
+            return false;
+        }
+
+        $course_id = filter_var($course_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        return $course_id !== false && get_post_type($course_id) === 'mto-course';
     }
 
     /**

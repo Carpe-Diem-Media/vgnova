@@ -14,16 +14,6 @@ if (! class_exists('Bricks\\Query', false)) {
     eval('namespace Bricks { class Query {} }');
 }
 
-if (! function_exists('add_filter')) {
-    function add_filter(string $hook, callable $callback, int $priority = 10, int $accepted_args = 1): void
-    {
-        $GLOBALS['vgpc_filters'][$hook][$priority][] = [
-            'callback'      => $callback,
-            'accepted_args' => $accepted_args,
-        ];
-    }
-}
-
 if (! function_exists('apply_filters')) {
     function apply_filters(string $hook, mixed $value, mixed ...$args): mixed
     {
