@@ -58,6 +58,11 @@ final class Plugin
 
         add_action('woocommerce_created_customer', [self::class, 'guard_masteriyo_guest_orders'], PHP_INT_MIN, 0);
         add_filter('woocommerce_checkout_registration_required', [self::class, 'require_checkout_account'], PHP_INT_MAX);
+        add_action('woocommerce_customer_email_verified', [self::class, 'remove_bulk_guest_order_linker'], PHP_INT_MIN, 0);
+        add_action('load-woocommerce_page_wc-reports', [self::class, 'block_legacy_guest_order_link_request'], PHP_INT_MIN);
+        add_action('load-toplevel_page_wc-reports', [self::class, 'block_legacy_guest_order_link_request'], PHP_INT_MIN);
+        add_filter('woocommerce_admin_user_actions', [self::class, 'remove_legacy_guest_order_link_action']);
+        add_filter('gettext_woocommerce', [self::class, 'email_verification_message'], 10, 2);
         $this->registered = true;
     }
 
@@ -77,6 +82,47 @@ final class Plugin
                 }
             }
         }
+    }
+
+    /** Preserve the verification event while removing its native bulk ownership writer. */
+    public static function remove_bulk_guest_order_linker(): void
+    {
+        remove_action('woocommerce_customer_email_verified', 'wc_update_new_customer_past_orders', 10);
+    }
+
+    /** The legacy customer report calls the writer directly from its page renderer. */
+    public static function block_legacy_guest_order_link_request(): void
+    {
+        if (isset($_GET['link_orders'])) {
+            wp_die(
+                esc_html__('Bulk linking of guest orders is unavailable.', 'voelgoed-platform-core'),
+                '',
+                ['response' => 403]
+            );
+        }
+    }
+
+    /** Remove the report action that would submit a blocked request. */
+    public static function remove_legacy_guest_order_link_action(array $actions): array
+    {
+        unset($actions['link']);
+        return $actions;
+    }
+
+    /** Keep WooCommerce's own verification prompts, links and email templates. */
+    public static function email_verification_message(string $translation, string $text): string
+    {
+        return match ($text) {
+            'Confirm your email address to check for past orders and link them to your account.'
+                => __('Confirm the email address for your account.', 'voelgoed-platform-core'),
+            'Confirm your email address to check for past orders. A confirmation link was sent recently — please check your inbox.'
+                => __('A confirmation link was sent recently. Please check your inbox.', 'voelgoed-platform-core'),
+            "Once you've confirmed that %s is your email address, we'll link any past orders to your account."
+                => __('Use the link below to confirm %s as your account email address.', 'voelgoed-platform-core'),
+            'Confirming the email address also links any past guest orders placed with it to this account.'
+                => __('This confirms the current email address for this account.', 'voelgoed-platform-core'),
+            default => $translation,
+        };
     }
 
     /** Add course and native downloadable requirements to WooCommerce's checkout decision. */
