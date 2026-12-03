@@ -100,6 +100,16 @@ if (! function_exists('add_action')) {
     }
 }
 
+if (! function_exists('add_filter')) {
+    function add_filter(string $hook, callable $callback, int $priority = 10, int $accepted_args = 1): void
+    {
+        $GLOBALS['vgpc_filters'][$hook][$priority][] = [
+            'callback'      => $callback,
+            'accepted_args' => $accepted_args,
+        ];
+    }
+}
+
 if (! function_exists('has_action')) {
     function has_action(string $hook, mixed $callback = null): int|false
     {
