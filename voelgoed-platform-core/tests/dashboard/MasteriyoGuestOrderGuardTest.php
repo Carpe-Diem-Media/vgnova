@@ -19,19 +19,6 @@ namespace {
     use Masteriyo\Addons\WcIntegration\WcIntegrationAddon;
     use Voelgoed\PlatformCore\Plugin;
 
-    if (!function_exists('remove_action')) {
-        function remove_action(string $hook, callable $callback, int $priority): bool
-        {
-            foreach ($GLOBALS['wp_filter'][$hook]->callbacks[$priority] ?? [] as $key => $entry) {
-                if ($entry['function'] === $callback) {
-                    unset($GLOBALS['wp_filter'][$hook]->callbacks[$priority][$key]);
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-
     final class MasteriyoGuestOrderGuardTest
     {
         public function test_guard_removes_only_premature_reassignment(): void

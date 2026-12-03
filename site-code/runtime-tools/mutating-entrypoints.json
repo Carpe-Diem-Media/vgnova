@@ -250,6 +250,10 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/runtime-tests/tests/vgn81-native-verification-source-probe.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php",
             "classification": "test_only"
         },
@@ -672,6 +676,10 @@
         },
         {
             "path": "voelgoed-platform-core/tests/dashboard/CheckoutAccountRequirementTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/dashboard/GuestOrderBulkLinkGuardTest.php",
             "classification": "test_only"
         },
         {
