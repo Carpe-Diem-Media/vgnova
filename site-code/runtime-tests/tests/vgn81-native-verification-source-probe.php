@@ -10,6 +10,7 @@ if (count($argv) !== 4 || !in_array($argv[3], ['unguarded', 'guarded'], true)) {
     exit(2);
 }
 define('ABSPATH', rtrim($argv[1], '/').'/');
+define('MINUTE_IN_SECONDS',60);
 define('DAY_IN_SECONDS',86400);
 define('YEAR_IN_SECONDS',31536000);
 define('SECURE_AUTH_COOKIE','secure_auth_fixture');
@@ -21,8 +22,25 @@ require ABSPATH.'wp-includes/plugin.php';
 
 final class WP_User {
     public int $ID=17;
+    public string $user_login="fixture";
+    public string $user_activation_key="fixture-activation";
+    public string $user_pass="fixture-password";
     public string $user_email='fixture@example.invalid';
 }
+// The native database-backed throttle and transient expiry are covered by the contained HTTP proof.
+class WC_Rate_Limiter {
+    public static function retried_too_soon($key): bool { return false; }
+}
+function wp_salt($scheme): string { return "fixture-salt"; }
+function is_email($email): bool { return filter_var($email,FILTER_VALIDATE_EMAIL)!==false; }
+function check_password_reset_key($key,$login): WP_User|false { return $key==="fixture-key" && $login==="fixture" ? new WP_User() : false; }
+function wc_print_notices(): void {}
+function wc_lostpassword_url(): string { return '/my-account/lost-password/'; }
+function wc_get_template($name, $args): void { $GLOBALS['rendered_confirm_template'] = [$name, $args]; }
+function get_transient($key): mixed { return $GLOBALS['transients'][$key] ?? false; }
+function set_transient($key,$value,$expiry): void { $GLOBALS['transients'][$key]=$value; }
+function delete_transient($key): void { unset($GLOBALS['transients'][$key]); }
+function wp_check_password($password,$hash,$id): bool { return $password===$hash; }
 class WP_List_Table {}
 final class Redirected extends RuntimeException {}
 final class Denied extends RuntimeException {}
@@ -33,6 +51,7 @@ function absint($value): int { return abs((int)$value); }
 function sanitize_text_field($value): string { return trim((string)$value); }
 function nocache_headers(): void {}
 function add_query_arg($key,$value,$url): string { return $url.'?'.$key.'='.$value; }
+function wc_get_page_permalink($page): string { return "/my-account/"; }
 function wc_get_account_endpoint_url($endpoint): string { return '/my-account/'.$endpoint.'/'; }
 function wc_add_notice($message,$type): void { $GLOBALS['notices'][]=$message; }
 function __($value,$domain='default'): string { return apply_filters('gettext_'.$domain,$value,$value,$domain); }
@@ -56,7 +75,7 @@ function wc_get_order($id): object {
         private int $owner;
         public function __construct(private int $id) {}
         public function set_customer_id($id): void { $this->owner=$id; }
-        public function save(): void { $GLOBALS['owners'][$this->id]=$this->owner; }
+        public function save(): void { $GLOBALS['fixture_saves']++; $GLOBALS['owners'][$this->id]=$this->owner; }
         public function has_downloadable_item(): bool { return false; }
         public function get_status(): string { return 'processing'; }
     };
@@ -111,6 +130,11 @@ new CustomerEmailVerification();
 $protected=$argv[3]==='guarded';
 if ($protected) add_action('plugins_loaded',static fn()=>(new Plugin())->register(),20);
 do_action('plugins_loaded');
+$GLOBALS['fixture_saves']=0;
+$GLOBALS['verification_events']=0;
+add_action('woocommerce_customer_email_verified',static function(int $id): void {
+    if ($id===17) $GLOBALS['verification_events']++;
+});
 $GLOBALS['owners']=[101=>0,102=>0,103=>23];
 $original=$GLOBALS['owners'];
 $expected=$protected?$original:[101=>17,102=>17,103=>23];
@@ -122,18 +146,59 @@ try { do_action('template_redirect'); throw new LogicException('Wrong account no
 catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),'mismatch'),'Wrong-account refusal'); }
 expect81(!$service->is_verified(17) && $service->check_verification_key(17,$key),'Wrong account consumed proof');
 $GLOBALS['vgpc_current_user_id']=17;
+$_GET['wc_verify_email_key']='invalid';
+try { do_action('template_redirect'); throw new LogicException('Invalid key not refused'); }
+catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),'expired'),'Invalid-key notice'); }
+$_GET['wc_verify_email_key']=$key;
+$key_meta='_wc_email_verification_key';
+$stored_key=Automattic\WooCommerce\Internal\Utilities\Users::get_site_user_meta(17,$key_meta);
+$expired_key=preg_replace('/^\d+:/',(string)(time()-2*DAY_IN_SECONDS).':',$stored_key);
+Automattic\WooCommerce\Internal\Utilities\Users::update_site_user_meta(17,$key_meta,$expired_key);
+try { do_action('template_redirect'); throw new LogicException('Expired key not refused'); }
+catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),'expired'),'Expired-key notice'); }
+expect81($GLOBALS['verification_events']===0 && $GLOBALS['fixture_saves']===0,'Rejected keys caused side effects');
+Automattic\WooCommerce\Internal\Utilities\Users::update_site_user_meta(17,$key_meta,$stored_key);
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'GET mutated ownership');
+$controllers=[];
+foreach ($GLOBALS['wp_filter']['template_redirect']->callbacks as $callbacks) {
+    foreach ($callbacks as $entry) {
+        $callback=$entry['function'];
+        if (is_array($callback) && $callback[0] instanceof Automattic\WooCommerce\Internal\CustomerEmailVerification\VerificationController) {
+            $controllers[]=$callback[0];
+        }
+    }
+}
+expect81(count($controllers)===1 && $controllers[0]->render_confirm_form(),'Native GET confirmation form did not render');
+expect81($GLOBALS['rendered_confirm_template']===['myaccount/form-confirm-email.php',[
+    'email'=>$user->user_email,'lost_password_url'=>'/my-account/lost-password/',
+]],'Unexpected native form template or context');
+$_POST=['wc_confirm_email'=>'1','woocommerce-confirm-email-nonce'=>'invalid','wc_confirm_password'=>'fixture-password'];
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'Invalid nonce confirmed account');
+$_POST['woocommerce-confirm-email-nonce']='fixture-woocommerce-confirm-email';
+$_POST['wc_confirm_password']='wrong';
+do_action('template_redirect');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original,'Wrong password confirmed account');
+$_POST['wc_confirm_password']='fixture-password';
 for ($i=0;$i<2;$i++) {
     try { do_action('template_redirect'); throw new LogicException('Expected native redirect'); }
-    catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),$i===0?'confirmed':'orders'),'Native confirmation/replay redirect'); }
+    catch (Redirected $redirect) { expect81(str_contains($redirect->getMessage(),$i===0?'confirmed':'my-account'),'Native confirmation/replay redirect'); }
     expect81($service->is_verified(17) && $GLOBALS['owners']===$expected,'Explicit confirmation ownership');
+    expect81($GLOBALS['verification_events']===1 && $GLOBALS['fixture_saves']===($protected?0:2),'Confirmation or replay side effects');
     expect81(!$service->check_verification_key(17,$key),'Consumed verification key remained usable');
 }
+$_POST=[];
 echo "Installed explicit confirmation, wrong account and replay passed.\n";
 
 $service->clear_verification(17);
 $GLOBALS['owners']=$original;
 $GLOBALS['vgpc_current_user_id']=0;
 require $provider."/includes/class-wc-form-handler.php";
+apply_filters("retrieve_password_notification_email",["to"=>"other@example.invalid"],"fixture-key",$user->user_login,$user);
+WC_Shortcode_My_Account::reset_password($user,'fixture-reset-only');
+expect81(!$service->is_verified(17) && $GLOBALS['owners']===$original && $GLOBALS['verification_events']===1,'Wrong reset recipient confirmed account');
+apply_filters("retrieve_password_notification_email",["to"=>$user->user_email],"fixture-key",$user->user_login,$user);
 WC_Shortcode_My_Account::reset_password($user,'fixture-reset-only');
 expect81($GLOBALS['reset_id']===17 && $service->is_verified(17) && $GLOBALS['owners']===$expected,'Native password reset ownership');
 echo "Installed WooCommerce password reset passed.\n";
@@ -172,3 +237,13 @@ $_GET = [];
 do_action('load-woocommerce_page_wc-reports');
 expect81(($GLOBALS['owners'][103] ?? null)===23,'Existing assigned order changed');
 echo "Installed legacy report and both WordPress load hooks passed.\n";
+
+foreach ([
+    'Confirm your email address to check for past orders and link them to your account.'=>'Confirm the email address for your account.',
+    'Confirming the email address also links any past guest orders placed with it to this account.'=>'This confirms the current email address for this account.',
+    "Once you've confirmed that %s is your email address, we'll link any past orders to your account."=>'Use the link below to confirm %s as your account email address.',
+    'Confirm your email address to check for past orders. A confirmation link was sent recently — please check your inbox.'=>'A confirmation link was sent recently. Please check your inbox.',
+] as $original_message=>$replacement) {
+    expect81(__($original_message,'woocommerce')===($protected?$replacement:$original_message),'Verification message mismatch');
+}
+echo "Verification message replacements passed. Native throttle and transient expiry are outside offline coverage.\n";
