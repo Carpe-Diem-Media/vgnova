@@ -30,6 +30,7 @@ $vgpc_include_paths = [
     'includes/Services/CommerceService.php',
     'includes/Services/LearningService.php',
     'includes/Services/TicketService.php',
+    'includes/Services/OrganiserReportAccess.php',
     'includes/Services/MemberAreaService.php',
     'includes/Dashboard/DashboardRegistry.php',
     'includes/Dashboard/Navigation.php',
