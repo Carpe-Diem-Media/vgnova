@@ -204,6 +204,64 @@ final class VgpcThrowingTicketProviderFixture
     }
 }
 
+function tickera_apply_filters(string $name, mixed $default): mixed
+{
+    return $name === 'tickera_bridge_for_woocommerce_is_active'
+        ? ($GLOBALS['vgpc_ticket_bridge_active'] ?? $default)
+        : $default;
+}
+
+function wc_get_orders(array $args): mixed
+{
+    $GLOBALS['vgpc_ticket_order_queries'][] = $args;
+    $query = $GLOBALS['vgpc_ticket_order_query'] ?? null;
+    return $query === null ? null : $query($args);
+}
+
+final class WC_Order
+{
+    public function __construct(private int $id, private mixed $customer_id)
+    {
+    }
+
+    public function get_id(): int
+    {
+        return $this->id;
+    }
+
+    public function get_type(): string
+    {
+        return 'shop_order';
+    }
+
+    public function get_customer_id(string $context = 'view'): mixed
+    {
+        assert_same('edit', $context);
+        return $this->customer_id;
+    }
+
+    public function get_billing_email(): string
+    {
+        return 'native@example.test';
+    }
+
+    public function get_status(): string
+    {
+        return 'processing';
+    }
+
+    public function get_view_order_url(): string
+    {
+        return '/my-account/view-order/' . $this->id . '/';
+    }
+}
+
+function tickera_get_raw_ticket_download_link(string $field, string $field_id, int $ticket_id, bool $return): string
+{
+    $GLOBALS['vgpc_ticket_download_reads'][] = $ticket_id;
+    return '/ticket/' . $ticket_id . '/?credential=synthetic';
+}
+
 final class VgpcNativeTickeraOrdersFixture
 {
     public static mixed $requested_user_id = null;
@@ -211,6 +269,7 @@ final class VgpcNativeTickeraOrdersFixture
     public static string $requested_user_email = '';
 
     public static int $calls = 0;
+    public static ?array $tickets = null;
 
     public static function get_user_orders(object $user): array
     {
@@ -222,6 +281,7 @@ final class VgpcNativeTickeraOrdersFixture
             (object) [
                 'ID'          => 901,
                 'post_author' => self::$requested_user_id,
+                'post_type'   => 'tc_orders',
                 'post_status' => 'order_paid',
             ],
         ];
@@ -229,7 +289,8 @@ final class VgpcNativeTickeraOrdersFixture
 
     public static function get_tickets_ids(int $order_id, string $post_status): array
     {
-        return $order_id === 901 && $post_status === 'publish' ? [902] : [];
+        assert_same('publish', $post_status);
+        return (self::$tickets ?? [901 => [902]])[$order_id] ?? [];
     }
 }
 
@@ -239,9 +300,14 @@ final class VgpcNativeTickeraTicketFixture
 
     public function __construct(int $ticket_id)
     {
+        $parents = [904 => 910, 905 => 911, 906 => 912, 907 => 999, 908 => 914, 909 => 915, 916 => 910];
         $this->details = (object) [
-            'post_parent' => 901,
-            'event_id'    => 903,
+            'ID'          => $ticket_id,
+            'post_type'   => 'tc_tickets_instances',
+            'post_status' => 'publish',
+            'post_parent' => $ticket_id === 917 ? null : ($parents[$ticket_id] ?? 901),
+            'owner_email' => $ticket_id === 904 ? 'attendee@example.test' : '',
+            'event_id'    => $ticket_id === 908 ? 123 : 903,
             'status'      => 'valid',
         ];
     }
@@ -254,8 +320,10 @@ final class VgpcNativeTickeraEventFixture
     public function __construct(int $event_id)
     {
         $this->details = (object) [
+            'ID'              => $event_id,
+            'post_type'       => $event_id === 903 ? 'tc_events' : 'page',
             'post_title'      => 'Native Tickera-geleentheid',
-            'event_date_time' => '2099-07-01 18:00:00',
+            'event_date_time' => $GLOBALS['vgpc_native_ticket_event_date'] ?? '2099-07-01 18:00:00',
         ];
     }
 }
@@ -402,7 +470,7 @@ final class TicketServiceTest
         vgpc_set_current_user_email('');
     }
 
-    public function test_email_history_orders_require_an_exact_authenticated_email_match(): void
+    public function test_unassigned_orders_cannot_be_projected_by_matching_email(): void
     {
         vgpc_set_current_user_email('user@example.test');
         $provider = new VgpcTicketProviderFixture(
@@ -430,13 +498,11 @@ final class TicketServiceTest
         $card = (new TicketService($provider))->card(42);
 
         assert_same('available', $card['availability']);
-        assert_same(2, count($card['items']));
-        assert_same('807', $card['items'][0]['ticket_id']);
-        assert_same('808', $card['items'][1]['ticket_id']);
+        assert_same([], $card['items']);
         vgpc_set_current_user_email('');
     }
 
-    public function test_nested_tickera_details_allow_matching_email_despite_foreign_author(): void
+    public function test_nested_tickera_details_cannot_override_foreign_author(): void
     {
         vgpc_set_current_user_email('nested@example.test');
         vgpc_set_permalink(703, '/events/nested/');
@@ -510,11 +576,7 @@ final class TicketServiceTest
         $card = (new TicketService($provider))->card(42);
 
         assert_same('available', $card['availability']);
-        assert_same(1, count($card['items']));
-        assert_same('Geneste Tickera-geleentheid', $card['items'][0]['event_title']);
-        assert_same('2099-06-01', $card['items'][0]['event_date']);
-        assert_same('/tickera/ticket/811/?sig=nested', $card['items'][0]['actions']['download']['url']);
-        assert_same('/tickera/ticket/811/?sig=nested', $card['items'][0]['actions']['qr']['url']);
+        assert_same([], $card['items']);
         vgpc_set_current_user_email('');
     }
 
@@ -630,16 +692,121 @@ final class TicketServiceTest
         assert_same('', $card['items'][0]['event_url']);
     }
 
+    public function test_bridge_uses_native_woo_order_history_and_persisted_ownership(): void
+    {
+        vgpc_register_native_tickera_fixtures();
+        $GLOBALS['vgpc_ticket_bridge_active'] = true;
+        vgpc_set_current_user_id(42);
+        vgpc_set_current_user_email('native@example.test');
+        VgpcNativeTickeraOrdersFixture::$tickets = [
+            901 => [902],
+            910 => [904, 904, 916, 917],
+            911 => [905],
+            912 => [906],
+            913 => [907],
+            914 => [908],
+            915 => [909],
+        ];
+        $orders = [
+            new WC_Order(910, 42),
+            new WC_Order(911, 99),
+            new WC_Order(912, 0),
+            new WC_Order(913, 42),
+            new WC_Order(914, 42),
+            new WC_Order(915, 'invalid'),
+        ];
+        for ($id = 1000; $id < 1045; ++$id) {
+            $orders[] = new WC_Order($id, 42);
+        }
+        $orders[] = new WC_Order(901, 42);
+        $GLOBALS['vgpc_ticket_order_query'] = static function (array $args) use ($orders): object {
+            assert_same(42, $args['customer_id']);
+            assert_same('shop_order', $args['type']);
+            assert_same(true, $args['paginate']);
+            assert_same('ID', $args['orderby']);
+            assert_same(50, $args['limit']);
+            return (object) [
+                'orders' => array_slice($orders, ($args['page'] - 1) * $args['limit'], $args['limit']),
+                'max_num_pages' => 2,
+            ];
+        };
+        $GLOBALS['vgpc_ticket_order_queries'] = [];
+        $GLOBALS['vgpc_ticket_download_reads'] = [];
+        $legacy_reads = VgpcNativeTickeraOrdersFixture::$calls;
+
+        try {
+            $service = new TicketService();
+            $card = $service->card(42);
+
+            assert_same('3 komende kaartjies, 0 vorige kaartjies', $card['summary']);
+            assert_same([1, 2], array_column($GLOBALS['vgpc_ticket_order_queries'], 'page'));
+            assert_same([904, 916, 902], $GLOBALS['vgpc_ticket_download_reads']);
+            assert_same($legacy_reads, VgpcNativeTickeraOrdersFixture::$calls);
+            assert_same(['/my-account/view-order/901/', '/my-account/view-order/910/'], array_values(array_unique(array_column($card['items'], 'order_url'))));
+            assert_same('order_paid', $card['items'][0]['status']);
+            assert_same('unavailable', $service->card(99)['availability']);
+            assert_same(2, count($GLOBALS['vgpc_ticket_order_queries']));
+
+            foreach ([null, (object) ['orders' => false, 'max_num_pages' => 0], (object) ['orders' => [(object) ['id' => 910]], 'max_num_pages' => 1]] as $failure) {
+                $GLOBALS['vgpc_ticket_order_query'] = static fn (): mixed => $failure;
+                assert_same('unavailable', $service->card(42)['availability']);
+            }
+
+            $GLOBALS['vgpc_ticket_order_query'] = static function (array $args): object {
+                if ($args['page'] === 2) {
+                    throw new RuntimeException('Native query failed.');
+                }
+                return (object) ['orders' => [new WC_Order(910, 42)], 'max_num_pages' => 2];
+            };
+            $unavailable = $service->card(42);
+            assert_same('unavailable', $unavailable['availability']);
+            assert_same([], $unavailable['items']);
+
+            $GLOBALS['vgpc_ticket_order_query'] = static function (array $args): object {
+                assert_same(42, $args['customer_id']);
+                // CPT data store can return the float from WP_Query's ceil().
+                return (object) ['orders' => [new WC_Order(910, 42)], 'max_num_pages' => 1.0];
+            };
+            VgpcNativeTickeraOrdersFixture::$tickets = [910 => [904]];
+            assert_same('1 komende kaartjie, 0 vorige kaartjies', $service->card(42)['summary']);
+
+            $GLOBALS['vgpc_native_ticket_event_date'] = '2020-07-01 18:00:00';
+            $GLOBALS['vgpc_wp_timezone'] = 'Africa/Johannesburg';
+            $legacy_card = $service->card(42);
+            assert_same('0 komende kaartjies, 1 vorige kaartjie', $legacy_card['summary']);
+            assert_same(strtotime('2020-07-01T18:00:00+02:00'), $legacy_card['items'][0]['event_timestamp']);
+
+            vgpc_set_current_user_id(99);
+            $GLOBALS['vgpc_ticket_order_query'] = static function (array $args): object {
+                assert_same(99, $args['customer_id']);
+                return (object) ['orders' => [new WC_Order(910, 42)], 'max_num_pages' => 1];
+            };
+            $GLOBALS['vgpc_ticket_download_reads'] = [];
+            assert_same([], $service->card(99)['items']);
+            assert_same([], $GLOBALS['vgpc_ticket_download_reads']);
+
+            $GLOBALS['vgpc_ticket_order_query'] = static fn (): object => (object) ['orders' => [], 'max_num_pages' => 0];
+            assert_same('Geen komende kaartjies nie.', $service->card(99)['summary']);
+        } finally {
+            unset($GLOBALS['vgpc_ticket_bridge_active'], $GLOBALS['vgpc_ticket_order_query'], $GLOBALS['vgpc_ticket_download_reads']);
+            unset($GLOBALS['vgpc_native_ticket_event_date'], $GLOBALS['vgpc_wp_timezone']);
+            VgpcNativeTickeraOrdersFixture::$tickets = null;
+            vgpc_set_current_user_id(42);
+            vgpc_set_current_user_email('');
+        }
+    }
+
     public function test_native_tickera_order_query_receives_authenticated_user_id(): void
     {
         vgpc_set_current_user_email('native@example.test');
         vgpc_register_native_tickera_fixtures();
 
+        $calls = VgpcNativeTickeraOrdersFixture::$calls;
         $card = (new TicketService())->card(42);
 
         assert_same(42, VgpcNativeTickeraOrdersFixture::$requested_user_id);
         assert_same('native@example.test', VgpcNativeTickeraOrdersFixture::$requested_user_email);
-        assert_same(1, VgpcNativeTickeraOrdersFixture::$calls);
+        assert_same($calls + 1, VgpcNativeTickeraOrdersFixture::$calls);
         assert_same('available', $card['availability']);
         assert_same('902', $card['items'][0]['ticket_id']);
         assert_same('order_paid', $card['items'][0]['status']);

@@ -46,13 +46,16 @@ final class TicketService implements DashboardServiceInterface
                 return $this->unavailable();
             }
 
-            $orders = $this->collection($orders_result['value']);
+            $orders = $orders_result['value'] instanceof \Generator
+                ? $orders_result['value']
+                : $this->collection($orders_result['value']);
             if ($orders === null) {
                 return $this->unavailable();
             }
 
             $upcoming = [];
             $past = [];
+            $seen_tickets = [];
             $now = $this->now();
             foreach ($orders as $order) {
                 $ownership = $this->order_ownership($order, $user_id);
@@ -80,13 +83,15 @@ final class TicketService implements DashboardServiceInterface
                         ? $this->record_value($ticket_id_value, ['get_ticket_id', 'get_id'], ['ticket_id', 'id'])
                         : $ticket_id_value;
                     $ticket_id = $this->canonical_id($ticket_id_value);
-                    if ($ticket_id === null) {
-                        // A malformed ticket cannot be tied to the current user.
+                    if ($ticket_id === null || isset($seen_tickets[$ticket_id])) {
                         continue;
                     }
 
                     $ticket_result = $this->ticket($ticket_id);
-                    if (! $ticket_result['ok'] || $ticket_result['value'] === null) {
+                    if (! $ticket_result['ok']) {
+                        return $this->unavailable();
+                    }
+                    if ($ticket_result['value'] === null) {
                         continue;
                     }
 
@@ -95,13 +100,13 @@ final class TicketService implements DashboardServiceInterface
                         $ticket_id,
                         $order,
                         $order_id,
-                        $user_id,
-                        $ownership['email']
+                        $order instanceof \WC_Order ? '' : $this->current_user_email()
                     );
                     if ($item === null) {
                         continue;
                     }
 
+                    $seen_tickets[$ticket_id] = true;
                     if ($item['event_timestamp'] >= $now) {
                         $upcoming[] = $item;
                     } else {
@@ -182,80 +187,91 @@ final class TicketService implements DashboardServiceInterface
         }
 
         $class = '\\Tickera\\TC_Orders';
-        if (! class_exists($class) || ! is_callable([$class, 'get_user_orders'])) {
+        if (! class_exists($class) || ! is_callable([$class, 'get_tickets_ids'])) {
             return ['ok' => false, 'value' => null];
         }
 
-        try {
-            return ['ok' => true, 'value' => $class::get_user_orders($user)];
-        } catch (Throwable) {
-            return ['ok' => false, 'value' => null];
+        if (function_exists('tickera_apply_filters') && \tickera_apply_filters('tickera_bridge_for_woocommerce_is_active', false)) {
+            if (! function_exists('wc_get_orders') || ! class_exists('WC_Order')) {
+                return ['ok' => false, 'value' => null];
+            }
+
+            return ['ok' => true, 'value' => $this->woocommerce_orders($user_id)];
         }
+
+        return is_callable([$class, 'get_user_orders'])
+            ? ['ok' => true, 'value' => $class::get_user_orders($user)]
+            : ['ok' => false, 'value' => null];
     }
 
     /**
-     * @return array{error: bool, owned: bool, order_id: int, email: string}
+     * Read every page through WooCommerce, which selects HPOS or CPT storage.
+     * The issued Tickera children identify ticket orders, including mixed baskets.
+     *
+     * @return \Generator<int, \WC_Order>
+     */
+    private function woocommerce_orders(int $user_id): \Generator
+    {
+        $page = 1;
+        do {
+            $result = \wc_get_orders([
+                'customer_id' => $user_id,
+                'type'        => 'shop_order',
+                'return'      => 'objects',
+                'limit'       => 50,
+                'page'        => $page,
+                'orderby'     => 'ID',
+                'order'       => 'ASC',
+                'paginate'    => true,
+            ]);
+            $page_count = is_object($result) ? ($result->max_num_pages ?? null) : null;
+            // The legacy WP_Query store can return a whole-valued float.
+            if ((! is_int($page_count) && ! is_float($page_count))
+                || $page_count < 0 || $page_count > PHP_INT_MAX || floor($page_count) != $page_count
+                || ! is_array($result->orders ?? null)
+                || ($page_count == 0 && $result->orders !== [])
+            ) {
+                throw new \UnexpectedValueException('Invalid WooCommerce order page.');
+            }
+
+            foreach ($result->orders as $order) {
+                if (! $order instanceof \WC_Order || $order->get_type() !== 'shop_order') {
+                    throw new \UnexpectedValueException('Invalid WooCommerce order record.');
+                }
+
+                yield $order;
+            }
+        } while ($page++ < $page_count);
+    }
+
+    /**
+     * @return array{error: bool, owned: bool, order_id: int}
      */
     private function order_ownership(mixed $order, int $user_id): array
     {
-        if (! is_object($order) && ! is_array($order)) {
-            return ['error' => true, 'owned' => false, 'order_id' => 0, 'email' => ''];
-        }
-
         $order_id = $this->canonical_id($this->record_value($order, ['get_id', 'get_order_id'], ['ID', 'id', 'order_id']));
         if ($order_id === null) {
-            return ['error' => true, 'owned' => false, 'order_id' => 0, 'email' => ''];
+            return ['error' => true, 'owned' => false, 'order_id' => 0];
         }
 
-        $owner = $this->record_value(
-            $order,
-            ['get_user_id', 'get_customer_id', 'get_author_id'],
-            ['post_author', 'author_id', 'user_id', 'customer_id']
-        );
-        $owner_id = $owner === null ? null : $this->canonical_id($owner);
-        $emails = [];
-        $sources = [$order];
-        $native_order = $this->native_order($order, $order_id);
-        if ($native_order !== null && $native_order !== $order) {
-            $sources[] = $native_order;
-        }
-
-        foreach ($sources as $source) {
-            $source_email = strtolower(trim($this->scalar_string(
-                $this->nested_record_value(
-                    $source,
-                    ['get_buyer_email', 'get_billing_email', 'get_email'],
-                    ['buyer_email', 'billing_email', 'email'],
-                    [
-                        ['details', 'tc_cart_info', 'buyer_data', 'email'],
-                        ['details', 'tc_cart_info', 'buyer_data', 'email_post_meta'],
-                        ['details', 'tc_cart_info', 'buyer_data', 'user_email'],
-                        ['details', 'buyer_data', 'email'],
-                        ['details', 'buyer_email'],
-                        ['details', 'email'],
-                        ['tc_cart_info', 'buyer_data', 'email'],
-                        ['tc_cart_info', 'buyer_data', 'email_post_meta'],
-                    ]
-                )
-            )));
-            if ($source_email !== '') {
-                $emails[] = $source_email;
-            }
-        }
-        $current_email = $this->current_user_email();
-        $email_owned = false;
-        foreach ($emails as $email) {
-            if ($current_email !== '' && hash_equals($current_email, $email)) {
-                $email_owned = true;
-                break;
-            }
+        if ($order instanceof \WC_Order) {
+            $owner = $order->get_customer_id('edit');
+        } elseif ($this->provider === null) {
+            // Standalone Tickera orders have native post ownership. Woo orders
+            // and HPOS placeholders must never enter through this path.
+            $owner = ($order->post_type ?? '') === 'tc_orders' ? ($order->post_author ?? null) : null;
+        } else {
+            $owner = $this->record_value(
+                $order,
+                ['get_user_id', 'get_customer_id', 'get_author_id'],
+                ['post_author', 'author_id', 'user_id', 'customer_id']
+            );
         }
 
         return [
             'error'    => false,
-            'owned'    => ($owner_id !== null && $owner_id === $user_id) || $email_owned,
+            'owned'    => $this->canonical_id($owner) === $user_id,
             'order_id' => $order_id,
-            'email'    => $current_email,
         ];
     }
 
@@ -321,28 +337,35 @@ final class TicketService implements DashboardServiceInterface
         int $ticket_id,
         mixed $order,
         int $order_id,
-        int $user_id,
         string $ownership_email
     ): ?array {
         if (! is_object($ticket) && ! is_array($ticket)) {
             return null;
         }
 
-        $ticket_order_id = $this->nested_record_value(
-            $ticket,
-            ['get_order_id', 'get_tc_order_id'],
-            ['order_id', 'tc_order_id'],
-            [
-                ['details', 'order_id'],
-                ['details', 'tc_order_id'],
-                ['details', 'post_parent'],
-            ]
-        );
-        if ($ticket_order_id !== null) {
-            $ticket_order = $this->canonical_id($ticket_order_id);
-            if ($ticket_order === null || $ticket_order !== $order_id) {
+        if ($this->provider === null) {
+            $details = $ticket->details ?? null;
+            if ($this->canonical_id($details->ID ?? null) !== $ticket_id
+                || ($details->post_type ?? '') !== 'tc_tickets_instances'
+                || ($details->post_status ?? '') !== 'publish'
+            ) {
                 return null;
             }
+            $ticket_order_id = $details->post_parent ?? null;
+        } else {
+            $ticket_order_id = $this->nested_record_value(
+                $ticket,
+                ['get_order_id', 'get_tc_order_id'],
+                ['order_id', 'tc_order_id'],
+                [
+                    ['details', 'order_id'],
+                    ['details', 'tc_order_id'],
+                    ['details', 'post_parent'],
+                ]
+            );
+        }
+        if ($this->canonical_id($ticket_order_id) !== $order_id) {
+            return null;
         }
 
         $ticket_email = strtolower(trim($this->scalar_string(
@@ -376,12 +399,22 @@ final class TicketService implements DashboardServiceInterface
         }
 
         $event_result = $this->event($event_id);
-        if (! $event_result['ok'] || $event_result['value'] === null) {
+        if (! $event_result['ok']) {
+            throw new \UnexpectedValueException('Tickera event lookup unavailable.');
+        }
+        if ($event_result['value'] === null) {
             return null;
         }
 
         $event = $event_result['value'];
         if (! is_object($event) && ! is_array($event)) {
+            return null;
+        }
+
+        if ($this->provider === null && (
+            $this->canonical_id($event->details->ID ?? null) !== $event_id
+            || ($event->details->post_type ?? '') !== 'tc_events'
+        )) {
             return null;
         }
 
@@ -554,6 +587,10 @@ final class TicketService implements DashboardServiceInterface
             return '';
         }
 
+        if ($order instanceof \WC_Order) {
+            return $this->safe_url($order->get_view_order_url());
+        }
+
         $controller = $GLOBALS['tc'] ?? null;
         if (! is_object($controller) || ! method_exists($controller, 'tc_order_status_url')) {
             return '';
@@ -606,7 +643,7 @@ final class TicketService implements DashboardServiceInterface
             }
         }
 
-        return (object) ['ID' => $user_id, 'user_email' => $this->current_user_email()];
+        return null;
     }
 
     private function current_user_email(): string
@@ -904,6 +941,16 @@ final class TicketService implements DashboardServiceInterface
 
     private function order_status(mixed $order, int $order_id): string
     {
+        if ($order instanceof \WC_Order) {
+            return match ($order->get_status()) {
+                'processing', 'completed' => 'order_paid',
+                'pending', 'on-hold' => 'order_received',
+                'cancelled' => 'order_cancelled',
+                'refunded' => 'order_refunded',
+                default => 'unknown',
+            };
+        }
+
         $sources = [$order];
         $native_order = $this->native_order($order, $order_id);
         if ($native_order !== null && $native_order !== $order) {
