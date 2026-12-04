@@ -755,7 +755,7 @@
             "classification": "library"
         },
         {
-            "path": "site-code/voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php",
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php",
             "classification": "library"
         },
         {
