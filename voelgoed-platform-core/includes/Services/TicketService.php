@@ -55,6 +55,7 @@ final class TicketService implements DashboardServiceInterface
 
             $upcoming = [];
             $past = [];
+            $undated = [];
             $seen_tickets = [];
             $now = $this->now();
             foreach ($orders as $order) {
@@ -107,7 +108,9 @@ final class TicketService implements DashboardServiceInterface
                     }
 
                     $seen_tickets[$ticket_id] = true;
-                    if ($item['event_timestamp'] >= $now) {
+                    if ($item['event_timestamp'] === null) {
+                        $undated[] = $item + ['group' => 'undated'];
+                    } elseif ($item['event_timestamp'] >= $now) {
                         $upcoming[] = $item;
                     } else {
                         $past[] = $item;
@@ -126,10 +129,11 @@ final class TicketService implements DashboardServiceInterface
                 array_map(
                     static fn (array $item): array => $item + ['group' => 'past'],
                     $past
-                )
+                ),
+                $undated
             );
             $total = count($upcoming) + count($past);
-            if ($total === 0) {
+            if ($total === 0 && $undated === []) {
                 return DashboardCard::make(
                     'tickets',
                     AfrikaansLabels::TICKETS,
@@ -147,6 +151,10 @@ final class TicketService implements DashboardServiceInterface
                 count($past),
                 count($past) === 1 ? '' : 's'
             );
+
+            if ($undated !== []) {
+                $summary .= sprintf(', %d sonder openbare datum', count($undated));
+            }
 
             return DashboardCard::make(
                 'tickets',
@@ -213,35 +221,54 @@ final class TicketService implements DashboardServiceInterface
     private function woocommerce_orders(int $user_id): \Generator
     {
         $page = 1;
+        $page_size = 50;
+        $expected_total = null;
+        $last_id = 0;
         do {
             $result = \wc_get_orders([
                 'customer_id' => $user_id,
                 'type'        => 'shop_order',
                 'return'      => 'objects',
-                'limit'       => 50,
+                'limit'       => $page_size,
                 'page'        => $page,
                 'orderby'     => 'ID',
                 'order'       => 'ASC',
                 'paginate'    => true,
             ]);
-            $page_count = is_object($result) ? ($result->max_num_pages ?? null) : null;
-            // The legacy WP_Query store can return a whole-valued float.
-            if ((! is_int($page_count) && ! is_float($page_count))
-                || $page_count < 0 || $page_count > PHP_INT_MAX || floor($page_count) != $page_count
-                || ! is_array($result->orders ?? null)
-                || ($page_count == 0 && $result->orders !== [])
+            $total = $this->pagination_count($result->total ?? null);
+            $page_count = $this->pagination_count($result->max_num_pages ?? null);
+            $orders = $result->orders ?? null;
+            if ($total === null || $page_count === null || ! is_array($orders)
+                || ($expected_total !== null && $total !== $expected_total)
+                || $page_count !== intdiv($total, $page_size) + (int) ($total % $page_size !== 0)
+                || count($orders) !== min($page_size, $total - ($page - 1) * $page_size)
             ) {
                 throw new \UnexpectedValueException('Invalid WooCommerce order page.');
             }
+            $expected_total = $total;
 
-            foreach ($result->orders as $order) {
-                if (! $order instanceof \WC_Order || $order->get_type() !== 'shop_order') {
-                    throw new \UnexpectedValueException('Invalid WooCommerce order record.');
+            foreach ($orders as $order) {
+                if (! $order instanceof \WC_Order || $order->get_type() !== 'shop_order' || $order->get_id() <= $last_id) {
+                    throw new \UnexpectedValueException('Invalid or out-of-order WooCommerce order.');
                 }
+                $last_id = $order->get_id();
 
                 yield $order;
             }
         } while ($page++ < $page_count);
+    }
+
+    private function pagination_count(mixed $value): ?int
+    {
+        if (is_int($value)) {
+            return $value >= 0 ? $value : null;
+        }
+
+        // CPT pagination can use ceil(), which returns a float.
+        return is_float($value) && is_finite($value) && $value >= 0
+            && $value <= 9007199254740991 && floor($value) === $value
+            ? (int) $value
+            : null;
     }
 
     /**
@@ -411,65 +438,75 @@ final class TicketService implements DashboardServiceInterface
             return null;
         }
 
-        if ($this->provider === null && (
-            $this->canonical_id($event->details->ID ?? null) !== $event_id
-            || ($event->details->post_type ?? '') !== 'tc_events'
-        )) {
+        $details = $event->details ?? null;
+        $native_event_id = $this->canonical_id($details->ID ?? null);
+        if ($this->provider === null && $native_event_id !== null
+            && ($native_event_id !== $event_id || ($details->post_type ?? '') !== 'tc_events')
+        ) {
             return null;
         }
-
-        $event_title = $this->scalar_string(
-            $this->nested_record_value(
-                $event,
-                ['get_name', 'get_title'],
-                ['post_title', 'title', 'name'],
-                [
-                    ['details', 'post_title'],
-                    ['details', 'title'],
-                    ['details', 'name'],
-                ]
-            )
+        $public_event = $this->provider !== null || (
+            $native_event_id === $event_id && ($details->post_status ?? '') === 'publish'
+            && ($details->post_password ?? '') === ''
         );
-        $event_date_raw = $this->nested_record_value(
-            $event,
-            [],
-            ['event_date_time', 'start_datetime', 'event_date', 'start_date', 'date'],
-            [
-                ['details', 'event_date_time'],
-                ['details', 'start_datetime'],
-                ['details', 'event_date'],
-                ['details', 'start_date'],
-            ]
-        );
-        if ($event_date_raw === null || $this->scalar_string($event_date_raw) === '') {
-            $event_date_raw = $this->record_value(
-                $event,
-                ['get_start_date', 'get_event_date', 'get_start_datetime', 'get_event_date_time', 'get_date'],
-                ['start_date', 'event_date', 'start_datetime', 'event_date_time', 'date']
+        $event_title = 'Kaartjie';
+        $event_timestamp = null;
+        $event_url = '';
+        if ($public_event) {
+            $event_title = $this->scalar_string(
+                $this->nested_record_value(
+                    $event,
+                    ['get_name', 'get_title'],
+                    ['post_title', 'title', 'name'],
+                    [
+                        ['details', 'post_title'],
+                        ['details', 'title'],
+                        ['details', 'name'],
+                    ]
+                )
             );
-        }
-        $event_timestamp = $this->timestamp($event_date_raw);
-        if ($event_title === '' || $event_timestamp === null) {
-            return null;
-        }
-
-        $event_url = $this->safe_url($this->scalar_string(
-            $this->nested_record_value(
+            $event_date_raw = $this->nested_record_value(
                 $event,
-                ['get_permalink', 'get_url'],
-                ['permalink', 'url'],
+                [],
+                ['event_date_time', 'start_datetime', 'event_date', 'start_date', 'date'],
                 [
-                    ['details', 'permalink'],
-                    ['details', 'url'],
+                    ['details', 'event_date_time'],
+                    ['details', 'start_datetime'],
+                    ['details', 'event_date'],
+                    ['details', 'start_date'],
                 ]
-            )
-        ));
-        if ($event_url === '' && function_exists('get_permalink')) {
-            try {
-                $event_url = $this->safe_url((string) get_permalink($event_id));
-            } catch (Throwable) {
-                $event_url = '';
+            );
+            if ($event_date_raw === null || $this->scalar_string($event_date_raw) === '') {
+                $event_date_raw = $this->record_value(
+                    $event,
+                    ['get_start_date', 'get_event_date', 'get_start_datetime', 'get_event_date_time', 'get_date'],
+                    ['start_date', 'event_date', 'start_datetime', 'event_date_time', 'date']
+                );
             }
+            $event_timestamp = $this->timestamp($event_date_raw);
+            if ($event_title === '' || $event_timestamp === null) {
+                return null;
+            }
+
+            $event_url = $this->safe_url($this->scalar_string(
+                $this->nested_record_value(
+                    $event,
+                    ['get_permalink', 'get_url'],
+                    ['permalink', 'url'],
+                    [
+                        ['details', 'permalink'],
+                        ['details', 'url'],
+                    ]
+                )
+            ));
+            if ($event_url === '' && function_exists('get_permalink')) {
+                try {
+                    $event_url = $this->safe_url((string) get_permalink($event_id));
+                } catch (Throwable) {
+                    $event_url = '';
+                }
+            }
+
         }
 
         $status = $this->order_status($order, $order_id);
@@ -488,7 +525,11 @@ final class TicketService implements DashboardServiceInterface
         }
         $actions = [];
 
-        $download_url = $this->download_url($ticket_id);
+        $bridge = $GLOBALS['tc_woocommerce_bridge'] ?? null;
+        $download_url = $order instanceof \WC_Order && $this->provider === null
+            && (! is_callable([$bridge, 'allowed_tickets_download']) || ! $bridge->allowed_tickets_download($order))
+            ? ''
+            : $this->download_url($ticket_id);
         $download = $this->action('download', 'Laai kaartjie af', $download_url);
         if ($download !== null) {
             $actions['download'] = $download;
@@ -515,8 +556,8 @@ final class TicketService implements DashboardServiceInterface
             'event_title'     => $event_title,
             'title'           => $event_title,
             'event_url'       => $event_url,
-            'event_date'      => $this->display_date($event_timestamp),
-            'date'            => $this->display_date($event_timestamp),
+            'event_date'      => $event_timestamp === null ? '' : $this->display_date($event_timestamp),
+            'date'            => $event_timestamp === null ? '' : $this->display_date($event_timestamp),
             'event_timestamp' => $event_timestamp,
             'status'          => $status,
             'status_label'    => $this->status_label($status),
