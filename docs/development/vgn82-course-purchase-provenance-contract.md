@@ -1,0 +1,15 @@
+# VGN-82 course purchase provenance candidate
+
+VISION-10, C-03 and L-02 govern the account and purchase journey. WooCommerce owns orders and Masteriyo owns enrolment. The owner approved a write-once order-line snapshot of the original authenticated beneficiary, exact course mapping, offering revision, activation-relative duration and capture time. No offering catalogue or concrete terms are supplied here. The code has no default offering, no checkout hook, no persistence and no runtime activation.
+
+`CoursePurchaseProvenance` is a pure candidate value validator. Its caller must supply exactly one server-configured offering containing positive integer `product_id` and `course_id`, integer `variation_id` (zero for no variation), a nonempty `terms_revision`, and positive `duration_seconds`. The values must come from a reviewed server configuration, never checkout request data. It requires the exact order-line product and variation and a positive authenticated beneficiary ID. Its candidate marks the duration as relative to activation. It does not calculate an expiry or grant access. A replay with the same frozen values retains the original UTC capture time; changed or partial values fail. This is not a storage guarantee.
+
+The integration remains blocked pending a reviewed mechanism for all of the following:
+
+- Capture only during submitted classic or Block checkout, after trusted identity and exact mapping are known, before any fulfilment consumes the order. Draft updates must remain mutable and must not freeze a snapshot.
+- Preserve frozen line identity through retries. Installed WooCommerce classic checkout reuses a pending order and removes its items before rebuilding them. A blanket deletion guard would break retry, while allowing that deletion would lose frozen provenance. Store API locks the order before its submitted processed hook; draft updates and other order paths differ.
+- Enforce atomic first write and conflict rejection, including generic key-based and metadata-ID-based add, update and delete paths and order-item deletion. A pure value comparison cannot prevent concurrent writes or protect metadata on its own.
+- Prevent fulfilment before provenance exists. The installed Masteriyo Woo integration registers `create_user_course` on `woocommerce_new_order` and `woocommerce_update_order` at priority 10. Those hooks can run before the proposed submitted-checkout processed hook. A snapshot added later cannot prove that an earlier enrolment was safe.
+- Verify both checkout implementations, retries, concurrent requests, gateway failure, generic mutations and downstream consumers against the exact installed WooCommerce and Masteriyo versions in an authorised isolated runtime. No historical order backfill is authorised.
+
+The local source tests exercise only candidate validation and replay. They do not verify WordPress hooks, atomic persistence, mutation protection, enrolment ordering or runtime behaviour. Runtime mutation, deployment and enabling an offering require separate authorisation and review.
