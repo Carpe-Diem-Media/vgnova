@@ -19,13 +19,13 @@ final class OrganiserAssignmentAdministration
     private function __construct(
         private readonly OrganiserAuditJournal $journal,
         private readonly string $key,
-        private readonly string $site,
+        private readonly string $lock_scope,
         private readonly string $database,
         private readonly array $administrators,
     ) {
     }
 
-    public static function for_wordpress(string $directory, array $administrators): self
+    public static function for_wordpress(string $directory, string $site, array $administrators): self
     {
         global $wpdb;
         $database = $wpdb->get_var('SELECT DATABASE()');
@@ -33,19 +33,19 @@ final class OrganiserAssignmentAdministration
         $upload_root = wp_get_upload_dir()['basedir'] ?? '';
         $prefix = $wpdb->get_blog_prefix();
         if (! is_string($database) || $database === '' || $document_root === '' || $upload_root === ''
-            || ! array_is_list($administrators) || $administrators === []
+            || preg_match('/^[a-f0-9]{32}$/D', $site) !== 1 || ! array_is_list($administrators) || $administrators === []
             || self::scope($administrators) === null) {
             throw new RuntimeException('Assignment configuration unavailable.');
         }
-        $site = hash('sha256', serialize([$database, $prefix, get_current_blog_id(), home_url()]));
+        $lock_scope = hash('sha256', serialize([$database, $prefix, get_current_blog_id()]));
         $journal = new OrganiserAuditJournal(
             rtrim($directory, '/') . '/organiser-' . $site . '.jsonl',
             $site,
             [$document_root, dirname(rtrim(ABSPATH, '/')), WP_CONTENT_DIR, $upload_root, __DIR__],
         );
-        $service = new self($journal, $prefix . self::SUFFIX, $site, $database, $administrators);
+        $service = new self($journal, $prefix . self::SUFFIX, $lock_scope, $database, $administrators);
         // No REST registration. Reject generic metadata capability checks for this key.
-        add_filter('auth_user_meta_' . $service->key, '__return_false', PHP_INT_MAX);
+        add_filter('auth_user_meta_' . $service->key, static fn (): bool => false, PHP_INT_MAX);
         foreach (['add', 'update', 'delete'] as $verb) {
             add_filter($verb . '_user_metadata', $service->protect_metadata(...), PHP_INT_MAX, 3);
         }
@@ -57,40 +57,68 @@ final class OrganiserAssignmentAdministration
         return $key === $this->key && $this->writing_target !== $target ? false : $decision;
     }
 
+    private function attempt(string $action, int $target, array $requested, string $outcome, ?Closure $append = null): string
+    {
+        try {
+            $actor = get_current_user_id();
+            $record = ['operation' => bin2hex(random_bytes(16)), 'actor' => $actor > 0 ? $actor : null,
+                'target' => $target > 0 ? $target : null, 'action' => $action, 'phase' => 'attempt',
+                'outcome' => $outcome, 'requested' => self::scope($requested) ?? []];
+            if ($append === null) {
+                // Denials outside the target lock use only the journal lock and cannot change pending state.
+                $this->journal->locked(static fn (array $pending, Closure $write) => $write($record));
+            } else {
+                $append($record);
+            }
+            return $outcome;
+        } catch (Throwable) {
+            return 'attempt_audit_unavailable';
+        }
+    }
+
     /** Replace the complete scope. [] means revoke, including removal of the metadata row. */
     public function replace(int $target, array $expected, array $requested): string
     {
-        if (! $this->authorized($target, $requested !== [])) {
-            return 'unauthorized';
+        if (! $this->administrator()) {
+            return $this->attempt('replace_assignment', $target, [], 'unauthorized');
+        }
+        if ($target <= 0 || get_userdata($target) === false) {
+            return $this->attempt('replace_assignment', $target, [], 'invalid_target');
+        }
+        if (! $this->authorized($target)) {
+            return $this->attempt('replace_assignment', $target, [], 'unauthorized');
         }
         $expected = self::scope($expected);
         $requested = self::scope($requested);
         if ($expected === null || $requested === null) {
-            return 'invalid_scope';
+            return $this->attempt('replace_assignment', $target, [], 'invalid_scope');
         }
 
         try {
             return $this->coordinated($target, function (array $pending, Closure $append, Closure $assert_lock) use ($target, $expected, $requested): string {
-                if (! $this->authorized($target, $requested !== [])) {
-                    return 'unauthorized';
+                if (! $this->authorized($target)) {
+                    return $this->attempt('replace_assignment', $target, [], 'unauthorized', $append);
+                }
+                if ($requested !== [] && ! user_can($target, OrganiserReportAccess::CAPABILITY)) {
+                    return $this->attempt('replace_assignment', $target, $requested, 'invalid_target', $append);
                 }
                 if (isset($pending[$target])) {
-                    return 'reconciliation_required';
+                    return $this->attempt('replace_assignment', $target, $requested, 'reconciliation_required', $append);
                 }
                 foreach ($requested as $event) {
                     if (get_post_type($event) !== 'tc_events' || get_post_status($event) !== 'publish') {
-                        return 'invalid_event';
+                        return $this->attempt('replace_assignment', $target, [], 'invalid_event', $append);
                     }
                 }
                 $prior = $this->current($target);
                 if ($prior === null) {
-                    return 'invalid_assignment';
+                    return $this->attempt('replace_assignment', $target, $requested, 'invalid_assignment', $append);
                 }
                 if ($prior !== $expected) {
-                    return 'stale_assignment';
+                    return $this->attempt('replace_assignment', $target, $requested, 'stale_assignment', $append);
                 }
                 if ($prior === $requested) {
-                    return 'unchanged';
+                    return $this->attempt('replace_assignment', $target, $requested, 'unchanged', $append);
                 }
 
                 $record = ['operation' => bin2hex(random_bytes(16)), 'actor' => get_current_user_id(),
@@ -123,7 +151,9 @@ final class OrganiserAssignmentAdministration
                         $prior => 'not_applied',
                         default => 'reconciliation_required',
                     };
-                    if ($outcome !== 'reconciliation_required') {
+                    if ($outcome === 'reconciliation_required') {
+                        return $this->attempt('replace_assignment', $target, $requested, $outcome, $append);
+                    } else {
                         try {
                             $append($record + ['phase' => 'outcome', 'outcome' => $outcome, 'actual' => $actual]);
                         } catch (Throwable) {
@@ -132,7 +162,11 @@ final class OrganiserAssignmentAdministration
                     }
                     return $outcome;
                 } catch (Throwable $error) {
-                    return $error->getCode() === self::LOCK_LOST ? 'lock_lost_reconciliation_required' : 'reconciliation_required';
+                    $outcome = $error->getCode() === self::LOCK_LOST
+                        ? 'lock_lost_reconciliation_required'
+                        : 'reconciliation_required';
+                    $this->attempt('replace_assignment', $target, $requested, $outcome, $append);
+                    return $outcome;
                 }
             });
         } catch (Throwable $error) {
@@ -146,17 +180,17 @@ final class OrganiserAssignmentAdministration
 
     public function reconcile(int $target): string
     {
-        if (! $this->authorized($target, false)) {
-            return 'unauthorized';
+        if (! $this->authorized($target)) {
+            return $this->attempt('reconcile_assignment', $target, [], 'unauthorized');
         }
         try {
             return $this->coordinated($target, function (array $pending, Closure $append, Closure $assert_lock) use ($target): string {
-                if (! $this->authorized($target, false)) {
-                    return 'unauthorized';
+                if (! $this->authorized($target)) {
+                    return $this->attempt('reconcile_assignment', $target, [], 'unauthorized', $append);
                 }
                 $intent = $pending[$target] ?? null;
                 if ($intent === null) {
-                    return 'nothing_pending';
+                    return $this->attempt('reconcile_assignment', $target, [], 'nothing_pending', $append);
                 }
                 $actual = $this->current($target);
                 $outcome = match ($actual) {
@@ -166,7 +200,7 @@ final class OrganiserAssignmentAdministration
                 };
                 $assert_lock();
                 if ($outcome === 'reconciliation_required') {
-                    return $outcome;
+                    return $this->attempt('reconcile_assignment', $target, [], $outcome, $append);
                 }
                 $append([
                     'operation' => $intent['operation'], 'actor' => get_current_user_id(), 'target' => $target,
@@ -203,13 +237,16 @@ final class OrganiserAssignmentAdministration
         }
     }
 
-    private function authorized(int $target, bool $eligible = true): bool
+    private function administrator(): bool
     {
         $actor = get_current_user_id();
-        return $target > 0 && $actor > 0 && $actor !== $target
-            && in_array($actor, $this->administrators, true) && current_user_can('manage_options')
-            && current_user_can('edit_user', $target) && get_userdata($target) !== false
-            && (! $eligible || user_can($target, OrganiserReportAccess::CAPABILITY));
+        return $actor > 0 && in_array($actor, $this->administrators, true) && current_user_can('manage_options');
+    }
+
+    private function authorized(int $target): bool
+    {
+        return $target > 0 && get_current_user_id() !== $target && $this->administrator()
+            && current_user_can('edit_user', $target) && get_userdata($target) !== false;
     }
 
     private function current(int $target): ?array
@@ -251,7 +288,7 @@ final class OrganiserAssignmentAdministration
         if ($this->key !== $wpdb->get_blog_prefix() . self::SUFFIX || $wpdb->get_var('SELECT DATABASE()') !== $this->database) {
             throw new RuntimeException('Assignment site changed.');
         }
-        $name = hash('sha256', $this->site . ':' . $target);
+        $name = hash('sha256', $this->lock_scope . ':' . $target);
         $connection = (string) $wpdb->get_var('SELECT CONNECTION_ID()');
         if ($connection === '' || (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, %d)', $name, 2)) !== '1') {
             throw new RuntimeException('Assignment lock unavailable.', self::LOCK_UNAVAILABLE);
