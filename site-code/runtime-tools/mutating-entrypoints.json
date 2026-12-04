@@ -667,6 +667,22 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserAssignmentAdministration.php",
+            "classification": "explicit_exemption",
+            "reason": "Unwired application service for explicitly authorised organiser assignment administration.",
+            "reviewed_scope": "Native user metadata writes require named administrator, object scope, database/journal locks and durable intent; no runtime entrypoint or grant is registered."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserAuditJournal.php",
+            "classification": "explicit_exemption",
+            "reason": "Unwired application audit library uses only a preprovisioned private site journal.",
+            "reviewed_scope": "Structured appends under the exclusive file lock from coordinated assignment and report operations; no provisioning entrypoint."
+        },
+        {
+            "path": "voelgoed-platform-core/tests/services/OrganiserAssignmentTest.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/bootstrap.php",
             "classification": "test_only"
         },

@@ -11,7 +11,7 @@ namespace Voelgoed\PlatformCore\Services {
     }
     function get_user_meta(int $actor, string $key, bool $single = false): mixed {
         $GLOBALS['organiser_wp_fixture']['meta_read'] = [$actor, $key, $single];
-        $rows = $GLOBALS['organiser_wp_fixture']['rows'];
+        $rows = $GLOBALS['organiser_wp_fixture']['cached_rows'] ?? $GLOBALS['organiser_wp_fixture']['rows'];
         return $single ? ($rows[0] ?? '') : $rows;
     }
     function get_post_type(int $event): string|false {
@@ -94,6 +94,7 @@ final class OrganiserReportAccessTest
             $access = OrganiserReportAccess::for_wordpress(
                 static function (int $event) use (&$reads): array { $reads[] = $event; return ['attendance_count' => 6]; },
                 static function (array $entry) use (&$audit): void { $audit[] = $entry; },
+                static fn (): bool => true,
             );
             assert_same(['attendance_count' => 6], $access->read(OrganiserReportAccess::READ_REPORT, 31));
             assert_same([17, 'wp_12_vg_event_report_assignments', false], $fixture['meta_read']);
