@@ -47,6 +47,7 @@ final class OrganiserReportAccessTest
                 return $cache[$event] ??= ['attendance_count' => $event === 31 ? 6 : 9, 'customer' => 'private', 'attendee' => 'private'];
             },
             static function (array $entry) use (&$audit): void { $audit[] = $entry; },
+                static fn (): bool => true,
         );
 
         assert_same(null, $access->read(OrganiserReportAccess::READ_REPORT, 31));
@@ -94,6 +95,7 @@ final class OrganiserReportAccessTest
             $access = OrganiserReportAccess::for_wordpress(
                 static function (int $event) use (&$reads): array { $reads[] = $event; return ['attendance_count' => 6]; },
                 static function (array $entry) use (&$audit): void { $audit[] = $entry; },
+                static fn (): bool => true,
             );
             assert_same(['attendance_count' => 6], $access->read(OrganiserReportAccess::READ_REPORT, 31));
             assert_same([17, 'wp_12_vg_event_report_assignments', false], $fixture['meta_read']);

@@ -26,12 +26,15 @@ final class OrganiserReportAccess
     ) {
     }
 
-    public static function for_wordpress(Closure $reader, Closure $audit): self
+    public static function for_wordpress(Closure $reader, Closure $audit, ?Closure $assignment_ready = null): self
     {
         return new self(
             static fn (): int => get_current_user_id(),
             static fn (): bool => current_user_can(self::CAPABILITY),
-            static function (int $actor): mixed {
+            static function (int $actor) use ($assignment_ready): mixed {
+                if ($assignment_ready === null || ! $assignment_ready()) {
+                    return null;
+                }
                 global $wpdb;
                 $records = get_user_meta($actor, $wpdb->get_blog_prefix() . self::ASSIGNMENT_SUFFIX, false);
                 return is_array($records) && array_is_list($records) && count($records) === 1
