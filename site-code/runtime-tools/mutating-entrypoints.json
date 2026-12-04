@@ -683,6 +683,14 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/includes/Services/CourseGrantResolver.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/services/CourseGrantResolverTest.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/bootstrap.php",
             "classification": "test_only"
         },
