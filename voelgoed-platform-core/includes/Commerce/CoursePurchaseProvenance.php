@@ -27,25 +27,37 @@ final class CoursePurchaseProvenance
                 throw new DomainException('A variation requires a variable parent.');
             }
             $item = wc_get_product($variationId);
-            if (!$item || $item->get_type() !== 'variation' || $item->get_id() !== $variationId || $item->get_parent_id() !== $productId || $item->get_meta('_masteriyo_course_id') !== '') {
+            if (!$item || $item->get_type() !== 'variation' || $item->get_id() !== $variationId || $item->get_parent_id('edit') !== $productId || $item->get_meta('_masteriyo_course_id', false, 'edit') !== [] || self::storedValues($variationId, '_masteriyo_course_id') !== []) {
                 throw new DomainException('Unsupported or ambiguous course variation.');
             }
         } elseif ($parent->get_type() === 'variable') {
             throw new DomainException('A variable product requires an exact variation.');
         }
-        $rawCourse = $parent->get_meta('_masteriyo_course_id');
+        $rawCourse = self::singleWooValue($parent, '_masteriyo_course_id');
         if ((!is_string($rawCourse) && !is_int($rawCourse)) || !preg_match('/^[1-9][0-9]*$/D', (string) $rawCourse)) {
             throw new DomainException('Missing Masteriyo mapping.');
         }
         $courseId = (int) $rawCourse;
-        if ($courseId <= 0 || (string) $courseId !== (string) $rawCourse || get_post_type($courseId) !== 'mto-course' || (string) get_post_meta($courseId, '_wc_product_id', true) !== (string) $productId) {
+        if ($courseId <= 0 || (string) $courseId !== (string) $rawCourse || get_post_type($courseId) !== 'mto-course') {
             throw new DomainException('Non-reciprocal Masteriyo mapping.');
         }
-        $matches = get_posts(['post_type' => 'mto-course', 'post_status' => 'any', 'fields' => 'ids', 'posts_per_page' => 2, 'no_found_rows' => true, 'cache_results' => false, 'meta_query' => [['key' => '_wc_product_id', 'value' => (string) $productId, 'compare' => '=']]]);
+        if (self::storedValues($courseId, '_wc_product_id') !== [(string) $productId]) {
+            throw new DomainException('Missing or ambiguous reciprocal Masteriyo mapping.');
+        }
+        $matches = get_posts([
+            'post_type' => 'mto-course',
+            'post_status' => get_post_stati(),
+            'fields' => 'ids',
+            'posts_per_page' => 2,
+            'no_found_rows' => true,
+            'cache_results' => false,
+            'suppress_filters' => true,
+            'meta_query' => [['key' => '_wc_product_id', 'value' => (string) $productId, 'compare' => '=']],
+        ]);
         if (count($matches) !== 1 || (int) $matches[0] !== $courseId) {
             throw new DomainException('Ambiguous Masteriyo mapping.');
         }
-        $terms = $item->get_meta('_vgpc_course_terms_v1');
+        $terms = self::singleWooValue($item, '_vgpc_course_terms_v1');
         if (!is_array($terms) || !self::hasKeys($terms, ['revision', 'duration_seconds'])) {
             throw new DomainException('Missing versioned course terms.');
         }
@@ -126,6 +138,39 @@ final class CoursePurchaseProvenance
             || !is_int($offering['duration_seconds']) || $offering['duration_seconds'] <= 0) {
             throw new InvalidArgumentException('Invalid course offering.');
         }
+    }
+
+    /** Woo's all-values edit-context getter returns WC_Meta_Data rows. */
+    private static function singleWooValue(object $product, string $key): mixed
+    {
+        $rows = $product->get_meta($key, false, 'edit');
+        $stored = self::storedValues($product->get_id(), $key);
+        $row = is_array($rows) && count($rows) === 1 ? reset($rows) : null;
+        if (count($stored) !== 1 || !is_string($stored[0]) || !is_object($row)
+            || $row->value !== maybe_unserialize($stored[0])) {
+            throw new DomainException('Missing, ambiguous or filtered Woo course metadata: ' . $key);
+        }
+
+        return $row->value;
+    }
+
+    /**
+     * WordPress metadata filters can short-circuit even raw getters. Read at
+     * most two stored rows to detect duplicates, including identical values.
+     */
+    private static function storedValues(int $id, string $key): array
+    {
+        global $wpdb;
+        $values = $wpdb->get_col($wpdb->prepare(
+            "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = %s LIMIT 2",
+            $id,
+            $key,
+        ));
+        if ($wpdb->last_error !== '' || !is_array($values)) {
+            throw new DomainException('Could not read stored course metadata.');
+        }
+
+        return $values;
     }
 
     private static function hasKeys(array $value, array $expected): bool
