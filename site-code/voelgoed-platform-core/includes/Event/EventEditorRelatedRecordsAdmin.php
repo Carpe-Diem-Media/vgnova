@@ -64,8 +64,23 @@ final class EventEditorRelatedRecordsAdmin
     public function render_related_records(object $post): void
     {
         $event_id = (int) ($post->ID ?? 0);
+        $event = $event_id > 0 ? get_post($event_id) : false;
+        if (
+            ! is_object($event)
+            || ($post->post_type ?? null) !== self::EVENT_POST_TYPE
+            || ($event->post_type ?? null) !== self::EVENT_POST_TYPE
+            || ! current_user_can('edit_post', $event_id)
+        ) {
+            return;
+        }
+
+        if (($event->post_status ?? null) === 'auto-draft') {
+            echo '<div class="vgpc-event-related-records"><p class="description">Save the Event draft before adding related records.</p></div>';
+            return;
+        }
+
         $event = $this->editable_saved_event($event_id);
-        if (! $event || ($post->post_type ?? null) !== self::EVENT_POST_TYPE) {
+        if (! $event) {
             return;
         }
 
@@ -82,10 +97,8 @@ final class EventEditorRelatedRecordsAdmin
         if (! $this->is_empty_value($value) || $this->has_submitted_participation_event()) {
             return $value;
         }
-        if (
-            ! $this->is_new_editor_screen(EventParticipationRepository::POST_TYPE)
-            || ! $this->can_create_post_type(EventParticipationRepository::POST_TYPE)
-        ) {
+        $current_post_id = $this->current_new_editor_post_id(EventParticipationRepository::POST_TYPE);
+        if ($current_post_id <= 0 || $this->post_reference_id($post_id) !== $current_post_id) {
             return $value;
         }
 
@@ -106,20 +119,12 @@ final class EventEditorRelatedRecordsAdmin
             || ! in_array($meta_key, [self::TICKET_FLAG_META, self::TICKET_EVENT_META], true)
             || ! $this->is_empty_value($default)
             || ! class_exists('TC_WooCommerce_Bridge')
-            || ! $this->is_new_editor_screen(self::PRODUCT_POST_TYPE)
-            || ! $this->can_create_post_type(self::PRODUCT_POST_TYPE)
-            || $_POST !== []
             || (function_exists('metadata_exists') && metadata_exists('post', $object_id, $meta_key))
         ) {
             return $default;
         }
 
-        $product = get_post($object_id);
-        if (
-            ! is_object($product)
-            || ($product->post_type ?? null) !== self::PRODUCT_POST_TYPE
-            || ($product->post_status ?? null) !== 'auto-draft'
-        ) {
+        if ($this->current_new_editor_post_id(self::PRODUCT_POST_TYPE) !== $object_id) {
             return $default;
         }
 
@@ -128,7 +133,8 @@ final class EventEditorRelatedRecordsAdmin
             return $default;
         }
 
-        return $meta_key === self::TICKET_FLAG_META ? 'yes' : (string) $event_id;
+        $value = $meta_key === self::TICKET_FLAG_META ? 'yes' : (string) $event_id;
+        return $single ? $value : [$value];
     }
 
     private function render_participations(int $event_id): void
@@ -287,7 +293,7 @@ final class EventEditorRelatedRecordsAdmin
         }
 
         if ($selected_pillars === []) {
-            echo '<p class="description">No FCM pillars currently select this Event.</p>';
+            echo '<p class="description">No canonical FCM pillars currently select this Event.</p>';
         } else {
             echo '<p>Configured for: ' . esc_html(implode(', ', $selected_pillars)) . '</p>';
         }
@@ -326,19 +332,45 @@ final class EventEditorRelatedRecordsAdmin
         return is_string($capability) && $capability !== '' && current_user_can($capability);
     }
 
-    private function is_new_editor_screen(string $post_type): bool
+    private function current_new_editor_post_id(string $post_type): int
     {
-        if (! is_admin() || ! function_exists('get_current_screen')) {
-            return false;
+        if (
+            ! is_admin()
+            || ! function_exists('get_current_screen')
+            || ($GLOBALS['pagenow'] ?? null) !== 'post-new.php'
+            || ($_SERVER['REQUEST_METHOD'] ?? null) !== 'GET'
+            || $_POST !== []
+        ) {
+            return 0;
         }
 
         $screen = get_current_screen();
-        return is_object($screen)
-            && ($screen->base ?? null) === 'post'
-            && ($screen->post_type ?? null) === $post_type
-            && is_scalar($_GET['post_type'] ?? null)
-            && (string) $_GET['post_type'] === $post_type
-            && ! array_key_exists('post', $_GET);
+        if (
+            ! is_object($screen)
+            || ($screen->base ?? null) !== 'post'
+            || ($screen->action ?? null) !== 'add'
+            || ($screen->post_type ?? null) !== $post_type
+            || ! is_scalar($_GET['post_type'] ?? null)
+            || (string) $_GET['post_type'] !== $post_type
+            || array_key_exists('post', $_GET)
+        ) {
+            return 0;
+        }
+
+        $current_post = $GLOBALS['post'] ?? null;
+        $post_id = is_object($current_post) ? $this->post_reference_id($current_post->ID ?? null) : 0;
+        $post = $post_id > 0 ? get_post($post_id) : false;
+        if (
+            ! is_object($post)
+            || ($post->post_type ?? null) !== $post_type
+            || ($post->post_status ?? null) !== 'auto-draft'
+            || ! $this->can_create_post_type($post_type)
+            || ! current_user_can('edit_post', $post_id)
+        ) {
+            return 0;
+        }
+
+        return $post_id;
     }
 
     private function context_event_id(): int

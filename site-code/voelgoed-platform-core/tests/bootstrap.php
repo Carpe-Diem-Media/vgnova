@@ -331,6 +331,8 @@ function vgpc_test_reset(): void
     $GLOBALS['vgpc_test_fail_update_field_name'] = null;
     $GLOBALS['vgpc_test_filters'] = [];
     $GLOBALS['vgpc_test_screen'] = null;
+    $GLOBALS['pagenow'] = '';
+    $GLOBALS['post'] = null;
     $GLOBALS['vgpc_test_meta_boxes'] = [];
     $GLOBALS['vgpc_test_post_type_objects'] = [];
     $GLOBALS['vgpc_test_options_pages'] = [];
@@ -355,6 +357,7 @@ $GLOBALS['vgpc_test_get_posts_handler'] = null;
     WP_CLI::$messages = [];
     $_POST = [];
     $_GET = [];
+    $_SERVER['REQUEST_METHOD'] = 'GET';
     $GLOBALS['vgpc_test_transients'] = [];
     $GLOBALS['vgpc_test_current_user_id'] = 1;
 }

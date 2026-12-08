@@ -136,7 +136,10 @@ final class EventEditorRelatedRecordsAdminTest
         $this->add_post(102, 'tc_events', 'auto-draft', 'Unsaved Event');
         $this->add_post(103, 'post', 'publish', 'Not an Event');
 
-        vgpc_test_same('', $this->render($admin, 102), 'An unsaved auto-draft Event must not expose related-record links.');
+        $unsaved_html = $this->render($admin, 102);
+        vgpc_test_true(str_contains($unsaved_html, 'Save the Event draft before adding related records.'), 'An authorised unsaved Event must explain how to enable related records.');
+        vgpc_test_true(! str_contains($unsaved_html, 'Add participant'), 'An unsaved Event must not expose participant creation.');
+        vgpc_test_true(! str_contains($unsaved_html, 'Add ticket product'), 'An unsaved Event must not expose ticket-product creation.');
 
         ob_start();
         $admin->render_related_records(get_post(103));
@@ -161,7 +164,7 @@ final class EventEditorRelatedRecordsAdminTest
         }
     }
 
-    public function test_participation_preselection_only_applies_to_a_new_form_and_valid_saved_event(): void
+    public function test_participation_preselection_is_bound_to_the_current_new_auto_draft(): void
     {
         $admin = $this->fixture();
         $admin->register();
@@ -169,18 +172,28 @@ final class EventEditorRelatedRecordsAdminTest
         $this->add_post(102, 'tc_events', 'auto-draft', 'Unsaved Event');
         $this->add_post(103, 'tc_events', 'trash', 'Trashed Event');
         $this->add_post(104, 'post', 'publish', 'Not an Event');
-        $this->use_new_editor('event_participation', 101);
+        $this->add_post(301, 'event_participation', 'draft', 'Existing participation');
+        $this->add_post(401, 'event_participation', 'auto-draft', 'Current participation auto-draft');
+        $this->add_post(402, 'event_participation', 'auto-draft', 'Separate participation auto-draft');
+        $this->add_post(403, 'product', 'auto-draft', 'Wrong-type editor target');
+        $this->use_new_editor('event_participation', 101, 401);
         $before_meta = $GLOBALS['vgpc_test_meta'];
         $before_inserts = $GLOBALS['vgpc_test_insert_post_calls'];
 
         $value = apply_filters(
             'acf/load_value/key=' . EventParticipationAdmin::EVENT_FIELD_KEY,
             '',
-            'new_post',
+            401,
             ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]
         );
 
         vgpc_test_same(101, $value, 'A saved editable Event may be preselected on a new participation form.');
+        $this->use_new_editor('event_participation', 101, 403);
+        vgpc_test_same('', $admin->preselect_participation_event('', 403, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A different post type must not receive participation defaults.');
+        $this->use_new_editor('event_participation', 101, 301, page: 'post.php', screen_action: 'edit');
+        vgpc_test_same('', $admin->preselect_participation_event('', 301, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An existing empty participation record must not receive the context Event.');
+        $this->use_new_editor('event_participation', 101, 401);
+        vgpc_test_same('', $admin->preselect_participation_event('', 402, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A separate participation auto-draft must not receive the context Event.');
         vgpc_test_same($before_meta, $GLOBALS['vgpc_test_meta'], 'GET preselection must not persist relationship metadata.');
         vgpc_test_same($before_inserts, $GLOBALS['vgpc_test_insert_post_calls'], 'GET preselection must not create a participation record.');
 
@@ -196,51 +209,93 @@ final class EventEditorRelatedRecordsAdminTest
             if ($id > 0 && ! get_post($id)) {
                 $this->add_post($id, $case['type'], $case['status'], 'Test Event');
             }
-            $this->use_new_editor('event_participation', $case['event_id']);
-            vgpc_test_same('', $admin->preselect_participation_event('', 'new_post', ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'Invalid Event hints must not prefill the ACF field.');
+            $this->use_new_editor('event_participation', $case['event_id'], 401);
+            vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'Invalid Event hints must not prefill the ACF field.');
         }
 
         $this->add_post(105, 'tc_events', 'publish', 'Unauthorized Event');
         $GLOBALS['vgpc_test_capability_handler'] = static fn (string $capability, int $object_id): bool => ! ($capability === 'edit_post' && $object_id === 105);
-        $this->use_new_editor('event_participation', 105);
-        vgpc_test_same('', $admin->preselect_participation_event('', 'new_post', ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An Event the user cannot edit must not be preselected.');
+        $this->use_new_editor('event_participation', 105, 401);
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An Event the user cannot edit must not be preselected.');
 
         $GLOBALS['vgpc_test_capability_handler'] = null;
-        $_GET['post'] = '301';
-        vgpc_test_same('202', $admin->preselect_participation_event('202', '301', ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An existing value must win over the context Event.');
-        unset($_GET['post']);
-        $_POST['acf'] = [EventParticipationAdmin::EVENT_FIELD_KEY => '202'];
-        vgpc_test_same('202', $admin->preselect_participation_event('202', 'new_post', ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A submitted Event choice must win over the context Event.');
+        $GLOBALS['vgpc_test_capability_handler'] = static fn (string $capability, int $object_id): bool => ! ($capability === 'edit_post' && $object_id === 401);
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A target auto-draft the user cannot edit must not receive the context Event.');
+        $GLOBALS['vgpc_test_capability_handler'] = null;
+        $GLOBALS['vgpc_test_capability_handler'] = static fn (string $capability, int $object_id): bool => $capability !== 'create_event_participations';
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A user without participation creation access must not receive the context Event.');
+        $GLOBALS['vgpc_test_capability_handler'] = null;
+        $this->use_new_editor('event_participation', 101, 401);
+        vgpc_test_same('202', $admin->preselect_participation_event('202', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An existing ACF field value must remain authoritative.');
+        $this->use_new_editor('event_participation', 101, 401, page: 'post.php', screen_action: 'edit');
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An edit screen must not receive contextual defaults.');
+        $this->use_new_editor('event_participation', 101, 401, screen_action: 'edit');
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A non-add native screen action must not receive contextual defaults.');
+        $this->use_new_editor('event_participation', 101, 401, request_method: 'POST');
+        $_POST['acf'] = [EventParticipationAdmin::EVENT_FIELD_KEY => ''];
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'An intentionally empty submitted Event choice must remain authoritative during a save request.');
 
-        $this->use_new_editor('post', 101);
-        vgpc_test_same('', $admin->preselect_participation_event('', 'new_post', ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A non-participation editor must not receive an Event preselection.');
+        $this->use_new_editor('post', 101, 401);
+        vgpc_test_same('', $admin->preselect_participation_event('', 401, ['key' => EventParticipationAdmin::EVENT_FIELD_KEY]), 'A non-participation editor must not receive an Event preselection.');
     }
 
-    public function test_native_bridge_product_fields_receive_read_only_context_defaults(): void
+    public function test_native_bridge_product_defaults_are_bound_to_the_current_auto_draft(): void
     {
         $admin = $this->fixture();
         $admin->register();
         $this->add_post(101, 'tc_events', 'draft', 'Saved draft Event');
         $this->add_post(501, 'product', 'auto-draft', 'Native product auto-draft');
-        $this->use_new_editor('product', 101);
+        $this->add_post(502, 'product', 'auto-draft', 'Separate product auto-draft');
+        $this->add_post(503, 'product', 'draft', 'Existing product');
+        $this->add_post(504, 'event_participation', 'auto-draft', 'Wrong-type product editor target');
+        $this->use_new_editor('product', 101, 501);
         $before_meta = $GLOBALS['vgpc_test_meta'];
         $before_inserts = $GLOBALS['vgpc_test_insert_post_calls'];
 
         vgpc_test_same('yes', get_post_meta(501, '_tc_is_ticket', true), 'The native Tickera ticket checkbox must receive a form-only default.');
         vgpc_test_same('101', (string) get_post_meta(501, '_event_name', true), 'The native Tickera Event selector must receive a form-only default.');
+        vgpc_test_same(['yes'], get_post_meta(501, '_tc_is_ticket', false), 'A multi-value metadata read must receive the native array return shape.');
+        vgpc_test_same(['101'], get_post_meta(501, '_event_name', false), 'A multi-value Event metadata read must receive the native array return shape.');
+        vgpc_test_same('', get_post_meta(502, '_tc_is_ticket', true), 'A separate product auto-draft must not receive the context default.');
+        vgpc_test_same('', get_post_meta(502, '_event_name', true), 'A separate product auto-draft must not receive the Event default.');
+        vgpc_test_same('', get_post_meta(503, '_tc_is_ticket', true), 'An existing product must not receive the context default.');
+        vgpc_test_same('', get_post_meta(503, '_event_name', true), 'An existing product must not receive the Event default.');
         vgpc_test_same($before_meta, $GLOBALS['vgpc_test_meta'], 'Native metadata defaults must not write ticket or Event relationships.');
         vgpc_test_same($before_inserts, $GLOBALS['vgpc_test_insert_post_calls'], 'The defaults must preserve WordPress auto-draft creation ownership.');
 
-        $this->add_post(502, 'product', 'draft', 'Existing product');
-        $GLOBALS['vgpc_test_meta'][502]['_tc_is_ticket'] = 'no';
-        $GLOBALS['vgpc_test_meta'][502]['_event_name'] = 202;
-        vgpc_test_same('no', get_post_meta(502, '_tc_is_ticket', true), 'Stored ticket designation must not be replaced.');
-        vgpc_test_same(202, get_post_meta(502, '_event_name', true), 'Stored Event association must not be replaced.');
+        $this->use_new_editor('product', 101, 503);
+        vgpc_test_same('', get_post_meta(503, '_tc_is_ticket', true), 'A new-product screen must reject a non-auto-draft target.');
+        $this->use_new_editor('product', 101, 504);
+        vgpc_test_same('', get_post_meta(504, '_tc_is_ticket', true), 'A non-product target must not receive ticket defaults.');
 
+        $GLOBALS['vgpc_test_meta'][501]['_tc_is_ticket'] = 'no';
+        $GLOBALS['vgpc_test_meta'][501]['_event_name'] = 202;
+        vgpc_test_same('no', get_post_meta(501, '_tc_is_ticket', true), 'Explicit ticket metadata must remain authoritative.');
+        vgpc_test_same(202, get_post_meta(501, '_event_name', true), 'Explicit Event metadata must remain authoritative.');
+
+        unset($GLOBALS['vgpc_test_meta'][501]['_tc_is_ticket'], $GLOBALS['vgpc_test_meta'][501]['_event_name']);
+        $this->use_new_editor('product', 101, 501, page: 'post.php', screen_action: 'edit');
+        vgpc_test_same('', get_post_meta(501, '_tc_is_ticket', true), 'A product edit screen must not receive contextual defaults.');
+        vgpc_test_same('', get_post_meta(501, '_event_name', true), 'A product edit screen must not receive contextual Event defaults.');
+
+        $this->use_new_editor('product', 101, 501, request_method: 'POST');
         $_POST['_tc_is_ticket'] = 'no';
         $_POST['_event_name'] = '202';
-        vgpc_test_same('', apply_filters('default_post_metadata', '', 501, '_tc_is_ticket', true, 'post'), 'A submitted ticket designation must not be replaced.');
-        vgpc_test_same('', apply_filters('default_post_metadata', '', 501, '_event_name', true, 'post'), 'A submitted Event choice must not be replaced.');
+        vgpc_test_same('', apply_filters('default_post_metadata', '', 501, '_tc_is_ticket', true, 'post'), 'A save request must not receive ticket defaults.');
+        vgpc_test_same('', apply_filters('default_post_metadata', '', 501, '_event_name', true, 'post'), 'A save request must not receive Event defaults.');
+
+        foreach ([
+            ['denied' => 'target', 'object_id' => 501],
+            ['denied' => 'source', 'object_id' => 101],
+            ['denied' => 'create', 'object_id' => 0],
+        ] as $case) {
+            $this->use_new_editor('product', 101, 501);
+            $GLOBALS['vgpc_test_capability_handler'] = static fn (string $capability, int $object_id): bool => $case['denied'] === 'create'
+                ? $capability !== 'create_products'
+                : ! ($capability === 'edit_post' && $object_id === $case['object_id']);
+            vgpc_test_same('', get_post_meta(501, '_tc_is_ticket', true), 'An unauthorised ' . $case['denied'] . ' object must not receive ticket defaults.');
+            vgpc_test_same('', get_post_meta(501, '_event_name', true), 'An unauthorised ' . $case['denied'] . ' object must not receive Event defaults.');
+        }
     }
 
     public function test_empty_lists_and_missing_provider_controls_are_reported_without_false_readiness(): void
@@ -265,7 +320,7 @@ final class EventEditorRelatedRecordsAdminTest
 
         $html = $this->render($admin, 101);
 
-        vgpc_test_true(str_contains($html, 'No FCM pillars currently select this Event'), 'Empty option values must be reported as no configured selection.');
+        vgpc_test_true(str_contains($html, 'No canonical FCM pillars currently select this Event'), 'Empty option values must be described as canonical pillar selections.');
         vgpc_test_true(str_contains($html, 'Configured selections only'), 'The panel must distinguish options from public eligibility.');
         vgpc_test_true(! str_contains($html, 'Configured for:'), 'Empty options must not produce a configured promotion label.');
     }
@@ -331,13 +386,26 @@ final class EventEditorRelatedRecordsAdminTest
         $GLOBALS['vgpc_test_meta'][$id]['_event_name'] = $event_id;
     }
 
-    private function use_new_editor(string $post_type, mixed $event_id): void
+    private function use_new_editor(
+        string $post_type,
+        mixed $event_id,
+        int $target_id,
+        string $page = 'post-new.php',
+        string $screen_action = 'add',
+        string $request_method = 'GET'
+    ): void
     {
-        $GLOBALS['vgpc_test_screen'] = (object) ['base' => 'post', 'post_type' => $post_type];
+        $GLOBALS['vgpc_test_screen'] = (object) ['base' => 'post', 'post_type' => $post_type, 'action' => $screen_action];
+        $GLOBALS['pagenow'] = $page;
         $_GET = [
             'post_type' => $post_type,
             'vg_event_id' => $event_id,
         ];
+        if ($page === 'post.php') {
+            $_GET['post'] = $target_id;
+        }
         $_POST = [];
+        $_SERVER['REQUEST_METHOD'] = $request_method;
+        $GLOBALS['post'] = get_post($target_id);
     }
 }
