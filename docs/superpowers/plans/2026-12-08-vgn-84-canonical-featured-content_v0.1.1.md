@@ -71,7 +71,7 @@ Not in scope: new merchandising levels (item override, exact-topic curated), new
 | AC-12 | Resolver tests pass for: Primary Topic, child-to-root walk, term archive, `content_category`-only fallback, and both-taxonomies (topic wins) | Test output |
 | AC-13 | Staff admin: the full slice is configured with native screens only (event, participation, product, FCM), with no new admin UI; steps recorded in `docs/development/` | Walkthrough doc |
 | AC-14 | Register §1, §7 and §9 updated to record the topic-based resolver and the remaining `content_category` fallback | Diff |
-| AC-11 | Source copy of the changed snippet is in the repo and reviewed in a PR; runtime file equals the source copy (hash) | `sha256sum` diff |
+| AC-11 | Source copy of the changed snippet is in the repo and reviewed in a PR; runtime parsed executable equals the source copy (hash); wrapper hash recorded separately | compare parsed executable SHA-256 and record storage-wrapper SHA-256 |
 
 ## 5. Authorisations required (not assumed)
 
