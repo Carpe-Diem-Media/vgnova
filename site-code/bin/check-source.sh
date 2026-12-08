@@ -20,6 +20,8 @@ php site-code/person-foundation/tests/run-person-profile-migration-tests.php
 php site-code/event-participation/tests/run-event-participation-foundation-tests.php
 php site-code/editorial-dimensions/tests/run-editorial-dimensions-tests.php
 php site-code/fluent-snippets/tests/run-source-tests.php
+php site-code/fluent-snippets/tests/featured-content-tests.php
+php site-code/fluent-snippets/tests/featured-updater-tests.php
 php site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-cleanup-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-setup-tests.php
