@@ -156,7 +156,7 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 | Dependencies / consumers | ACF options page `featured-content-manager`; fields `featured_nuwe_jy`, `featured_geloof`, `featured_self`, `featured_werk_geld`, `featured_ouerskap`, `featured_huwelik`, `featured_mensstories`, and `featured_leefstyl`; Bricks featured-content components and queries. |
 | Removal gate | Implement and verify all priority levels. Migrate the three current selections and decide how to handle the five empty selections. Verify Bricks output, global fallback, and editor controls before removing old fields. |
 | Planned phase | Merchandising design and implementation, then value and consumer migration. |
-| Evidence / notes | Read-only Novamira inspection confirms current values are post IDs 542, 534, and 531 for Nuwe Jy, Geloof, and Self. The other five fields are empty. These ACF fields are Post Object relationships, not editorial flags. The article helper also exposes featured-field dynamic tags. The Task 3C snapshot says topic-based merchandising has not started. |
+| Evidence / notes | Read-only Novamira inspection confirms current values are post IDs 542, 534, and 531 for Nuwe Jy, Geloof, and Self. The other five fields are empty. These ACF fields are Post Object relationships, not editorial flags. The article helper also exposes featured-field dynamic tags. The Task 3C snapshot says topic-based merchandising has not started. VGN-84 (2026-12-08): the source-controlled helper `site-code/fluent-snippets/2-vg-article-dynamic-tags.php` resolves the pillar from canonical `content_topic` (topic archive term, valid Primary Topic, or one unambiguous root). It falls back to the first `content_category` term only when the canonical assignment is known to be empty. This source has not been applied to the runtime; the runtime helper remains category-driven until a separately authorised update through `site-code/bin/update-featured-content-snippet.php`. Read-only inspection on 2026-12-08 found `featured_self` = 531 in `pending` status, so it is currently ineligible. The removal gate is unchanged: the `content_category` fallback and the remaining priority levels stay open. |
 
 ### 8. Inactive content-category sidebar promo group
 
@@ -177,7 +177,7 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 
 | Field | Record |
 |---|---|
-| Current state | `FUTURE / NOT YET IMPLEMENTED`. The Task 3C snapshot confirms term-level merchandising has not started. |
+| Current state | `FUTURE / NOT YET IMPLEMENTED`. The Task 3C snapshot confirms term-level merchandising has not started. VGN-84 adds a transitional root-pillar resolver in source, covering the parent-topic and global fallback tiers only. Item override and exact-topic curated selection remain under VGN-65. |
 | Target state | Implement item override, exact-topic curated selection, automatic exact-topic selection, parent fallback, and global fallback in that order. |
 | Lifecycle status | `DEFER` |
 | Why it exists | This is the planned replacement for old pillar-specific controls and category-level merchandising. |
