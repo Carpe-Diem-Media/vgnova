@@ -91,8 +91,21 @@ try {
   throw new RuntimeException('Semantic rollback evidence is wrong');
  }
  echo "PASS semantic rollback restores code with regenerated updated_at and records both storage hashes\n";
- foreach (['code', 'metadata', 'stable', 'wrapper', 'index', 'draft', 'sibling'] as $drift) {
-  $expectReject(fn()=>$runRollback($drift), "rollback $drift drift");
+ $driftMessages = [
+  'code' => 'did not restore the previous code',
+  'metadata' => 'beyond provider-generated volatile fields',
+  'stable' => 'did not restore the previous code',
+  'wrapper' => 'metadata wrapper contains unexpected executable code',
+  'index' => 'index does not contain the expected published snippet',
+  'draft' => 'did not restore the previous code',
+  'sibling' => 'did not restore the previous code',
+ ];
+ foreach ($driftMessages as $drift => $message) {
+  try { $runRollback($drift); } catch (RuntimeException $e) {
+   if (! str_contains($e->getMessage(), $message)) throw new LogicException("rollback $drift drift failed for the wrong reason: " . $e->getMessage());
+   echo "PASS rollback $drift drift\n"; continue;
+  }
+  throw new LogicException("Accepted rollback $drift drift");
  }
 } finally {
  foreach (glob($dir . '/*') ?: [] as $file) { unlink($file); }
