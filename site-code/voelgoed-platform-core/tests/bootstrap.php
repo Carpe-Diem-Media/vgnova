@@ -331,6 +331,13 @@ function vgpc_test_reset(): void
     $GLOBALS['vgpc_test_fail_update_field_name'] = null;
     $GLOBALS['vgpc_test_filters'] = [];
     $GLOBALS['vgpc_test_screen'] = null;
+    $GLOBALS['vgpc_test_meta_boxes'] = [];
+    $GLOBALS['vgpc_test_post_type_objects'] = [];
+    $GLOBALS['vgpc_test_options_pages'] = [];
+    $GLOBALS['vgpc_test_post_terms'] = [];
+    $GLOBALS['vgpc_test_capability_calls'] = [];
+    $GLOBALS['vgpc_test_capability_handler'] = null;
+    $GLOBALS['vgpc_test_get_posts_calls'] = [];
     $GLOBALS['vgpc_test_set_term_calls'] = 0;
     $GLOBALS['vgpc_test_fail_set_term_call'] = null;
 $GLOBALS['vgpc_test_fail_get_post_id'] = null;
@@ -357,7 +364,12 @@ if (! defined('HOUR_IN_SECONDS')) {
 }
 
 function get_current_user_id(): int { return (int) ($GLOBALS['vgpc_test_current_user_id'] ?? 1); }
-function current_user_can(string $capability, int $object_id = 0): bool { return true; }
+function current_user_can(string $capability, int $object_id = 0): bool
+{
+    $GLOBALS['vgpc_test_capability_calls'][] = [$capability, $object_id];
+    $handler = $GLOBALS['vgpc_test_capability_handler'] ?? null;
+    return is_callable($handler) ? (bool) $handler($capability, $object_id) : true;
+}
 function set_transient(string $key, mixed $value, int $expiration = 0): bool { $GLOBALS['vgpc_test_transients'][$key] = $value; return true; }
 function get_transient(string $key): mixed { return $GLOBALS['vgpc_test_transients'][$key] ?? false; }
 function delete_transient(string $key): bool { unset($GLOBALS['vgpc_test_transients'][$key]); return true; }
@@ -834,7 +846,13 @@ function get_post_meta(int $post_id, string $meta_key = '', bool $single = false
         return $meta;
     }
 
-    $value = $meta[$meta_key] ?? '';
+    if (! array_key_exists($meta_key, $meta)) {
+        $default = $single ? '' : [];
+        $default = apply_filters('default_post_metadata', $default, $post_id, $meta_key, $single, 'post');
+        return $single || is_array($default) ? $default : [$default];
+    }
+
+    $value = $meta[$meta_key];
     return $single ? $value : ($value === '' ? [] : [$value]);
 }
 
@@ -986,6 +1004,7 @@ function delete_field(string|int $selector, int|string|false $post_id = false): 
 
 function get_posts(array $args = []): array
 {
+    $GLOBALS['vgpc_test_get_posts_calls'][] = $args;
     if (is_callable($GLOBALS['vgpc_test_get_posts_handler'] ?? null)) {
         $handled_posts = ($GLOBALS['vgpc_test_get_posts_handler'])($args);
         if (is_array($handled_posts)) {
@@ -1020,6 +1039,27 @@ function get_posts(array $args = []): array
                 continue;
             }
         }
+        if (isset($args['meta_query']) && is_array($args['meta_query'])) {
+            $meta_query = $args['meta_query'];
+            $relation = strtoupper((string) ($meta_query['relation'] ?? 'AND'));
+            $matches = [];
+            foreach ($meta_query as $clause_key => $clause) {
+                if ($clause_key === 'relation' || ! is_array($clause) || ! isset($clause['key'])) {
+                    continue;
+                }
+                $actual = $GLOBALS['vgpc_test_meta'][$post_id][(string) $clause['key']] ?? null;
+                $expected = $clause['value'] ?? null;
+                $compare = strtoupper((string) ($clause['compare'] ?? '='));
+                $matches[] = match ($compare) {
+                    '=', '==' => (string) $actual === (string) $expected,
+                    '!=' => (string) $actual !== (string) $expected,
+                    default => false,
+                };
+            }
+            if ($matches !== [] && ($relation === 'OR' ? ! in_array(true, $matches, true) : in_array(false, $matches, true))) {
+                continue;
+            }
+        }
         $post_ids[] = (int) $post_id;
     }
 
@@ -1037,6 +1077,67 @@ function get_posts(array $args = []): array
 function get_current_screen(): ?object
 {
     return $GLOBALS['vgpc_test_screen'];
+}
+
+function get_post_type_object(string $post_type): object|false
+{
+    return $GLOBALS['vgpc_test_post_type_objects'][$post_type] ?? false;
+}
+
+function get_post_status_object(string $status): object|false
+{
+    $labels = [
+        'publish' => 'Published',
+        'draft' => 'Draft',
+        'pending' => 'Pending review',
+        'private' => 'Private',
+        'future' => 'Scheduled',
+        'trash' => 'Trash',
+        'auto-draft' => 'Auto draft',
+    ];
+    return isset($labels[$status]) ? (object) ['label' => $labels[$status]] : false;
+}
+
+function add_meta_box(
+    string $id,
+    string $title,
+    callable $callback,
+    string|array $screen = 'advanced',
+    string $context = 'advanced',
+    string $priority = 'default',
+    array $callback_args = []
+): void {
+    $GLOBALS['vgpc_test_meta_boxes'][] = compact('id', 'title', 'callback', 'screen', 'context', 'priority', 'callback_args');
+}
+
+function admin_url(string $path = ''): string
+{
+    return 'https://example.test/wp-admin/' . ltrim($path, '/');
+}
+
+function get_edit_post_link(int|object $post, string $context = 'display'): string|false
+{
+    $post_id = is_object($post) ? (int) ($post->ID ?? 0) : $post;
+    return $post_id > 0 ? admin_url('post.php?post=' . $post_id . '&action=edit') : false;
+}
+
+function esc_url(string $url): string
+{
+    return htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+}
+
+function wp_get_post_terms(int $post_id, string $taxonomy, array $args = []): array|WP_Error
+{
+    $terms = $GLOBALS['vgpc_test_post_terms'][$post_id][$taxonomy] ?? [];
+    if (($args['fields'] ?? null) === 'names') {
+        return array_map(static fn (mixed $term): string => is_object($term) ? (string) ($term->name ?? '') : (string) $term, $terms);
+    }
+    return $terms;
+}
+
+function acf_get_options_page(string $slug): array|false
+{
+    return $GLOBALS['vgpc_test_options_pages'][$slug] ?? false;
 }
 
 function is_admin(): bool
