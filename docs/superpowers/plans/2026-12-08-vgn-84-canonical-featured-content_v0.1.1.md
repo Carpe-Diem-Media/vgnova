@@ -93,3 +93,8 @@ Restore the snippet from the pre-change hash and the captured `featured_nuwe_jy`
 ## v0.1.1 gate corrections
 
 VGN-84 owns this source slice. Topic archive context is the queried term, singular context is the queried post, including inside loops. A valid Primary wins; absent Primary requires one supported root across all assigned terms. Unknown, invalid or ambiguous results suppress promotion. Password-protected destinations are excluded. No new expiry policy is introduced. Capture actual option and resource before-images at the separately authorised runtime execution; historical values are not current preimages. D3 and prefill belong to VGN-85. This slice does not implement the full VGN-65 precedence model.
+
+## Intended behaviour changes against the captured pre-image
+
+- Promotion context exists only on single articles (`is_singular('post')`) and `content_topic` archives. Other archives and non-article singulars no longer resolve a promotion from a loop item or queried object, which prevents archive-loop leakage. Read-only Novamira inspection on 2026-12-08 found the featured slot classes `2ov4lg` and `z6jxrh` only in Bricks template 372 "Posts", the article single. Non-template page content was not scanned. A runtime read-only check of page-level Bricks content is part of the runtime acceptance step.
+- `{vg_featured_object_cta_label}` returns an empty string when no promotion resolves (previously "Lees meer"). The slots are hidden in that state, so no visible CTA changes.
