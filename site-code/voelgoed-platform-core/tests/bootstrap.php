@@ -1112,7 +1112,7 @@ function add_meta_box(
 
 function admin_url(string $path = ''): string
 {
-    return 'https://example.test/wp-admin/' . ltrim($path, '/');
+    return 'https://voelgoed.test/wp-admin/' . ltrim($path, '/');
 }
 
 function get_edit_post_link(int|object $post, string $context = 'display'): string|false
