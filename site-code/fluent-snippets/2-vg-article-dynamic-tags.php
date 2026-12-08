@@ -49,49 +49,53 @@ if (!function_exists('vg_article_get_featured_content_field_for_slug')) {
 }
 
 /** Resolve only supported roots; malformed or cyclic ancestry fails closed. */
-function vg_article_topic_root($term): string {
-    $seen = [];
-    while ($term instanceof WP_Term && $term->taxonomy === 'content_topic') {
-        if (isset($seen[$term->term_id])) return '';
-        $seen[$term->term_id] = true;
-        if (!$term->parent) return vg_article_get_featured_content_field_for_slug((string) $term->slug) ? (string) $term->slug : '';
-        $term = get_term((int) $term->parent, 'content_topic');
-        if (is_wp_error($term)) return '';
-    }
-    return '';
+if (!function_exists('vg_article_topic_root')) {
+	function vg_article_topic_root($term): string {
+		$seen = [];
+		while ($term instanceof WP_Term && $term->taxonomy === 'content_topic') {
+			if (isset($seen[$term->term_id])) return '';
+			$seen[$term->term_id] = true;
+			if (!$term->parent) return vg_article_get_featured_content_field_for_slug((string) $term->slug) ? (string) $term->slug : '';
+			$term = get_term((int) $term->parent, 'content_topic');
+			if (is_wp_error($term)) return '';
+		}
+		return '';
+	}
 }
 
 /** The queried page, never the current archive loop item, owns promotion context. */
-function vg_article_featured_context_field(): string {
-    if (!class_exists(\Voelgoed\PlatformCore\Taxonomy\ContentTopicRoles::class)) return '';
-    if (is_tax('content_topic')) {
-        return vg_article_get_featured_content_field_for_slug(vg_article_topic_root(get_queried_object()));
-    }
-    if (!is_singular('post')) return '';
-    $id = (int) get_queried_object_id();
-    $roles = new \Voelgoed\PlatformCore\Taxonomy\ContentTopicRoles();
-    $primary = $roles->get_primary_topic($id);
-    if (is_wp_error($primary)) return '';
-    $topics = $roles->get_direct_topics($id);
-    if (is_wp_error($topics)) return '';
-    if ($primary !== null) return vg_article_get_featured_content_field_for_slug(vg_article_topic_root($primary));
-    if (!$topics) {
-        $legacy = vg_article_get_first_content_category_term($id);
-        return $legacy ? vg_article_get_featured_content_field_for_slug((string) $legacy->slug) : '';
-    }
-    $roots = [];
-    foreach ($topics as $topic) {
-        $root = vg_article_topic_root($topic);
-        if (!$root) return '';
-        $roots[$root] = true;
-    }
-    return count($roots) === 1 ? vg_article_get_featured_content_field_for_slug((string) array_key_first($roots)) : '';
+if (!function_exists('vg_article_featured_context_field')) {
+	function vg_article_featured_context_field(): string {
+		if (!class_exists(\Voelgoed\PlatformCore\Taxonomy\ContentTopicRoles::class)) return '';
+		if (is_tax('content_topic')) {
+			return vg_article_get_featured_content_field_for_slug(vg_article_topic_root(get_queried_object()));
+		}
+		if (!is_singular('post')) return '';
+		$id = (int) get_queried_object_id();
+		$roles = new \Voelgoed\PlatformCore\Taxonomy\ContentTopicRoles();
+		$primary = $roles->get_primary_topic($id);
+		if (is_wp_error($primary)) return '';
+		$topics = $roles->get_direct_topics($id);
+		if (is_wp_error($topics)) return '';
+		if ($primary !== null) return vg_article_get_featured_content_field_for_slug(vg_article_topic_root($primary));
+		if (!$topics) {
+			$legacy = vg_article_get_first_content_category_term($id);
+			return $legacy ? vg_article_get_featured_content_field_for_slug((string) $legacy->slug) : '';
+		}
+		$roots = [];
+		foreach ($topics as $topic) {
+			$root = vg_article_topic_root($topic);
+			if (!$root) return '';
+			$roots[$root] = true;
+		}
+		return count($roots) === 1 ? vg_article_get_featured_content_field_for_slug((string) array_key_first($roots)) : '';
+	}
 }
 
 if (!function_exists('vg_article_get_featured_content_post_id')) {
 	function vg_article_get_featured_content_post_id($post = null): int {
-        $field = vg_article_featured_context_field();
-        if (!$field || !function_exists('get_field')) return 0;
+		$field = vg_article_featured_context_field();
+		if (!$field || !function_exists('get_field')) return 0;
 
 		$featured = get_field($field, 'featured-content-manager');
 		if ($featured instanceof WP_Post) {
@@ -117,7 +121,8 @@ if (!function_exists('vg_article_get_category_promo_post_id')) {
 
 if (!function_exists('vg_article_get_featured_object_type_label')) {
 	function vg_article_get_featured_object_type_label($post = null): string {
-		switch (get_post_type(vg_article_get_post_id($post))) {
+		$featured_id = vg_article_get_featured_content_post_id($post);
+		switch ($featured_id ? get_post_type($featured_id) : '') {
 			case 'tc_events':
 				return 'Event';
 			case 'mto-course':
@@ -131,7 +136,8 @@ if (!function_exists('vg_article_get_featured_object_type_label')) {
 
 if (!function_exists('vg_article_get_featured_object_cta_label')) {
 	function vg_article_get_featured_object_cta_label($post = null): string {
-		switch (get_post_type(vg_article_get_post_id($post))) {
+		$featured_id = vg_article_get_featured_content_post_id($post);
+		switch ($featured_id ? get_post_type($featured_id) : '') {
 			case 'tc_events':
 				return 'Registreer nou';
 			case 'mto-course':
@@ -139,7 +145,7 @@ if (!function_exists('vg_article_get_featured_object_cta_label')) {
 			case 'product':
 				return 'Koop nou';
 		}
-		return 'Lees meer';
+		return '';
 	}
 }
 
@@ -229,7 +235,7 @@ add_filter('bricks/dynamic_data/render_content', static function ($content, $pos
 }, 10, 3);
 
 add_filter('body_class', static function (array $classes): array {
-	if (!is_singular('post') && !is_tax('content_topic')) {
+	if (!is_singular('post')) {
 		return $classes;
 	}
 	$has_promo = (bool) vg_article_get_featured_content_post_id(get_queried_object_id());
@@ -258,7 +264,7 @@ add_filter('bricks/query/prepare_query_vars_from_settings', static function (arr
 }, 10, 2);
 
 add_filter('bricks/frontend/render_element', static function (string $html, $element_instance): string {
-	if ((!is_singular('post') && !is_tax('content_topic')) || vg_article_get_featured_content_post_id()) {
+	if (!is_singular('post') && !is_tax('content_topic')) {
 		return $html;
 	}
 
@@ -269,7 +275,7 @@ add_filter('bricks/frontend/render_element', static function (string $html, $ele
 	}
 
 	$hide_when_no_promo = ['2ov4lg', 'z6jxrh']; // desktop aside + mobile featured slot
-	if (array_intersect($hide_when_no_promo, $global_classes)) {
+	if (array_intersect($hide_when_no_promo, $global_classes) && !vg_article_get_featured_content_post_id()) {
 		return '';
 	}
 

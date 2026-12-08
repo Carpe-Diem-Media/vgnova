@@ -8,7 +8,7 @@ const VG_FCM84_SITE_URL = 'http://localhost:10039/';
 const VG_FCM84_PLUGIN_VERSION = '10.56';
 const VG_FCM84_FILE_NAME = '2-vg-article-dynamic-tags.php';
 const VG_FCM84_PRE_CODE_SHA256 = 'd62e2b378fe9075a59fa5daed6b63a1c3af439836caf2d1e7e0dbf1075b9c1a0';
-const VG_FCM84_SOURCE_SHA256 = 'b1fce6593a859ab696d09b559c95547f3dffadcd3b6f10e833ecb84322ee5cb8';
+const VG_FCM84_SOURCE_SHA256 = '961841b140c9b24b54deee9700c183863647f14221c4e62412e8d55d7aeace75';
 
 /** @param array<string,mixed> $identity */
 function vg_fcm84_assert_runtime_identity(array $identity): void
@@ -325,7 +325,7 @@ function vg_fcm84_assert_storage_wrapper(string $contents, string $parsedCode): 
 }
 
 /** @param array<string,mixed> $state @param array{source:string,metadata:array<string,mixed>} $approved */
-function vg_fcm84_assert_current_integrity_state(array $state, array $approved): void
+function vg_fcm84_assert_current_integrity_state(array $state, array $approved, bool $preChange = false): void
 {
     $record = $state['record'] ?? null;
     $source = $approved['source'] ?? null;
@@ -345,8 +345,8 @@ function vg_fcm84_assert_current_integrity_state(array $state, array $approved):
     vg_fcm84_assert_storage_wrapper($state['storage_contents'], $record['code']);
     $actualMetadata = vg_fcm84_stable_metadata($record['meta'], VG_FCM84_FILE_NAME);
     if (($record['status'] ?? null) !== 'published'
-        || $record['code'] !== $source
-        || hash('sha256', $record['code']) !== VG_FCM84_SOURCE_SHA256
+        || (! $preChange && $record['code'] !== $source)
+        || hash('sha256', $record['code']) !== ($preChange ? VG_FCM84_PRE_CODE_SHA256 : VG_FCM84_SOURCE_SHA256)
         || $actualMetadata !== $expectedMetadata
         || ($state['stable_metadata'] ?? null) !== $actualMetadata
         || ($state['storage_path'] ?? null) !== (VG_FCM84_WP_ROOT . '/wp-content/fluent-snippet-storage/' . VG_FCM84_FILE_NAME)) {
@@ -358,6 +358,9 @@ function vg_fcm84_assert_current_integrity_state(array $state, array $approved):
             || preg_match('/\A[a-f0-9]{64}\z/', $state[$hashKey]) !== 1) {
             throw new RuntimeException('FluentSnippets current-state hash is invalid: ' . $hashKey . '.');
         }
+    }
+    if (hash('sha256', $state['storage_contents']) !== $state['storage_sha256']) {
+        throw new RuntimeException('FluentSnippets storage hash does not match its contents.');
     }
     if (! is_array($state['siblings'] ?? null)
         || ! is_array($state['conflicting_draft_entries'] ?? null)
@@ -391,7 +394,7 @@ function vg_fcm84_assert_state_unchanged(array $before, array $after): void
     foreach ([
         'record', 'stable_metadata', 'storage_sha256', 'index_sha256', 'storage_path',
         'siblings', 'published_index_entry', 'draft_index_entry', 'conflicting_draft_entries',
-        'runtime_identity', 'storage_realpath',
+        'storage_contents',
     ] as $key) {
         if (! array_key_exists($key, $before)
             || ! array_key_exists($key, $after)
@@ -500,7 +503,8 @@ function vg_fcm84_semantic_rollback(string $storageDirectory, array $previousSta
     if (($restored['record']['status'] ?? null) !== ($previousRecord['status'] ?? null)
         || ($restored['record']['code'] ?? null) !== $rollbackSource
         || ($restored['stable_metadata'] ?? null) !== $previousStableMetadata
-        || ($restored['siblings'] ?? null) !== ($previousState['siblings'] ?? null)) {
+        || ($restored['siblings'] ?? null) !== ($previousState['siblings'] ?? null)
+        || ($restored['storage_sha256'] ?? null) !== ($previousState['storage_sha256'] ?? null)) {
         throw new RuntimeException('Semantic rollback did not restore the previous code, metadata, status, and sibling inventory.');
     }
 
@@ -545,6 +549,9 @@ function vg_fcm84_main(): void
     $approved = vg_fcm84_load_approved_source();
     $before = vg_fcm84_capture_state($storageDirectory);
     vg_fcm84_assert_pre_change_baseline($before, $approved['source'], $approved['metadata']);
+    vg_fcm84_assert_current_integrity_state($before, $approved, true);
+    $ready = vg_fcm84_capture_state($storageDirectory);
+    vg_fcm84_assert_state_unchanged($before, $ready);
 
     try {
         vg_fcm84_update_through_fluentsnippets(
@@ -552,6 +559,7 @@ function vg_fcm84_main(): void
             $approved['source'],
             vg_fcm84_write_metadata($before['record']['meta'], $approved['metadata'])
         );
+        vg_fcm84_assert_current_integrity_state(vg_fcm84_capture_state($storageDirectory), $approved);
         vg_fcm84_verify_updated_state(
             $storageDirectory,
             $approved['source'],

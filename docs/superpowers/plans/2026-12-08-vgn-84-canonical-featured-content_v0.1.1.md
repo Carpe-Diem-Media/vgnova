@@ -50,7 +50,7 @@ Add resolver tests in `site-code/runtime-tests/`: Primary Topic, child-to-root w
 - On `tc_events` edit screen: a read-only "Linked" panel listing ticket products (`_event_name = this ID`, edit links), Event Participation records (with "Add participant" prefilled via `post-new.php?post_type=event_participation&event=<ID>` if the ACF field accepts a default), and whether this event is the current FCM selection for its Primary Topic, with a link to the options page.
 - Implement as one ACF `message` field or a small `add_meta_box` in the same snippet file. No data writes.
 
-**D4. Synthetic fixture (runtime, staging content rule).** One published `[QA] Promo Event` `tc_events` with: Primary Topic `self` (or a child of it); the existing Person 1705 through Event Participation (a second Person requires the separately approved Person migration); one Woo ticket product linked natively. Select it in `featured_self`. One `[QA]` article whose Primary Topic is a child of `self` and which has **no** `content_category`. Record every ID in the fixture inventory.
+**D4. Synthetic fixture (runtime, staging content rule).** One published `[QA] Promo Event` `tc_events` with: Primary Topic `nuwe-jy` (or a child of it); the existing Person 1705 through Event Participation (a second Person requires the separately approved Person migration); one Woo ticket product linked natively. Select it in `featured_nuwe_jy` after capturing its before-image at execution. One `[QA]` article whose Primary Topic is a child of `nuwe-jy` and which has **no** `content_category`. Record every ID in the fixture inventory.
 
 Not in scope: new merchandising levels (item override, exact-topic curated), new fields, Leefstyl mapping, `content_category` removal, payment, ticket issuance or customer communication.
 
@@ -62,9 +62,9 @@ Not in scope: new merchandising levels (item override, exact-topic curated), new
 | AC-2 | People are existing Person profiles selected through Event Participation. No duplicate profiles are created. | Count Person posts before and after = equal |
 | AC-3 | Event has a Primary Topic and direct `content_topic` terms | `ContentTopicRoles::get_primary_topic(event)` returns the term |
 | AC-4 | Ticket product is linked natively: `_tc_is_ticket=yes` and `_event_name` = event ID | Meta read |
-| AC-5 | Single central selection: the event chosen once in FCM `featured_self` | Options value = event ID |
-| AC-6 | Topic-only QA article (child of Self, no `content_category`) renders the event in the Featured Content Block (desktop + mobile slots) | Frontend fetch of article |
-| AC-7 | `content_topic` Self term page renders the same promotion | Frontend fetch of term page |
+| AC-5 | Single central selection: the event chosen once in FCM `featured_nuwe_jy` | Options value = event ID |
+| AC-6 | Topic-only QA article (child of Nuwe Jy, no `content_category`) renders the event in the Featured Content Block (desktop + mobile slots) | Frontend fetch of article |
+| AC-7 | `content_topic` Nuwe Jy hub (template 1859) page renders the same promotion | Frontend fetch of term page |
 | AC-8 | Article in another pillar with an empty FCM field: slots hidden, no broken markup | Frontend fetch |
 | AC-9 | Regression: existing `content_category`-only articles resolve their captured pre-change selections | Frontend fetch, 3 articles |
 | AC-10 | Propagation: drafting or unpublishing the event removes the promotion everywhere; republishing restores it | Status toggle + fetch |
@@ -79,14 +79,16 @@ Not in scope: new merchandising levels (item override, exact-topic curated), new
 |---|---|
 | D1 source copy + PR | Normal branch/PR; independent review before merge (owner merges) |
 | D1 runtime snippet edit, D2 Bricks template change and D4 fixtures | **Separate runtime-write authorisation** under `site-code/bin/vgnova-runtime-mutate.php` mutation session |
-| Changing FCM field values (`featured_self`) | Included in runtime-write authorisation. Capture the actual prior value for rollback |
+| Changing FCM field values (`featured_nuwe_jy`) | Included in runtime-write authorisation. Capture the actual prior value for rollback |
 | Any `content_category` removal | Out of scope; register §1/§7 gates |
 
 ## 6. Rollback
-Restore the snippet from the pre-change hash and the captured `featured_self` value. Remove D2 element and `[QA]` fixtures by inventory.
+Restore the snippet from the pre-change hash and the captured `featured_nuwe_jy` value. Remove D2 element and `[QA]` fixtures by inventory.
 
 ## 7. Open checks before implementation (runtime read-only)
-- Local DB was unreachable from WP-CLI on 2026-12-08. Re-run read-only: does a `content_topic` archive template exist? Which templates carry classes `2ov4lg` and `z6jxrh`? Does `event_participation`'s event field accept a URL default?
+- Read-only runtime inspection on 2026-12-08 found `featured_nuwe_jy` = 542 (`tc_events`, published), `featured_geloof` = 534 (`mto-course`, published), and `featured_self` = 531 (`product`, pending). The pending Self product is ineligible, so Self currently has no promotion. All other FCM selections were empty. Capture fresh before-images at execution; these observations are not rollback preimages.
+- Bricks template 1859, "Nuwe Jy Discovery Hub", is the only `content_topic` archive template. Its condition is `content_topic::349`, with children excluded. The article slots `2ov4lg` and `z6jxrh` are in Bricks template 372, "Posts". Topic archive URLs use `/onderwerp/`. Use the Nuwe Jy hub and `featured_nuwe_jy` for the separately authorised fixture.
+- The `body_class` sidebar flags remain limited to singular posts so topic hub layouts are unchanged. Whether the `event_participation` event field accepts a URL default remains a VGN-85 check.
 
 ## v0.1.1 gate corrections
 

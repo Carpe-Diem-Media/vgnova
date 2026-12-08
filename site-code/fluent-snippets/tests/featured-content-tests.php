@@ -21,7 +21,7 @@ namespace {
  function get_field($field, $id) { return $GLOBALS['fields'][$field] ?? 0; }
  function absint($v) { return abs((int)$v); }
  function get_post_status($id) { return $GLOBALS['status']; }
- function get_post_type($id) { return $GLOBALS['type']; }
+ function get_post_type($id) { return $id === 1 || $id === 999 ? 'post' : ($id ? $GLOBALS['type'] : false); }
  function get_post($id) { return $GLOBALS['target']; }
  require dirname(__DIR__) . '/2-vg-article-dynamic-tags.php';
  $self = new WP_Term(1, 'self'); $child = new WP_Term(2, 'child', 1); $faith = new WP_Term(3, 'geloof');
@@ -34,10 +34,22 @@ namespace {
  $GLOBALS['primary']=null; $GLOBALS['topics']=new WP_Error; $check('taxonomy failure',0);
  $GLOBALS['topics']=[]; $check('known empty legacy',20);
  $GLOBALS['topics']=[$child]; $check('canonical beats legacy',10);
- $GLOBALS['archive']=true; $check('archive context',10);
+ $unmapped = new WP_Term(4, 'unmapped'); $cycle = new WP_Term(5, 'cycle', 6); $cycle2 = new WP_Term(6, 'cycle2', 5); $missing = new WP_Term(7, 'missing', 99);
+ $GLOBALS['terms'] += [4=>$unmapped,5=>$cycle,6=>$cycle2,7=>$missing];
+ $GLOBALS['primary']=$unmapped; $check('unmapped primary',0);
+ $GLOBALS['primary']=null; $GLOBALS['topics']=[$child,$unmapped]; $check('partly unmapped',0);
+ $GLOBALS['topics']=[$cycle]; $check('cyclic ancestry',0);
+ $GLOBALS['topics']=[$missing]; $check('ancestry error',0);
+ $GLOBALS['topics']=[$child]; $GLOBALS['type']='tc_events';
+ if (vg_article_get_featured_object_type_label(1) !== 'Event' || vg_article_get_featured_object_cta_label(1) !== 'Registreer nou') throw new \RuntimeException('Featured event labels incorrect');
+ $GLOBALS['fields']['featured_self']=0;
+ if (vg_article_get_featured_object_type_label(1) !== '' || vg_article_get_featured_object_cta_label(1) !== '') throw new \RuntimeException('Empty featured labels incorrect');
+ $GLOBALS['fields']['featured_self']=10; $GLOBALS['type']='product';
+ $GLOBALS['archive']=true; $GLOBALS['topics']=[$faith]; $check('archive ignores loop item topics',10);
+ if (($GLOBALS['hooks']['body_class'])(['existing']) !== ['existing']) throw new \RuntimeException('Archive body classes changed');
  if (vg_article_resolve_dynamic_tag('vg_featured_content_id', new WP_Post(999)) !== '10') throw new \RuntimeException('Archive loop leaked into dynamic tag');
  $query = ($GLOBALS['hooks']['bricks/query/prepare_query_vars_from_settings'])(['query'=>['vg_featured_content'=>1]], 'x');
- if ($query['query']['post__in'] !== ['10']) throw new \RuntimeException('Archive loop leaked into query');
+ if ($query['query']['post__in'] !== ['10']) throw new \RuntimeException('Archive query selected wrong promotion');
  $GLOBALS['fields']['featured_self'] = 0;
  $hidden = ($GLOBALS['hooks']['bricks/frontend/render_element'])('slot', (object)['settings'=>['_cssGlobalClasses'=>['2ov4lg']]]);
  if ($hidden !== '') throw new \RuntimeException('Empty archive slot remains visible');
