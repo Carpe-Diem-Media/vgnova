@@ -312,6 +312,10 @@
             "purpose": "maintenance"
         },
         {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventEditorRelatedRecordsAdmin.php",
+            "classification": "read_only"
+        },
+        {
             "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationAdmin.php",
             "classification": "explicit_exemption",
             "reason": "Normal WordPress event editor callbacks remain outside administrative runtime coordination.",
@@ -467,6 +471,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/ContentTopicTaxonomyTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/EventEditorRelatedRecordsAdminTest.php",
             "classification": "test_only"
         },
         {
