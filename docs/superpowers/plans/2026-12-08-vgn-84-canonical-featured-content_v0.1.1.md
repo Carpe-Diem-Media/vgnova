@@ -83,7 +83,7 @@ Not in scope: new merchandising levels (item override, exact-topic curated), new
 | Any `content_category` removal | Out of scope; register §1/§7 gates |
 
 ## 6. Rollback
-Restore the snippet from the pre-change hash and the captured `featured_nuwe_jy` value. Remove D2 element and `[QA]` fixtures by inventory.
+Restore the snippet through the FluentSnippets API from the pre-change code hash, and restore the captured `featured_nuwe_jy` value. FluentSnippets 10.58 regenerates `updated_at` on every update, so rollback is semantic, not byte-identical. The updater verifies the exact code and its SHA-256, the stable metadata, the wrapper, the effective load settings, the published index entry, the absence of conflicting drafts and the sibling hashes. It permits only `updated_at` to differ and records the original and restored storage and index hashes. Remove D2 element and `[QA]` fixtures by inventory.
 
 ## 7. Open checks before implementation (runtime read-only)
 - Read-only runtime inspection on 2026-12-08 found `featured_nuwe_jy` = 542 (`tc_events`, published), `featured_geloof` = 534 (`mto-course`, published), and `featured_self` = 531 (`product`, pending). The pending Self product is ineligible, so Self currently has no promotion. All other FCM selections were empty. Capture fresh before-images at execution; these observations are not rollback preimages.

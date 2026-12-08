@@ -32,33 +32,78 @@ $expectReject(fn()=>vg_fcm84_assert_current_integrity_state($bad,$approved,true)
 $bad = $state; $bad['siblings']['other.php'] = str_repeat('c',64);
 $expectReject(fn()=>vg_fcm84_assert_state_unchanged($state,$bad), 'sibling change');
 
-// Exercise rollback through the supported API using an isolated storage fixture.
+// Exercise rollback through the supported API using an isolated storage fixture. The double
+// reproduces FluentSnippets 10.58 Snippet::updateSnippet(), which regenerates updated_at.
 function vg_runtime_mutation_assert_session($target) {}
 function is_wp_error($value) { return false; }
 eval('namespace FluentSnippets\\App\\Helpers; class Helper {
  public static function updateSnippet($data) {
-  $GLOBALS["rollback_record"]["code"] = "<?php\\n" . $data["code"];
-  file_put_contents($GLOBALS["rollback_path"], $GLOBALS["rollback_wrapper"] . $GLOBALS["rollback_record"]["code"]);
+  $meta = $data["meta"]; $meta["updated_at"] = "2026-12-08 12:00:00";
+  $drift = $GLOBALS["rollback_drift"];
+  $code = "<?php\\n" . $data["code"] . ($drift === "code" ? "\\n" : "");
+  if ($drift === "metadata") { $meta["created_at"] = "2000-01-01 00:00:00"; }
+  if ($drift === "stable") { $meta["tags"] = "drift"; }
+  $GLOBALS["rollback_record"]["meta"] = $meta;
+  $GLOBALS["rollback_record"]["code"] = $code;
+  $wrapper = "<?php\\n// <Internal Doc Start>\\n/* @name: fixture\\n* @updated_at: " . $meta["updated_at"] . " */\\n"
+   . ($drift === "wrapper" ? "exit;\\n" : "") . "?>\\n<?php if (!defined(\\"ABSPATH\\")) { return; } // <Internal Doc End> ?>\\n";
+  file_put_contents($GLOBALS["rollback_path"], $wrapper . $code);
+  if ($drift === "sibling") { file_put_contents(dirname($GLOBALS["rollback_path"]) . "/sibling.php", "<?php"); }
+  file_put_contents(dirname($GLOBALS["rollback_path"]) . "/index.php", "<?php // " . $meta["updated_at"]);
   return $data["file_name"];
  }
- public static function getIndexedConfig($unused) { return ["published"=>[\\VG_FCM84_FILE_NAME=>$GLOBALS["rollback_meta"]],"draft"=>[]]; }
+ public static function getIndexedConfig($unused) {
+  $entry = $GLOBALS["rollback_meta"];
+  if ($GLOBALS["rollback_drift"] === "index") { $entry["status"] = "draft"; }
+  $draft = $GLOBALS["rollback_drift"] === "draft" ? ["copy.php"=>["file_name"=>"copy.php","title"=>$entry["title"]]] : [];
+  return ["published"=>[\\VG_FCM84_FILE_NAME=>$entry],"draft"=>$draft];
+ }
 }');
 eval('namespace FluentSnippets\\App\\Model; class Snippet { public function findByFileName($name) { return $GLOBALS["rollback_record"]; } }');
 $dir = sys_get_temp_dir() . '/vgn84-test-' . bin2hex(random_bytes(8));
 mkdir($dir);
-try {
+$originalMeta = $meta + ['name' => $meta['title'], 'created_at' => '2026-01-01 00:00:00', 'updated_at' => '2026-01-01 00:00:00'];
+$originalWrapper = "<?php\n// <Internal Doc Start>\n/* @name: fixture\n* @updated_at: 2026-01-01 00:00:00 */\n?>\n<?php if (!defined(\"ABSPATH\")) { return; } // <Internal Doc End> ?>\n";
+$runRollback = function (string $drift) use ($dir, $approved, $meta, $originalMeta, $originalWrapper, $before): array {
+ foreach (glob($dir . '/*') ?: [] as $file) { unlink($file); }
+ $GLOBALS['rollback_drift'] = $drift;
  $GLOBALS['rollback_path'] = $dir . '/' . VG_FCM84_FILE_NAME;
- $GLOBALS['rollback_wrapper'] = substr($wrapper, 0, -strlen($before));
  $GLOBALS['rollback_meta'] = $meta;
- $GLOBALS['rollback_record'] = ['file'=>$GLOBALS['rollback_path'],'status'=>'published','code'=>$approved['source'],'meta'=>$meta];
- file_put_contents($dir . '/index.php', '<?php');
- file_put_contents($GLOBALS['rollback_path'], $GLOBALS['rollback_wrapper'] . $approved['source']);
- $previous = $state; $previous['record']['meta'] = $meta; $previous['siblings'] = [];
- vg_fcm84_semantic_rollback($dir, $previous, $meta);
- if (hash_file('sha256', $GLOBALS['rollback_path']) !== $previous['storage_sha256']) throw new RuntimeException('Rollback storage hash differs');
- $previous['storage_sha256'] = str_repeat('0', 64);
- $expectReject(fn()=>vg_fcm84_semantic_rollback($dir, $previous, $meta), 'rollback storage hash mismatch');
- echo "PASS rollback restores code and storage hash\n";
+ $GLOBALS['rollback_record'] = ['file'=>$GLOBALS['rollback_path'],'status'=>'published','code'=>$approved['source'],'meta'=>$originalMeta];
+ file_put_contents($dir . '/index.php', '<?php // original');
+ file_put_contents($GLOBALS['rollback_path'], $originalWrapper . $approved['source']);
+ $previous = [
+  'record' => ['status'=>'published','code'=>$before,'meta'=>$originalMeta],
+  'stable_metadata' => $meta,
+  'storage_sha256' => hash('sha256', $originalWrapper . $before),
+  'index_sha256' => hash('sha256', '<?php // original'),
+  'siblings' => [],
+ ];
+ return vg_fcm84_semantic_rollback($dir, $previous, $meta);
+};
+try {
+ $evidence = $runRollback('none');
+ if ($evidence['byte_identical'] !== false
+  || $evidence['original_storage_sha256'] === $evidence['restored_storage_sha256']
+  || $evidence['original_index_sha256'] === $evidence['restored_index_sha256']
+  || $evidence['code_sha256'] !== VG_FCM84_PRE_CODE_SHA256
+  || $GLOBALS['rollback_record']['code'] !== $before) {
+  throw new RuntimeException('Semantic rollback evidence is wrong');
+ }
+ echo "PASS semantic rollback restores code with regenerated updated_at and records both storage hashes\n";
+ foreach (['code', 'metadata', 'stable', 'wrapper', 'index', 'draft', 'sibling'] as $drift) {
+  $expectReject(fn()=>$runRollback($drift), "rollback $drift drift");
+ }
 } finally {
- unlink($GLOBALS['rollback_path']); unlink($dir . '/index.php'); rmdir($dir);
+ foreach (glob($dir . '/*') ?: [] as $file) { unlink($file); }
+ rmdir($dir);
+}
+
+$identity = ['target'=>VG_FCM84_TARGET,'wp_root'=>VG_FCM84_WP_ROOT,'abspath'=>VG_FCM84_WP_ROOT,'home_url'=>VG_FCM84_HOME_URL,
+ 'site_url'=>VG_FCM84_SITE_URL,'plugin_version'=>'10.58','storage_dir'=>VG_FCM84_WP_ROOT . '/wp-content/fluent-snippet-storage'];
+vg_fcm84_assert_runtime_identity($identity);
+echo "PASS runtime identity accepts installed FluentSnippets 10.58\n";
+foreach (['10.56', '10.59'] as $version) {
+ $bad = $identity; $bad['plugin_version'] = $version;
+ $expectReject(fn()=>vg_fcm84_assert_runtime_identity($bad), "runtime identity rejects FluentSnippets $version");
 }

@@ -5,7 +5,7 @@ const VG_FCM84_TARGET = 'vgnova-local-10039';
 const VG_FCM84_WP_ROOT = '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public';
 const VG_FCM84_HOME_URL = 'http://localhost:10039/';
 const VG_FCM84_SITE_URL = 'http://localhost:10039/';
-const VG_FCM84_PLUGIN_VERSION = '10.56';
+const VG_FCM84_PLUGIN_VERSION = '10.58';
 const VG_FCM84_FILE_NAME = '2-vg-article-dynamic-tags.php';
 const VG_FCM84_PRE_CODE_SHA256 = 'd62e2b378fe9075a59fa5daed6b63a1c3af439836caf2d1e7e0dbf1075b9c1a0';
 const VG_FCM84_SOURCE_SHA256 = '961841b140c9b24b54deee9700c183863647f14221c4e62412e8d55d7aeace75';
@@ -64,7 +64,7 @@ function vg_fcm84_stable_metadata(array $metadata, ?string $fileName = null): ar
 /** @param array<string,mixed> $metadata @return array{load_as_file:bool,load_in_block_editor:bool} */
 function vg_fcm84_effective_load_settings(array $metadata): array
 {
-    // FluentSnippets 10.56 parseBlock() defaults both omitted fields to ''. CodeRunner
+    // FluentSnippets 10.58 parseBlock() defaults both omitted fields to ''. CodeRunner
     // enables them only for 'yes', so an omitted key and an explicit empty value are
     // equivalent disabled settings for these two approved empty-valued fields. Keep
     // the operators aligned with CodeRunner.php:151 and :180 respectively.
@@ -487,8 +487,35 @@ function vg_fcm84_legacy_rollback_source(string $previousCode): string
     return $previousCode;
 }
 
-/** @param array<string,mixed> $previousState @param array<string,mixed> $previousStableMetadata */
-function vg_fcm84_semantic_rollback(string $storageDirectory, array $previousState, array $previousStableMetadata): void
+/**
+ * Metadata keys the installed FluentSnippets API regenerates on every update.
+ * Snippet::updateSnippet() (10.58, app/Model/Snippet.php:290) always stamps updated_at,
+ * so a supported rollback cannot reproduce the original storage bytes.
+ */
+const VG_FCM84_VOLATILE_METADATA_KEYS = ['updated_at'];
+
+/** @param array<string,mixed> $before @param array<string,mixed> $after */
+function vg_fcm84_assert_only_volatile_metadata_changed(array $before, array $after): void
+{
+    foreach (VG_FCM84_VOLATILE_METADATA_KEYS as $key) {
+        $value = $after[$key] ?? null;
+        if (! is_string($value) || preg_match('/\A\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\z/', $value) !== 1) {
+            throw new RuntimeException('Semantic rollback produced invalid provider metadata: ' . $key . '.');
+        }
+        unset($before[$key], $after[$key]);
+    }
+    ksort($before);
+    ksort($after);
+    if ($before !== $after) {
+        throw new RuntimeException('Semantic rollback changed metadata beyond provider-generated volatile fields.');
+    }
+}
+
+/**
+ * @param array<string,mixed> $previousState @param array<string,mixed> $previousStableMetadata
+ * @return array{original_storage_sha256:string,restored_storage_sha256:string,original_index_sha256:string,restored_index_sha256:string,code_sha256:string,byte_identical:bool}
+ */
+function vg_fcm84_semantic_rollback(string $storageDirectory, array $previousState, array $previousStableMetadata): array
 {
     $previousRecord = $previousState['record'];
     $rollbackSource = vg_fcm84_legacy_rollback_source((string) ($previousRecord['code'] ?? ''));
@@ -499,21 +526,41 @@ function vg_fcm84_semantic_rollback(string $storageDirectory, array $previousSta
         vg_fcm84_write_metadata($previousRecord['meta'], $previousStableMetadata)
     );
 
+    // The original storage and index bytes stay in $previousState as the before-image.
+    // Restoration is verified semantically because the provider regenerates updated_at.
     $restored = vg_fcm84_capture_state($storageDirectory);
-    if (($restored['record']['status'] ?? null) !== ($previousRecord['status'] ?? null)
-        || ($restored['record']['code'] ?? null) !== $rollbackSource
+    $restoredRecord = $restored['record'];
+    vg_fcm84_assert_storage_wrapper((string) ($restored['storage_contents'] ?? ''), (string) ($restoredRecord['code'] ?? ''));
+    if (($restoredRecord['status'] ?? null) !== ($previousRecord['status'] ?? null)
+        || ($restoredRecord['code'] ?? null) !== $rollbackSource
+        || hash('sha256', (string) ($restoredRecord['code'] ?? '')) !== VG_FCM84_PRE_CODE_SHA256
         || ($restored['stable_metadata'] ?? null) !== $previousStableMetadata
         || ($restored['siblings'] ?? null) !== ($previousState['siblings'] ?? null)
-        || ($restored['storage_sha256'] ?? null) !== ($previousState['storage_sha256'] ?? null)) {
-        throw new RuntimeException('Semantic rollback did not restore the previous code, metadata, status, and sibling inventory.');
+        || ! is_array($restoredRecord['meta'] ?? null)
+        || vg_fcm84_effective_load_settings($restoredRecord['meta']) !== vg_fcm84_effective_load_settings($previousRecord['meta'])
+        || ($restored['conflicting_draft_entries'] ?? null) !== []) {
+        throw new RuntimeException('Semantic rollback did not restore the previous code, metadata, status, load settings, and sibling inventory.');
     }
+    vg_fcm84_assert_only_volatile_metadata_changed($previousRecord['meta'], $restoredRecord['meta']);
 
     if (($previousRecord['status'] ?? null) === 'published') {
         vg_fcm84_assert_published_index_entry($restored['published_index_entry'] ?? null, $previousStableMetadata);
+        if (vg_fcm84_effective_load_settings($restored['published_index_entry']) !== vg_fcm84_effective_load_settings($previousRecord['meta'])) {
+            throw new RuntimeException('Semantic rollback left different effective load settings in the FluentSnippets index.');
+        }
         if (($restored['draft_index_entry'] ?? null) !== null) {
             throw new RuntimeException('Semantic rollback left the snippet in the FluentSnippets draft index.');
         }
     }
+
+    return [
+        'original_storage_sha256' => (string) $previousState['storage_sha256'],
+        'restored_storage_sha256' => (string) $restored['storage_sha256'],
+        'original_index_sha256' => (string) $previousState['index_sha256'],
+        'restored_index_sha256' => (string) $restored['index_sha256'],
+        'code_sha256' => VG_FCM84_PRE_CODE_SHA256,
+        'byte_identical' => $restored['storage_sha256'] === $previousState['storage_sha256'],
+    ];
 }
 
 function vg_fcm84_main(): void
@@ -568,7 +615,7 @@ function vg_fcm84_main(): void
         );
     } catch (Throwable $updateError) {
         try {
-            vg_fcm84_semantic_rollback($storageDirectory, $before, $before['stable_metadata']);
+            $rollbackEvidence = vg_fcm84_semantic_rollback($storageDirectory, $before, $before['stable_metadata']);
         } catch (Throwable $rollbackError) {
             throw new RuntimeException(
                 'FluentSnippets update failed and semantic rollback could not be verified: ' . $rollbackError->getMessage(),
@@ -577,7 +624,8 @@ function vg_fcm84_main(): void
             );
         }
         throw new RuntimeException(
-            'FluentSnippets update failed; previous semantic code and stable metadata were restored: ' . $updateError->getMessage(),
+            'FluentSnippets update failed; previous semantic code and stable metadata were restored ('
+                . json_encode($rollbackEvidence, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . '): ' . $updateError->getMessage(),
             0,
             $updateError
         );
