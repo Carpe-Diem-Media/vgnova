@@ -11,6 +11,7 @@ php site-code/voelgoed-platform-core/tests/run-event-participation-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-bricks-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-role-seeder-tests.php
 php site-code/voelgoed-platform-core/tests/run-journey-intent-tests.php
+php site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.php
 node site-code/voelgoed-platform-core/tests/js/journey-intent-focus.test.js
 php site-code/voelgoed-platform-core/tests/run-product-contribution-tests.php
 php site-code/voelgoed-platform-core/tests/run-product-people-tests.php
@@ -20,6 +21,8 @@ php site-code/person-foundation/tests/run-person-profile-migration-tests.php
 php site-code/event-participation/tests/run-event-participation-foundation-tests.php
 php site-code/editorial-dimensions/tests/run-editorial-dimensions-tests.php
 php site-code/fluent-snippets/tests/run-source-tests.php
+php site-code/fluent-snippets/tests/featured-content-tests.php
+php site-code/fluent-snippets/tests/featured-updater-tests.php
 php site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-cleanup-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-setup-tests.php
