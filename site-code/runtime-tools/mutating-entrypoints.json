@@ -780,6 +780,14 @@
         {
             "path": "voelgoed-platform-core/voelgoed-platform-core.php",
             "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [
