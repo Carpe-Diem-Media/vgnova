@@ -551,4 +551,296 @@ $test('a failed second save preserves the verified first completion and stops', 
     vg_bricks_tree_writer_test($state[1733]['elements'] === $before[1733], 'Failed second target changed its persisted tree.');
 });
 
+function vg_bricks_tree_writer_node(string $id, string $name, string|int $parent, array $children = [], array $settings = []): array
+{
+    return ['id' => $id, 'name' => $name, 'parent' => $parent, 'children' => $children, 'settings' => $settings];
+}
+
+function vg_bricks_tree_writer_vgn86_edit(array $tree, string $id, callable $edit): array
+{
+    return array_map(
+        static fn (array $element): array => $element['id'] === $id ? $edit($element) : $element,
+        $tree
+    );
+}
+
+/**
+ * Template 124 fixture: all 15 protected VGN-86 hook and Frames IDs, plus a non-protected section that holds
+ * the only editable content (own001/own002), a removable code element (c0de01) and an addable product gallery.
+ * Root 939456 is all digits, which PHP turns into an integer array key; the validators must compare IDs as strings.
+ *
+ * @return array{0:array<int,array<string,mixed>>,1:array<int,array<string,mixed>>}
+ */
+function vg_bricks_tree_writer_vgn86_fixtures(): array
+{
+    $before = [
+        vg_bricks_tree_writer_node('vgpr00', 'section', 0, ['vgpr01']),
+        vg_bricks_tree_writer_node('vgpr01', 'container', 'vgpr00', ['vgpr02', 'vgpr03']),
+        vg_bricks_tree_writer_node('vgpr02', 'heading', 'vgpr01', ['a750e3']),
+        vg_bricks_tree_writer_node('a750e3', 'text-basic', 'vgpr02', [], ['label' => 'Template Hook']),
+        vg_bricks_tree_writer_node('vgpr03', 'block', 'vgpr01', ['vgpr04']),
+        vg_bricks_tree_writer_node('vgpr04', 'div', 'vgpr03', ['6ba902']),
+        vg_bricks_tree_writer_node('6ba902', 'text-basic', 'vgpr04', [], ['label' => 'Template Hook']),
+        vg_bricks_tree_writer_node('vgpr10', 'section', 0, ['vgpr11']),
+        vg_bricks_tree_writer_node('vgpr11', 'container', 'vgpr10', ['vgpr12', 'vgpr13']),
+        vg_bricks_tree_writer_node('vgpr12', 'heading', 'vgpr11'),
+        vg_bricks_tree_writer_node('vgpr13', 'block', 'vgpr11', ['vgpr14']),
+        vg_bricks_tree_writer_node('vgpr14', 'div', 'vgpr13', ['be747e']),
+        vg_bricks_tree_writer_node('be747e', 'text-basic', 'vgpr14', [], ['label' => 'Template Hook']),
+        vg_bricks_tree_writer_node('39992b', 'text-basic', 0, [], ['label' => 'Template Hook']),
+        vg_bricks_tree_writer_node('939456', 'container', 0, ['a6755e']),
+        vg_bricks_tree_writer_node('a6755e', 'text-basic', '939456', [], ['label' => 'Template Hook']),
+        vg_bricks_tree_writer_node('81683c', 'section', 0, ['own001', 'own002', 'c0de01'], ['label' => 'Product content']),
+        vg_bricks_tree_writer_node('own001', 'text', '81683c', [], ['text' => 'Editable copy']),
+        vg_bricks_tree_writer_node('own002', 'text', '81683c', [], ['text' => 'Editable note']),
+        vg_bricks_tree_writer_node('c0de01', 'code', '81683c', [], ['executeCode' => '<?php // legacy']),
+    ];
+
+    $after = array_values(array_filter($before, static fn (array $element): bool => $element['id'] !== 'c0de01'));
+    $after = vg_bricks_tree_writer_vgn86_edit(
+        $after,
+        '81683c',
+        static fn (array $element): array => array_replace($element, ['children' => ['own001', 'own002', 'prod01']])
+    );
+    $after[] = vg_bricks_tree_writer_node('prod01', 'product-gallery', '81683c', [], ['label' => 'Product Gallery']);
+
+    return [$before, $after];
+}
+
+function vg_bricks_tree_writer_vgn86_plan(array $before, array $after, array $overrides = []): array
+{
+    $scope = array_merge(
+        ['changed' => ['81683c'], 'added' => ['prod01'], 'removed' => ['c0de01']],
+        $overrides
+    );
+
+    return [
+        'schema_version' => 2,
+        'profile' => VgBricksTreeWriter::VGN86_PROFILE,
+        'target' => 'vgnova-local-10039',
+        'bricks_version' => '2.5',
+        'documents' => [[
+            'post_id' => 124,
+            'post_type' => 'bricks_template',
+            'template_type' => 'wc_product',
+            'before_sha256' => VgBricksTreeWriter::treeSha256($before),
+            'after_sha256' => VgBricksTreeWriter::treeSha256($after),
+            'before_elements' => $before,
+            'elements' => $after,
+            'allowed_changed_ids' => $scope['changed'],
+            'allowed_added_ids' => $scope['added'],
+            'allowed_removed_ids' => $scope['removed'],
+        ]],
+    ];
+}
+
+function vg_bricks_tree_writer_vgn86_state(array $before): array
+{
+    return [
+        124 => ['post_id' => 124, 'post_type' => 'bricks_template', 'template_type' => 'wc_product', 'elements' => $before],
+    ];
+}
+
+$test('VGN-86 profile selects Bricks 2.5 and validates only template 124', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    vg_bricks_tree_writer_test(VgBricksTreeWriter::planProfile($plan) === 'vgn86', 'The VGN-86 profile was not selected.');
+
+    [$beforeLegacy, $afterLegacy] = vg_bricks_tree_writer_fixtures();
+    vg_bricks_tree_writer_test(
+        VgBricksTreeWriter::planProfile(vg_bricks_tree_writer_plan($beforeLegacy, $afterLegacy)) === 'vgn5b',
+        'A VGN-5B plan without a profile field was not kept on the VGN-5B contract.'
+    );
+
+    $documents = VgBricksTreeWriter::validateTemplatePlan($plan);
+    vg_bricks_tree_writer_test(array_keys($documents) === [124], 'VGN-86 plan targets were not limited to template 124.');
+    vg_bricks_tree_writer_test(count($documents[124]['elements']) === count($after), 'VGN-86 after-tree was not validated exactly.');
+});
+
+$test('VGN-86 profile rejects other versions, profiles, targets and document identities', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['bricks_version'] = '2.4.5';
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A non-2.5 plan passed the VGN-86 profile.');
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['profile'] = 'unreviewed-profile';
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::planProfile($plan), 'An unreviewed profile was accepted.');
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['documents'][0]['post_id'] = 933;
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A non-124 target passed the VGN-86 profile.');
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['documents'][0]['template_type'] = 'content';
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A wrong template type passed the VGN-86 profile.');
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['schema_version'] = 1;
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A schema-1 plan passed the VGN-86 profile.');
+});
+
+$test('VGN-86 tree digests must match the exact reviewed before and after trees', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['documents'][0]['after_sha256'] = str_repeat('0', 64);
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A stale after-tree digest passed.');
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['documents'][0]['before_sha256'] = str_repeat('f', 64);
+    vg_bricks_tree_writer_expect_failure(static fn () => VgBricksTreeWriter::validateTemplatePlan($plan), 'A stale before-tree digest passed.');
+});
+
+$test('VGN-86 protected hook and Frames elements cannot change, move, be removed or be listed', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+
+    $tampered = vg_bricks_tree_writer_vgn86_edit($after, 'vgpr02', static fn (array $element): array => array_replace($element, ['settings' => ['label' => 'Changed']]));
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $tampered)),
+        'A protected element settings change passed.'
+    );
+
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, ['changed' => ['81683c', 'vgpr02']])),
+        'A protected element listed as a permitted change passed.'
+    );
+
+    $removedProtected = array_values(array_filter($after, static fn (array $element): bool => $element['id'] !== '39992b'));
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $removedProtected, ['removed' => ['c0de01', '39992b']])),
+        'A protected root element removal passed.'
+    );
+});
+
+$test('VGN-86 changes are limited to the exact approved element sets', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, ['removed' => []])),
+        'An unlisted element removal passed.'
+    );
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, ['added' => []])),
+        'An unlisted element addition passed.'
+    );
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, ['changed' => []])),
+        'An unlisted changed parent passed.'
+    );
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, ['changed' => ['81683c', 'own001']])),
+        'A listed but unchanged element passed.'
+    );
+});
+
+$test('VGN-86 rejects reparenting, renaming, custom code, new roots and unapproved element names', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+
+    $reparented = vg_bricks_tree_writer_vgn86_edit($after, 'own001', static fn (array $element): array => array_replace($element, ['children' => ['own002']]));
+    $reparented = vg_bricks_tree_writer_vgn86_edit($reparented, '81683c', static fn (array $element): array => array_replace($element, ['children' => ['own001', 'prod01']]));
+    $reparented = vg_bricks_tree_writer_vgn86_edit($reparented, 'own002', static fn (array $element): array => array_replace($element, ['parent' => 'own001']));
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $reparented, ['changed' => ['81683c', 'own001']])),
+        'A reparented existing element passed.'
+    );
+
+    $renamed = vg_bricks_tree_writer_vgn86_edit($after, 'own001', static fn (array $element): array => array_replace($element, ['name' => 'div']));
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $renamed, ['changed' => ['81683c', 'own001']])),
+        'A renamed existing element passed.'
+    );
+
+    $withCode = vg_bricks_tree_writer_vgn86_edit($after, '81683c', static fn (array $element): array => array_replace($element, ['children' => ['own001', 'own002', 'prod01', 'cod002']]));
+    $withCode[] = vg_bricks_tree_writer_node('cod002', 'code', '81683c', [], ['executeCode' => '<?php // new']);
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $withCode, ['added' => ['prod01', 'cod002']])),
+        'A new custom code element passed.'
+    );
+
+    $withRoot = $after;
+    $withRoot[] = vg_bricks_tree_writer_node('hero99', 'section', 0);
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $withRoot, ['added' => ['prod01', 'hero99']])),
+        'A new root element passed.'
+    );
+
+    $unapprovedName = vg_bricks_tree_writer_vgn86_edit($after, 'prod01', static fn (array $element): array => array_replace($element, ['name' => 'fr-accordion']));
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $unapprovedName)),
+        'A non-approved element name passed.'
+    );
+});
+
+$test('VGN-86 execution checks the live before-image, sanitizer output and exact readback', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $state = vg_bricks_tree_writer_vgn86_state($before);
+    $writes = [];
+    $completed = [];
+
+    $records = VgBricksTreeWriter::executeTemplatePlan(
+        $plan,
+        static function (int $id) use (&$state): array { return $state[$id]; },
+        static fn (int $id, array $candidate): array => $candidate,
+        static function (int $id, array $candidate) use (&$state, &$writes): void {
+            $writes[] = $id;
+            $state[$id]['elements'] = $candidate;
+        },
+        static function (array $record) use (&$completed): void { $completed[] = $record; }
+    );
+    vg_bricks_tree_writer_test($writes === [124], 'VGN-86 execution did not save exactly template 124 once.');
+    vg_bricks_tree_writer_test($state[124]['elements'] === $after, 'VGN-86 execution did not persist the exact planned tree.');
+    vg_bricks_tree_writer_test(count($records) === 1 && $records[0]['status'] === 'verified', 'VGN-86 execution did not return a verified record.');
+    vg_bricks_tree_writer_test($completed === $records, 'VGN-86 completion callback did not receive the verified record.');
+
+    $staleState = vg_bricks_tree_writer_vgn86_state($after);
+    $staleWrites = [];
+    vg_bricks_tree_writer_expect_failure(
+        static function () use ($plan, $staleState, &$staleWrites): void {
+            VgBricksTreeWriter::executeTemplatePlan(
+                $plan,
+                static fn (int $id): array => $staleState[$id],
+                static fn (int $id, array $candidate): array => $candidate,
+                static function (int $id) use (&$staleWrites): void { $staleWrites[] = $id; }
+            );
+        },
+        'A stale VGN-86 before-image was not refused before writing.'
+    );
+    vg_bricks_tree_writer_test($staleWrites === [], 'A stale VGN-86 before-image reached the save step.');
+
+    $driftWrites = [];
+    $driftState = vg_bricks_tree_writer_vgn86_state($before);
+    vg_bricks_tree_writer_expect_failure(
+        static function () use ($plan, $driftState, &$driftWrites): void {
+            VgBricksTreeWriter::executeTemplatePlan(
+                $plan,
+                static fn (int $id): array => $driftState[$id],
+                static function (int $id, array $candidate): array {
+                    return vg_bricks_tree_writer_vgn86_edit($candidate, 'own001', static fn (array $element): array => array_replace($element, ['settings' => ['text' => 'Sanitized']]));
+                },
+                static function (int $id) use (&$driftWrites): void { $driftWrites[] = $id; }
+            );
+        },
+        'A sanitizer change to the planned VGN-86 tree was not refused before writing.'
+    );
+    vg_bricks_tree_writer_test($driftWrites === [], 'A sanitizer-drifted VGN-86 tree reached the save step.');
+
+    $readbackState = vg_bricks_tree_writer_vgn86_state($before);
+    vg_bricks_tree_writer_expect_failure(
+        static function () use ($plan, &$readbackState): void {
+            VgBricksTreeWriter::executeTemplatePlan(
+                $plan,
+                static function (int $id) use (&$readbackState): array { return $readbackState[$id]; },
+                static fn (int $id, array $candidate): array => $candidate,
+                static function (int $id, array $candidate) use (&$readbackState): void {
+                    $readbackState[$id]['elements'] = vg_bricks_tree_writer_vgn86_edit($candidate, 'own002', static fn (array $element): array => array_replace($element, ['settings' => ['text' => 'Drifted']]));
+                }
+            );
+        },
+        'A VGN-86 readback mismatch passed verification.'
+    );
+});
+
 echo "{$tests} Bricks tree writer tests passed.\n";

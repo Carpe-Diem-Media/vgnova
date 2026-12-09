@@ -63,7 +63,8 @@ function vg_bricks_tree_writer_save_document(int $postId, array $elements, array
         // Bricks 2.4.5 decodes the slashed JSON, sanitizes it, then saves the Bricks content meta.
         'content' => wp_slash(wp_json_encode($elements)),
     ];
-    if ($postId === 1733) {
+    if ($document['template_type'] !== null) {
+        // Bricks saves template content only inside its templateType switch, so templates must send it.
         $request['templateType'] = $document['template_type'];
     }
 
@@ -120,21 +121,28 @@ try {
     if (home_url('/') !== 'http://localhost:10039/' || site_url('/') !== 'http://localhost:10039/') {
         throw new VgBricksTreeWriterException('WordPress site identity does not match the approved LocalWP target.');
     }
-    if (! defined('BRICKS_VERSION') || BRICKS_VERSION !== VgBricksTreeWriter::BRICKS_VERSION) {
-        throw new VgBricksTreeWriterException('Installed Bricks version does not match the reviewed plan contract.');
-    }
     if (! isset($args) || ! is_array($args) || count($args) !== 2
         || ! is_string($args[0] ?? null) || ! is_string($args[1] ?? null)) {
         throw new VgBricksTreeWriterException('Pass the private plan path and its reviewed SHA-256 as two WP-CLI positional arguments.');
     }
 
     $plan = VgBricksTreeWriter::loadPrivatePlan($args[0], $args[1]);
-    VgBricksTreeWriter::validatePlan($plan);
+    $profile = VgBricksTreeWriter::planProfile($plan);
+    $expectedBricksVersion = $profile === 'vgn86'
+        ? VgBricksTreeWriter::VGN86_BRICKS_VERSION
+        : VgBricksTreeWriter::BRICKS_VERSION;
+    if (! defined('BRICKS_VERSION') || BRICKS_VERSION !== $expectedBricksVersion) {
+        throw new VgBricksTreeWriterException('Installed Bricks version does not match the reviewed plan contract.');
+    }
+    $documents = $profile === 'vgn86'
+        ? VgBricksTreeWriter::validateTemplatePlan($plan)
+        : VgBricksTreeWriter::validatePlan($plan);
+    $result['profile'] = $profile;
     if (get_current_user_id() <= 0) {
         throw new VgBricksTreeWriterException('WP-CLI must run as an authorized Bricks editor user.');
     }
 
-    foreach ([933, 1733] as $postId) {
+    foreach (array_keys($documents) as $postId) {
         if (! current_user_can('edit_post', $postId)
             || ! Bricks\Capabilities::current_user_can_use_builder($postId)) {
             throw new VgBricksTreeWriterException("Current WP-CLI user cannot edit approved Bricks target {$postId}.");
@@ -142,7 +150,10 @@ try {
     }
 
     $stage = 'native_save';
-    $records = VgBricksTreeWriter::execute(
+    $execute = $profile === 'vgn86'
+        ? VgBricksTreeWriter::executeTemplatePlan(...)
+        : VgBricksTreeWriter::execute(...);
+    $records = $execute(
         $plan,
         static function (int $postId): array {
             return vg_bricks_tree_writer_read_document($postId);
