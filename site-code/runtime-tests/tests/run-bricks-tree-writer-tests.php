@@ -21,6 +21,21 @@ function vg_bricks_tree_writer_expect_failure(callable $callback, string $messag
     throw new RuntimeException($message);
 }
 
+function vg_bricks_tree_writer_expect_message(callable $callback, string $fragment, string $message): void
+{
+    try {
+        $callback();
+    } catch (VgBricksTreeWriterException $error) {
+        if (str_contains($error->getMessage(), $fragment)) {
+            return;
+        }
+
+        throw new RuntimeException("{$message} Unexpected message: {$error->getMessage()}");
+    }
+
+    throw new RuntimeException($message);
+}
+
 function vg_bricks_tree_writer_fixtures(): array
 {
     $before = [
@@ -840,6 +855,121 @@ $test('VGN-86 execution checks the live before-image, sanitizer output and exact
             );
         },
         'A VGN-86 readback mismatch passed verification.'
+    );
+});
+
+function vg_bricks_tree_writer_renumber(array $tree, array $map): array
+{
+    return array_map(static function (array $element) use ($map): array {
+        $element['id'] = $map[$element['id']] ?? $element['id'];
+        if (is_string($element['parent'])) {
+            $element['parent'] = $map[$element['parent']] ?? $element['parent'];
+        }
+        if (isset($element['children'])) {
+            $element['children'] = array_map(static fn (string $child): string => $map[$child] ?? $child, $element['children']);
+        }
+
+        return $element;
+    }, $tree);
+}
+
+function vg_bricks_tree_writer_swap(array $tree, string $firstId, string $secondId): array
+{
+    $ids = array_column($tree, 'id');
+    $first = array_search($firstId, $ids, true);
+    $second = array_search($secondId, $ids, true);
+    [$tree[$first], $tree[$second]] = [$tree[$second], $tree[$first]];
+
+    return $tree;
+}
+
+function vg_bricks_tree_writer_move_before(array $tree, string $movedId, string $beforeId): array
+{
+    $moved = $tree[array_search($movedId, array_column($tree, 'id'), true)];
+    $tree = array_values(array_filter($tree, static fn (array $element): bool => $element['id'] !== $movedId));
+    $index = array_search($beforeId, array_column($tree, 'id'), true);
+    array_splice($tree, $index, 0, [$moved]);
+
+    return $tree;
+}
+
+$test('numeric-looking Bricks IDs keep their string identity in VGN-86 change lists', static function (): void {
+    $map = ['81683c' => '812345', 'own001' => '100001', 'own002' => '100002', 'c0de01' => '100003', 'prod01' => '100004'];
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $before = vg_bricks_tree_writer_renumber($before, $map);
+    $after = vg_bricks_tree_writer_renumber($after, $map);
+
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after, ['changed' => ['812345'], 'added' => ['100004'], 'removed' => ['100003']]);
+    $documents = VgBricksTreeWriter::validateTemplatePlan($plan);
+    vg_bricks_tree_writer_test($documents[124]['allowed_changed_ids'] === ['812345'], 'A numeric changed ID was not kept as its original string.');
+    vg_bricks_tree_writer_test($documents[124]['allowed_added_ids'] === ['100004'], 'A numeric added ID was not kept as its original string.');
+    vg_bricks_tree_writer_test($documents[124]['allowed_removed_ids'] === ['100003'], 'A numeric removed ID was not kept as its original string.');
+
+    $withChild = vg_bricks_tree_writer_vgn86_edit($after, '100001', static fn (array $element): array => array_replace($element, ['children' => ['100005']]));
+    $withChild[] = vg_bricks_tree_writer_node('100005', 'text-basic', '100001', [], ['label' => 'Numeric child']);
+    $plan = vg_bricks_tree_writer_vgn86_plan(
+        $before,
+        $withChild,
+        ['changed' => ['812345', '100001'], 'added' => ['100004', '100005'], 'removed' => ['100003']]
+    );
+    VgBricksTreeWriter::validateTemplatePlan($plan);
+
+    $plan = vg_bricks_tree_writer_vgn86_plan(
+        $before,
+        $withChild,
+        ['changed' => ['812345'], 'added' => ['100004', '100005'], 'removed' => ['100003']]
+    );
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan($plan),
+        'A child added under an unlisted numeric parent passed.'
+    );
+});
+
+$test('numeric-looking Bricks IDs keep their string identity in VGN-5B child additions', static function (): void {
+    $map = ['course1' => '171733', 'start01' => '100010', 'friend1' => '193933', 'remind1' => '100011'];
+    [$before, $after] = vg_bricks_tree_writer_fixtures();
+    $before = array_map(static fn (array $tree): array => vg_bricks_tree_writer_renumber($tree, $map), $before);
+    $after = array_map(static fn (array $tree): array => vg_bricks_tree_writer_renumber($tree, $map), $after);
+    $plan = vg_bricks_tree_writer_plan(
+        $before,
+        $after,
+        [1733 => ['changed' => ['171733'], 'added' => ['100010']], 933 => ['changed' => ['193933'], 'added' => ['100011']]]
+    );
+
+    $documents = VgBricksTreeWriter::validatePlan($plan);
+    vg_bricks_tree_writer_test($documents[1733]['allowed_added_ids'] === ['100010'], 'VGN-5B numeric added ID was not kept as a string.');
+    vg_bricks_tree_writer_test($documents[933]['allowed_changed_ids'] === ['193933'], 'VGN-5B numeric changed ID was not kept as a string.');
+
+    $state = vg_bricks_tree_writer_state($before);
+    $records = VgBricksTreeWriter::execute(
+        $plan,
+        static function (int $id) use (&$state): array { return $state[$id]; },
+        static fn (int $id, array $candidate): array => $candidate,
+        static function (int $id, array $candidate) use (&$state): void { $state[$id]['elements'] = $candidate; }
+    );
+    vg_bricks_tree_writer_test(count($records) === 2, 'VGN-5B numeric child additions did not verify both targets.');
+    vg_bricks_tree_writer_test($state[933]['elements'] === $after[933] && $state[1733]['elements'] === $after[1733], 'VGN-5B numeric child additions did not persist the exact planned trees.');
+});
+
+$test('protected top-level order cannot be reordered without a content change', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $reordered = vg_bricks_tree_writer_swap($after, 'vgpr00', 'vgpr10');
+
+    vg_bricks_tree_writer_expect_message(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $reordered)),
+        'placement of protected element',
+        'A reordered protected People and Event root passed without a content change.'
+    );
+});
+
+$test('a non-protected root cannot be placed between protected roots', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $between = vg_bricks_tree_writer_move_before($after, '81683c', 'vgpr10');
+
+    vg_bricks_tree_writer_expect_message(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $between)),
+        'placement of protected element',
+        'A non-protected root moved between protected roots passed.'
     );
 });
 

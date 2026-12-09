@@ -292,6 +292,8 @@ final class VgBricksTreeWriter
             throw new VgBricksTreeWriterException('Template plan lists a protected element as a permitted change.');
         }
 
+        self::assertProtectedPlacement($before, $after);
+
         $removed = [];
         $changed = [];
         foreach ($beforeById as $element) {
@@ -341,6 +343,47 @@ final class VgBricksTreeWriter
             || self::sortIds($changed) !== self::sortIds($document['allowed_changed_ids'])) {
             throw new VgBricksTreeWriterException('Template tree changes do not match the exact approved element ID lists.');
         }
+    }
+
+    /**
+     * Protected elements keep their top-level order and their existing neighbours among siblings. New elements may
+     * still be added elsewhere in the same parent, but not in a way that moves a protected hook, People section or
+     * source Event section relative to the existing content around it.
+     */
+    private static function assertProtectedPlacement(array $before, array $after): void
+    {
+        $beforeById = self::elementsById($before);
+        $afterById = self::elementsById($after);
+        $existingIds = array_column($before, 'id');
+
+        foreach (self::VGN86_PROTECTED_IDS as $protectedId) {
+            $parent = self::parentId($beforeById[$protectedId]);
+            $beforeGroup = $parent === 0 ? self::rootIds($before) : self::childIds($beforeById[$parent]);
+            $afterGroup = $parent === 0 ? self::rootIds($after) : self::childIds($afterById[$parent]);
+            if (self::existingNeighbours($beforeGroup, $protectedId, $existingIds)
+                !== self::existingNeighbours($afterGroup, $protectedId, $existingIds)) {
+                throw new VgBricksTreeWriterException("Planned template tree changes the placement of protected element {$protectedId}.");
+            }
+        }
+    }
+
+    /**
+     * @param list<string> $group
+     * @param list<string> $existingIds
+     * @return array{0:string|null,1:string|null}
+     */
+    private static function existingNeighbours(array $group, string $id, array $existingIds): array
+    {
+        $existing = array_values(array_filter(
+            $group,
+            static fn (string $sibling): bool => in_array($sibling, $existingIds, true)
+        ));
+        $index = array_search($id, $existing, true);
+        if ($index === false) {
+            throw new VgBricksTreeWriterException("Protected element {$id} is missing from its sibling group.");
+        }
+
+        return [$existing[$index - 1] ?? null, $existing[$index + 1] ?? null];
     }
 
     /**
@@ -620,15 +663,18 @@ final class VgBricksTreeWriter
             throw new VgBricksTreeWriterException("{$name} must be a list of Bricks element IDs.");
         }
 
+        // Keep the original strings: PHP array keys would turn numeric-looking IDs into integers.
         $ids = [];
+        $seen = [];
         foreach ($value as $id) {
-            if (! is_string($id) || preg_match('/\A[a-zA-Z0-9]{6,32}\z/', $id) !== 1 || isset($ids[$id])) {
+            if (! is_string($id) || preg_match('/\A[a-zA-Z0-9]{6,32}\z/', $id) !== 1 || isset($seen[$id])) {
                 throw new VgBricksTreeWriterException("{$name} contains an invalid or duplicate Bricks element ID.");
             }
-            $ids[$id] = true;
+            $seen[$id] = true;
+            $ids[] = $id;
         }
 
-        return array_keys($ids);
+        return $ids;
     }
 
     private static function validateTree(array $tree, string $description): void
