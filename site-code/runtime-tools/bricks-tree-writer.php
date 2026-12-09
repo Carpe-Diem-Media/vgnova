@@ -13,6 +13,26 @@ final class VgBricksTreeWriter
 {
     public const TARGET = 'vgnova-local-10039';
     public const BRICKS_VERSION = '2.4.5';
+    public const VGN86_PROFILE = 'vgn86-single-product-124';
+    public const VGN86_BRICKS_VERSION = '2.5';
+    public const VGN86_TEMPLATE_ID = 124;
+    public const VGN86_TEMPLATE_TYPE = 'wc_product';
+
+    /**
+     * Template hooks and the canonical People and Source Event sections. The VGN-86 profile may not add,
+     * remove, move, rename or modify these elements, and may not list them as changed.
+     */
+    public const VGN86_PROTECTED_IDS = [
+        '39992b', 'a6755e', 'a750e3', '6ba902', 'be747e',
+        'vgpr00', 'vgpr01', 'vgpr02', 'vgpr03', 'vgpr04',
+        'vgpr10', 'vgpr11', 'vgpr12', 'vgpr13', 'vgpr14',
+    ];
+
+    /** Native Bricks element names the VGN-86 profile may add. Custom code elements are never addable. */
+    public const VGN86_ADDABLE_NAMES = [
+        'block', 'container', 'div', 'heading', 'product-additional-information', 'product-content',
+        'product-gallery', 'product-reviews', 'product-stock', 'tabs-nested', 'text', 'text-basic',
+    ];
 
     /** @var array<int,string> */
     private const TARGET_POST_TYPES = [
@@ -172,6 +192,200 @@ final class VgBricksTreeWriter
         return $documents;
     }
 
+    /** @return 'vgn5b'|'vgn86' */
+    public static function planProfile(array $plan): string
+    {
+        if (! array_key_exists('profile', $plan)) {
+            return 'vgn5b';
+        }
+        if ($plan['profile'] === self::VGN86_PROFILE) {
+            return 'vgn86';
+        }
+
+        throw new VgBricksTreeWriterException('Plan profile is not an approved Bricks writer profile.');
+    }
+
+    /**
+     * Validate the VGN-86 Single Product 124 profile. The exact added, changed and removed element lists are
+     * the only permitted structural change set; protected elements and custom code elements are never permitted.
+     *
+     * @param array<string,mixed> $plan
+     * @return array<int,array<string,mixed>>
+     */
+    public static function validateTemplatePlan(array $plan): array
+    {
+        self::assertExactKeys($plan, ['schema_version', 'profile', 'target', 'bricks_version', 'documents'], 'plan');
+        if (($plan['schema_version'] ?? null) !== 2
+            || ($plan['profile'] ?? null) !== self::VGN86_PROFILE
+            || ($plan['target'] ?? null) !== self::TARGET
+            || ($plan['bricks_version'] ?? null) !== self::VGN86_BRICKS_VERSION
+            || ! is_array($plan['documents'] ?? null)
+            || ! array_is_list($plan['documents'])
+            || count($plan['documents']) !== 1) {
+            throw new VgBricksTreeWriterException('Template plan must bind Bricks 2.5 and exactly Single Product template 124.');
+        }
+
+        $document = $plan['documents'][0];
+        if (! is_array($document)) {
+            throw new VgBricksTreeWriterException('Template document plan must be a JSON object.');
+        }
+        self::assertExactKeys(
+            $document,
+            ['post_id', 'post_type', 'template_type', 'before_sha256', 'after_sha256', 'before_elements', 'elements', 'allowed_changed_ids', 'allowed_added_ids', 'allowed_removed_ids'],
+            'document'
+        );
+        if (($document['post_id'] ?? null) !== self::VGN86_TEMPLATE_ID
+            || ($document['post_type'] ?? null) !== 'bricks_template'
+            || ($document['template_type'] ?? null) !== self::VGN86_TEMPLATE_TYPE) {
+            throw new VgBricksTreeWriterException('Template plan does not match the approved Single Product template identity.');
+        }
+
+        foreach (['before_sha256', 'after_sha256'] as $digestKey) {
+            if (! is_string($document[$digestKey] ?? null) || preg_match('/\A[a-f0-9]{64}\z/', $document[$digestKey]) !== 1) {
+                throw new VgBricksTreeWriterException('Template document plan has an invalid tree SHA-256.');
+            }
+        }
+
+        $beforeElements = $document['before_elements'];
+        $elements = $document['elements'];
+        if (! is_array($beforeElements) || ! is_array($elements)) {
+            throw new VgBricksTreeWriterException('Planned template tree must be an array.');
+        }
+        self::validateTree($beforeElements, 'planned before tree');
+        self::validateTree($elements, 'planned template tree');
+        if (! hash_equals($document['before_sha256'], self::treeSha256($beforeElements))) {
+            throw new VgBricksTreeWriterException('Planned template before-tree SHA-256 does not match its exact tree.');
+        }
+        if (! hash_equals($document['after_sha256'], self::treeSha256($elements))) {
+            throw new VgBricksTreeWriterException('Planned template after-tree SHA-256 does not match its exact tree.');
+        }
+
+        $document['allowed_changed_ids'] = self::validateIdList($document['allowed_changed_ids'], 'allowed_changed_ids');
+        $document['allowed_added_ids'] = self::validateIdList($document['allowed_added_ids'], 'allowed_added_ids');
+        $document['allowed_removed_ids'] = self::validateIdList($document['allowed_removed_ids'], 'allowed_removed_ids');
+        $listed = array_merge($document['allowed_changed_ids'], $document['allowed_added_ids'], $document['allowed_removed_ids']);
+        if (count(array_unique($listed)) !== count($listed)) {
+            throw new VgBricksTreeWriterException('Changed, added and removed element ID lists must be disjoint.');
+        }
+        self::assertTemplateChange($beforeElements, $elements, $document);
+
+        return [self::VGN86_TEMPLATE_ID => $document];
+    }
+
+    /** @param array<string,mixed> $document */
+    private static function assertTemplateChange(array $before, array $after, array $document): void
+    {
+        $beforeById = self::elementsById($before);
+        $afterById = self::elementsById($after);
+
+        foreach (self::VGN86_PROTECTED_IDS as $protectedId) {
+            if (! isset($beforeById[$protectedId])
+                || ! isset($afterById[$protectedId])
+                || $afterById[$protectedId] !== $beforeById[$protectedId]) {
+                throw new VgBricksTreeWriterException("Planned template tree changes or removes protected element {$protectedId}.");
+            }
+        }
+        if (array_intersect(
+            array_merge($document['allowed_changed_ids'], $document['allowed_added_ids'], $document['allowed_removed_ids']),
+            self::VGN86_PROTECTED_IDS
+        ) !== []) {
+            throw new VgBricksTreeWriterException('Template plan lists a protected element as a permitted change.');
+        }
+
+        self::assertProtectedPlacement($before, $after);
+
+        $removed = [];
+        $changed = [];
+        foreach ($beforeById as $element) {
+            $id = $element['id'];
+            if (! array_key_exists($id, $afterById)) {
+                $removed[] = $id;
+                continue;
+            }
+
+            $afterElement = $afterById[$id];
+            if (self::parentId($element) !== self::parentId($afterElement) || $element['name'] !== $afterElement['name']) {
+                throw new VgBricksTreeWriterException("Planned template tree moves or renames existing element {$id}.");
+            }
+            if ($element !== $afterElement) {
+                $changed[] = $id;
+            }
+        }
+
+        $added = [];
+        foreach ($afterById as $element) {
+            $id = $element['id'];
+            if (array_key_exists($id, $beforeById)) {
+                continue;
+            }
+            if (self::parentId($element) === 0) {
+                throw new VgBricksTreeWriterException('A planned template element must be attached beneath an existing or planned parent.');
+            }
+            if (! in_array($element['name'], self::VGN86_ADDABLE_NAMES, true)) {
+                throw new VgBricksTreeWriterException("Planned template element {$id} uses a non-approved element name.");
+            }
+            $added[] = $id;
+        }
+
+        foreach ($afterById as $element) {
+            $id = $element['id'];
+            if ($element['name'] === 'code') {
+                throw new VgBricksTreeWriterException("Planned template tree contains a custom code element {$id}.");
+            }
+            if (in_array($id, $added, true)
+                && ! in_array(self::parentId($element), array_merge($document['allowed_changed_ids'], $document['allowed_added_ids']), true)) {
+                throw new VgBricksTreeWriterException("Planned template element {$id} is attached to an unlisted parent.");
+            }
+        }
+
+        if (self::sortIds($removed) !== self::sortIds($document['allowed_removed_ids'])
+            || self::sortIds($added) !== self::sortIds($document['allowed_added_ids'])
+            || self::sortIds($changed) !== self::sortIds($document['allowed_changed_ids'])) {
+            throw new VgBricksTreeWriterException('Template tree changes do not match the exact approved element ID lists.');
+        }
+    }
+
+    /**
+     * Protected elements keep their top-level order and their existing neighbours among siblings. New elements may
+     * still be added elsewhere in the same parent, but not in a way that moves a protected hook, People section or
+     * source Event section relative to the existing content around it.
+     */
+    private static function assertProtectedPlacement(array $before, array $after): void
+    {
+        $beforeById = self::elementsById($before);
+        $afterById = self::elementsById($after);
+        $existingIds = array_column($before, 'id');
+
+        foreach (self::VGN86_PROTECTED_IDS as $protectedId) {
+            $parent = self::parentId($beforeById[$protectedId]);
+            $beforeGroup = $parent === 0 ? self::rootIds($before) : self::childIds($beforeById[$parent]);
+            $afterGroup = $parent === 0 ? self::rootIds($after) : self::childIds($afterById[$parent]);
+            if (self::existingNeighbours($beforeGroup, $protectedId, $existingIds)
+                !== self::existingNeighbours($afterGroup, $protectedId, $existingIds)) {
+                throw new VgBricksTreeWriterException("Planned template tree changes the placement of protected element {$protectedId}.");
+            }
+        }
+    }
+
+    /**
+     * @param list<string> $group
+     * @param list<string> $existingIds
+     * @return array{0:string|null,1:string|null}
+     */
+    private static function existingNeighbours(array $group, string $id, array $existingIds): array
+    {
+        $existing = array_values(array_filter(
+            $group,
+            static fn (string $sibling): bool => in_array($sibling, $existingIds, true)
+        ));
+        $index = array_search($id, $existing, true);
+        if ($index === false) {
+            throw new VgBricksTreeWriterException("Protected element {$id} is missing from its sibling group.");
+        }
+
+        return [$existing[$index - 1] ?? null, $existing[$index + 1] ?? null];
+    }
+
     /**
      * @param array<string,mixed> $plan
      * @param callable(int):array<string,mixed> $readDocument
@@ -187,7 +401,42 @@ final class VgBricksTreeWriter
         callable $saveDocument,
         ?callable $onCompleted = null
     ): array {
-        $documents = self::validatePlan($plan);
+        return self::executeDocuments(self::validatePlan($plan), $readDocument, $normalizeElements, $saveDocument, $onCompleted);
+    }
+
+    /**
+     * @param array<string,mixed> $plan
+     * @param callable(int):array<string,mixed> $readDocument
+     * @param callable(int,array,array<string,mixed>):array $normalizeElements
+     * @param callable(int,array,array<string,mixed>):void $saveDocument
+     * @param callable(array<string,mixed>):void|null $onCompleted
+     * @return list<array<string,mixed>>
+     */
+    public static function executeTemplatePlan(
+        array $plan,
+        callable $readDocument,
+        callable $normalizeElements,
+        callable $saveDocument,
+        ?callable $onCompleted = null
+    ): array {
+        return self::executeDocuments(self::validateTemplatePlan($plan), $readDocument, $normalizeElements, $saveDocument, $onCompleted);
+    }
+
+    /**
+     * @param array<int,array<string,mixed>> $documents
+     * @param callable(int):array<string,mixed> $readDocument
+     * @param callable(int,array,array<string,mixed>):array $normalizeElements
+     * @param callable(int,array,array<string,mixed>):void $saveDocument
+     * @param callable(array<string,mixed>):void|null $onCompleted
+     * @return list<array<string,mixed>>
+     */
+    private static function executeDocuments(
+        array $documents,
+        callable $readDocument,
+        callable $normalizeElements,
+        callable $saveDocument,
+        ?callable $onCompleted
+    ): array {
         $prepared = [];
 
         // Refuse the whole operation before the first write if either before-image or sanitizer result differs.
@@ -303,7 +552,8 @@ final class VgBricksTreeWriter
 
         $changed = [];
         $added = [];
-        foreach ($beforeById as $id => $element) {
+        foreach ($beforeById as $element) {
+            $id = $element['id'];
             if (! array_key_exists($id, $afterById)) {
                 throw new VgBricksTreeWriterException('Planned Bricks tree deletes existing content.');
             }
@@ -338,7 +588,8 @@ final class VgBricksTreeWriter
             }
         }
 
-        foreach ($afterById as $id => $element) {
+        foreach ($afterById as $element) {
+            $id = $element['id'];
             if (array_key_exists($id, $beforeById)) {
                 continue;
             }
@@ -412,15 +663,18 @@ final class VgBricksTreeWriter
             throw new VgBricksTreeWriterException("{$name} must be a list of Bricks element IDs.");
         }
 
+        // Keep the original strings: PHP array keys would turn numeric-looking IDs into integers.
         $ids = [];
+        $seen = [];
         foreach ($value as $id) {
-            if (! is_string($id) || preg_match('/\A[a-zA-Z0-9]{6,32}\z/', $id) !== 1 || isset($ids[$id])) {
+            if (! is_string($id) || preg_match('/\A[a-zA-Z0-9]{6,32}\z/', $id) !== 1 || isset($seen[$id])) {
                 throw new VgBricksTreeWriterException("{$name} contains an invalid or duplicate Bricks element ID.");
             }
-            $ids[$id] = true;
+            $seen[$id] = true;
+            $ids[] = $id;
         }
 
-        return array_keys($ids);
+        return $ids;
     }
 
     private static function validateTree(array $tree, string $description): void
@@ -465,7 +719,8 @@ final class VgBricksTreeWriter
         }
 
         $rootIds = [];
-        foreach ($elements as $id => $element) {
+        foreach ($elements as $element) {
+            $id = $element['id'];
             $parentId = self::parentId($element);
             if ($parentId === 0) {
                 $rootIds[] = $id;
@@ -509,8 +764,8 @@ final class VgBricksTreeWriter
             $state[$id] = 2;
         };
 
-        foreach (array_keys($elements) as $id) {
-            $visitParent($id);
+        foreach ($elements as $element) {
+            $visitParent($element['id']);
         }
 
         $reachable = [];
