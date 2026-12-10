@@ -39,7 +39,14 @@ function vg_bricks_tree_writer_read_document(int $postId): array
  * @param array<string,mixed> $elements
  * @param array<string,mixed> $document
  */
-function vg_bricks_tree_writer_save_document(int $postId, array $elements, array $document): void
+function vg_bricks_tree_writer_save_document(
+    int $postId,
+    array $elements,
+    array $document,
+    ?int $referenceGeneration,
+    string &$stage,
+    ?string &$nativeCode
+): void
 {
     vg_runtime_mutation_assert_session('vgnova-local-10039');
     if (! defined('DOING_AJAX')) {
@@ -57,16 +64,17 @@ function vg_bricks_tree_writer_save_document(int $postId, array $elements, array
     $previousPost = $_POST;
     $previousRequest = $_REQUEST;
     $previousUserId = get_current_user_id();
-    $request = [
-        'postId' => $postId,
-        'nonce' => wp_create_nonce('bricks-nonce-builder'),
-        // Bricks 2.4.5 decodes the slashed JSON, sanitizes it, then saves the Bricks content meta.
-        'content' => wp_slash(wp_json_encode($elements)),
-    ];
-    if ($document['template_type'] !== null) {
-        // Bricks saves template content only inside its templateType switch, so templates must send it.
-        $request['templateType'] = $document['template_type'];
+    $encoded = wp_json_encode($elements);
+    if ($encoded === false) {
+        throw new VgBricksTreeWriterException('Could not encode the approved Bricks tree.');
     }
+    $request = VgBricksTreeWriter::nativeSaveRequest(
+        $postId,
+        $document['template_type'],
+        wp_create_nonce('bricks-nonce-builder'),
+        wp_slash($encoded),
+        $referenceGeneration
+    );
 
     $_POST = $request;
     $_REQUEST = array_merge($previousRequest, $request);
@@ -85,6 +93,7 @@ function vg_bricks_tree_writer_save_document(int $postId, array $elements, array
             throw new VgBricksTreeWriterException("Current WP-CLI user cannot save Bricks target {$postId}.");
         }
 
+        $stage = 'native_save_uncertain';
         do_action('wp_ajax_bricks_save_post');
     } catch (VgBricksTreeWriterAjaxResponse) {
         // The native handler prints its JSON result before calling wp_die().
@@ -95,13 +104,14 @@ function vg_bricks_tree_writer_save_document(int $postId, array $elements, array
         $_REQUEST = $previousRequest;
     }
 
-    if (! is_string($output)) {
-        throw new VgBricksTreeWriterException("Bricks save response for target {$postId} was unavailable.");
-    }
-
-    $response = json_decode(trim($output), true);
-    if (! is_array($response) || ($response['success'] ?? null) !== true) {
+    $response = VgBricksTreeWriter::nativeSaveResponse($output);
+    $stage = $response['stage'];
+    $nativeCode = $response['native_code'];
+    if ($stage === 'native_handler_rejection') {
         throw new VgBricksTreeWriterException("Bricks native save handler rejected target {$postId}.");
+    }
+    if ($stage === 'native_save_uncertain') {
+        throw new VgBricksTreeWriterException("Bricks save response for target {$postId} was unrecognized. Inspect persisted state before taking further action.");
     }
 }
 
@@ -113,6 +123,7 @@ $result = [
     'error' => null,
 ];
 $stage = 'preflight';
+$nativeCode = null;
 
 try {
     if (! defined('WP_CLI') || WP_CLI !== true || ! defined('ABSPATH')) {
@@ -121,13 +132,16 @@ try {
     if (home_url('/') !== 'http://localhost:10039/' || site_url('/') !== 'http://localhost:10039/') {
         throw new VgBricksTreeWriterException('WordPress site identity does not match the approved LocalWP target.');
     }
-    if (! isset($args) || ! is_array($args) || count($args) !== 2
+    if (! isset($args) || ! is_array($args) || ! in_array(count($args), [2, 3], true)
         || ! is_string($args[0] ?? null) || ! is_string($args[1] ?? null)) {
-        throw new VgBricksTreeWriterException('Pass the private plan path and its reviewed SHA-256 as two WP-CLI positional arguments.');
+        throw new VgBricksTreeWriterException('Pass the private plan path and its reviewed SHA-256, followed by the reviewed reference generation for VGN-86 only.');
     }
 
     $plan = VgBricksTreeWriter::loadPrivatePlan($args[0], $args[1]);
     $profile = VgBricksTreeWriter::planProfile($plan);
+    if (count($args) !== ($profile === 'vgn86' ? 3 : 2)) {
+        throw new VgBricksTreeWriterException('Only the VGN-86 profile requires the reviewed reference generation as a third argument.');
+    }
     $expectedBricksVersion = $profile === 'vgn86'
         ? VgBricksTreeWriter::VGN86_BRICKS_VERSION
         : VgBricksTreeWriter::BRICKS_VERSION;
@@ -149,7 +163,21 @@ try {
         }
     }
 
-    $stage = 'native_save';
+    $referenceGeneration = null;
+    if ($profile === 'vgn86') {
+        // Hold the same lock Bricks uses through its native save, including its own generation check.
+        if (! is_callable([Bricks\Builder_Variable_Renames::class, 'status'])
+            || ! is_callable([Bricks\Builder_Variable_Renames::class, 'acquire_save_lock'])
+            || Bricks\Builder_Variable_Renames::acquire_save_lock() !== true) {
+            throw new VgBricksTreeWriterException('Could not acquire the native Bricks save lock.');
+        }
+        $referenceGeneration = VgBricksTreeWriter::reviewedReferenceGeneration($args[2], Bricks\Builder_Variable_Renames::status());
+        $pendingCss = Bricks\Abilities\Design_Option_Store::read(Bricks\Builder_Derived_Css::OPTION, []);
+        if (Bricks\Builder_Variable_Renames::quarantine_notices() !== []
+            || ! is_array($pendingCss) || ($pendingCss['value'] ?? null) !== []) {
+            throw new VgBricksTreeWriterException('Bricks has pending variable repairs or derived CSS work outside this template save.');
+        }
+    }
     $execute = $profile === 'vgn86'
         ? VgBricksTreeWriter::executeTemplatePlan(...)
         : VgBricksTreeWriter::execute(...);
@@ -166,16 +194,19 @@ try {
             );
             return is_array($sanitized) ? wp_unslash($sanitized) : [];
         },
-        static function (int $postId, array $elements, array $document): void {
-            vg_bricks_tree_writer_save_document($postId, $elements, $document);
+        static function (int $postId, array $elements, array $document) use ($referenceGeneration, &$stage, &$nativeCode): void {
+            $stage = 'preflight';
+            vg_bricks_tree_writer_save_document($postId, $elements, $document, $referenceGeneration, $stage, $nativeCode);
         },
-        static function (array $record) use (&$result): void {
+        static function (array $record) use (&$result, &$stage): void {
             $result['completed'][] = $record;
+            $stage = 'preflight';
         }
     );
     $result['completed'] = $records;
     $result['ok'] = true;
     $stage = 'complete';
+    $result['stage'] = $stage;
 } catch (Throwable $error) {
     $result['error'] = [
         'stage' => $stage,
@@ -184,6 +215,9 @@ try {
             ? $error->getMessage()
             : 'Unexpected runtime failure. Stop and inspect the Bricks targets read-only.',
     ];
+    if ($nativeCode !== null) {
+        $result['error']['native_code'] = $nativeCode;
+    }
 }
 
 echo wp_json_encode($result, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";

@@ -110,6 +110,66 @@ final class VgBricksTreeWriter
         return hash('sha256', serialize($tree));
     }
 
+    public static function reviewedReferenceGeneration(mixed $reviewed, mixed $status): int
+    {
+        if (! is_string($reviewed) || preg_match('/\A(?:0|[1-9][0-9]*)\z/', $reviewed) !== 1) {
+            throw new VgBricksTreeWriterException('Reviewed Bricks reference generation must be a nonnegative integer.');
+        }
+        if (! is_array($status) || ! is_int($status['generation'] ?? null) || $status['generation'] < 0
+            || ! is_bool($status['complete'] ?? null)) {
+            throw new VgBricksTreeWriterException('Native Bricks reference generation or status is unavailable.');
+        }
+        if (! $status['complete']) {
+            throw new VgBricksTreeWriterException('A Bricks reference rename is pending.');
+        }
+        if ((string) $status['generation'] !== $reviewed) {
+            throw new VgBricksTreeWriterException('Live Bricks reference generation drifted from the reviewed value.');
+        }
+
+        return $status['generation'];
+    }
+
+    /** @return array<string,int|string> */
+    public static function nativeSaveRequest(
+        int $postId,
+        ?string $templateType,
+        string $nonce,
+        string $slashedContent,
+        ?int $referenceGeneration = null
+    ): array {
+        $request = ['postId' => $postId, 'nonce' => $nonce, 'content' => $slashedContent];
+        if ($templateType !== null) {
+            $request['templateType'] = $templateType;
+        }
+        if ($referenceGeneration !== null) {
+            $request['referenceRenameGeneration'] = $referenceGeneration;
+        }
+        return $request;
+    }
+
+    /** @return array{stage:string,native_code:?string} */
+    public static function nativeSaveResponse(string|false $output): array
+    {
+        $result = is_string($output) ? json_decode(trim($output), true) : null;
+        if (($result['success'] ?? null) === true) {
+            return ['stage' => 'persisted_readback', 'native_code' => null];
+        }
+        if (($result['success'] ?? null) !== false) {
+            return ['stage' => 'native_save_uncertain', 'native_code' => null];
+        }
+
+        $code = $result['data']['code'] ?? null;
+        $allowed = [
+            'bricks_invalid_datepicker_interval',
+            'builder_save_busy',
+            'builder_save_reference_generation_changed',
+            'builder_save_reference_repair_pending',
+            'builder_save_reference_storage_failed',
+            'builder_save_css_update_pending',
+        ];
+        return ['stage' => 'native_handler_rejection', 'native_code' => in_array($code, $allowed, true) ? $code : null];
+    }
+
     /** @param array<string,mixed> $plan
      *  @return array<int,array<string,mixed>>
      */
