@@ -237,6 +237,10 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/runtime-tests/tests/run-vgn86-recovery-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php",
             "classification": "test_only"
         },
@@ -303,6 +307,17 @@
         {
             "path": "site-code/runtime-tools/runtime-mutation-session.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn86-recovery.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/runtime-tools/restore-vgn86-template124.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "maintenance"
         },
         {
             "path": "site-code/runtime-tools/write-bricks-tree.php",
@@ -412,6 +427,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/includes/Product/ProductPeopleResolver.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Product/ProductTabConditions.php",
             "classification": "library"
         },
         {
@@ -611,6 +630,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/run-product-people-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-product-tab-conditions-tests.php",
             "classification": "test_only"
         },
         {

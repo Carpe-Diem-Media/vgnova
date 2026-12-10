@@ -304,8 +304,26 @@ final class VgBricksTreeWriter
             }
 
             $afterElement = $afterById[$id];
-            if (self::parentId($element) !== self::parentId($afterElement) || $element['name'] !== $afterElement['name']) {
+            $parent = self::parentId($element);
+            if ($parent !== self::parentId($afterElement)) {
                 throw new VgBricksTreeWriterException("Planned template tree moves or renames existing element {$id}.");
+            }
+            if ($element['name'] !== $afterElement['name']) {
+                // Template 124's legacy stock link occupies the slot immediately after the protected hook.
+                // Keep its ID and slot so the protected placement comparison remains unchanged.
+                if ($id !== 'd3c637' || $parent !== '38bec3'
+                    || $element['name'] !== 'text-link' || $afterElement['name'] !== 'product-stock'
+                    || self::childIds($element) !== [] || self::childIds($afterElement) !== []) {
+                    throw new VgBricksTreeWriterException("Planned template tree moves or renames existing element {$id}.");
+                }
+                $beforeSiblings = self::childIds($beforeById[$parent]);
+                $afterSiblings = self::childIds($afterById[$parent]);
+                $stockIndex = array_search($id, $beforeSiblings, true);
+                if ($stockIndex === false || ($beforeSiblings[$stockIndex - 1] ?? null) !== '6ba902'
+                    || ($afterSiblings[$stockIndex - 1] ?? null) !== '6ba902'
+                    || ($afterSiblings[$stockIndex] ?? null) !== $id) {
+                    throw new VgBricksTreeWriterException('Native stock replacement must keep its exact placement after hook 6ba902.');
+                }
             }
             if ($element !== $afterElement) {
                 $changed[] = $id;

@@ -788,6 +788,28 @@ $test('VGN-86 rejects reparenting, renaming, custom code, new roots and unapprov
     );
 });
 
+$test('VGN-86 permits only the same-position native replacement of the legacy stock link', static function (): void {
+    [$before] = vg_bricks_tree_writer_vgn86_fixtures();
+    $before = vg_bricks_tree_writer_vgn86_edit($before, 'vgpr04', static fn (array $element): array => array_replace($element, ['children' => ['38bec3']]));
+    $before = vg_bricks_tree_writer_vgn86_edit($before, '6ba902', static fn (array $element): array => array_replace($element, ['parent' => '38bec3']));
+    $before[] = vg_bricks_tree_writer_node('38bec3', 'div', 'vgpr04', ['6ba902', 'd3c637']);
+    $before[] = vg_bricks_tree_writer_node('d3c637', 'text-link', '38bec3');
+    $before = array_values(array_filter($before, static fn (array $element): bool => $element['id'] !== 'c0de01'));
+    $before = vg_bricks_tree_writer_vgn86_edit($before, '81683c', static fn (array $element): array => array_replace($element, ['children' => ['own001', 'own002']]));
+
+    $after = vg_bricks_tree_writer_vgn86_edit($before, 'd3c637', static fn (array $element): array => array_replace($element, ['name' => 'product-stock']));
+    $scope = ['changed' => ['d3c637'], 'added' => [], 'removed' => []];
+    VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $after, $scope));
+
+    // The old neighbour check ignores new IDs. The stock exception must still reject this position change.
+    $shifted = vg_bricks_tree_writer_vgn86_edit($after, '38bec3', static fn (array $element): array => array_replace($element, ['children' => ['6ba902', 'extra1', 'd3c637']]));
+    $shifted[] = vg_bricks_tree_writer_node('extra1', 'block', '38bec3');
+    vg_bricks_tree_writer_expect_failure(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan(vg_bricks_tree_writer_vgn86_plan($before, $shifted, ['changed' => ['38bec3', 'd3c637'], 'added' => ['extra1'], 'removed' => []])),
+        'A stock replacement shifted away from its original position passed.'
+    );
+});
+
 $test('VGN-86 execution checks the live before-image, sanitizer output and exact readback', static function (): void {
     [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
     $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
