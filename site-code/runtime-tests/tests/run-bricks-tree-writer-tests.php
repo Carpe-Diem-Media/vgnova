@@ -1049,4 +1049,22 @@ $test('Native responses distinguish rejection, uncertainty and acknowledged save
     }
 });
 
+$test('Alpha and Boston refinement routes through the Template 124 writer but rejects alternate trees', static function (): void {
+    [$before, $after] = vg_bricks_tree_writer_vgn86_fixtures();
+    $plan = vg_bricks_tree_writer_vgn86_plan($before, $after);
+    $plan['profile'] = 'vgn86-alpha-boston-124';
+    vg_bricks_tree_writer_test(VgBricksTreeWriter::planProfile($plan) === 'vgn86', 'Refinement did not select the native 2.5 writer.');
+    vg_bricks_tree_writer_expect_message(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan($plan),
+        'exact Alpha and Boston',
+        'Valid self-declared digests let an unreviewed refinement through.'
+    );
+    $plan['documents'][0]['post_id'] = 1733;
+    vg_bricks_tree_writer_expect_message(
+        static fn () => VgBricksTreeWriter::validateTemplatePlan($plan),
+        'template identity',
+        'The refinement can target a different document.'
+    );
+});
+
 echo "{$tests} Bricks tree writer tests passed.\n";

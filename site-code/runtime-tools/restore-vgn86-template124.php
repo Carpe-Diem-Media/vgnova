@@ -29,7 +29,9 @@ try {
         throw new Vgn86RecoveryException('Target, runtime, permissions or CSS mode does not match recovery scope.');
     }
     $plan = VgBricksTreeWriter::loadPrivatePlan($args[0], $args[1]);
-    Vgn86Recovery::validate($plan);
+    $baselineHash = hash('sha256', serialize($plan['baseline'] ?? null));
+    $profile = Vgn86Recovery::baselineProfile($baselineHash);
+    Vgn86Recovery::validate($plan, $baselineHash);
     global $wpdb;
     // SQL is limited to the exact template tree and modified timestamps. InnoDB and row locks are mandatory.
     foreach ([$wpdb->posts, $wpdb->postmeta] as $table) {
@@ -65,10 +67,10 @@ try {
     if ($wpdb->dbh !== $db) throw new Vgn86RecoveryException('Database connection changed; recovery stopped.');
     $baseline = serialize($plan['baseline']);
     vgn86_sql($db, "UPDATE {$wpdb->postmeta} SET meta_value = ? WHERE meta_id = ?", 'si', [$baseline, (int) $meta[BRICKS_DB_PAGE_CONTENT]['meta_id']]);
-    vgn86_sql($db, "UPDATE {$wpdb->posts} SET post_modified = ?, post_modified_gmt = ? WHERE ID = ?", 'ssi', [Vgn86Recovery::BASELINE_MODIFIED, Vgn86Recovery::BASELINE_MODIFIED_GMT, 124]);
+    vgn86_sql($db, "UPDATE {$wpdb->posts} SET post_modified = ?, post_modified_gmt = ? WHERE ID = ?", 'ssi', [$profile['modified'], $profile['modified_gmt'], 124]);
     $stored = vgn86_sql($db, "SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_id = ?", 'i', [(int) $meta[BRICKS_DB_PAGE_CONTENT]['meta_id']])->get_result()->fetch_assoc();
     $dates = vgn86_sql($db, "SELECT post_modified, post_modified_gmt FROM {$wpdb->posts} WHERE ID = ?", 'i', [124])->get_result()->fetch_assoc();
-    if (($stored['meta_value'] ?? null) !== $baseline || $dates !== ['post_modified' => Vgn86Recovery::BASELINE_MODIFIED, 'post_modified_gmt' => Vgn86Recovery::BASELINE_MODIFIED_GMT]) {
+    if (($stored['meta_value'] ?? null) !== $baseline || $dates !== ['post_modified' => $profile['modified'], 'post_modified_gmt' => $profile['modified_gmt']]) {
         throw new Vgn86RecoveryException('Transactional recovery readback failed.');
     }
     vg_runtime_mutation_assert_session('vgnova-local-10039');
@@ -86,8 +88,8 @@ try {
         'modified_gmt' => $postReadback instanceof WP_Post ? $postReadback->post_modified_gmt : null,
         'template_types' => get_post_meta(124, BRICKS_DB_TEMPLATE_TYPE, false),
         'editor_modes' => get_post_meta(124, BRICKS_DB_EDITOR_MODE, false),
-    ]);
-    $result = ['ok' => true, 'stage' => 'complete', 'tree_sha256' => Vgn86Recovery::BASELINE_SHA256];
+    ], $profile);
+    $result = ['ok' => true, 'stage' => 'complete', 'tree_sha256' => $baselineHash];
 } catch (Throwable $error) {
     if ($transaction) {
         try { $db->rollback(); } catch (Throwable) {}
