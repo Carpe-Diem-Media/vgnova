@@ -995,4 +995,58 @@ $test('a non-protected root cannot be placed between protected roots', static fu
     );
 });
 
+$test('Bricks 2.5 request carries the reviewed native generation, including zero', static function (): void {
+    $generation = VgBricksTreeWriter::reviewedReferenceGeneration('0', ['generation' => 0, 'complete' => true]);
+    vg_bricks_tree_writer_test(VgBricksTreeWriter::nativeSaveRequest(124, 'wc_product', 'nonce', 'encoded', $generation) === [
+        'postId' => 124, 'nonce' => 'nonce', 'content' => 'encoded', 'templateType' => 'wc_product',
+        'referenceRenameGeneration' => 0,
+    ], 'Bricks 2.5 request lost generation zero or added unrelated settings.');
+});
+
+$test('Bricks 2.5 rejects invalid, unavailable, stale and pending reference generations', static function (): void {
+    foreach ([
+        [null, ['generation' => 0, 'complete' => true], 'Reviewed'],
+        ['00', ['generation' => 0, 'complete' => true], 'Reviewed'],
+        ['-1', ['generation' => 0, 'complete' => true], 'Reviewed'],
+        ['0', null, 'unavailable'],
+        ['0', ['complete' => true], 'unavailable'],
+        ['0', ['generation' => '0', 'complete' => true], 'unavailable'],
+        ['0', ['generation' => -1, 'complete' => true], 'unavailable'],
+        ['0', ['generation' => 0], 'unavailable'],
+        ['0', ['generation' => 1, 'complete' => true], 'drifted'],
+        ['0', ['generation' => 0, 'complete' => false], 'pending'],
+    ] as [$reviewed, $status, $reason]) {
+        vg_bricks_tree_writer_expect_message(
+            static fn () => VgBricksTreeWriter::reviewedReferenceGeneration($reviewed, $status),
+            $reason,
+            'An unreviewed reference generation was accepted.'
+        );
+    }
+});
+
+$test('Bricks 2.4.5 page and template keep the existing save fields', static function (): void {
+    vg_bricks_tree_writer_test(VgBricksTreeWriter::nativeSaveRequest(933, null, 'nonce', 'encoded') === [
+        'postId' => 933, 'nonce' => 'nonce', 'content' => 'encoded',
+    ], 'The legacy page request changed.');
+    vg_bricks_tree_writer_test(VgBricksTreeWriter::nativeSaveRequest(1733, 'content', 'nonce', 'encoded') === [
+        'postId' => 1733, 'nonce' => 'nonce', 'content' => 'encoded', 'templateType' => 'content',
+    ], 'The legacy template request changed.');
+});
+
+$test('Native responses distinguish rejection, uncertainty and acknowledged save without leaking data', static function (): void {
+    foreach ([
+        ['{"success":true}', 'persisted_readback', null],
+        ['{"success":false,"data":{"code":"builder_save_reference_generation_changed","message":"private"}}',
+            'native_handler_rejection', 'builder_save_reference_generation_changed'],
+        ['{"success":false,"data":{"code":"untrusted_code","message":"private"}}', 'native_handler_rejection', null],
+        ['"unexpected raw output"', 'native_save_uncertain', null],
+        [false, 'native_save_uncertain', null],
+    ] as [$output, $stage, $code]) {
+        vg_bricks_tree_writer_test(
+            VgBricksTreeWriter::nativeSaveResponse($output) === ['stage' => $stage, 'native_code' => $code],
+            'Native response classification or redaction differs.'
+        );
+    }
+});
+
 echo "{$tests} Bricks tree writer tests passed.\n";
