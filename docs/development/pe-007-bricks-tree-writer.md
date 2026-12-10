@@ -10,7 +10,7 @@ The entrypoint asserts the live PE-007 session for `vgnova-local-10039` before r
 - **VGN-86 Single Product** (`profile` = `vgn86-single-product-124`, `schema_version` 2, `bricks_version` `2.5`): one target, WooCommerce single-product template `124` (`bricks_template`, template type `wc_product`).
 - **VGN-86 Alpha and Boston refinement** (`profile` = `vgn86-alpha-boston-124`): the same target, schema and generation argument. The writer binds this operation to the complete captured 57-element before tree and the exact proposed after tree. Its inventory must match the two trees. The move allowance applies only to these fingerprints and requires separate execution authorization.
 
-The VGN-86 profile is narrower than the VGN-5B contract. It permits changes only inside the exact `allowed_changed_ids`, `allowed_added_ids` and `allowed_removed_ids` lists. It refuses:
+The VGN-86 Single Product profile is narrower than the VGN-5B contract. It permits changes only inside the exact `allowed_changed_ids`, `allowed_added_ids` and `allowed_removed_ids` lists. It refuses:
 
 - any change to the 15 protected VGN-86 hook and Frames elements (`39992b`, `a6755e`, `a750e3`, `6ba902`, `be747e`, `vgpr00`–`vgpr04`, `vgpr10`–`vgpr14`), including listing them as permitted changes or removing them;
 - moved or renamed existing elements, except the childless legacy stock link `d3c637`, which may become a native `product-stock` element under `38bec3` at its existing index immediately after hook `6ba902`;
