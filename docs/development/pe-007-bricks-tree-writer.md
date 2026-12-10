@@ -7,9 +7,10 @@ The entrypoint asserts the live PE-007 session for `vgnova-local-10039` before r
 ## Approved profiles
 
 - **VGN-5B** (no `profile` field, `schema_version` 1): child additions to Course template `1733` and page `933`, as described below.
-- **VGN-86 Single Product** (`profile` = `vgn86-single-product-124`, `schema_version` 2, `bricks_version` `2.5`): one target, WooCommerce single-product template `124` (`bricks_template`, template type `wc_product`). Other profiles are refused.
+- **VGN-86 Single Product** (`profile` = `vgn86-single-product-124`, `schema_version` 2, `bricks_version` `2.5`): one target, WooCommerce single-product template `124` (`bricks_template`, template type `wc_product`).
+- **VGN-86 Alpha and Boston refinement** (`profile` = `vgn86-alpha-boston-124`): the same target, schema and generation argument. The writer binds this operation to the complete captured 57-element before tree and the exact proposed after tree. Its inventory must match the two trees. The move allowance applies only to these fingerprints and requires separate execution authorization.
 
-The VGN-86 profile is narrower than the VGN-5B contract. It permits changes only inside the exact `allowed_changed_ids`, `allowed_added_ids` and `allowed_removed_ids` lists. It refuses:
+The VGN-86 Single Product profile is narrower than the VGN-5B contract. It permits changes only inside the exact `allowed_changed_ids`, `allowed_added_ids` and `allowed_removed_ids` lists. It refuses:
 
 - any change to the 15 protected VGN-86 hook and Frames elements (`39992b`, `a6755e`, `a750e3`, `6ba902`, `be747e`, `vgpr00`–`vgpr04`, `vgpr10`–`vgpr14`), including listing them as permitted changes or removing them;
 - moved or renamed existing elements, except the childless legacy stock link `d3c637`, which may become a native `product-stock` element under `38bec3` at its existing index immediately after hook `6ba902`;
@@ -65,13 +66,15 @@ This separate executable is source preparation, not runtime-write authorization.
 
 The fresh read-only Template 124 baseline captured 2026-12-10 has PHP serialized tree SHA-256 `788c9e4b04a57091d5b6e2fafff6e38b374307b5fa8e0eb22f6c320910fb3088`, post-modified and post-modified-GMT `2026-04-20 10:38:43`, and editor mode `bricks`. Its complete private post/meta/revision inventory has SHA-256 `2e226dbdeed7aeda4351859257366ed2249f6e1bc6a06383dd741668d5e341fd`; preserve that private snapshot and verify its provenance. Do not print the tree, code, or snapshot. The tree digest binds the original code elements verbatim; no arbitrary replacement code or target is accepted.
 
+A second fixed baseline is the working 57-element tree captured read-only on 2026-12-10: PHP serialized SHA-256 `cfbcb2a6234e94e8bdab4a65c264007a334b23d809298137a60855f144925d2f`, with both post-modified timestamps `2026-12-10 15:05:40`. The private export `/tmp/vgn86-working-57-baseline-20261210.json` had SHA-256 `c4497013d8027a2a040748ced417183fc455083864cae6eb60336f17cd7ba724` at capture, owner-only mode `0600`, template type `wc_product` and editor mode `bricks`. Preserve and independently verify its provenance; temporary storage is not durable. Revision `2496` belonged to template `124` and contained the same serialized tree at capture. Bricks revision selection loads revision data into the builder; a subsequent native save is required and does not itself restore the captured timestamps, so it is not this exact recovery. The guarded executable selects one of the two fixed timestamp pairs solely from the baseline tree digest; the original baseline remains available. Neither baseline authorizes a runtime write.
+
 For each authorized attempt, independently capture a fresh full current tree, its PHP serialized digest, both post-modified fields, editor mode, template type, post type, status, site and Bricks version. Review the exact observed current state and confirm there is no concurrent editor. Build a private JSON object with exactly these fields:
 
 ```json
 {"baseline": "COMPLETE_CAPTURED_ORIGINAL_TREE_ARRAY", "current": "COMPLETE_FRESH_CURRENT_TREE_ARRAY", "current_modified": "YYYY-MM-DD HH:MM:SS", "current_modified_gmt": "YYYY-MM-DD HH:MM:SS", "current_editor_mode": "bricks"}
 ```
 
-Replace both quoted placeholders with the actual complete JSON arrays, including any existing code settings unchanged; the timestamps must be copied from the freshly observed current post. Do not infer current values from the planned after-tree or historical revision. Use a private, owner-only regular file at an absolute canonical path, mode `0600`, then calculate and independently review the exact file SHA-256. The loader enforces the 4 MiB limit, ownership, permissions and reviewed file hash. The recovery validates the fixed original tree digest and compares the complete current tree and current timestamps against the reviewed values under database row locks immediately before writing. A plan with extra keys is rejected.
+Replace both quoted placeholders with the actual complete JSON arrays, including any existing code settings unchanged; the timestamps must be copied from the freshly observed current post. Do not infer current values from the planned after-tree or historical revision. Use a private, owner-only regular file at an absolute canonical path, mode `0600`, then calculate and independently review the exact file SHA-256. The loader enforces the 4 MiB limit, ownership, permissions and reviewed file hash. The recovery validates one of the two fixed tree digests and compares the complete current tree and current timestamps against the reviewed values under database row locks immediately before writing. A plan with extra keys is rejected.
 
 For example, with private `BASELINE_EXPORT.json` and `CURRENT_EXPORT.json` files, each containing an `elements` array and the current export also containing `post_modified`, `post_modified_gmt` and `editor_mode`, construct the file without printing its contents:
 

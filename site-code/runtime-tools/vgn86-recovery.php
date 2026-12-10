@@ -10,6 +10,18 @@ final class Vgn86Recovery
     public const BASELINE_MODIFIED = '2026-04-20 10:38:43';
     public const BASELINE_MODIFIED_GMT = '2026-04-20 10:38:43';
 
+    public const WORKING_BASELINE_SHA256 = 'cfbcb2a6234e94e8bdab4a65c264007a334b23d809298137a60855f144925d2f';
+
+    /** Only separately captured trees and their corresponding dates are eligible. */
+    public static function baselineProfile(string $hash): array
+    {
+        return match ($hash) {
+            self::BASELINE_SHA256 => ['modified' => self::BASELINE_MODIFIED, 'modified_gmt' => self::BASELINE_MODIFIED_GMT],
+            self::WORKING_BASELINE_SHA256 => ['modified' => '2026-12-10 15:05:40', 'modified_gmt' => '2026-12-10 15:05:40'],
+            default => throw new Vgn86RecoveryException('Unknown fixed-baseline recovery tree.'),
+        };
+    }
+
     public static function validate(array $plan, string $baselineHash = self::BASELINE_SHA256): void
     {
         $keys = array_keys($plan);
@@ -37,11 +49,12 @@ final class Vgn86Recovery
             throw new Vgn86RecoveryException('Reviewed current state changed.');
         }
     }
-    public static function assertRestored(array $baseline, array $state): void
+    public static function assertRestored(array $baseline, array $state, ?array $profile = null): void
     {
+        $profile ??= self::baselineProfile(self::BASELINE_SHA256);
         if (($state['trees'] ?? null) !== [$baseline]
-            || ($state['modified'] ?? null) !== self::BASELINE_MODIFIED
-            || ($state['modified_gmt'] ?? null) !== self::BASELINE_MODIFIED_GMT
+            || ($state['modified'] ?? null) !== $profile['modified']
+            || ($state['modified_gmt'] ?? null) !== $profile['modified_gmt']
             || ($state['template_types'] ?? null) !== ['wc_product']
             || ($state['editor_modes'] ?? null) !== ['bricks']) {
             throw new Vgn86RecoveryException('Committed recovery readback failed; stop and inspect read-only.');

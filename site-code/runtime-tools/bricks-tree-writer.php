@@ -14,9 +14,13 @@ final class VgBricksTreeWriter
     public const TARGET = 'vgnova-local-10039';
     public const BRICKS_VERSION = '2.4.5';
     public const VGN86_PROFILE = 'vgn86-single-product-124';
+    public const VGN86_REFINEMENT_PROFILE = 'vgn86-alpha-boston-124';
     public const VGN86_BRICKS_VERSION = '2.5';
     public const VGN86_TEMPLATE_ID = 124;
     public const VGN86_TEMPLATE_TYPE = 'wc_product';
+
+    private const VGN86_REFINEMENT_BEFORE_SHA256 = 'cfbcb2a6234e94e8bdab4a65c264007a334b23d809298137a60855f144925d2f';
+    private const VGN86_REFINEMENT_AFTER_SHA256 = 'c111418003d572a1b660ae8bd1f41a4da430f38e2ddbee66eb92a94f81ba3902';
 
     /**
      * Template hooks and the canonical People and Source Event sections. The VGN-86 profile may not add,
@@ -258,7 +262,7 @@ final class VgBricksTreeWriter
         if (! array_key_exists('profile', $plan)) {
             return 'vgn5b';
         }
-        if ($plan['profile'] === self::VGN86_PROFILE) {
+        if (in_array($plan['profile'], [self::VGN86_PROFILE, self::VGN86_REFINEMENT_PROFILE], true)) {
             return 'vgn86';
         }
 
@@ -276,7 +280,7 @@ final class VgBricksTreeWriter
     {
         self::assertExactKeys($plan, ['schema_version', 'profile', 'target', 'bricks_version', 'documents'], 'plan');
         if (($plan['schema_version'] ?? null) !== 2
-            || ($plan['profile'] ?? null) !== self::VGN86_PROFILE
+            || ! in_array($plan['profile'] ?? null, [self::VGN86_PROFILE, self::VGN86_REFINEMENT_PROFILE], true)
             || ($plan['target'] ?? null) !== self::TARGET
             || ($plan['bricks_version'] ?? null) !== self::VGN86_BRICKS_VERSION
             || ! is_array($plan['documents'] ?? null)
@@ -327,9 +331,38 @@ final class VgBricksTreeWriter
         if (count(array_unique($listed)) !== count($listed)) {
             throw new VgBricksTreeWriterException('Changed, added and removed element ID lists must be disjoint.');
         }
-        self::assertTemplateChange($beforeElements, $elements, $document);
+        if ($plan['profile'] === self::VGN86_REFINEMENT_PROFILE) {
+            self::assertTemplateRefinement($document);
+        } else {
+            self::assertTemplateChange($beforeElements, $elements, $document);
+        }
 
         return [self::VGN86_TEMPLATE_ID => $document];
+    }
+
+    /** The complete tree pins authorize only the reviewed section and relocation, not arbitrary edits. */
+    private static function assertTemplateRefinement(array $document): void
+    {
+        if ($document['before_sha256'] !== self::VGN86_REFINEMENT_BEFORE_SHA256
+            || $document['after_sha256'] !== self::VGN86_REFINEMENT_AFTER_SHA256) {
+            throw new VgBricksTreeWriterException('Template 124 refinement must match the exact Alpha and Boston before and after trees.');
+        }
+
+        $before = self::elementsById($document['before_elements']);
+        $after = self::elementsById($document['elements']);
+        $changed = [];
+        foreach (array_intersect_key($after, $before) as $id => $record) {
+            if ($record !== $before[$id]) {
+                $changed[] = $record['id'];
+            }
+        }
+        $added = array_column(array_diff_key($after, $before), 'id');
+        $removed = array_column(array_diff_key($before, $after), 'id');
+        if (self::sortIds($changed) !== self::sortIds($document['allowed_changed_ids'])
+            || self::sortIds($added) !== self::sortIds($document['allowed_added_ids'])
+            || self::sortIds($removed) !== self::sortIds($document['allowed_removed_ids'])) {
+            throw new VgBricksTreeWriterException('Refinement inventory does not match the exact tree changes.');
+        }
     }
 
     /** @param array<string,mixed> $document */
