@@ -15,6 +15,7 @@ php site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.
 node site-code/voelgoed-platform-core/tests/js/journey-intent-focus.test.js
 php site-code/voelgoed-platform-core/tests/run-product-contribution-tests.php
 php site-code/voelgoed-platform-core/tests/run-product-people-tests.php
+php site-code/voelgoed-platform-core/tests/run-product-tab-conditions-tests.php
 php site-code/voelgoed-platform-core/tests/run-person-native-relationship-tests.php
 php site-code/person-foundation/tests/run-person-foundation-tests.php
 php site-code/person-foundation/tests/run-person-profile-migration-tests.php
@@ -33,6 +34,7 @@ php site-code/runtime-tests/tests/run-runtime-mutation-core-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-policy-tests.php
 php site-code/runtime-tests/tests/run-bricks-tree-writer-tests.php
+php site-code/runtime-tests/tests/run-vgn86-recovery-tests.php
 php site-code/bin/tests/test-person-publication-source-policy.php
 python3 site-code/runtime-tests/tests/test_fcm_self_featured_integration.py
 python3 site-code/runtime-tests/tests/test_platform_core_deployment.py
