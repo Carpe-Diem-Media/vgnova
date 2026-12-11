@@ -72,3 +72,24 @@ foreach ($tree as $element) {
     }
 }
 check(!str_contains(json_encode($tree), 'programme_communications'), 'Internal templates absent from public markup');
+
+function masteriyo_get_course($id) {
+    return new class {
+        public function is_visible() { global $listed; return $listed; }
+    };
+}
+function get_the_terms($id, $taxonomy) { global $terms; return $terms; }
+function wp_list_pluck($items, $key) { return array_column($items, $key); }
+$pages[8] = new WP_Post(8, 0);
+$pages[8]->post_type = 'mto-course';
+$fields['programme_resources'] = [8];
+$listed = false;
+$terms = false;
+check($query([], [], 'vgprlp')['post__in'] === [0], 'Hidden Masteriyo course excluded');
+$listed = true;
+check($query([], [], 'vgprlp')['post__in'] === [8], 'Visible Masteriyo course linked');
+$terms = [(object) ['name' => 'exclude-from-catalog']];
+check($query([], [], 'vgprlp')['post__in'] === [0], 'Masteriyo catalogue term takes precedence');
+function current_user_can($cap) { return false; }
+$save = $hooks['acf/pre_update_value'];
+check($save(null, [123], 2, ['key' => 'field_vg_programme_communications']) === false, 'Unauthorised draft CRM edit blocked');

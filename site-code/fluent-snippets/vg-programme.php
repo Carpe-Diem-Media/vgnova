@@ -50,22 +50,43 @@ add_filter('acf/prepare_field/key=field_vg_programme_communications', static fun
     return $field;
 });
 
-add_filter('acf/validate_value/key=field_vg_programme_communications', static function ($valid, $value) {
+function vg_programme_validate_email_links($valid, $value) {
     if (!vg_programme_can_link_email()) {
         return 'Jy het nie toegang tot e-possjablone nie.';
+    }
+    if (empty($value)) {
+        return $valid;
     }
     $ids = wp_parse_id_list($value);
     if ($ids && count($ids) !== \FluentCrm\App\Models\Template::emailTemplates(['draft', 'publish'])->whereIn('ID', $ids)->count()) {
         return 'Kies ’n bestaande e-possjabloon.';
     }
     return $valid;
-}, 10, 2);
+}
+
+add_filter('acf/validate_value/key=field_vg_programme_communications', 'vg_programme_validate_email_links', 10, 2);
+// ACF skips normal publish validation on draft saves.
+add_filter('acf/pre_update_value', static function ($check, $value, $post_id, $field) {
+    if (($field['key'] ?? '') === 'field_vg_programme_communications'
+        && vg_programme_validate_email_links(true, $value) !== true) {
+        return false;
+    }
+    return $check;
+}, 10, 4);
 
 add_filter('acf/validate_value/key=field_vg_programme_end', static function ($valid, $end) {
     $fields = $_POST['acf'] ?? [];
     $start = $fields['field_vg_programme_start'] ?? '';
     if ($valid === true && ($fields['field_vg_programme_schedule'] ?? '') === 'dated' && $start > $end) {
         return 'Die einddatum kan nie voor die begindatum wees nie.';
+    }
+    return $valid;
+}, 10, 2);
+
+add_filter('acf/validate_value/key=field_vg_programme_vote_close', static function ($valid, $end) {
+    $start = $_POST['acf']['field_vg_programme_vote_open'] ?? '';
+    if ($valid === true && ($start || $end) && (!$start || !$end || $start > $end)) {
+        return 'Kies ’n geldige begin- en einddatum vir die stemming.';
     }
     return $valid;
 }, 10, 2);
@@ -98,6 +119,13 @@ function vg_programme_visible(int $id): bool
         !pmpro_has_membership_access($id)) {
         return false;
     }
+    if ($post->post_type === 'mto-course') {
+        $course = function_exists('masteriyo_get_course') ? masteriyo_get_course($id) : false;
+        // Masteriyo 3.5.1 does not always hydrate the catalogue exclusion on its model.
+        $terms = get_the_terms($id, 'course_visibility');
+        return $course && $course->is_visible() && ($terms === false ||
+            (is_array($terms) && !in_array('exclude-from-catalog', wp_list_pluck($terms, 'name'), true)));
+    }
     if ($post->post_type === 'product') {
         $product = function_exists('wc_get_product') ? wc_get_product($id) : false;
         return $product && $product->is_visible();
@@ -106,10 +134,10 @@ function vg_programme_visible(int $id): bool
         return true;
     }
     $role = vg_programme_role($post);
-    if (!$role || ($role === 'edition' && !vg_programme_period($id))) {
+    if ($role === 'edition' && !vg_programme_period($id)) {
         return false;
     }
-    return $role === 'directory' || vg_programme_visible($post->post_parent);
+    return !$role || $role === 'directory' || vg_programme_visible($post->post_parent);
 }
 
 add_action('template_redirect', static function () {
@@ -125,18 +153,19 @@ add_action('template_redirect', static function () {
 }, 1);
 
 add_filter('bricks/posts/query_vars', static function ($query, $settings, $element) {
-    $fields = ['vgpplp' => 'people', 'vgprlp' => 'resources', 'vgpolp' => 'offers'];
+    $fields = ['vgpplp' => 'people', 'vgprlp' => 'resources', 'vgpolp' => 'offers',
+        'vgpchl' => 'challenge', 'vgpapp' => 'application', 'vgpfin' => 'finalists'];
     if ($element !== 'vgpidx' && !isset($fields[$element])) {
         return $query;
     }
     $page = get_queried_object();
     $ids = [];
-    if ($page instanceof WP_Post && function_exists('get_field') && vg_programme_visible($page->ID)) {
+    if ($page instanceof WP_Post && vg_programme_role($page) && function_exists('get_field') && vg_programme_visible($page->ID)) {
         if ($element === 'vgpidx' && vg_programme_role($page) !== 'edition') {
             $ids = get_posts(['post_type' => 'page', 'post_parent' => $page->ID, 'fields' => 'ids',
                 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC']);
         } elseif (isset($fields[$element])) {
-            $ids = get_field('programme_' . $fields[$element], $page->ID) ?: [];
+            $ids = (array) (get_field('programme_' . $fields[$element], $page->ID) ?: []);
         }
     }
     // WP_Query treats an empty inclusion list as unrestricted.

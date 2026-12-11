@@ -328,6 +328,405 @@
     "label": "description"
   },
   {
+    "id": "vpcsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpccon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpccon",
+    "name": "container",
+    "parent": "vpcsec",
+    "children": [
+      "vpchdg",
+      "vpcgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpchdg",
+    "name": "heading",
+    "parent": "vpccon",
+    "children": [],
+    "settings": {
+      "text": "Begin met die uitdaging",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpcgrd",
+    "name": "block",
+    "parent": "vpccon",
+    "children": [
+      "vgpchl"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpchl",
+    "name": "block",
+    "parent": "vpcgrd",
+    "children": [
+      "vpclnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "mto-course"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpclnk",
+    "name": "block",
+    "parent": "vgpchl",
+    "children": [
+      "vpcpic",
+      "vpcttl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpcpic",
+    "name": "image",
+    "parent": "vpclnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpcpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpcttl",
+    "name": "heading",
+    "parent": "vpclnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vpasec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpacon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpacon",
+    "name": "container",
+    "parent": "vpasec",
+    "children": [
+      "vpahdg",
+      "vpagrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpahdg",
+    "name": "heading",
+    "parent": "vpacon",
+    "children": [],
+    "settings": {
+      "text": "Doen aansoek",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpagrd",
+    "name": "block",
+    "parent": "vpacon",
+    "children": [
+      "vgpapp"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpapp",
+    "name": "block",
+    "parent": "vpagrd",
+    "children": [
+      "vpalnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "page"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpalnk",
+    "name": "block",
+    "parent": "vgpapp",
+    "children": [
+      "vpapic",
+      "vpattl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpapic",
+    "name": "image",
+    "parent": "vpalnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpapic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpattl",
+    "name": "heading",
+    "parent": "vpalnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vpfsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpfcon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpfcon",
+    "name": "container",
+    "parent": "vpfsec",
+    "children": [
+      "vpfhdg",
+      "vpfgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpfhdg",
+    "name": "heading",
+    "parent": "vpfcon",
+    "children": [],
+    "settings": {
+      "text": "Ontmoet die deelnemers",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpfgrd",
+    "name": "block",
+    "parent": "vpfcon",
+    "children": [
+      "vgpfin"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpfin",
+    "name": "block",
+    "parent": "vpfgrd",
+    "children": [
+      "vpflnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpflnk",
+    "name": "block",
+    "parent": "vgpfin",
+    "children": [
+      "vpfpic",
+      "vpfttl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpfpic",
+    "name": "image",
+    "parent": "vpflnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpfpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpfttl",
+    "name": "heading",
+    "parent": "vpflnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
     "id": "vppsec",
     "name": "section",
     "parent": 0,
@@ -681,5 +1080,50 @@
       "_cssClasses": "vgp-name"
     },
     "label": "name"
+  },
+  {
+    "id": "vgpvot",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgpvct"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-vote"
+    },
+    "label": "vote"
+  },
+  {
+    "id": "vgpvct",
+    "name": "container",
+    "parent": "vgpvot",
+    "children": [
+      "vgpshc"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vgpshc",
+    "name": "shortcode",
+    "parent": "vgpvct",
+    "children": [],
+    "settings": {
+      "shortcode": "[vg_readers_choice]",
+      "_conditions": [
+        [
+          {
+            "id": "vgpcon",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_programme_vote_open}",
+            "compare": "empty_not"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-ballot"
+    },
+    "label": "ballot"
   }
 ]
