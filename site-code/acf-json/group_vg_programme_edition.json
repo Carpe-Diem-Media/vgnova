@@ -1,0 +1,100 @@
+{
+    "key": "group_vg_programme_edition",
+    "title": "Program · Uitgawe",
+    "fields": [
+        {
+            "key": "field_vg_programme_schedule",
+            "name": "programme_schedule",
+            "label": "Program: Tydperk",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "choices": {
+                "dated": "Vaste datums",
+                "evergreen": "Deurlopend"
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "ui": 1,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_programme_start",
+            "name": "programme_start",
+            "label": "Program: Begindatum",
+            "type": "date_picker",
+            "instructions": "Volgens die webwerf se plaaslike tyd.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_programme_schedule",
+                        "operator": "==",
+                        "value": "dated"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_programme_end",
+            "name": "programme_end",
+            "label": "Program: Einddatum",
+            "type": "date_picker",
+            "instructions": "Volgens die webwerf se plaaslike tyd.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_programme_schedule",
+                        "operator": "==",
+                        "value": "dated"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "vg_programme"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Only for pages in the programme directory. The page hierarchy determines the editorial role.",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797031101
+}
