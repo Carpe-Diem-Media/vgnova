@@ -1,0 +1,143 @@
+<?php
+/** One published kompetisie is one edition. No entry or winner processing. */
+function vg_competition_stage(int $id): string
+{
+    if (!function_exists('get_field') || get_post_status($id) !== 'publish') {
+        return 'draft';
+    }
+    $start = get_field('competition_start', $id, false);
+    $end = get_field('competition_end', $id, false);
+    if (!$start || !$end || $end <= $start) {
+        return 'draft';
+    }
+    $now = current_time('mysql');
+    if ($now < $start) {
+        return 'upcoming';
+    }
+    if ($now < $end) {
+        return 'open';
+    }
+    return get_field('competition_release', $id) && trim((string) get_field('competition_result', $id))
+        ? 'result' : 'closed';
+}
+
+function vg_competition_public(int $id): bool
+{
+    $post = get_post($id);
+    if (!$post || $post->post_status !== 'publish' || $post->post_password !== '' ||
+        !is_post_publicly_viewable($post) || !function_exists('pmpro_has_membership_access') ||
+        !pmpro_has_membership_access($id)) {
+        return false;
+    }
+    if ($post->post_type === 'product') {
+        $product = function_exists('wc_get_product') ? wc_get_product($id) : false;
+        return $product && $product->is_visible();
+    }
+    return $post->post_type === 'kompetisie' && vg_competition_stage($id) !== 'draft';
+}
+
+// Save a complete draft before publishing. Entry records stay internal until VGN-68.
+add_filter('wp_insert_post_data', static function ($data, $input) {
+    if (!in_array($data['post_status'], ['publish', 'future'], true)) {
+        return $data;
+    }
+    if ($data['post_type'] === 'kompetisie_entry') {
+        $data['post_status'] = 'draft';
+    }
+    if ($data['post_type'] !== 'kompetisie') {
+        return $data;
+    }
+    $id = (int) ($input['ID'] ?? 0);
+    foreach (['start', 'end', 'prize', 'rules', 'version', 'selection', 'entry_mode', 'channels'] as $name) {
+        if (!$id || !function_exists('get_field') || !get_field('competition_' . $name, $id, false)) {
+            $data['post_status'] = 'draft';
+            return $data;
+        }
+    }
+    if (get_field('competition_end', $id, false) <= get_field('competition_start', $id, false)) {
+        $data['post_status'] = 'draft';
+    }
+    return $data;
+}, 20, 2);
+
+add_filter('acf/validate_value/key=field_vg_competition_end', static function ($valid, $value) {
+    $start = $_POST['acf']['field_vg_competition_start'] ?? '';
+    return $valid === true && $start && $value <= $start ? 'Die sluitingstyd moet ná die opening wees.' : $valid;
+}, 10, 2);
+
+function vg_competition_forms(): array
+{
+    $choices = [];
+    if (class_exists(\FluentForm\App\Models\Form::class)) {
+        foreach (\FluentForm\App\Models\Form::select(['id', 'title'])->get() as $form) {
+            if (\FluentForm\App\Modules\Acl\Acl::hasPermission('fluentform_forms_manager', $form->id)) {
+                $choices[$form->id] = $form->title;
+            }
+        }
+    }
+    return $choices;
+}
+
+add_filter('acf/prepare_field/key=field_vg_competition_form', static function ($field) {
+    $field['choices'] = vg_competition_forms();
+    return $field['choices'] ? $field : false;
+});
+
+add_filter('acf/pre_update_value', static function ($check, $value, $id, $field) {
+    if (($field['key'] ?? '') !== 'field_vg_competition_form') {
+        return $check;
+    }
+    $forms = vg_competition_forms();
+    if (!$forms || ($value && !isset($forms[$value]))) {
+        return false;
+    }
+    $old = get_field('competition_form', $id, false);
+    return $old && !isset($forms[$old]) ? false : $check;
+}, 10, 4);
+
+add_action('template_redirect', static function () {
+    if (is_singular('kompetisie') && !vg_competition_public(get_queried_object_id())
+        && !(is_preview() && current_user_can('edit_post', get_queried_object_id()))) {
+        $GLOBALS['wp_query']->set_404();
+        status_header(404);
+        nocache_headers();
+    }
+});
+
+add_filter('bricks/posts/query_vars', static function ($query, $settings, $element) {
+    $fields = ['v89vip' => 'campaign_vip', 'v89off' => 'campaign_offers',
+        'v89cmp' => 'campaign_editions', 'v89pro' => 'competition_products'];
+    if (!isset($fields[$element])) {
+        return $query;
+    }
+    $id = get_queried_object_id();
+    $ids = [];
+    if (function_exists('get_field') && ($element === 'v89pro' || get_field('campaign_enabled', $id))) {
+        $ids = get_field($fields[$element], $id) ?: [];
+        if ($element === 'v89off') {
+            $ids = array_diff($ids, get_field('campaign_vip', $id) ?: []);
+        }
+    }
+    $query['post__in'] = array_values(array_filter($ids, 'vg_competition_public')) ?: [0];
+    $query['orderby'] = 'post__in';
+    return $query;
+}, 10, 3);
+
+function vg_competition_labels($text, $post)
+{
+    if (!is_string($text) || !str_contains($text, '{vg_comp_') || !($post instanceof WP_Post)) {
+        return $text;
+    }
+    $id = $post->ID;
+    if ($post->post_type === 'product') {
+        $product = wc_get_product($id);
+        return str_replace('{vg_comp_stock}', $product && $product->is_in_stock() ? 'Beskikbaar' : 'Uitverkoop', $text);
+    }
+    $stage = vg_competition_stage($id);
+    $labels = ['draft' => 'Konsep', 'upcoming' => 'Binnekort', 'open' => 'Inskrywings oop',
+        'closed' => 'Inskrywings gesluit', 'result' => 'Uitslag bekend'];
+    $result = $stage === 'result' ? esc_html(get_field('competition_result', $id)) : '';
+    return strtr($text, ['{vg_comp_stage}' => $labels[$stage], '{vg_comp_result}' => $result]);
+}
+add_filter('bricks/dynamic_data/render_content', 'vg_competition_labels', 10, 2);
+add_filter('bricks/dynamic_data/render_tag', 'vg_competition_labels', 11, 2);
