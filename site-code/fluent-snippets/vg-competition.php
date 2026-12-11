@@ -124,7 +124,7 @@ add_action('template_redirect', static function () {
 
 // The native archive query can include password-protected and provider-restricted editions.
 add_filter('bricks/element/render', static function ($render, $element) {
-    return $element->id === 'vgcolo' && get_post_type() === 'kompetisie'
+    return $element->id === 'vgcolo' && \Bricks\Query::is_looping('vgcolo')
         ? $render && vg_competition_public(get_the_ID()) : $render;
 }, 10, 2);
 

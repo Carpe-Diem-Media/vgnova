@@ -89,3 +89,7 @@ $_POST['acf'] = ['field_vg_competition_end' => '2025-01-01 00:00:00'];
 check($save($record, ['ID' => 2])['post_status'] === 'draft', 'Submitted window supersedes stored dates');
 $fields[2]['competition_rules'] = '';
 check(!vg_competition_public(2), 'Incomplete edition not advertised after cron publication');
+$campaign = json_decode(file_get_contents(__DIR__ . '/campaign.json'), true, flags: JSON_THROW_ON_ERROR);
+$link = array_column($campaign, null, 'id')['vcbook'];
+$conditions = $link['settings']['_conditions'];
+check(count($conditions) === 1 && array_column($conditions[0], 'dynamic_data') === ['{acf_campaign_enabled}', '{acf_campaign_booking}'], 'Booking requires both an active placement and a configured link');
