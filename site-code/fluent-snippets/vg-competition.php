@@ -88,7 +88,7 @@ add_filter('acf/pre_update_value', static function ($check, $value, $id, $field)
         return $check;
     }
     $forms = vg_competition_forms();
-    if (!$forms || ($value && !isset($forms[$value]))) {
+    if (!$forms || ($value && (!is_scalar($value) || !isset($forms[$value])))) {
         return false;
     }
     $old = get_field('competition_form', $id, false);
@@ -104,6 +104,12 @@ add_action('template_redirect', static function () {
     }
 });
 
+// The native archive query can include password-protected and provider-restricted editions.
+add_filter('bricks/element/render', static function ($render, $element) {
+    return $element->id === 'vgcolo' && get_post_type() === 'kompetisie'
+        ? $render && vg_competition_public(get_the_ID()) : $render;
+}, 10, 2);
+
 add_filter('bricks/posts/query_vars', static function ($query, $settings, $element) {
     $fields = ['v89vip' => 'campaign_vip', 'v89off' => 'campaign_offers',
         'v89cmp' => 'campaign_editions', 'v89pro' => 'competition_products'];
@@ -115,6 +121,13 @@ add_filter('bricks/posts/query_vars', static function ($query, $settings, $eleme
     if (function_exists('get_field') && ($element === 'v89pro' || get_field('campaign_enabled', $id))) {
         $ids = get_field($fields[$element], $id) ?: [];
         if ($element === 'v89off') {
+            // The edition owns the qualifying product. Show it once alongside other offers.
+            foreach (get_field('campaign_editions', $id) ?: [] as $edition) {
+                if (vg_competition_public($edition) && in_array('product', get_field('competition_channels', $edition) ?: [], true)) {
+                    $ids = array_merge($ids, get_field('competition_products', $edition) ?: []);
+                }
+            }
+            $ids = array_unique($ids);
             $ids = array_diff($ids, get_field('campaign_vip', $id) ?: []);
         }
     }
@@ -132,6 +145,10 @@ function vg_competition_labels($text, $post)
     if ($post->post_type === 'product') {
         $product = wc_get_product($id);
         return str_replace('{vg_comp_stock}', $product && $product->is_in_stock() ? 'Beskikbaar' : 'Uitverkoop', $text);
+    }
+    if ($post->post_type === 'page') {
+        $link = get_field('campaign_booking', $id);
+        return str_replace('{vg_comp_booking}', esc_html(($link['title'] ?? '') ?: 'Bespreek direk'), $text);
     }
     $stage = vg_competition_stage($id);
     $labels = ['draft' => 'Konsep', 'upcoming' => 'Binnekort', 'open' => 'Inskrywings oop',
