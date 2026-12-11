@@ -1,5 +1,5 @@
 <?php
-/** Local staging ballot only. Verification links must be captured by a local action. */
+/** Local staging ballot only. Verification goes to LocalWP Mailpit. */
 function vg_readers_choice_edition(int $id): bool
 {
     $page = get_post($id);
@@ -50,6 +50,12 @@ function vg_readers_choice_verify(string $token): ?array
         return null;
     }
     return ['edition' => (int) $matches[1], 'finalist' => (int) $matches[2], 'identity' => $matches[4]];
+}
+
+function vg_readers_choice_confirmation(string $token, string $fingerprint): ?array
+{
+    // Opening another verification link in a second tab replaces the shared cookie.
+    return hash_equals(hash('sha256', $token), $fingerprint) ? vg_readers_choice_verify($token) : null;
 }
 
 function vg_readers_choice_record(array $vote): bool
@@ -113,7 +119,7 @@ function vg_readers_choice_mailpit(string $email, string $url): bool
 }
 
 add_action('template_redirect', static function () {
-    if (!is_page() || wp_get_environment_type() !== 'local') {
+    if (!is_page() || wp_get_environment_type() !== 'local' || !function_exists('vg_programme_role')) {
         return;
     }
     $id = get_queried_object_id();
@@ -143,11 +149,12 @@ add_action('template_redirect', static function () {
                 $status = 'confirm';
             }
         } elseif ($action === 'confirm') {
-            $vote = vg_readers_choice_verify(sanitize_text_field(wp_unslash($_COOKIE['vg_rc_verify'] ?? '')));
+            $token = sanitize_text_field(wp_unslash($_COOKIE['vg_rc_verify'] ?? ''));
+            $vote = vg_readers_choice_confirmation($token, sanitize_text_field(wp_unslash($_POST['vg_rc_choice'] ?? '')));
             if ($vote && $vote['edition'] === $id) {
                 $status = vg_readers_choice_record($vote) ? 'voted' : 'invalid';
+                setcookie('vg_rc_verify', '', ['expires' => time() - HOUR_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax']);
             }
-            setcookie('vg_rc_verify', '', ['expires' => time() - HOUR_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax']);
         }
     }
     wp_safe_redirect(add_query_arg('vg_rc_status', $status, get_permalink($id)));
@@ -174,7 +181,8 @@ add_shortcode('vg_readers_choice', static function () {
     } elseif ($status === 'confirm' && isset($_COOKIE['vg_rc_verify']) && ($vote = vg_readers_choice_verify(sanitize_text_field(wp_unslash($_COOKIE['vg_rc_verify'])))) && $vote['edition'] === $id && in_array($vote['finalist'], $finalists, true)) {
         echo '<form method="post"><p>Bevestig jou stem vir ' . esc_html(get_the_title($vote['finalist'])) . '.</p>';
         wp_nonce_field('vg_rc_' . $id, 'vg_rc_nonce');
-        echo '<input type="hidden" name="vg_rc_action" value="confirm"><button type="submit">Bevestig my stem</button></form>';
+        echo '<input type="hidden" name="vg_rc_choice" value="' . esc_attr(hash('sha256', wp_unslash($_COOKIE['vg_rc_verify']))) . '">';
+        echo '<input type="hidden" name="vg_rc_action" value="confirm" ><button type="submit">Bevestig my stem</button></form>';
     } else {
         echo '<form method="post"><fieldset><legend>Kies jou gunsteling</legend>';
         foreach ($finalists as $finalist) {
@@ -184,9 +192,9 @@ add_shortcode('vg_readers_choice', static function () {
         wp_nonce_field('vg_rc_' . $id, 'vg_rc_nonce');
         echo '<input type="hidden" name="vg_rc_action" value="request"><button type="submit">Versoek verifikasie</button></form>';
     }
-    if (get_field('programme_show_totals', $id)) {
+    if (get_field('programme_show_totals', $id) || current_user_can('edit_post', $id)) {
         $totals = vg_readers_choice_totals($id);
-        echo '<h3>Stemme</h3><ul>';
+        echo get_field('programme_show_totals', $id) ? '<h3>Stemme</h3><ul>' : '<h3>Stemme (slegs vir redakteurs)</h3><ul>';
         foreach ($finalists as $finalist) {
             echo '<li>' . esc_html(get_the_title($finalist)) . ': ' . esc_html((string) ($totals[$finalist] ?? 0)) . '</li>';
         }

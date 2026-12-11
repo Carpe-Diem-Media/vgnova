@@ -47,3 +47,8 @@ $second = vg_readers_choice_verify(vg_readers_choice_token(1, 2, 'second@example
 check(vg_readers_choice_record($second) && vg_readers_choice_totals(1) === [2 => 2], 'Votes grouped by finalist');
 $hidden = [3]; $other = vg_readers_choice_verify(vg_readers_choice_token(1, 3, 'third@example.com'));
 check(!vg_readers_choice_record($other), 'Withdrawn finalist cannot receive vote');
+
+$first = vg_readers_choice_token(1, 2, 'tabs@example.test');
+$later = vg_readers_choice_token(1, 3, 'tabs@example.test');
+check(vg_readers_choice_confirmation($later, hash('sha256', $first)) === null, 'Stale tab cannot confirm a replaced ballot');
+check(vg_readers_choice_confirmation($later, hash('sha256', $later))['finalist'] === 3, 'Matching tab confirms the displayed finalist');
