@@ -23,6 +23,9 @@ $pages = [1 => new WP_Post(1, 0), 2 => new WP_Post(2, 1), 3 => new WP_Post(3, 2)
 $fields = ['programme_schedule' => 'dated', 'programme_start' => '20270501', 'programme_end' => '20270531'];
 $day = '20270501';
 $denied = 0;
+$preview = false;
+$can_edit = false;
+function is_preview() { global $preview; return $preview; }
 function get_page_by_path($path, ...$args) { return $path === 'programme' ? get_post(1) : null; }
 function get_post($id) { global $pages; return $pages[$id] ?? null; }
 function get_queried_object() { return get_post(2); }
@@ -60,8 +63,19 @@ $pages[2]->post_password = '';
 $denied = 2;
 check(!vg_programme_visible(3), 'Inherited PMPro restriction');
 $denied = 0;
+$pages[5] = new WP_Post(5, 4);
+$denied = 4;
+check(!vg_programme_visible(5), 'Ordinary application child respects denied ancestor');
+$denied = 0;
+$pages[4]->post_status = 'draft';
+check(!vg_programme_visible(5), 'Ordinary application child respects unpublished ancestor');
+$pages[4]->post_status = 'publish';
 $query = $hooks['bricks/posts/query_vars'];
 check($query([], [], 'vgprlp')['post__in'] === [0], 'Empty relationships never query all posts');
+$fields['programme_application'] = [5];
+$denied = 4;
+check($query([], [], 'vgpapp')['post__in'] === [0], 'Application shelf excludes child of denied ancestor');
+$denied = 0;
 check($query(['x' => 1], [], 'other') === ['x' => 1], 'Other Bricks loops unchanged');
 $tree = json_decode(file_get_contents(__DIR__ . '/programme.json'), true, flags: JSON_THROW_ON_ERROR);
 $elements = array_column($tree, null, 'id');
@@ -90,6 +104,18 @@ $listed = true;
 check($query([], [], 'vgprlp')['post__in'] === [8], 'Visible Masteriyo course linked');
 $terms = [(object) ['name' => 'exclude-from-catalog']];
 check($query([], [], 'vgprlp')['post__in'] === [0], 'Masteriyo catalogue term takes precedence');
-function current_user_can($cap) { return false; }
+function current_user_can($cap, ...$args) { global $can_edit; return $cap === 'edit_post' && $can_edit; }
+$terms = false;
+$pages[2]->post_status = 'draft';
+$preview = true;
+check(!vg_programme_visible(2), 'Draft remains invisible to voting eligibility');
+check($query([], [], 'vgprlp')['post__in'] === [0], 'Unauthorised draft preview has no relationships');
+$can_edit = true;
+check($query([], [], 'vgprlp')['post__in'] === [8], 'Authorised draft preview shows visible relationships');
+$listed = false;
+check($query([], [], 'vgprlp')['post__in'] === [0], 'Draft preview excludes hidden relationship targets');
+$preview = false;
+check($query([], [], 'vgprlp')['post__in'] === [0], 'Draft outside preview has no relationships');
+$can_edit = false;
 $save = $hooks['acf/pre_update_value'];
 check($save(null, [123], 2, ['key' => 'field_vg_programme_communications']) === false, 'Unauthorised draft CRM edit blocked');

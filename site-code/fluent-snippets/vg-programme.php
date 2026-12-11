@@ -137,7 +137,7 @@ function vg_programme_visible(int $id): bool
     if ($role === 'edition' && !vg_programme_period($id)) {
         return false;
     }
-    return !$role || $role === 'directory' || vg_programme_visible($post->post_parent);
+    return !$post->post_parent || vg_programme_visible($post->post_parent);
 }
 
 add_action('template_redirect', static function () {
@@ -160,7 +160,9 @@ add_filter('bricks/posts/query_vars', static function ($query, $settings, $eleme
     }
     $page = get_queried_object();
     $ids = [];
-    if ($page instanceof WP_Post && vg_programme_role($page) && function_exists('get_field') && vg_programme_visible($page->ID)) {
+    if ($page instanceof WP_Post && vg_programme_role($page) && function_exists('get_field')
+        && (vg_programme_visible($page->ID) || ($page->post_status === 'draft' && is_preview()
+            && current_user_can('edit_post', $page->ID)))) {
         if ($element === 'vgpidx' && vg_programme_role($page) !== 'edition') {
             $ids = get_posts(['post_type' => 'page', 'post_parent' => $page->ID, 'fields' => 'ids',
                 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC']);
