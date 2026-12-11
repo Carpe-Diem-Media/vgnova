@@ -21,6 +21,14 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/competitions/test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-competition.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/bin/check-person-publication-source.php",
             "classification": "library"
         },

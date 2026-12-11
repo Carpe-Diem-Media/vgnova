@@ -1,15 +1,37 @@
 <?php
+// WordPress schedules before ACF persists the submitted edit. Check both the
+// effective submission and the saved values used by public queries.
+function vg_competition_complete(int $id, array $submitted = []): bool
+{
+    if (!$id || !function_exists('get_field')) {
+        return false;
+    }
+    $values = [];
+    foreach (['start', 'end', 'prize', 'rules', 'version', 'selection', 'entry_mode', 'channels'] as $name) {
+        $key = 'field_vg_competition_' . $name;
+        $value = array_key_exists($key, $submitted) ? $submitted[$key] : get_field('competition_' . $name, $id, false);
+        if ($name === 'channels' ? !is_array($value) || !array_filter($value) : !is_string($value) || trim($value) === '') {
+            return false;
+        }
+        $values[$name] = $value;
+    }
+    foreach (['start', 'end'] as $boundary) {
+        $date = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $values[$boundary]);
+        if (!$date || $date->format('Y-m-d H:i:s') !== $values[$boundary]) {
+            return false;
+        }
+    }
+    return $values['end'] > $values['start'];
+}
+
 /** One published kompetisie is one edition. No entry or winner processing. */
 function vg_competition_stage(int $id): string
 {
-    if (!function_exists('get_field') || get_post_status($id) !== 'publish') {
+    if (get_post_status($id) !== 'publish' || !vg_competition_complete($id)) {
         return 'draft';
     }
     $start = get_field('competition_start', $id, false);
     $end = get_field('competition_end', $id, false);
-    if (!$start || !$end || $end <= $start) {
-        return 'draft';
-    }
     $now = current_time('mysql');
     if ($now < $start) {
         return 'upcoming';
@@ -48,13 +70,8 @@ add_filter('wp_insert_post_data', static function ($data, $input) {
         return $data;
     }
     $id = (int) ($input['ID'] ?? 0);
-    foreach (['start', 'end', 'prize', 'rules', 'version', 'selection', 'entry_mode', 'channels'] as $name) {
-        if (!$id || !function_exists('get_field') || !get_field('competition_' . $name, $id, false)) {
-            $data['post_status'] = 'draft';
-            return $data;
-        }
-    }
-    if (get_field('competition_end', $id, false) <= get_field('competition_start', $id, false)) {
+    $submitted = is_array($_POST['acf'] ?? null) ? $_POST['acf'] : [];
+    if (!vg_competition_complete($id, $submitted)) {
         $data['post_status'] = 'draft';
     }
     return $data;
@@ -92,7 +109,8 @@ add_filter('acf/pre_update_value', static function ($check, $value, $id, $field)
         return false;
     }
     $old = get_field('competition_form', $id, false);
-    return $old && !isset($forms[$old]) ? false : $check;
+    // Preserve out-of-scope forms but allow a deleted reference to be replaced.
+    return $old && !isset($forms[$old]) && \FluentForm\App\Models\Form::find($old) ? false : $check;
 }, 10, 4);
 
 add_action('template_redirect', static function () {
@@ -120,6 +138,9 @@ add_filter('bricks/posts/query_vars', static function ($query, $settings, $eleme
     $ids = [];
     if (function_exists('get_field') && ($element === 'v89pro' || get_field('campaign_enabled', $id))) {
         $ids = get_field($fields[$element], $id) ?: [];
+        if ($element === 'v89pro' && !in_array('product', get_field('competition_channels', $id) ?: [], true)) {
+            $ids = [];
+        }
         if ($element === 'v89off') {
             // The edition owns the qualifying product. Show it once alongside other offers.
             foreach (get_field('campaign_editions', $id) ?: [] as $edition) {
