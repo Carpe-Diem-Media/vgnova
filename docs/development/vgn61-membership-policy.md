@@ -2,7 +2,7 @@
 
 Source review, 12 December 2026. [VGN-61](https://app.plane.so/symphony-development/browse/VGN-61) covers F-05. The owner clarified F-53–55 for this draft. F-03/04 payment evidence, release selection, staging and sign-off remain separate. The owner authorised only local draft variation pricing and tier ranks. The plugin pin and execution flags remain unchanged.
 
-See the [renewal scenarios and proposed benefit thresholds](vgn61-renewal-and-benefits.md) for decisions still open.
+See the [manual price preview and independent programme matrices](vgn61-renewal-and-benefits.md). Staff select monthly offers separately for each programme. Specific benefit allocations remain open.
 
 ## Decisions
 
@@ -33,7 +33,7 @@ The owner chose the current sale amount for signup and every renewal. Retain the
 | Voelgoednetwerk | Goud | 10 | 20 | 920 | 224 / 299 | 2240 / 2990 |
 | Voelgoednetwerk | Platinum | 5 | 21 | 923 | 344 / 444 | 3440 / 4440 |
 
-Each variation lacked the WCS subscription base price. The installed WCS save handler stores the regular amount in that field. After restoring that value through Woo product metadata, WCS selected the active sale price. The variations have no scheduled sale end, signup fee or trial. Keep the products unpublished pending verification of checkout, stored subscription and renewal. Changing the catalogue does not reprice existing subscriptions. Any existing-member increase needs a separate decision on calculation basis, effective date and notice.
+Each variation lacked the WCS subscription base price. The installed WCS save handler stores the regular amount in that field. After restoring that value through Woo product metadata, WCS selected the active sale price. The variations have no scheduled sale end, signup fee or trial. Keep the products unpublished pending verification of checkout, stored subscription and renewal. Changing the catalogue does not reprice existing subscriptions. Model manual increases from the current recurring rate, rounded to the nearest R10. All existing rates stay unchanged. Effective dates, notice and execution require separate approval.
 
 The [plugin mapping model](https://github.com/Carpe-Diem-Media/voelgoed-member-perks/blob/20930a3aa47160b3b9780a12dc3cd4492eb9e32e/docs/planning/PROGRAMME_AND_LEVEL_MAPPING_MODEL.md#93-level_rank) assigns stronger tiers smaller ranks. The original ascending ranks reversed eligibility on 78 of 140 comparisons. The corrected ACF ranks passed all 140. No member records or claims were used. A fresh readback confirmed all other mapping fields and feature flags were unchanged.
 

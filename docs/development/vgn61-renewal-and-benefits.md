@@ -1,52 +1,61 @@
 # VGN-61 · Renewal and benefit decisions
 
-Draft for owner review. This document cannot change a subscription, publish an offer or grant access. The [membership policy](vgn61-membership-policy.md) records the approved catalogue amounts and existing access rules.
+Owner decisions recorded 12 December 2026. Prices are preview-only. No rate change, benefit allocation, publication or access grant is authorised. The [membership policy](vgn61-membership-policy.md) records the approved catalogue amounts and existing access rules.
 
 ## NATIVE CAPABILITY REVIEW
 
-WooCommerce Subscriptions stores the recurring agreement separately from the product listing. An edit to a variation affects new purchases. For existing members, use the subscription line and its billing period. The original recurring amount requires reliable signup evidence. The installed WCS method `WC_Subscription::get_total_initial_payment()` returns the parent order total, which may contain unrelated items or fees.
+WooCommerce Subscriptions stores the recurring agreement separately from the product listing. An edit to a variation affects new purchases. For existing members, use the subscription line and its billing period. Use the current recurring amount for that line. The signup amount is historical context. The installed WCS method `WC_Subscription::get_total_initial_payment()` returns the parent order total, which may contain unrelated items or fees.
 
-[WooCommerce’s batch update guide](https://woocommerce.com/document/automatewoo/examples/subscription-workflows/bulk-update-subscription-prices/) documents setting a product line price with AutomateWoo. That extension is absent locally. The documented fixed-price action alone does not establish an individual member’s original rate. The installed Paystack adapter declares amount-change support. Actual gateway processing remains untested. Member Perks excludes renewal carts, so a member discount cannot implement this adjustment. No new plugin, billing engine or scheduled job is proposed.
+[WooCommerce’s batch update guide](https://woocommerce.com/document/automatewoo/examples/subscription-workflows/bulk-update-subscription-prices/) documents setting a product line price with AutomateWoo. That extension is absent locally. A bulk update is outside this preview. The installed Paystack adapter declares amount-change support. Actual gateway processing remains untested. Member Perks excludes renewal carts, so a member discount cannot implement this adjustment. No new plugin, billing engine or scheduled job is proposed.
 
-## Renewal review
+## Manual price previews
 
-Keep the approved sale price at signup and renewal unless the owner approves a distinct increase. Monthly and annual contracts use their own billing-period amount. Never multiply a monthly amount to infer an annual agreement.
+Keep existing rates unchanged. The owner decides whether and when to model an increase. No calendar, anniversary, renewal or monthly benefit cycle initiates a change.
 
-Consider a member who joined at R100 and now pays R110. These examples use a hypothetical 10% increase.
+1. Start with the current recurring membership amount for the selected monthly or annual agreement. Exclude signup fees, shipping and unrelated purchases. Never infer an annual rate by multiplying a monthly one.
+2. For a positive percentage, multiply the current rate by one plus the percentage. Round the result to the nearest R10. The preview rounds halfway values up. A zero percentage leaves the current rate unchanged. Reject negative percentages and missing or invalid amounts.
+3. Show the unrounded calculation, rounded amount, rand difference and effective percentage. Flag any lower result as **Review decrease** and keep the existing rate. An equal result means **No change**.
+4. A later increase compounds from the rate actually in force. A previous preview does not establish a new rate.
 
-| Calculation | Next price | Consequence |
-| --- | ---: | --- |
-| Add 10% of signup to the current price | R120 | Each equal increase adds the same rand amount. |
-| Increase the current price by 10% | R121 | Each increase compounds. |
-| Set the price to 110% of signup | R110 | Repeating the same target leaves the price unchanged. |
+For example, R94 at 10% gives R103.40, rounded to R100. The effective increase is 6.38%. R24 at 10% becomes R30, a 25% increase. Review those effective percentages before considering any change. The examples do not set a default increase.
 
-The proposed rule adds a percentage of the original signup rate once per approved increase. This keeps equal percentage increases predictable in rand terms. Apply it at the first eligible renewal on or after the effective date once notice is complete. The method, rate, dates and notice period still need approval.
+Any future application requires separate approval of the affected agreements, rates, notice and effective dates. Set aside held, cancelled, pending-cancel, protected-rate, gifted and complimentary agreements. Verify coupons, taxes and changes of tier against the actual recurring line. Preserve settled payments, pending renewals and payment retries. Recheck the amount and eligibility before applying an approved change, prevent repeat application, and prove the next order and charge match on a test gateway.
 
-Before any change, preview the programme, tier, billing period, original rate, current rate, proposed rate, difference, effective renewal and notice status. Use consistent tax treatment and round once to cents. Verify the member’s actual recurring agreement independently of the regular reference price. If a coupon, trial, proration, tier switch or migration obscures the original rate, set the case aside for review.
+## Programme planning
 
-For a future approved run, use the following safeguards.
+Vriendinneklub and Voelgoednetwerk have independent audiences, tier assignments and monthly selections. A person may hold both. The two matrices describe what each team can plan. An empty or unassigned threshold gives no access through the plan.
 
-1. Include only active, eligible agreements. Set aside held, cancelled, pending-cancel, protected-rate, gifted and complimentary cases. Preserve the paid period and any existing renewal order.
-2. Confirm the effective date, member notice or consent requirements, and any exclusions before approval. Leave past invoices, failed-payment retries and unrelated subscription lines unchanged.
-3. Recheck the agreement, price and next renewal against the approved preview immediately before making a change. Skip changed records and prevent a second application of the same increase to the same line. Never silently reduce a price when applying a target.
-4. Prove the stored amount, next renewal order and charged amount agree on a test gateway before rollout. Check coupon, tax, failed renewal and replay behaviour. A rollback of a future rate must never rewrite a settled payment.
+### Vriendinneklub
 
-## Proposed benefit thresholds
+A community for women who enjoy content, events, personal growth and member benefits.
 
-These are discussion points for F-54 and F-73. Each cell is the first eligible tier within that programme. Higher tiers inherit eligibility. “Unallocated” means the proposal includes no grant for that programme.
+| Planning area | Examples to consider | Minimum tier |
+| --- | --- | --- |
+| Content and community | Premium articles and exclusive offers | Unassigned |
+| Events | Free or discounted tickets to selected gatherings | Unassigned |
+| Personal growth | Mentorklas, included courses and course discounts | Unassigned |
+| Member benefits | Selected free products and physical or digital discounts | Unassigned |
 
-| Benefit | Vriendinneklub | Voelgoednetwerk | Proposed scope |
-| --- | --- | --- | --- |
-| Premium editorial | Brons | Brons | Selected premium articles. Keep free broadcasts and public articles open. |
-| Mentorklas | Goud | Silwer | Curated collection. Confirm content, tier exceptions and resource rights individually. |
-| Included courses | Goud | Silwer | Selected courses, one claim per shared course offer. Confirm retention at expiry. |
-| Course discounts | Silwer | Brons | Selected paid courses outside included access. |
-| Event ticket discounts | Silwer | Brons | Eligible event and ticket type only. |
-| Free event tickets | Unallocated | Platinum | One ticket per selected offer and period, subject to inventory. |
-| Physical product discounts | Silwer | Silwer | Selected products only. Exclude shipping. |
-| Digital product discounts | Brons | Brons | Selected downloads. Preserve purchase-based access. |
-| Exclusive offers | Brons | Brons | Programme-specific offers with eligibility checked at redemption. |
+Choose Brons, Silwer or Goud separately for each approved benefit. For example, a Silwer minimum includes Goud within Vriendinneklub.
 
-The proposed entry tiers focus on content and offers. Voelgoednetwerk includes learning and event savings earlier. Reserve scarce free tickets for a limited pilot until inventory and cost are known. None of the thresholds, discount amounts, participating items or exceptions are approved by this proposal.
+### Voelgoednetwerk
 
-Use a minimum-tier audience for inherited benefits. A dual member receives the best eligible discount once. A shared free offer uses one perk identity, a per-user limit of one and an explicit period. Approve each period, product list, amount and inventory limit before activation. Retain independently purchased access when membership ends.
+A network for women in business, focused on professional connections, business skills and career development.
+
+| Planning area | Examples to consider | Minimum tier |
+| --- | --- | --- |
+| Networking | Free or discounted tickets to selected networking events | Unassigned |
+| Professional development | Mentorklas, included workshops or courses and course discounts | Unassigned |
+| Business resources | Premium editorial, free products and physical or digital discounts | Unassigned |
+| Member opportunities | Exclusive offers relevant to businesswomen | Unassigned |
+
+Choose Brons, Silwer, Goud or Platinum separately for each approved benefit. A Silwer minimum includes Goud and Platinum within Voelgoednetwerk.
+
+## Monthly dashboard workflow
+
+- **Ongoing access.** PMPro owns the member’s active levels. Use its access controls for approved protected content and include every eligible higher tier. Keep free broadcasts and public articles open. Mentorklas tiers, exceptions and individual resource rights remain open under F-73.
+- **Monthly selections.** Staff choose each programme’s offers manually in Member Perks. Record the actual item, minimum tier, start and end, terms, inventory and claim limit. Include free or discounted products, courses and tickets as appropriate. No offer automatically repeats next month.
+- **Member dashboard.** Preview each programme separately, then a dual member. Check the eligible offer, its destination and expiry. Recheck eligibility at redemption. WooCommerce, Tickera and Masteriyo remain responsible for their respective fulfilment.
+- **Overlap.** Use one perk identity for a shared free offer, one claim per member per defined period and the best eligible discount once. A monthly selection does not automatically reset an existing claim. Preserve independent purchases and rights when a perk expires.
+
+The workbook models the two tier ladders independently. Changing a worksheet cannot change PMPro access, issue a ticket, publish a dashboard offer or create a payment.
