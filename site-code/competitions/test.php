@@ -27,12 +27,13 @@ function pmpro_has_membership_access($id) { global $denied; return $denied !== $
 function wc_get_product($id) {
     return new class {
         public function is_visible() { global $visible; return $visible; }
+        public function is_purchasable() { global $purchasable; return $purchasable; }
         public function is_in_stock() { global $stock; return $stock; }
     };
 }
 require dirname(__DIR__) . '/fluent-snippets/vg-competition.php';
 $denied = 0;
-$visible = $stock = true;
+$visible = $stock = $purchasable = true;
 $posts = [1 => new WP_Post(1, 'page'), 2 => new WP_Post(2, 'kompetisie'),
     3 => new WP_Post(3, 'product'), 4 => new WP_Post(4, 'product'), 5 => new WP_Post(5, 'kompetisie')];
 $fields[1] = ['campaign_enabled' => true, 'campaign_editions' => [2, 5],
@@ -53,6 +54,10 @@ $fields[2]['competition_release'] = false;
 check(vg_competition_stage(2) === 'closed', 'Withdrawal leaves a closed edition');
 check(vg_competition_stage(5) === 'draft', 'Draft never released');
 check($query('v89cmp') === [2], 'Closed edition remains discoverable, draft excluded');
+check(vg_competition_labels('{vg_comp_stock}', $posts[3]) === 'Beskikbaar', 'In-stock purchasable VIP is available');
+$purchasable = false;
+check(vg_competition_labels('{vg_comp_stock}', $posts[3]) === 'Nie beskikbaar nie', 'In-stock VIP can be unavailable for purchase');
+check($query('v89cmp') === [2], 'Unavailable VIP leaves competition placement intact');
 $stock = false;
 check($query('v89vip') === [3] && vg_competition_labels('{vg_comp_stock}', $posts[3]) === 'Uitverkoop', 'Product owns availability');
 check($query('v89cmp') === [2], 'Sold-out VIP does not remove edition');
@@ -87,7 +92,16 @@ $_POST['acf'] = ['field_vg_competition_rules' => '  '];
 check($save($record, ['ID' => 2])['post_status'] === 'draft', 'Cannot schedule while removing rules');
 $_POST['acf'] = ['field_vg_competition_end' => '2025-01-01 00:00:00'];
 check($save($record, ['ID' => 2])['post_status'] === 'draft', 'Submitted window supersedes stored dates');
+$future = $hooks['voelgoed/platform_core/future_post_can_publish'];
+check($future(true, 2, $posts[2]) === true, 'Complete saved edition passes scheduled check');
+check($future(false, 2, $posts[2]) === false, 'Earlier publication veto survives');
 $fields[2]['competition_rules'] = '';
+$_POST['acf'] = ['field_vg_competition_rules' => 'Unsaved rules'];
+check($save($record, ['ID' => 2])['post_status'] === 'draft', 'Unsaved rules cannot qualify a scheduled draft');
+$record['post_status'] = 'publish';
+check($save($record, ['ID' => 2])['post_status'] === 'draft', 'Unsaved rules cannot qualify immediate publication');
+check($future(true, 2, $posts[2]) === false, 'Missing saved rules block cron even when submitted');
+check($future(true, 3, $posts[3]) === true, 'Unrelated scheduled posts pass through');
 check(!vg_competition_public(2), 'Incomplete edition not advertised after cron publication');
 $campaign = json_decode(file_get_contents(__DIR__ . '/campaign.json'), true, flags: JSON_THROW_ON_ERROR);
 $link = array_column($campaign, null, 'id')['vcbook'];

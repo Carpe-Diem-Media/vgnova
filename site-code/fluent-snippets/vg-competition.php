@@ -71,11 +71,19 @@ add_filter('wp_insert_post_data', static function ($data, $input) {
     }
     $id = (int) ($input['ID'] ?? 0);
     $submitted = is_array($_POST['acf'] ?? null) ? $_POST['acf'] : [];
-    if (!vg_competition_complete($id, $submitted)) {
+    if (!vg_competition_complete($id) || ($submitted && !vg_competition_complete($id, $submitted))) {
         $data['post_status'] = 'draft';
     }
     return $data;
 }, 20, 2);
+
+// Scheduled publication bypasses wp_insert_post_data. Check the persisted fields again.
+add_filter('voelgoed/platform_core/future_post_can_publish', static function ($allowed, $id, $post) {
+    if ($allowed !== true || $post->post_type !== 'kompetisie') {
+        return $allowed;
+    }
+    return vg_competition_complete($id);
+}, 20, 3);
 
 add_filter('acf/validate_value/key=field_vg_competition_end', static function ($valid, $value) {
     $start = $_POST['acf']['field_vg_competition_start'] ?? '';
@@ -164,8 +172,14 @@ function vg_competition_labels($text, $post)
     }
     $id = $post->ID;
     if ($post->post_type === 'product') {
-        $product = wc_get_product($id);
-        return str_replace('{vg_comp_stock}', $product && $product->is_in_stock() ? 'Beskikbaar' : 'Uitverkoop', $text);
+        $product = function_exists('wc_get_product') ? wc_get_product($id) : false;
+        $label = 'Nie beskikbaar nie';
+        if ($product && !$product->is_in_stock()) {
+            $label = 'Uitverkoop';
+        } elseif ($product && $product->is_purchasable()) {
+            $label = 'Beskikbaar';
+        }
+        return str_replace('{vg_comp_stock}', $label, $text);
     }
     if ($post->post_type === 'page') {
         $link = get_field('campaign_booking', $id);
