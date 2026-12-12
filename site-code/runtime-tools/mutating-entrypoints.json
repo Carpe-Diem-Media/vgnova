@@ -313,6 +313,10 @@
             "classification": "read_only"
         },
         {
+            "path": "site-code/runtime-tools/vgn61-membership-tiers.php",
+            "classification": "read_only"
+        },
+        {
             "path": "site-code/runtime-tools/vgn86-recovery.php",
             "classification": "library"
         },
