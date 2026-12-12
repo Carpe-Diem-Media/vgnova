@@ -114,7 +114,7 @@ $test('updater fails closed for a different runtime target', static function () 
         'abspath' => '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public',
         'home_url' => 'http://localhost:10039/',
         'site_url' => 'http://localhost:10039/',
-        'plugin_version' => '10.56',
+        'plugin_version' => '10.58',
         'storage_dir' => '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public/wp-content/fluent-snippet-storage',
     ];
     vg_fs001_assert_runtime_identity($identity);
@@ -353,19 +353,20 @@ $test('current FluentSnippets state rejects invalid runtime identity', static fu
         'abspath' => '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public',
         'home_url' => 'http://localhost:10039/',
         'site_url' => 'http://localhost:10039/',
-        'plugin_version' => '10.56',
+        'plugin_version' => '10.58',
         'storage_dir' => '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public/wp-content/fluent-snippet-storage',
     ];
-    $identity['plugin_version'] = '10.55';
-
-    try {
-        vg_fs001_assert_runtime_identity($identity);
-    } catch (RuntimeException) {
-        $assert(true, 'Invalid plugin/runtime identity was rejected.');
-        return;
+    vg_fs001_assert_runtime_identity($identity);
+    foreach (['10.55', '10.56', '10.59'] as $version) {
+        $identity['plugin_version'] = $version;
+        try {
+            vg_fs001_assert_runtime_identity($identity);
+        } catch (RuntimeException $error) {
+            $assert($error->getMessage() === 'FS-001 runtime identity mismatch: plugin_version.', 'Unexpected identity failure.');
+            continue;
+        }
+        throw new RuntimeException("Unapproved FluentSnippets version $version was accepted.");
     }
-
-    throw new RuntimeException('An invalid FluentSnippets runtime identity was accepted.');
 });
 
 $test('current FluentSnippets source rejects direct output tokens', static function () use ($assert): void {

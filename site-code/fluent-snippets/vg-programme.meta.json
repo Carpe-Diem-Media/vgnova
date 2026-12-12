@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-programme.php",
+  "title": "[Bricks] Programme en uitgawes",
+  "description": "Bricks cannot check ancestor visibility or resolve edition dates and FluentCRM template references. Restrict programme loops to public links and use ACF to validate editorial input.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "acf,bricks,programme",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

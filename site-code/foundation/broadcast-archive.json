@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "uarher",
+    "name": "section",
+    "cid": "22f8c9",
+    "parent": 0,
+    "settings": {
+      "tag": "section"
+    },
+    "children": []
+  },
+  {
+    "id": "varoot",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vacont"
+    ],
+    "settings": {
+      "_cssCustom": "/* Hallmark · brand: Voelgoed · genre: editorial · shape: index-first · theme: Voelgoed ACSS · job: listen · v2.0.0 */\nbody .vge-spot,body .vge-podcasts,body .vge-episodes{padding:var(--section-space-s) var(--gutter);background:var(--white);color:var(--text-dark)}\nbody .vge-spot:not(:has(.vge-pick)),body .vge-podcasts:not(:has(.vge-item)),body .vge-people:not(:has(.vge-credit)),body .vge-related:not(:has(.vge-link)),.vge-feature .vge-pick~.vge-pick{display:none}\n.vge-feature .vge-pick{padding:var(--space-m);background:var(--primary-ultra-light);gap:var(--space-s)}\n.vge-feature .vge-label,.vge-body .vge-meta,.vge-intro .vge-meta,.vge-intro .vge-state{font-weight:600;font-size:var(--text-s);line-height:1.5;color:var(--primary-dark)}\n.vge-feature .vge-label{font-size:var(--text-m)}\n.vge-shelf.brxe-container{gap:var(--space-m)}\n.vge-shelf .vge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}\n.vge-grid .vge-item{min-width:0}\nbody a.vge-link{display:flex;flex-direction:column;gap:var(--space-s);color:var(--text-dark);text-decoration:none}\n.vge-link .vge-image,.vge-link .vge-image img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n.vge-link .vge-body{gap:var(--space-xs);min-width:0}\n.vge-link .vge-name,.vge-shelf .vge-title{font:400 var(--h3)/1.16 var(--vg-display);overflow-wrap:anywhere}\n.vge-feature .vge-pick a.vge-link{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-l)}\n.vge-feature .vge-name,.vge-shelf .vge-title{font-size:var(--h2)}\n.vge-link:hover .vge-name,.vge-link:focus-visible .vge-name{text-decoration:underline;text-underline-offset:.16em}\n.vge-shelf .vge-filters{display:flex;flex-direction:row;align-items:center;gap:var(--space-s);flex-wrap:wrap}\n.vge-filters select.vge-select,.vge-filters button.vge-reset{width:auto;min-height:2.875rem;border:1px solid var(--base-dark);background-color:var(--white);color:var(--text-dark);padding-inline:var(--space-s) var(--space-xl)}\n.vge-filters button.vge-reset{padding-inline:var(--space-s);background:var(--primary-dark);color:var(--white)}\nbody .c-vgshow__intro .vge-intro{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--space-s)}\n.vge-intro :is(h1,p),.vge-intro .vge-topic{margin:0}\n.vge-intro h1,.vge-intro h1+p{width:100%}\n.vge-intro :is(a,.vge-back){color:var(--primary-dark);text-decoration:underline;text-underline-offset:.2em}\n.vge-intro .vge-state{font-weight:600}\nbody :is(.vge-spot,.vge-shelf,.vge-intro,.vge-related,.vge-people) :is(a,button,select):focus-visible{outline:3px solid var(--black);outline-offset:3px}\n.vge-filters button:active,.vge-link:active{opacity:.8}\n.vge-filters :disabled{background:var(--base-light);color:var(--base-dark);cursor:not-allowed}\n@media(max-width:990px){.vge-shelf .vge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:680px){.vge-shelf .vge-grid,.vge-feature .vge-pick a.vge-link{grid-template-columns:1fr;gap:var(--space-m)}.vge-filters select.vge-select{width:100%}.vge-intro h1{overflow-wrap:anywhere}}\n@media(prefers-reduced-motion:reduce){.vge-spot *,.vge-shelf *,.vge-intro *{transition:none}}\nbody main .vge-directory.brxe-section{padding:var(--space-m) var(--gutter)}\nbody main .vge-directory .bp-lx-container{width:min(100%,var(--content-width))}\nbody.single-uitsending main .brxe-section:is(.c-vgshow__intro,.c-vgshow__media,.vge-people,.vge-related){padding-inline:var(--gutter);padding-block:var(--space-m)}\nbody.single-uitsending main .brxe-section :is(.vge-intro,.brxe-container){width:min(100%,var(--content-width));gap:var(--space-s)}\nbody.single-uitsending main .brxe-section .vge-intro{align-items:baseline}\nbody.single-uitsending main .brxe-section .vge-intro h1{margin-block:var(--space-xs);max-width:26ch;overflow-wrap:anywhere}\nbody.single-uitsending main .vge-people .brxe-container{align-items:start;padding-block:var(--space-m);border-top:1px solid var(--base-light)}\nbody.single-uitsending main .vge-credit{width:100%;max-width:26rem}\nbody.single-uitsending main .vge-related .brxe-container{align-items:stretch}\n.vge-shelf .vge-grid:not(:has(.vge-item)){display:block}\n.vge-feature .vge-pick:has(.vge-body:only-child) .vge-link{grid-template-columns:1fr}\nbody .vge-episodes .vge-pages ul.page-numbers{flex-wrap:wrap}\n@media(max-width:680px){body.single-uitsending main .brxe-section .vge-intro{gap:var(--space-xs)}.vge-people .vge-credit,.vge-related .brxe-div{min-width:0;max-width:100%}}\n",
+      "_cssClasses": "vge-spot"
+    },
+    "label": "spot"
+  },
+  {
+    "id": "vacont",
+    "name": "container",
+    "parent": "varoot",
+    "children": [
+      "va0row",
+      "va1row",
+      "va2row"
+    ],
+    "settings": {
+      "_cssClasses": "vge-feature"
+    },
+    "label": "feature"
+  },
+  {
+    "id": "va0row",
+    "name": "block",
+    "parent": "vacont",
+    "children": [
+      "va0lab",
+      "va0lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 1,
+        "orderby": [
+          "meta_value",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "meta_key": "broadcast_start_at",
+        "meta_query": [
+          {
+            "id": "va0sta",
+            "key": "broadcast_state",
+            "compare": "=",
+            "value": "live"
+          }
+        ]
+      },
+      "_cssClasses": "vge-pick"
+    },
+    "label": "pick"
+  },
+  {
+    "id": "va0lab",
+    "name": "heading",
+    "parent": "va0row",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Nou regstreeks",
+      "_cssClasses": "vge-label"
+    },
+    "label": "label"
+  },
+  {
+    "id": "va0lnk",
+    "name": "block",
+    "parent": "va0row",
+    "children": [
+      "va0pic",
+      "va0bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "va0pic",
+    "name": "image",
+    "parent": "va0lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "va0has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "va0bdy",
+    "name": "block",
+    "parent": "va0lnk",
+    "children": [
+      "va0sea",
+      "va0num",
+      "va0ttl",
+      "va0dat"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "va0sea",
+    "name": "text-basic",
+    "parent": "va0bdy",
+    "children": [],
+    "settings": {
+      "text": "Seisoen {acf_broadcast_season_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va0ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_season_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va0num",
+    "name": "text-basic",
+    "parent": "va0bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va0epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va0ttl",
+    "name": "heading",
+    "parent": "va0bdy",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "va0dat",
+    "name": "text-basic",
+    "parent": "va0bdy",
+    "children": [],
+    "settings": {
+      "text": "{acf_broadcast_start_at:format:d/m/Y H:i}",
+      "_conditions": [
+        [
+          {
+            "id": "va0dtc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_start_at}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-date"
+    },
+    "label": "date"
+  },
+  {
+    "id": "va1row",
+    "name": "block",
+    "parent": "vacont",
+    "children": [
+      "va1lab",
+      "va1lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 1,
+        "orderby": [
+          "meta_value",
+          "ID"
+        ],
+        "order": [
+          "ASC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "meta_key": "broadcast_start_at",
+        "meta_query": [
+          {
+            "id": "va1sta",
+            "key": "broadcast_state",
+            "compare": "=",
+            "value": "scheduled"
+          },
+          {
+            "id": "va1tim",
+            "key": "broadcast_start_at",
+            "compare": ">=",
+            "type": "DATETIME",
+            "value": "{current_wp_date:Y-m-d H:i:s}"
+          }
+        ]
+      },
+      "_cssClasses": "vge-pick"
+    },
+    "label": "pick"
+  },
+  {
+    "id": "va1lab",
+    "name": "heading",
+    "parent": "va1row",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Volgende uitsending",
+      "_cssClasses": "vge-label"
+    },
+    "label": "label"
+  },
+  {
+    "id": "va1lnk",
+    "name": "block",
+    "parent": "va1row",
+    "children": [
+      "va1pic",
+      "va1bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "va1pic",
+    "name": "image",
+    "parent": "va1lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "va1has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "va1bdy",
+    "name": "block",
+    "parent": "va1lnk",
+    "children": [
+      "va1sea",
+      "va1num",
+      "va1ttl",
+      "va1dat"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "va1sea",
+    "name": "text-basic",
+    "parent": "va1bdy",
+    "children": [],
+    "settings": {
+      "text": "Seisoen {acf_broadcast_season_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va1ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_season_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va1num",
+    "name": "text-basic",
+    "parent": "va1bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va1epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va1ttl",
+    "name": "heading",
+    "parent": "va1bdy",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "va1dat",
+    "name": "text-basic",
+    "parent": "va1bdy",
+    "children": [],
+    "settings": {
+      "text": "{acf_broadcast_start_at:format:d/m/Y H:i}",
+      "_conditions": [
+        [
+          {
+            "id": "va1dtc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_start_at}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-date"
+    },
+    "label": "date"
+  },
+  {
+    "id": "va2row",
+    "name": "block",
+    "parent": "vacont",
+    "children": [
+      "va2lab",
+      "va2lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 1,
+        "orderby": [
+          "meta_value",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "meta_key": "broadcast_start_at",
+        "meta_query": [
+          {
+            "id": "va2sta",
+            "key": "broadcast_state",
+            "compare": "=",
+            "value": "replay"
+          }
+        ]
+      },
+      "_cssClasses": "vge-pick"
+    },
+    "label": "pick"
+  },
+  {
+    "id": "va2lab",
+    "name": "heading",
+    "parent": "va2row",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Nuutste herhaling",
+      "_cssClasses": "vge-label"
+    },
+    "label": "label"
+  },
+  {
+    "id": "va2lnk",
+    "name": "block",
+    "parent": "va2row",
+    "children": [
+      "va2pic",
+      "va2bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "va2pic",
+    "name": "image",
+    "parent": "va2lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "va2has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "va2bdy",
+    "name": "block",
+    "parent": "va2lnk",
+    "children": [
+      "va2sea",
+      "va2num",
+      "va2ttl",
+      "va2dat"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "va2sea",
+    "name": "text-basic",
+    "parent": "va2bdy",
+    "children": [],
+    "settings": {
+      "text": "Seisoen {acf_broadcast_season_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va2ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_season_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va2num",
+    "name": "text-basic",
+    "parent": "va2bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "va2epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "va2ttl",
+    "name": "heading",
+    "parent": "va2bdy",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "va2dat",
+    "name": "text-basic",
+    "parent": "va2bdy",
+    "children": [],
+    "settings": {
+      "text": "{acf_broadcast_start_at:format:d/m/Y H:i}",
+      "_conditions": [
+        [
+          {
+            "id": "va2dtc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_start_at}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-date"
+    },
+    "label": "date"
+  },
+  {
+    "id": "bsvsec",
+    "name": "section",
+    "parent": 0,
+    "settings": {
+      "_cssGlobalClasses": [
+        "zqcacy"
+      ],
+      "_cssClasses": "vge-directory"
+    },
+    "children": [
+      "bsvcon"
+    ]
+  },
+  {
+    "id": "bsvcon",
+    "name": "container",
+    "parent": "bsvsec",
+    "settings": {
+      "_cssGlobalClasses": [
+        "hmlqvn"
+      ]
+    },
+    "children": [
+      "bsvhdg",
+      "bsvlop"
+    ]
+  },
+  {
+    "id": "bsvhdg",
+    "name": "heading",
+    "parent": "bsvcon",
+    "settings": {
+      "text": "Reekse",
+      "tag": "h2",
+      "_cssGlobalClasses": [
+        "kdpmqi"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "bsvlop",
+    "name": "div",
+    "parent": "bsvcon",
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": "broadcast_series",
+        "hide_empty": true
+      },
+      "_display": "grid",
+      "_gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+      "_gridGap": "var(--grid-gap)"
+    },
+    "children": [
+      "btscar"
+    ]
+  },
+  {
+    "id": "btscar",
+    "name": "block",
+    "parent": "bsvlop",
+    "settings": {
+      "_display": "flex",
+      "_direction": "column",
+      "_cssGlobalClasses": [
+        "61ft5k"
+      ]
+    },
+    "children": [
+      "btsbod"
+    ]
+  },
+  {
+    "id": "btsbod",
+    "name": "div",
+    "parent": "btscar",
+    "settings": {
+      "_cssGlobalClasses": [
+        "qlc4xh",
+        "vg74uw"
+      ],
+      "_display": "flex",
+      "_direction": "column"
+    },
+    "children": [
+      "btsttl",
+      "btsdsc",
+      "btslnk"
+    ]
+  },
+  {
+    "id": "btsttl",
+    "name": "heading",
+    "parent": "btsbod",
+    "settings": {
+      "text": "{term_name}",
+      "tag": "h3",
+      "_cssGlobalClasses": [
+        "3byxtd"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "btsdsc",
+    "name": "text-basic",
+    "parent": "btsbod",
+    "settings": {
+      "text": "{term_description}",
+      "tag": "p",
+      "_cssGlobalClasses": [
+        "i9hnaj"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "btslnk",
+    "name": "text-link",
+    "parent": "btsbod",
+    "settings": {
+      "text": "Kyk na reeks",
+      "_cssGlobalClasses": [
+        "vfpw0j",
+        "acss_import_clickable-parent",
+        "acss_import_focus-parent"
+      ],
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      }
+    },
+    "children": []
+  },
+  {
+    "id": "vgmed0",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgmed1"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgfeed"
+    },
+    "label": "c-vgfeed"
+  },
+  {
+    "id": "vgmed1",
+    "name": "container",
+    "parent": "vgmed0",
+    "children": [
+      "vgmed2",
+      "vgmed5",
+      "vdpgtn"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgfeed__inner"
+    },
+    "label": "c-vgfeed__inner"
+  },
+  {
+    "id": "vgmed2",
+    "name": "block",
+    "parent": "vgmed1",
+    "children": [
+      "vgmed3",
+      "vgmed4"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgfeed__head"
+    },
+    "label": "c-vgfeed__head"
+  },
+  {
+    "id": "vgmed3",
+    "name": "heading",
+    "parent": "vgmed2",
+    "children": [],
+    "settings": {
+      "text": "Kyk en luister",
+      "tag": "h2",
+      "_cssClasses": "c-vgx__heading"
+    },
+    "label": "Kyk en luister"
+  },
+  {
+    "id": "vgmed4",
+    "name": "text-link",
+    "parent": "vgmed2",
+    "children": [],
+    "settings": {
+      "text": "Podsendings",
+      "link": {
+        "type": "external",
+        "url": "#podsendings"
+      },
+      "_cssClasses": "c-vgx__link"
+    },
+    "label": "20-Twintig"
+  },
+  {
+    "id": "vgmed5",
+    "name": "block",
+    "parent": "vgmed1",
+    "children": [
+      "vgmed6"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgfeed__grid"
+    },
+    "label": "c-vgfeed__grid"
+  },
+  {
+    "id": "vgmed6",
+    "name": "block",
+    "parent": "vgmed5",
+    "children": [
+      "vgmed7"
+    ],
+    "settings": {
+      "tag": "article",
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 9,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ]
+      },
+      "_cssClasses": "c-vgfeed__item"
+    },
+    "label": "c-vgfeed__item"
+  },
+  {
+    "id": "vgmed7",
+    "name": "block",
+    "parent": "vgmed6",
+    "children": [
+      "vgmed8",
+      "vgmeda"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "c-vgfeed__link"
+    },
+    "label": "c-vgfeed__link"
+  },
+  {
+    "id": "vgmed8",
+    "name": "image",
+    "parent": "vgmed7",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "loading": "lazy",
+      "_conditions": [
+        [
+          {
+            "id": "hcond3",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "c-vgfeed__image"
+    },
+    "label": "c-vgfeed__image"
+  },
+  {
+    "id": "vgmeda",
+    "name": "heading",
+    "parent": "vgmed7",
+    "children": [],
+    "settings": {
+      "text": "{post_title}",
+      "tag": "h3",
+      "_cssClasses": "c-vgfeed__title"
+    },
+    "label": "{post_title}"
+  },
+  {
+    "id": "vdpgtn",
+    "name": "pagination",
+    "parent": "vgmed1",
+    "children": [],
+    "settings": {
+      "queryId": "vgmed6",
+      "ajax": true,
+      "prevText": "Vorige",
+      "nextText": "Volgende",
+      "_cssClasses": "vge-pages"
+    },
+    "label": "pages"
+  },
+  {
+    "id": "vdpsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vdpcon"
+    ],
+    "settings": {
+      "_cssId": "podsendings",
+      "_cssClasses": "vge-podcasts"
+    },
+    "label": "podcasts"
+  },
+  {
+    "id": "vdpcon",
+    "name": "container",
+    "parent": "vdpsec",
+    "children": [
+      "vdphdr",
+      "vdpgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vge-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vdphdr",
+    "name": "heading",
+    "parent": "vdpcon",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Podsendings",
+      "_cssClasses": "vge-title"
+    },
+    "label": "title"
+  },
+  {
+    "id": "vdpgrd",
+    "name": "block",
+    "parent": "vdpcon",
+    "children": [
+      "vd4row",
+      "vd5row"
+    ],
+    "settings": {
+      "_cssClasses": "vge-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vd4row",
+    "name": "block",
+    "parent": "vdpgrd",
+    "children": [
+      "vd4lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 6,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "meta_query": [
+          {
+            "id": "vd4org",
+            "key": "broadcast_podcast_origin",
+            "compare": "IN",
+            "value": [
+              "independent",
+              "derived",
+              "same_episode"
+            ]
+          }
+        ]
+      },
+      "_cssClasses": "vge-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vd4lnk",
+    "name": "block",
+    "parent": "vd4row",
+    "children": [
+      "vd4pic",
+      "vd4bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vd4pic",
+    "name": "image",
+    "parent": "vd4lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vd4has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "vd4bdy",
+    "name": "block",
+    "parent": "vd4lnk",
+    "children": [
+      "vd4sea",
+      "vd4num",
+      "vd4ttl"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "vd4sea",
+    "name": "text-basic",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "text": "Seisoen {acf_broadcast_season_number}",
+      "_conditions": [
+        [
+          {
+            "id": "vd4ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_season_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd4num",
+    "name": "text-basic",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "vd4epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd4ttl",
+    "name": "heading",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vd5row",
+    "name": "block",
+    "parent": "vdpgrd",
+    "children": [
+      "vd5lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 6,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "tax_query_advanced": [
+          {
+            "id": "vd5leg",
+            "taxonomy": "uitsending_type",
+            "field": "term_id",
+            "terms": "59",
+            "operator": "IN"
+          }
+        ],
+        "meta_query": [
+          {
+            "id": "vd5not",
+            "key": "broadcast_podcast_origin",
+            "compare": "NOT EXISTS"
+          }
+        ]
+      },
+      "_cssClasses": "vge-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vd5lnk",
+    "name": "block",
+    "parent": "vd5row",
+    "children": [
+      "vd5pic",
+      "vd5bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vd5pic",
+    "name": "image",
+    "parent": "vd5lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vd5has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "vd5bdy",
+    "name": "block",
+    "parent": "vd5lnk",
+    "children": [
+      "vd5sea",
+      "vd5num",
+      "vd5ttl"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "vd5sea",
+    "name": "text-basic",
+    "parent": "vd5bdy",
+    "children": [],
+    "settings": {
+      "text": "Seisoen {acf_broadcast_season_number}",
+      "_conditions": [
+        [
+          {
+            "id": "vd5ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_season_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd5num",
+    "name": "text-basic",
+    "parent": "vd5bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "vd5epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd5ttl",
+    "name": "heading",
+    "parent": "vd5bdy",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  }
+]

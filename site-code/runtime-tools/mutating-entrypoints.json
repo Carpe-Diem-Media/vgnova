@@ -3,6 +3,32 @@
     "scope": "Every tracked PHP file. Runtime entry points, reusable libraries, normal application writers, and test support are classified separately.",
     "entries": [
         {
+            "path": "site-code/fluent-snippets/vg-readers-choice.php",
+            "classification": "explicit_exemption",
+            "reason": "Normal public ballot confirmation is an application write, not an administrative deployment.",
+            "reviewed_scope": "One unique non-autoloaded option per verified local test address and edition. No external mail."
+        },
+        {
+            "path": "site-code/programmes/ballot-test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-programme.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/programmes/test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/competitions/test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-competition.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/bin/check-person-publication-source.php",
             "classification": "library"
         },
