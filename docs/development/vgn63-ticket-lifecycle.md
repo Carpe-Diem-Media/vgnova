@@ -17,7 +17,7 @@
 Run `(cd voelgoed-platform-core && ./bin/check.sh)` with PHP 8.5. The synthetic fixtures exercise the following transitions without creating orders or tickets.
 
 - A 00:30 Johannesburg start falls at 22:30 UTC on the previous day. Reading it as UTC moved the upcoming/past boundary by 7,200 seconds. Both the unzoned value and an explicit UTC instant must display the Johannesburg date.
-- Keep a purchaser's history and order action through a reversal. A permissive Bridge response cannot expose a cancelled, failed, held or refunded order's PDF or QR link. A Bridge veto still suppresses processing downloads.
+- If a ticket instance remains published through a reversal, keep its row and order action. Bridge can trash associated tickets on cancellation. Trashed instances disappear from the ticket list and WooCommerce retains the order history separately. These status fixtures hold the child published to test the action guard independently. A permissive Bridge response cannot expose a cancelled, failed, held or refunded order's PDF or QR link. A Bridge veto still suppresses processing downloads.
 - In standalone mode, switch a paid order through refunded, cancelled, fraud and received states and back to paid. Only the two paid reads request a URL. Ticket identity and purchaser checks precede URL generation.
 
 The 2026-12-12 anonymous local checks confirmed HPOS with compatibility sync off, Bridge active, cash on delivery disabled, and its processing override disabled. The permissive case is synthetic. The ordinary WordPress bootstrap exposed the Bridge predicate. WP-CLI did not expose the global instance, so CLI alone cannot prove dashboard rendering. Owner fields are enabled and the owner email field is off. No attendee email was inspected or required.
