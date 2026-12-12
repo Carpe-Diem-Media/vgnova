@@ -525,11 +525,7 @@ final class TicketService implements DashboardServiceInterface
         }
         $actions = [];
 
-        $bridge = $GLOBALS['tc_woocommerce_bridge'] ?? null;
-        $download_url = $order instanceof \WC_Order && $this->provider === null
-            && (! is_callable([$bridge, 'allowed_tickets_download']) || ! $bridge->allowed_tickets_download($order))
-            ? ''
-            : $this->download_url($ticket_id);
+        $download_url = $this->can_download($order) ? $this->download_url($ticket_id) : '';
         $download = $this->action('download', 'Laai kaartjie af', $download_url);
         if ($download !== null) {
             $actions['download'] = $download;
@@ -590,6 +586,23 @@ final class TicketService implements DashboardServiceInterface
         } catch (Throwable) {
             return ['ok' => false, 'value' => null];
         }
+    }
+
+    private function can_download(mixed $order): bool
+    {
+        if ($this->provider !== null) {
+            return true; // Injected providers supply their own eligible URLs.
+        }
+
+        if (! $order instanceof \WC_Order) {
+            return ($order->post_status ?? '') === 'order_paid';
+        }
+
+        // Bridge can allow COD more broadly than its PDF handler accepts.
+        $bridge = $GLOBALS['tc_woocommerce_bridge'] ?? null;
+        return in_array($order->get_status(), ['processing', 'completed'], true)
+            && is_callable([$bridge, 'allowed_tickets_download'])
+            && $bridge->allowed_tickets_download($order);
     }
 
     private function download_url(int $ticket_id): string
@@ -750,21 +763,8 @@ final class TicketService implements DashboardServiceInterface
 
     private function timezone(): \DateTimeZone
     {
-        if (function_exists('wp_timezone')) {
-            try {
-                $timezone = wp_timezone();
-                if ($timezone instanceof \DateTimeZone) {
-                    return $timezone;
-                }
-            } catch (Throwable) {
-            }
-        }
-
-        try {
-            return new \DateTimeZone(date_default_timezone_get());
-        } catch (Throwable) {
-            return new \DateTimeZone('UTC');
-        }
+        // Tickera stores the editor's South African wall time without an offset.
+        return new \DateTimeZone('Africa/Johannesburg');
     }
 
     private function now(): int
