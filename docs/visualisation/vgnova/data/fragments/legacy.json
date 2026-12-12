@@ -1,0 +1,2007 @@
+{
+  "fragment": "legacy",
+  "agent_notes": [
+    "LEG IDs normalize the numbered register headings. Lifecycle stages reflect the earliest outstanding documented work where identifiable.",
+    "The register controls dispositions. Reconciliation section 14.2 amendments appear only as evidence notes. Reconciliation candidates outside the ledger, including PMPro PayFast and WC Order Test, remain outside these numbered entries.",
+    "Task 7C is historical. The later approved Person identity and source implementation supersede its zero-Person snapshot and earlier reverse Product design blocker. Active consumer cutover remains pending.",
+    "Runtime and tracker evidence are repository snapshots. Unconfirmed Plane mappings are omitted."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+      "sections": "Entries 1–34, lifecycle rules and totals"
+    },
+    {
+      "doc": "docs/evaluation/13_REDUNDANCY_DECOMMISSION_v0.1.0.md",
+      "sections": "Candidate review and proposed amendments, §§9–10"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§14 through §14.3"
+    },
+    {
+      "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+      "sections": "Classifications, dependency order and recommendation"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Relevant editorial, frontend and report 13 corrections"
+    },
+    {
+      "doc": "AGENTS.md",
+      "sections": "Legacy cleanup obligation"
+    },
+    {
+      "doc": "docs/visualisation/vgnova/data/EXTRACTION_CONTRACT.md",
+      "sections": "Full file"
+    },
+    {
+      "doc": "docs/visualisation/vgnova/architecture-data.schema.json",
+      "sections": "Full file"
+    }
+  ],
+  "legacy": [
+    {
+      "id": "LEG-01",
+      "register_ref": "Entry 1",
+      "legacy_item": "content_category",
+      "legacy_components": [
+        "tax:content_category"
+      ],
+      "canonical_replacement": "Semantic topics, editorial format and collection, existing access controls, and a future commercial model",
+      "replacement_components": [
+        "tax:content_topic",
+        "tax:editorial_format",
+        "tax:editorial_collection"
+      ],
+      "domain": "content",
+      "consumers": [
+        "Bricks 372 and 731",
+        "snippets 2/3/4/6",
+        "Featured Content Manager",
+        "partner mapping",
+        "HappyFiles"
+      ],
+      "source_mapping_dependencies": "Approve term destinations and preserve the Leefstyl hierarchy and rollback evidence.",
+      "overlap": "Legacy taxonomy mixes semantic and commercial classifications.",
+      "migration_requirements": "Approve term destinations and preserve the Leefstyl hierarchy and rollback evidence. Migrate every reader and writer. Zero stored edges leave active consumers.",
+      "blockers": [
+        "Migrate every reader and writer. Zero stored edges leave active consumers."
+      ],
+      "disposition": "MIGRATE",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 1"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 1",
+          "note": "Proposed amendment remains unapplied. Bricks, snippets, partner mappings, merchandising and folder sync remain dependencies at zero edges."
+        }
+      ]
+    },
+    {
+      "id": "LEG-02",
+      "register_ref": "Entry 2",
+      "legacy_item": "content_topic",
+      "legacy_components": [
+        "tax:content_topic"
+      ],
+      "canonical_replacement": "Keep content_topic as the semantic source",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Platform Core",
+        "Primary Topic",
+        "cross-entity classification"
+      ],
+      "source_mapping_dependencies": "Preserve the approved topic policy.",
+      "overlap": "The seven-root tree covers semantic subjects.",
+      "migration_requirements": "Preserve the approved topic policy.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 2"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 2",
+          "note": "Proposed amendment remains unapplied. The later evaluation observed one synthetic Article 1887 edge. The register's zero count describes Task 5B."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-03",
+      "register_ref": "Entry 3",
+      "legacy_item": "Primary Topic role infrastructure",
+      "legacy_components": [
+        "acf:group_vg_content_topic_roles"
+      ],
+      "canonical_replacement": "Keep the Platform Core role API",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Editors",
+        "classification service",
+        "future Bricks integrations"
+      ],
+      "source_mapping_dependencies": "Preserve direct-topic validation.",
+      "overlap": "Primary Topic stores one assigned term and Secondary Topics are derived.",
+      "migration_requirements": "Preserve direct-topic validation.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 3"
+        }
+      ]
+    },
+    {
+      "id": "LEG-04",
+      "register_ref": "Entry 4",
+      "legacy_item": "Task 2 local migration lifecycle and record",
+      "legacy_components": [],
+      "canonical_replacement": "Editorial classification-state service for current review. Retain the historical record and marker.",
+      "replacement_components": [
+        "acf:group_vg_content_topic_roles"
+      ],
+      "domain": "content",
+      "consumers": [
+        "Migration command",
+        "classification logic",
+        "historical reports"
+      ],
+      "source_mapping_dependencies": "Preserve the migration record and retirement marker.",
+      "overlap": "Retired execution and retained provenance have separate purposes.",
+      "migration_requirements": "Preserve the migration record and retirement marker.",
+      "blockers": [],
+      "disposition": "RETIRED",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 4"
+        }
+      ]
+    },
+    {
+      "id": "LEG-05",
+      "register_ref": "Entry 5",
+      "legacy_item": "Leefstyl and its commercial child terms",
+      "legacy_components": [
+        "tax:content_category"
+      ],
+      "canonical_replacement": "Future partner or commercial classification",
+      "replacement_components": [],
+      "domain": "commerce",
+      "consumers": [
+        "Featured Content Manager",
+        "partner displays",
+        "HappyFiles"
+      ],
+      "source_mapping_dependencies": "Map commercial values and preserve semantic subjects separately.",
+      "overlap": "Leefstyl and five children carry commercial meaning.",
+      "migration_requirements": "Map commercial values and preserve semantic subjects separately. Commercial model, term destinations and consumer migration remain open.",
+      "blockers": [
+        "Commercial model, term destinations and consumer migration remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 5"
+        }
+      ]
+    },
+    {
+      "id": "LEG-06",
+      "register_ref": "Entry 6",
+      "legacy_item": "Partner and commercial classification mappings",
+      "legacy_components": [
+        "cpt:vennoot",
+        "tax:vennoot_kategorie",
+        "tax:content_category"
+      ],
+      "canonical_replacement": "Keep the partner entity and review commercial display mappings",
+      "replacement_components": [
+        "cpt:vennoot"
+      ],
+      "domain": "commerce",
+      "consumers": [
+        "Partner shortcode",
+        "editor overrides",
+        "featured partner content"
+      ],
+      "source_mapping_dependencies": "Preserve direct assignments, manual overrides and mapping exports.",
+      "overlap": "Display selection reads legacy classification mappings.",
+      "migration_requirements": "Preserve direct assignments, manual overrides and mapping exports. Replacement schema and verified matching behavior are pending.",
+      "blockers": [
+        "Replacement schema and verified matching behavior are pending."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 6"
+        }
+      ]
+    },
+    {
+      "id": "LEG-07",
+      "register_ref": "Entry 7",
+      "legacy_item": "Featured Content Manager",
+      "legacy_components": [
+        "acf:options-featured-content-manager",
+        "tax:content_category"
+      ],
+      "canonical_replacement": "Topic-aware merchandising with global fallback",
+      "replacement_components": [
+        "tax:content_topic"
+      ],
+      "domain": "content",
+      "consumers": [
+        "Snippet 2",
+        "Bricks feature queries and components"
+      ],
+      "source_mapping_dependencies": "Map three selections and decide how to handle five empty fields.",
+      "overlap": "Old pillar fields include featured_leefstyl.",
+      "migration_requirements": "Map three selections and decide how to handle five empty fields. Verify all five selection priorities and editor controls.",
+      "blockers": [
+        "Verify all five selection priorities and editor controls."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 7"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 7",
+          "note": "Proposed amendment remains unapplied. Parent review keeps the optional homepage destination separate from the FCM selector."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-08",
+      "register_ref": "Entry 8",
+      "legacy_item": "Inactive content-category sidebar promo group",
+      "legacy_components": [
+        "acf:group_vg_content_category_promo"
+      ],
+      "canonical_replacement": "Topic-aware merchandising if a surviving consumer requires it",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Potential Bricks and shortcode readers",
+        "snippet 2 aliases"
+      ],
+      "source_mapping_dependencies": "Identify stored term metadata and check all three fields and aliases.",
+      "overlap": "The inactive group is tied to legacy terms. The alias tags read Featured Content Manager.",
+      "migration_requirements": "Identify stored term metadata and check all three fields and aliases. Stored values and consumer disposition remain unresolved.",
+      "blockers": [
+        "Stored values and consumer disposition remain unresolved."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "discover",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 8"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 8",
+          "note": "Proposed amendment remains unapplied. One of three fields has stored metadata across two terms. Exact values and consumers remain unresolved."
+        }
+      ]
+    },
+    {
+      "id": "LEG-09",
+      "register_ref": "Entry 9",
+      "legacy_item": "Topic-aware layered merchandising",
+      "legacy_components": [],
+      "canonical_replacement": "Item override, exact-topic curated, automatic exact-topic, parent fallback, global fallback",
+      "replacement_components": [
+        "tax:content_topic"
+      ],
+      "domain": "content",
+      "consumers": [
+        "Bricks topic hubs",
+        "Featured Content Manager",
+        "eligible content"
+      ],
+      "source_mapping_dependencies": "Map existing selections and test all priorities.",
+      "overlap": "This future model replaces legacy featured controls.",
+      "migration_requirements": "Map existing selections and test all priorities. Schema, editor UI and queries remain unapproved.",
+      "blockers": [
+        "Schema, editor UI and queries remain unapproved."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 9"
+        }
+      ]
+    },
+    {
+      "id": "LEG-10",
+      "register_ref": "Entry 10",
+      "legacy_item": "HappyFiles attachment folders",
+      "legacy_components": [
+        "tax:happyfiles_category",
+        "plugin:happyfiles-pro"
+      ],
+      "canonical_replacement": "Keep media attachment folders",
+      "replacement_components": [],
+      "domain": "operations",
+      "consumers": [
+        "Media-library editors"
+      ],
+      "source_mapping_dependencies": "Preserve folder assignments.",
+      "overlap": "Folders provide administrative organization.",
+      "migration_requirements": "Preserve folder assignments.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 10"
+        }
+      ]
+    },
+    {
+      "id": "LEG-11",
+      "register_ref": "Entry 11",
+      "legacy_item": "HappyFiles content-category mirrors and sync",
+      "legacy_components": [
+        "tax:hf_cat_post",
+        "tax:hf_cat_uitsending",
+        "snippet:6-taxonomy-posts-happyfiles"
+      ],
+      "canonical_replacement": "Reviewed folder mappings",
+      "replacement_components": [],
+      "domain": "operations",
+      "consumers": [
+        "Editors",
+        "snippet 6",
+        "content_category"
+      ],
+      "source_mapping_dependencies": "Preserve files, assignments and hierarchy. Compare before and after state.",
+      "overlap": "Post-folder synchronization couples folders to legacy categories.",
+      "migration_requirements": "Preserve files, assignments and hierarchy. Compare before and after state. Sync can flatten parents. Review mappings and verify editor workflows before disabling it.",
+      "blockers": [
+        "Sync can flatten parents. Review mappings and verify editor workflows before disabling it."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 11"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 11",
+          "note": "Proposed amendment remains unapplied. Backfill and parent flattening are code capabilities. Marker state and past execution are unknown."
+        }
+      ]
+    },
+    {
+      "id": "LEG-12",
+      "register_ref": "Entry 12",
+      "legacy_item": "medewerker CPT",
+      "legacy_components": [
+        "cpt:medewerker",
+        "tpl:772-medewerker-single",
+        "tpl:component-6b463f",
+        "snippet:10-vg-bricks-medewerker-queries"
+      ],
+      "canonical_replacement": "Canonical Person and /mense/",
+      "replacement_components": [
+        "cpt:person"
+      ],
+      "domain": "identity",
+      "consumers": [
+        "Bricks 772/773/1127",
+        "shared card",
+        "profile editor and relationship readers"
+      ],
+      "source_mapping_dependencies": "Profile 753 maps to Person 1705. Four placeholder profiles are excluded from migration.",
+      "overlap": "Legacy and canonical profiles coexist.",
+      "migration_requirements": "Profile 753 maps to Person 1705. Four placeholder profiles are excluded from migration. Approve and verify field, route and consumer cutovers. Known QA Event/Product edges remain excluded.",
+      "blockers": [
+        "Approve and verify field, route and consumer cutovers. Known QA Event/Product edges remain excluded."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 12"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 12",
+          "note": "Proposed amendment remains unapplied. The later owner-approved identity mapping covers profile 753 only. Four placeholders remain excluded."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-13",
+      "register_ref": "Entry 13",
+      "legacy_item": "medewerker_rol and medewerker_groep",
+      "legacy_components": [
+        "tax:medewerker_rol",
+        "tax:medewerker_groep"
+      ],
+      "canonical_replacement": "Reviewed split between persistent types and relationship roles",
+      "replacement_components": [
+        "tax:person_type",
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "domain": "identity",
+      "consumers": [
+        "Profile filters and Bricks 772",
+        "event and broadcast relationship consumers"
+      ],
+      "source_mapping_dependencies": "Map each assignment and establish programme membership separately.",
+      "overlap": "Persistent classifications and contextual roles share legacy vocabularies.",
+      "migration_requirements": "Map each assignment and establish programme membership separately. Contextual mapping and consumer verification are pending.",
+      "blockers": [
+        "Contextual mapping and consumer verification are pending."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 13"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 13",
+          "note": "Proposed amendment remains unapplied. The evaluation verified no automatic conversion of global terms into contextual roles."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        }
+      ]
+    },
+    {
+      "id": "LEG-14",
+      "register_ref": "Entry 14",
+      "legacy_item": "team_member and team_department",
+      "legacy_components": [
+        "cpt:team_member",
+        "tax:team_department"
+      ],
+      "canonical_replacement": "Person and contextual department details if required",
+      "replacement_components": [
+        "cpt:person"
+      ],
+      "domain": "identity",
+      "consumers": [
+        "ACF editor",
+        "/span/",
+        "possible internal pages and templates"
+      ],
+      "source_mapping_dependencies": "Check ownership, all statuses, metadata, links and queries.",
+      "overlap": "The separate company-team model has an empty inspected corpus.",
+      "migration_requirements": "Check ownership, all statuses, metadata, links and queries. Intended use and full consumer inventory remain unresolved.",
+      "blockers": [
+        "Intended use and full consumer inventory remain unresolved."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "discover",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 14"
+        }
+      ]
+    },
+    {
+      "id": "LEG-15",
+      "register_ref": "Entry 15",
+      "legacy_item": "Person model and contextual role storage",
+      "legacy_components": [
+        "cpt:medewerker",
+        "cpt:team_member"
+      ],
+      "canonical_replacement": "Canonical Person with relationship-specific roles",
+      "replacement_components": [
+        "cpt:person",
+        "tax:person_type"
+      ],
+      "domain": "identity",
+      "consumers": [
+        "Articles",
+        "courses",
+        "Events",
+        "Products and media"
+      ],
+      "source_mapping_dependencies": "Identity and two durable classifications are approved for one profile. Editorial values and QA edges are excluded from that approval.",
+      "overlap": "Profile identity and contextual roles require separate mapping.",
+      "migration_requirements": "Identity and two durable classifications are approved for one profile. Editorial values and QA edges are excluded from that approval. Complete domain cutovers and route/SEO and rollback checks.",
+      "blockers": [
+        "Complete domain cutovers and route/SEO and rollback checks."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 15"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 15",
+          "note": "Proposed amendment remains unapplied. The evaluation found one valid and one stale Course reverse reference. Reconcile through the governed ACF workflow."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-16",
+      "register_ref": "Entry 16",
+      "legacy_item": "Event field event_medewerkers",
+      "legacy_components": [
+        "acf:group_event_medewerkers",
+        "cpt:medewerker",
+        "snippet:9-acf-product-copy"
+      ],
+      "canonical_replacement": "Event Participation",
+      "replacement_components": [
+        "cpt:event_participation"
+      ],
+      "domain": "events",
+      "consumers": [
+        "Tickera editor",
+        "Bricks 772 reverse loop",
+        "Product auto-fill"
+      ],
+      "source_mapping_dependencies": "Review every edge and migrate only approved relationships. Both known QA edges are excluded.",
+      "overlap": "Legacy field has simple profile IDs while Event Participation owns contextual roles.",
+      "migration_requirements": "Review every edge and migrate only approved relationships. Both known QA edges are excluded. Replace reverse Event and Product copy dependencies and verify all writers. Bricks 774 already reads canonical participation.",
+      "blockers": [
+        "Replace reverse Event and Product copy dependencies and verify all writers. Bricks 774 already reads canonical participation."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 16"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 16",
+          "note": "Proposed amendment remains unapplied. Two legacy edges belong to one current Event. The other metadata row belongs to a revision."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-17",
+      "register_ref": "Entry 17",
+      "legacy_item": "Event participation model",
+      "legacy_components": [
+        "cpt:event_participation",
+        "tax:event_role"
+      ],
+      "canonical_replacement": "Keep Event Participation",
+      "replacement_components": [],
+      "domain": "events",
+      "consumers": [
+        "Tickera",
+        "Bricks 774",
+        "Event-derived Product People"
+      ],
+      "source_mapping_dependencies": "Preserve the canonical-only Event Single consumer. Legacy field gates are tracked separately.",
+      "overlap": "Canonical rich relationship has its own storage and lifecycle.",
+      "migration_requirements": "Preserve the canonical-only Event Single consumer. Legacy field gates are tracked separately.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 17"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 17",
+          "note": "Proposed amendment remains unapplied. The evaluation found zero canonical records and documented the canonical-only Template 774 binding."
+        }
+      ]
+    },
+    {
+      "id": "LEG-18",
+      "register_ref": "Entry 18",
+      "legacy_item": "Product event and person relationships",
+      "legacy_components": [
+        "acf:group_medewerker_produkte",
+        "snippet:9-acf-product-copy",
+        "snippet:10-vg-bricks-medewerker-queries"
+      ],
+      "canonical_replacement": "Canonical Product People and a separate source Event adapter",
+      "replacement_components": [
+        "cpt:product_contribution",
+        "cpt:event_participation",
+        "cpt:person"
+      ],
+      "domain": "commerce",
+      "consumers": [
+        "Bricks 124",
+        "Bricks 772 vgms33",
+        "Woo editor",
+        "Product save hook"
+      ],
+      "source_mapping_dependencies": "Keep produk_bron_event and the independent commerce link _event_name. Review every reader and writer.",
+      "overlap": "Manual mode uses contributions. Event mode derives people from participation. Legacy reverse Products still read produk_medewerkers.",
+      "migration_requirements": "Keep produk_bron_event and the independent commerce link _event_name. Review every reader and writer. PersonProductsBricks exists in source. Active Template 772 cutover, verification and separate edge authority remain pending.",
+      "blockers": [
+        "PersonProductsBricks exists in source. Active Template 772 cutover, verification and separate edge authority remain pending."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "migrate_consumers",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 18"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 18",
+          "note": "Proposed amendment remains unapplied. The evaluation confirmed the legacy Template 772 reader and snippet 9 writer separately from Template 124."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        }
+      ]
+    },
+    {
+      "id": "LEG-19",
+      "register_ref": "Entry 19",
+      "legacy_item": "Internal entity uitsending",
+      "legacy_components": [
+        "cpt:uitsending"
+      ],
+      "canonical_replacement": "Keep the internal CPT",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Episode editor",
+        "Bricks",
+        "host and guest fields",
+        "broadcast taxonomies"
+      ],
+      "source_mapping_dependencies": "Preserve episode data and consumers.",
+      "overlap": "The internal identifier has a separate purpose from the public brand.",
+      "migration_requirements": "Preserve episode data and consumers.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-20",
+      "register_ref": "Entry 20",
+      "legacy_item": "Voelgoed Live public namespace",
+      "legacy_components": [
+        "cpt:uitsending"
+      ],
+      "canonical_replacement": "Keep /voelgoed-live/",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Rewrites",
+        "navigation",
+        "episode templates",
+        "SEO and feeds"
+      ],
+      "source_mapping_dependencies": "Any future brand change requires a separate redirect plan.",
+      "overlap": "Voelgoed Live is the public namespace.",
+      "migration_requirements": "Any future brand change requires a separate redirect plan.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 20"
+        }
+      ]
+    },
+    {
+      "id": "LEG-21",
+      "register_ref": "Entry 21",
+      "legacy_item": "Superseded public-route proposal /uitsendings/",
+      "legacy_components": [],
+      "canonical_replacement": "/voelgoed-live/",
+      "replacement_components": [
+        "cpt:uitsending"
+      ],
+      "domain": "media",
+      "consumers": [
+        "Historical documents and ledger"
+      ],
+      "source_mapping_dependencies": "Preserve decision history.",
+      "overlap": "The superseded proposal had no dedicated runtime archive or page in the inspected state.",
+      "migration_requirements": "Preserve decision history.",
+      "blockers": [],
+      "disposition": "VERIFIED",
+      "lifecycle_stage": "removed",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 21"
+        },
+        {
+          "doc": "docs/evaluation/13_REDUNDANCY_DECOMMISSION_v0.1.0.md",
+          "loc": "§9, archive candidate",
+          "note": "Documentation archive remains a candidate subject to owner confirmation."
+        }
+      ]
+    },
+    {
+      "id": "LEG-22",
+      "register_ref": "Entry 22",
+      "legacy_item": "Broadcast series and type taxonomies",
+      "legacy_components": [
+        "tax:broadcast_series",
+        "tax:uitsending_series",
+        "tax:broadcast_type",
+        "tax:uitsending_type"
+      ],
+      "canonical_replacement": "Approved programme/series and type models",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Bricks 614/1090/1127",
+        "HappyFiles",
+        "episode editors",
+        "archives and SEO"
+      ],
+      "source_mapping_dependencies": "Map each assignment, folder, episode link and archive before removal.",
+      "overlap": "Parallel terms and rewrite bases differ.",
+      "migration_requirements": "Map each assignment, folder, episode link and archive before removal. Canonical models, mappings and consumer verification remain open.",
+      "blockers": [
+        "Canonical models, mappings and consumer verification remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 22",
+          "note": "Proposed amendment remains unapplied. Templates 614, 1090 and 1127 and HappyFiles need consumer review."
+        }
+      ]
+    },
+    {
+      "id": "LEG-23",
+      "register_ref": "Entry 23",
+      "legacy_item": "20-Twintig programme records",
+      "legacy_components": [
+        "tax:broadcast_series",
+        "tax:uitsending_series",
+        "cpt:uitsending"
+      ],
+      "canonical_replacement": "Approved programme/series relationship and public presentation",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Landing page 1096",
+        "episode templates and links"
+      ],
+      "source_mapping_dependencies": "Preserve page 1096 and five aggregate series assignments while mapping links.",
+      "overlap": "Parallel series representations need a single programme identity.",
+      "migration_requirements": "Preserve page 1096 and five aggregate series assignments while mapping links. Programme identity, canonical path and verified cutover remain open.",
+      "blockers": [
+        "Programme identity, canonical path and verified cutover remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 23"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 23",
+          "note": "Proposed amendment remains unapplied. Five aggregate assignments do not establish that all five are programme episodes."
+        }
+      ]
+    },
+    {
+      "id": "LEG-24",
+      "register_ref": "Entry 24",
+      "legacy_item": "Podcast content represented by uitsending",
+      "legacy_components": [
+        "cpt:uitsending",
+        "tax:uitsending_type"
+      ],
+      "canonical_replacement": "Future podcast entity and series model",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Player",
+        "show notes",
+        "hosts and guests",
+        "feeds",
+        "Bricks and SEO"
+      ],
+      "source_mapping_dependencies": "Map media, episodes, feeds and URLs before changing assignments.",
+      "overlap": "Current Podcast assignments live on broadcast episodes.",
+      "migration_requirements": "Map media, episodes, feeds and URLs before changing assignments. Podcast architecture and consumer verification remain open.",
+      "blockers": [
+        "Podcast architecture and consumer verification remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 24"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 24",
+          "note": "Proposed amendment remains unapplied. Podcast entity and feed architecture remain future decisions."
+        }
+      ]
+    },
+    {
+      "id": "LEG-25",
+      "register_ref": "Entry 25",
+      "legacy_item": "Editorial index /content/",
+      "legacy_components": [
+        "cpt:post"
+      ],
+      "canonical_replacement": "Approved editorial archive or published index",
+      "replacement_components": [
+        "cpt:post"
+      ],
+      "domain": "content",
+      "consumers": [
+        "Bricks single and archive templates",
+        "navigation",
+        "search and SEO"
+      ],
+      "source_mapping_dependencies": "Preserve /content/{slug}/ and verify the index before linking it.",
+      "overlap": "The /content/ index and existing article singles have distinct roles.",
+      "migration_requirements": "Preserve /content/{slug}/ and verify the index before linking it. Index placement and route rendering remain unverified.",
+      "blockers": [
+        "Index placement and route rendering remain unverified."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 25",
+          "note": "Proposed amendment remains unapplied. Template 372 is a single template. Index rendering remains unchecked."
+        }
+      ]
+    },
+    {
+      "id": "LEG-26",
+      "register_ref": "Entry 26",
+      "legacy_item": "Course routes /leer/ and /kursusse/",
+      "legacy_components": [
+        "cpt:mto-course",
+        "mu:vg-masteriyo-course-products"
+      ],
+      "canonical_replacement": "Final course archive or hub under /leer/",
+      "replacement_components": [
+        "cpt:mto-course"
+      ],
+      "domain": "learning",
+      "consumers": [
+        "Masteriyo",
+        "Bricks",
+        "navigation",
+        "course-product links and redirects"
+      ],
+      "source_mapping_dependencies": "Keep current singles and map course-product redirect and catalog behavior.",
+      "overlap": "Singles already use /leer/. The runtime archive uses /kursusse/.",
+      "migration_requirements": "Keep current singles and map course-product redirect and catalog behavior. Hub, redirects and verified learner flow await the Learning/URL task.",
+      "blockers": [
+        "Hub, redirects and verified learner flow await the Learning/URL task."
+      ],
+      "disposition": "ADAPT",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 26"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 26",
+          "note": "Proposed amendment remains unapplied. The MU adapter lacks an identified source counterpart. Empty downloadable files are native Masteriyo Course behavior."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-27",
+      "register_ref": "Entry 27",
+      "legacy_item": "Shop routes /winkel/ and /produkte/",
+      "legacy_components": [
+        "cpt:product",
+        "plugin:woocommerce"
+      ],
+      "canonical_replacement": "Approved shop route plan",
+      "replacement_components": [
+        "plugin:woocommerce"
+      ],
+      "domain": "commerce",
+      "consumers": [
+        "Woo shop",
+        "product cards",
+        "Bricks",
+        "checkout links",
+        "navigation and SEO"
+      ],
+      "source_mapping_dependencies": "Inventory inbound URLs and verify checkout, redirects and SEO before route changes.",
+      "overlap": "Product singles and shop use distinct bases.",
+      "migration_requirements": "Inventory inbound URLs and verify checkout, redirects and SEO before route changes. Canonical shop path and rendered behavior remain open.",
+      "blockers": [
+        "Canonical shop path and rendered behavior remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 27"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 27",
+          "note": "Proposed amendment remains unapplied. The saved shop page is /produkte/. Rendered template selection remains unchecked."
+        }
+      ]
+    },
+    {
+      "id": "LEG-28",
+      "register_ref": "Entry 28",
+      "legacy_item": "Event route /events/",
+      "legacy_components": [
+        "cpt:tc_events"
+      ],
+      "canonical_replacement": "Keep /events/",
+      "replacement_components": [],
+      "domain": "events",
+      "consumers": [
+        "Tickera",
+        "Bricks",
+        "tickets",
+        "product links",
+        "navigation and SEO"
+      ],
+      "source_mapping_dependencies": "Retain the public namespace through relationship migration.",
+      "overlap": "Event Single 774 and directory/landing templates have distinct roles.",
+      "migration_requirements": "Retain the public namespace through relationship migration.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 28"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 28",
+          "note": "Proposed amendment remains unapplied. Template 774 is assigned, 137 and 280 lack placement conditions, and 1919 is a draft."
+        }
+      ]
+    },
+    {
+      "id": "LEG-29",
+      "register_ref": "Entry 29",
+      "legacy_item": "Podcast route /podsending/",
+      "legacy_components": [
+        "cpt:uitsending"
+      ],
+      "canonical_replacement": "Podcast entity, series, episodes, feeds and routes require joint review",
+      "replacement_components": [],
+      "domain": "media",
+      "consumers": [
+        "Current episode records",
+        "feeds",
+        "media",
+        "Bricks",
+        "navigation and SEO"
+      ],
+      "source_mapping_dependencies": "Check inbound links and legacy redirects.",
+      "overlap": "The proposed namespace depends on podcast architecture.",
+      "migration_requirements": "Check inbound links and legacy redirects. Podcast model and URL decision are pending.",
+      "blockers": [
+        "Podcast model and URL decision are pending."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 29"
+        }
+      ]
+    },
+    {
+      "id": "LEG-30",
+      "register_ref": "Entry 30",
+      "legacy_item": "People route /mense/",
+      "legacy_components": [
+        "cpt:person"
+      ],
+      "canonical_replacement": "Keep /mense/ as the canonical People destination",
+      "replacement_components": [
+        "cpt:person"
+      ],
+      "domain": "identity",
+      "consumers": [
+        "Person profiles",
+        "relationships",
+        "profile templates",
+        "SEO and inbound links"
+      ],
+      "source_mapping_dependencies": "Verify target profiles, route mapping and consumers before any redirect.",
+      "overlap": "Both /mense/ and /medewerkers/ matter during the migration.",
+      "migration_requirements": "Verify target profiles, route mapping and consumers before any redirect.",
+      "blockers": [],
+      "disposition": "KEEP",
+      "lifecycle_stage": "unknown",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 30"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 30",
+          "note": "Proposed amendment remains unapplied. Person 1705 is present for profile 753. The older zero-Person snapshot is historical. No completed route cutover was established."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-31",
+      "register_ref": "Entry 31",
+      "legacy_item": "Competition route /kompetisies/",
+      "legacy_components": [
+        "cpt:kompetisie"
+      ],
+      "canonical_replacement": "Approved public competition route",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Competition and entry flows",
+        "templates",
+        "navigation and SEO"
+      ],
+      "source_mapping_dependencies": "Map contest and entry routes before altering rewrites.",
+      "overlap": "The proposed plural root differs from the current registered singular base.",
+      "migration_requirements": "Map contest and entry routes before altering rewrites. Canonical path and journey verification remain open.",
+      "blockers": [
+        "Canonical path and journey verification remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 31"
+        }
+      ]
+    },
+    {
+      "id": "LEG-32",
+      "register_ref": "Entry 32",
+      "legacy_item": "Membership route /lidmaatskap/",
+      "legacy_components": [
+        "plugin:paid-memberships-pro"
+      ],
+      "canonical_replacement": "Reviewed branded landing and navigation plan with native PMPro flows",
+      "replacement_components": [
+        "plugin:paid-memberships-pro"
+      ],
+      "domain": "memberships",
+      "consumers": [
+        "Levels",
+        "checkout",
+        "billing",
+        "account",
+        "Woo integration and navigation"
+      ],
+      "source_mapping_dependencies": "Preserve and verify member flows and redirects.",
+      "overlap": "The proposed landing and PMPro system pages have distinct roles.",
+      "migration_requirements": "Preserve and verify member flows and redirects. Landing scope and route approval remain open.",
+      "blockers": [
+        "Landing scope and route approval remain open."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "design",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 32"
+        }
+      ]
+    },
+    {
+      "id": "LEG-33",
+      "register_ref": "Entry 33",
+      "legacy_item": "Local proof/test fixture records",
+      "legacy_components": [
+        "cpt:post"
+      ],
+      "canonical_replacement": "Source-controlled tests and historical reports for completed proof work",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Historical migration option",
+        "Bricks previews",
+        "Featured Content Manager and shared media"
+      ],
+      "source_mapping_dependencies": "Preserve history. Determine post 375 provenance and independently review shared attachment 154.",
+      "overlap": "Removed proof fixtures and current provenance-unresolved records have separate lifecycles.",
+      "migration_requirements": "Preserve history. Determine post 375 provenance and independently review shared attachment 154. The owner must decide post 375 disposition. Current synthetic Article 1887 has its own fixture lifecycle.",
+      "blockers": [
+        "The owner must decide post 375 disposition. Current synthetic Article 1887 has its own fixture lifecycle."
+      ],
+      "disposition": "DEFER",
+      "lifecycle_stage": "discover",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 33"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 33",
+          "note": "Proposed amendment remains unapplied. The later synthetic Article 1887 is separate from unresolved post 375 and the historical proof records."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "LEG-34",
+      "register_ref": "Entry 34",
+      "legacy_item": "Detached WordPress core category relationships",
+      "legacy_components": [
+        "tax:category"
+      ],
+      "canonical_replacement": "No replacement. Retain taxonomy and the distinct live relationship.",
+      "replacement_components": [],
+      "domain": "content",
+      "consumers": [
+        "Historical migration option; post 375 is separately gated"
+      ],
+      "source_mapping_dependencies": "Task 4I verified zero detached relationships after the bounded removal.",
+      "overlap": "Six detached rows were distinct from the live core category edge.",
+      "migration_requirements": "Task 4I verified zero detached relationships after the bounded removal.",
+      "blockers": [],
+      "disposition": "REMOVED",
+      "lifecycle_stage": "removed",
+      "plane": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 34"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 34",
+          "note": "Proposed amendment remains unapplied. The detached-orphan result leaves post 375's live edge and shared attachment 154 in scope for separate review."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-leg-LEG-01",
+      "title": "Resolve the remaining gates for content_category",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Migrate every reader and writer. Zero stored edges leave active consumers.",
+      "components": [
+        "tax:content_category",
+        "tax:content_topic",
+        "tax:editorial_format",
+        "tax:editorial_collection"
+      ],
+      "plane": [],
+      "source_ref": "LEG-01",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 1"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 1",
+          "note": "Proposed amendment remains unapplied. Bricks, snippets, partner mappings, merchandising and folder sync remain dependencies at zero edges."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-05",
+      "title": "Resolve the remaining gates for Leefstyl and its commercial child terms",
+      "action": "LEGACY",
+      "domain": "commerce",
+      "description": "Commercial model, term destinations and consumer migration remain open.",
+      "components": [
+        "tax:content_category"
+      ],
+      "plane": [],
+      "source_ref": "LEG-05",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 5"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-06",
+      "title": "Resolve the remaining gates for Partner and commercial classification mappings",
+      "action": "LEGACY",
+      "domain": "commerce",
+      "description": "Replacement schema and verified matching behavior are pending.",
+      "components": [
+        "cpt:vennoot",
+        "tax:vennoot_kategorie",
+        "tax:content_category"
+      ],
+      "plane": [],
+      "source_ref": "LEG-06",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 6"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-07",
+      "title": "Resolve the remaining gates for Featured Content Manager",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Verify all five selection priorities and editor controls.",
+      "components": [
+        "acf:options-featured-content-manager",
+        "tax:content_category",
+        "tax:content_topic"
+      ],
+      "plane": [],
+      "source_ref": "LEG-07",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 7"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 7",
+          "note": "Proposed amendment remains unapplied. Parent review keeps the optional homepage destination separate from the FCM selector."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-08",
+      "title": "Resolve the remaining gates for Inactive content-category sidebar promo group",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Stored values and consumer disposition remain unresolved.",
+      "components": [
+        "acf:group_vg_content_category_promo"
+      ],
+      "plane": [],
+      "source_ref": "LEG-08",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 8"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 8",
+          "note": "Proposed amendment remains unapplied. One of three fields has stored metadata across two terms. Exact values and consumers remain unresolved."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-09",
+      "title": "Resolve the remaining gates for Topic-aware layered merchandising",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Schema, editor UI and queries remain unapproved.",
+      "components": [
+        "tax:content_topic"
+      ],
+      "plane": [],
+      "source_ref": "LEG-09",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 9"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-11",
+      "title": "Resolve the remaining gates for HappyFiles content-category mirrors and sync",
+      "action": "LEGACY",
+      "domain": "operations",
+      "description": "Sync can flatten parents. Review mappings and verify editor workflows before disabling it.",
+      "components": [
+        "tax:hf_cat_post",
+        "tax:hf_cat_uitsending",
+        "snippet:6-taxonomy-posts-happyfiles"
+      ],
+      "plane": [],
+      "source_ref": "LEG-11",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 11"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 11",
+          "note": "Proposed amendment remains unapplied. Backfill and parent flattening are code capabilities. Marker state and past execution are unknown."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-12",
+      "title": "Resolve the remaining gates for medewerker CPT",
+      "action": "LEGACY",
+      "domain": "identity",
+      "description": "Approve and verify field, route and consumer cutovers. Known QA Event/Product edges remain excluded.",
+      "components": [
+        "cpt:medewerker",
+        "tpl:772-medewerker-single",
+        "tpl:component-6b463f",
+        "snippet:10-vg-bricks-medewerker-queries",
+        "cpt:person"
+      ],
+      "plane": [],
+      "source_ref": "LEG-12",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 12"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 12",
+          "note": "Proposed amendment remains unapplied. The later owner-approved identity mapping covers profile 753 only. Four placeholders remain excluded."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-13",
+      "title": "Resolve the remaining gates for medewerker_rol and medewerker_groep",
+      "action": "LEGACY",
+      "domain": "identity",
+      "description": "Contextual mapping and consumer verification are pending.",
+      "components": [
+        "tax:medewerker_rol",
+        "tax:medewerker_groep",
+        "tax:person_type",
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "plane": [],
+      "source_ref": "LEG-13",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 13"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 13",
+          "note": "Proposed amendment remains unapplied. The evaluation verified no automatic conversion of global terms into contextual roles."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-14",
+      "title": "Resolve the remaining gates for team_member and team_department",
+      "action": "LEGACY",
+      "domain": "identity",
+      "description": "Intended use and full consumer inventory remain unresolved.",
+      "components": [
+        "cpt:team_member",
+        "tax:team_department",
+        "cpt:person"
+      ],
+      "plane": [],
+      "source_ref": "LEG-14",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 14"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-15",
+      "title": "Resolve the remaining gates for Person model and contextual role storage",
+      "action": "LEGACY",
+      "domain": "identity",
+      "description": "Complete domain cutovers and route/SEO and rollback checks.",
+      "components": [
+        "cpt:medewerker",
+        "cpt:team_member",
+        "cpt:person",
+        "tax:person_type"
+      ],
+      "plane": [],
+      "source_ref": "LEG-15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 15"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 15",
+          "note": "Proposed amendment remains unapplied. The evaluation found one valid and one stale Course reverse reference. Reconcile through the governed ACF workflow."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-16",
+      "title": "Resolve the remaining gates for Event field event_medewerkers",
+      "action": "LEGACY",
+      "domain": "events",
+      "description": "Replace reverse Event and Product copy dependencies and verify all writers. Bricks 774 already reads canonical participation.",
+      "components": [
+        "acf:group_event_medewerkers",
+        "cpt:medewerker",
+        "snippet:9-acf-product-copy",
+        "cpt:event_participation"
+      ],
+      "plane": [],
+      "source_ref": "LEG-16",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 16"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 16",
+          "note": "Proposed amendment remains unapplied. Two legacy edges belong to one current Event. The other metadata row belongs to a revision."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-18",
+      "title": "Resolve the remaining gates for Product event and person relationships",
+      "action": "LEGACY",
+      "domain": "commerce",
+      "description": "PersonProductsBricks exists in source. Active Template 772 cutover, verification and separate edge authority remain pending.",
+      "components": [
+        "acf:group_medewerker_produkte",
+        "snippet:9-acf-product-copy",
+        "snippet:10-vg-bricks-medewerker-queries",
+        "cpt:product_contribution",
+        "cpt:event_participation",
+        "cpt:person"
+      ],
+      "plane": [],
+      "source_ref": "LEG-18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 18"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 18",
+          "note": "Proposed amendment remains unapplied. The evaluation confirmed the legacy Template 772 reader and snippet 9 writer separately from Template 124."
+        },
+        {
+          "doc": "docs/architecture/PERSON_CONSUMER_DECOMMISSION_READINESS_AUDIT.md",
+          "loc": "Classifications and dependency order",
+          "note": "Historical Task 7C readiness evidence. The register and later owner decisions govern current identity and source changes."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-22",
+      "title": "Resolve the remaining gates for Broadcast series and type taxonomies",
+      "action": "LEGACY",
+      "domain": "media",
+      "description": "Canonical models, mappings and consumer verification remain open.",
+      "components": [
+        "tax:broadcast_series",
+        "tax:uitsending_series",
+        "tax:broadcast_type",
+        "tax:uitsending_type"
+      ],
+      "plane": [],
+      "source_ref": "LEG-22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 22"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 22",
+          "note": "Proposed amendment remains unapplied. Templates 614, 1090 and 1127 and HappyFiles need consumer review."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-23",
+      "title": "Resolve the remaining gates for 20-Twintig programme records",
+      "action": "LEGACY",
+      "domain": "media",
+      "description": "Programme identity, canonical path and verified cutover remain open.",
+      "components": [
+        "tax:broadcast_series",
+        "tax:uitsending_series",
+        "cpt:uitsending"
+      ],
+      "plane": [],
+      "source_ref": "LEG-23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 23"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 23",
+          "note": "Proposed amendment remains unapplied. Five aggregate assignments do not establish that all five are programme episodes."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-24",
+      "title": "Resolve the remaining gates for Podcast content represented by uitsending",
+      "action": "LEGACY",
+      "domain": "media",
+      "description": "Podcast architecture and consumer verification remain open.",
+      "components": [
+        "cpt:uitsending",
+        "tax:uitsending_type"
+      ],
+      "plane": [],
+      "source_ref": "LEG-24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 24"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 24",
+          "note": "Proposed amendment remains unapplied. Podcast entity and feed architecture remain future decisions."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-25",
+      "title": "Resolve the remaining gates for Editorial index /content/",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Index placement and route rendering remain unverified.",
+      "components": [
+        "cpt:post"
+      ],
+      "plane": [],
+      "source_ref": "LEG-25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 25",
+          "note": "Proposed amendment remains unapplied. Template 372 is a single template. Index rendering remains unchecked."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-26",
+      "title": "Resolve the remaining gates for Course routes /leer/ and /kursusse/",
+      "action": "LEGACY",
+      "domain": "learning",
+      "description": "Hub, redirects and verified learner flow await the Learning/URL task.",
+      "components": [
+        "cpt:mto-course",
+        "mu:vg-masteriyo-course-products"
+      ],
+      "plane": [],
+      "source_ref": "LEG-26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 26"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 26",
+          "note": "Proposed amendment remains unapplied. The MU adapter lacks an identified source counterpart. Empty downloadable files are native Masteriyo Course behavior."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-27",
+      "title": "Resolve the remaining gates for Shop routes /winkel/ and /produkte/",
+      "action": "LEGACY",
+      "domain": "commerce",
+      "description": "Canonical shop path and rendered behavior remain open.",
+      "components": [
+        "cpt:product",
+        "plugin:woocommerce"
+      ],
+      "plane": [],
+      "source_ref": "LEG-27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 27"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 27",
+          "note": "Proposed amendment remains unapplied. The saved shop page is /produkte/. Rendered template selection remains unchecked."
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-29",
+      "title": "Resolve the remaining gates for Podcast route /podsending/",
+      "action": "LEGACY",
+      "domain": "media",
+      "description": "Podcast model and URL decision are pending.",
+      "components": [
+        "cpt:uitsending"
+      ],
+      "plane": [],
+      "source_ref": "LEG-29",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 29"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-31",
+      "title": "Resolve the remaining gates for Competition route /kompetisies/",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "Canonical path and journey verification remain open.",
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "plane": [],
+      "source_ref": "LEG-31",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 31"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-32",
+      "title": "Resolve the remaining gates for Membership route /lidmaatskap/",
+      "action": "LEGACY",
+      "domain": "memberships",
+      "description": "Landing scope and route approval remain open.",
+      "components": [
+        "plugin:paid-memberships-pro"
+      ],
+      "plane": [],
+      "source_ref": "LEG-32",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 32"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    },
+    {
+      "id": "gap-leg-LEG-33",
+      "title": "Resolve the remaining gates for Local proof/test fixture records",
+      "action": "LEGACY",
+      "domain": "content",
+      "description": "The owner must decide post 375 disposition. Current synthetic Article 1887 has its own fixture lifecycle.",
+      "components": [
+        "cpt:post"
+      ],
+      "plane": [],
+      "source_ref": "LEG-33",
+      "evidence": [
+        {
+          "doc": "docs/architecture/LEGACY_DECOMMISSION_REGISTER.md",
+          "loc": "Entry 33"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.2, entry 33",
+          "note": "Proposed amendment remains unapplied. The later synthetic Article 1887 is separate from unresolved post 375 and the historical proof records."
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Editorial, frontend and redundancy corrections",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§14.3 LC-45"
+        }
+      ]
+    }
+  ]
+}
