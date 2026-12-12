@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Voelgoed\PlatformCore\Bricks;
 
 use Throwable;
+use Voelgoed\MemberPerks\Plugin as MemberPerks;
 use Voelgoed\PlatformCore\Contracts\DashboardAction;
 use Voelgoed\PlatformCore\Dashboard\DashboardContext;
 use Voelgoed\PlatformCore\Dashboard\DashboardRegistry;
@@ -17,6 +18,7 @@ final class DashboardDynamicData
      * @var array<string, string>
      */
     private const FIELD_LABELS = [
+        'vg_dashboard_programme'                => 'Voelgoed Dashboard: Program',
         'vg_dashboard_user_name'                => 'Voelgoed Dashboard: Gebruikersnaam',
         'vg_dashboard_membership_summary'      => 'Voelgoed Dashboard: Lidmaatskap',
         'vg_dashboard_subscription_summary'    => 'Voelgoed Dashboard: Subskripsies',
@@ -52,7 +54,7 @@ final class DashboardDynamicData
 
     private static ?self $hooks_owner = null;
 
-    public function __construct(?object $registry = null, ?object $cache_policy = null)
+    public function __construct(?object $registry = null, ?object $cache_policy = null, private ?object $hub_access = null)
     {
         $this->registry = $registry ?? new DashboardRegistry();
         $this->cache_policy = $cache_policy;
@@ -223,6 +225,10 @@ final class DashboardDynamicData
             return $field === 'vg_dashboard_member_area_visible' ? '0' : '';
         }
 
+        if ($field === 'vg_dashboard_programme') {
+            return $this->programme_view();
+        }
+
         if ($field === 'vg_dashboard_user_name') {
             return $this->current_user_name();
         }
@@ -314,6 +320,28 @@ final class DashboardDynamicData
         }
 
         return '';
+    }
+
+    // Presentation only. Each resource and offer still requires its own access check.
+    private function programme_view(): string
+    {
+        try {
+            $access = $this->hub_access ?? MemberPerks::instance()->hub_access();
+            $vriendinne = $access->resolve('vriendinneklub');
+            $netwerk = $access->resolve('voelgoednetwerk');
+        } catch (Throwable) {
+            return '';
+        }
+
+        $has_vriendinne = ($vriendinne['can_view_hub'] ?? false) === true;
+        $has_netwerk = ($netwerk['can_view_hub'] ?? false) === true;
+
+        return match (true) {
+            $has_vriendinne && $has_netwerk => 'combined',
+            $has_vriendinne => 'vriendinneklub',
+            $has_netwerk => 'voelgoednetwerk',
+            default => '',
+        };
     }
 
     private function current_user_id(): int

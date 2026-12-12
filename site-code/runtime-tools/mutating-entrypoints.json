@@ -309,6 +309,10 @@
             "classification": "library"
         },
         {
+            "path": "site-code/runtime-tools/vgn62-learning.php",
+            "classification": "read_only"
+        },
+        {
             "path": "site-code/runtime-tools/vgn86-recovery.php",
             "classification": "library"
         },
