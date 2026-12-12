@@ -58,7 +58,7 @@ the same Bricks tag provider. The organiser test runs the authenticated action
 against the native administration fixture and a private temporary journal.
 Run `./site-code/bin/check-source.sh` from the repository root. Follow VGN-81's
 installed-source commands for the Woo confirmation and legacy report paths.
-These are offline checks. Reuse the previously accepted [provider isolation](https://app.plane.so/symphony-development/browse/VGN-82#comment-363067f9-3a4d-4018-8940-ae3d8867b9f2)
+These are offline checks. Reuse the previously accepted [provider isolation](https://app.plane.so/symphony-development/browse/VGN-82#comment-151b60d6-57f0-4280-9de5-2a0b37a8177d)
 and [HPOS projection](https://app.plane.so/symphony-development/browse/VGN-82#comment-cde6c9cd-cab4-4740-8e12-d77f0bfe7509)
 evidence within its recorded scope. Download and ticket bearer credentials
 are separate from dashboard ownership. After approved deployment, verify the
