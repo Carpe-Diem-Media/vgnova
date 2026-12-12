@@ -442,6 +442,12 @@
             "classification": "library"
         },
         {
+            "path": "site-code/voelgoed-platform-core/includes/Product/ProductReaderFormat.php",
+            "classification": "explicit_exemption",
+            "reason": "Ordinary WooCommerce product editor integration.",
+            "reviewed_scope": "Saves one ACF reader format on the variation validated by WooCommerce."
+        },
+        {
             "path": "site-code/voelgoed-platform-core/includes/Product/ProductRoleSeeder.php",
             "classification": "mutating",
             "session_guard_required": true,
@@ -638,6 +644,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/run-product-people-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-product-reader-tests.php",
             "classification": "test_only"
         },
         {

@@ -30,6 +30,7 @@ function rest_get_server(): object
         public function get_routes(): array
         {
             return [
+                '/vg-reader/v1/library' => [['methods' => ['GET' => true]]],
                 '/jwt-auth/v1/token' => [['methods' => ['POST' => true]]],
                 '/iqonic-api/api/v1/woocommerce/get-customer-orders' => [['methods' => ['POST' => true]]],
                 '/iqonic-api/api/v1/woocommerce/get-book-downloads' => [
@@ -64,7 +65,7 @@ foreach ([['https://example.test', 0], ['http://localhost:10039', 42]] as [$site
 
 $user = 0;
 require $script;
-if (array_values(WP_CLI::$result['registered_routes']) !== [true, false, false, true]
+if (array_values(WP_CLI::$result['registered_routes']) !== [false, true, true, false, false, true]
     || WP_CLI::$result['catalogue'] !== ['catalogue_rows' => 3, 'downloadable' => 2, 'downloadable_with_files' => 1]
 ) {
     throw new RuntimeException('Check route methods and distinguish downloadable flags from attached files.');

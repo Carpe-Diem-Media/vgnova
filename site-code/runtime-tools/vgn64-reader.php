@@ -9,6 +9,8 @@ if (home_url() !== 'http://localhost:10039' || get_current_user_id() !== 0 || ! 
 $routes = rest_get_server()->get_routes();
 $registered = [];
 foreach ([
+    '/vg-reader/v1/auth/login' => 'POST',
+    '/vg-reader/v1/library' => 'GET',
     '/jwt-auth/v1/token' => 'POST',
     '/iqonic-api/api/v1/woocommerce/get-customer-orders' => 'GET',
     '/iqonic-api/api/v1/woocommerce/get-product-details' => 'POST',
