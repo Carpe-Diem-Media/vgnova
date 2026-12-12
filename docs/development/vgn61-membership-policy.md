@@ -2,6 +2,8 @@
 
 Source review, 12 December 2026. [VGN-61](https://app.plane.so/symphony-development/browse/VGN-61) covers F-05. The owner clarified F-53–55 for this draft. F-03/04 payment evidence, release selection, staging and sign-off remain separate. The owner authorised only local draft variation pricing and tier ranks. The plugin pin and execution flags remain unchanged.
 
+See the [renewal scenarios and proposed benefit thresholds](vgn61-renewal-and-benefits.md) for decisions still open.
+
 ## Decisions
 
 - One person may hold both programmes. Higher tiers inherit eligibility within their own programme. Neither cadence nor the other programme changes rank. A higher tier does not grant extra levels, discounts or claims.
