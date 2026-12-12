@@ -237,6 +237,10 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/runtime-tests/tests/run-vgn64-reader-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/runtime-tests/tests/run-vgn86-recovery-tests.php",
             "classification": "test_only"
         },
@@ -307,6 +311,10 @@
         {
             "path": "site-code/runtime-tools/runtime-mutation-session.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn64-reader.php",
+            "classification": "read_only"
         },
         {
             "path": "site-code/runtime-tools/vgn86-recovery.php",
