@@ -775,6 +775,10 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/tests/dashboard/OrderTestIsolationTest.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/dashboard/CheckoutAccountRequirementTest.php",
             "classification": "test_only"
         },

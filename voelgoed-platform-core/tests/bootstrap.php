@@ -101,7 +101,7 @@ if (! function_exists('add_action')) {
 }
 
 if (!function_exists('remove_action')) {
-    function remove_action(string $hook, callable $callback, int $priority): bool
+    function remove_action(string $hook, callable|string $callback, int $priority = 10): bool
     {
         foreach ($GLOBALS['wp_filter'][$hook]->callbacks[$priority] ?? [] as $key => $entry) {
             if ($entry['function'] === $callback) {
@@ -110,6 +110,13 @@ if (!function_exists('remove_action')) {
             }
         }
         return false;
+    }
+}
+
+if (! function_exists('remove_filter')) {
+    function remove_filter(string $hook, callable|string $callback, int $priority = 10): bool
+    {
+        return remove_action($hook, $callback, $priority);
     }
 }
 
