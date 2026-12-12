@@ -60,9 +60,19 @@ final class LearningService implements DashboardServiceInterface
                 return $this->unavailable();
             }
 
+            // Masteriyo's general enrolment predicate also accepts inactive rows.
+            // Use the same active, published set as its learner dashboard.
+            $active = null;
+            if ($this->provider === null && $courses !== []) {
+                if (! function_exists('masteriyo_get_user_active_enrolled_course_ids')) {
+                    return $this->unavailable();
+                }
+                $active = array_fill_keys(\masteriyo_get_user_active_enrolled_course_ids($user_id), true);
+            }
+
             $items = [];
             foreach ($courses as $user_course) {
-                $item_result = $this->item($user_course, $user_id);
+                $item_result = $this->item($user_course, $user_id, $active);
                 if ($item_result['error']) {
                     return $this->unavailable();
                 }
@@ -181,7 +191,7 @@ final class LearningService implements DashboardServiceInterface
     /**
      * @return array{error: bool, item: array<string, mixed>|null}
      */
-    private function item(mixed $user_course, int $user_id): array
+    private function item(mixed $user_course, int $user_id, ?array $active): array
     {
         $record_user_id = $this->record_value($user_course, ['get_user_id'], ['user_id']);
         $record_user = $this->canonical_id($record_user_id);
@@ -202,12 +212,20 @@ final class LearningService implements DashboardServiceInterface
             return ['error' => true, 'item' => null];
         }
 
-        $access = $this->access_check($course_id, $user_id);
-        if (! $access['ok']) {
-            return ['error' => true, 'item' => null];
+        if ($active !== null) {
+            $allowed = isset($active[$course_id]);
+        } else {
+            $access = $this->provider_user_course_call(
+                ['is_enrolled', 'is_user_enrolled', 'user_can_access', 'has_access'],
+                $course_id,
+                $user_id
+            );
+            if (! $access['found'] || ! $access['ok']) {
+                return ['error' => true, 'item' => null];
+            }
+            $allowed = $access['value'] === true;
         }
-
-        if (! $access['allowed']) {
+        if (! $allowed) {
             return ['error' => false, 'item' => null];
         }
 
@@ -344,38 +362,6 @@ final class LearningService implements DashboardServiceInterface
         }
 
         return ['ok' => false, 'value' => null];
-    }
-
-    /**
-     * @return array{ok: bool, allowed: bool}
-     */
-    private function access_check(int $course_id, int $user_id): array
-    {
-        if ($this->provider !== null && is_object($this->provider)) {
-            $result = $this->provider_user_course_call(
-                ['is_enrolled', 'is_user_enrolled', 'user_can_access', 'has_access'],
-                $course_id,
-                $user_id
-            );
-            if ($result['found']) {
-                return $result['ok']
-                    ? ['ok' => true, 'allowed' => $result['value'] === true]
-                    : ['ok' => false, 'allowed' => false];
-            }
-        }
-
-        if (function_exists('masteriyo_is_user_enrolled_in_course')) {
-            try {
-                return [
-                    'ok'      => true,
-                    'allowed' => \masteriyo_is_user_enrolled_in_course($course_id, $user_id) === true,
-                ];
-            } catch (Throwable) {
-                return ['ok' => false, 'allowed' => false];
-            }
-        }
-
-        return ['ok' => false, 'allowed' => false];
     }
 
     /**

@@ -2,6 +2,11 @@
 declare(strict_types=1);
 
 namespace Voelgoed\PlatformCore\Services {
+    function nocache_headers(): void { $GLOBALS['organiser_wp_fixture']['private'] = true; }
+    function wp_verify_nonce(string $nonce, string $action): bool { return $nonce === $action; }
+    function wp_send_json(mixed $response, int $status): void {
+        $GLOBALS['organiser_wp_fixture']['response'] = [$status, $response];
+    }
     function get_current_blog_id(): int { return 12; }
     function wp_get_upload_dir(): array { return ['basedir' => __DIR__]; }
     function home_url(): string { return $GLOBALS['organiser_wp_fixture']['url']; }
@@ -122,6 +127,52 @@ final class OrganiserAssignmentTest
             if (is_link($file) || is_file($file)) unlink($file);
             rmdir($path);
         }
+    }
+
+    public function test_attendance_action_checks_every_request_and_returns_only_the_aggregate(): void
+    {
+        $this->with_fixture(static function ($service, $journal, $file, array &$f): void {
+            $oldActions = $GLOBALS['vgpc_actions'];
+            $oldGet = $_GET;
+            $oldServer = $_SERVER;
+            try {
+                $calls = [];
+                $service->register_attendance_action(static function (int $event) use (&$calls): array {
+                    $calls[] = $event;
+                    return ['attendance_count' => 7, 'customer' => 'private'];
+                });
+                $action = $GLOBALS['vgpc_actions']['wp_ajax_vg_organiser_attendance'][0]['callback'];
+                assert_false(isset($GLOBALS['vgpc_actions']['wp_ajax_nopriv_vg_organiser_attendance']));
+                $f['actor'] = 17;
+                $f['caps'] = [OrganiserReportAccess::CAPABILITY];
+                $f['rows'] = [[31]];
+                foreach ([
+                    ['GET', '31', '31', 200],
+                    ['GET', '47', '47', 403],
+                    ['GET', '31', '47', 403],
+                    ['POST', '31', '31', 403],
+                    ['GET', ['31'], '31', 403],
+                ] as [$method, $event, $nonce, $status]) {
+                    $_SERVER['REQUEST_METHOD'] = $method;
+                    $_GET = ['event' => $event, '_ajax_nonce' => 'vg_organiser_attendance_' . $nonce];
+                    $f['private'] = false;
+                    $action();
+                    assert_true($f['private']);
+                    assert_same([$status, $status === 200 ? ['attendance_count' => 7] : null], $f['response']);
+                }
+                $_GET['event'] = '31';
+                $f['rows'] = [];
+                $action();
+                assert_same([403, null], $f['response']);
+                assert_same([31], $calls);
+                assert_same(6, count(file($file)));
+                assert_false(str_contains(file_get_contents($file), 'customer'));
+            } finally {
+                $_SERVER = $oldServer;
+                $_GET = $oldGet;
+                $GLOBALS['vgpc_actions'] = $oldActions;
+            }
+        });
     }
 
     public function test_native_administration_and_revocation(): void
