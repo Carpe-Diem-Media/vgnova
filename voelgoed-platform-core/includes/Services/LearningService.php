@@ -556,7 +556,8 @@ final class LearningService implements DashboardServiceInterface
             $percentage *= 100;
         }
 
-        return (int) max(0, min(100, round($percentage)));
+        // Rounding must not remove the resume action for unfinished courses.
+        return $percentage >= 100 ? 100 : (int) max(0, min(99, round($percentage)));
     }
 
     private function has_progress_fields(mixed $summary): bool
@@ -621,37 +622,26 @@ final class LearningService implements DashboardServiceInterface
             return '';
         }
 
-        if (! function_exists('masteriyo_get_course_certificate_id')) {
+        if (! function_exists('masteriyo_is_certificate_enabled_for_course')
+            || ! function_exists('masteriyo_get_course_certificate_id')
+            || ! function_exists('masteriyo_user_has_completed_course')
+            || ! function_exists('masteriyo_generate_certificate_download_url')
+        ) {
             return '';
         }
 
         try {
-            $certificate_id = $this->invoke_function(
-                'masteriyo_get_course_certificate_id',
-                [[$course_id, $user_id], [$course_id]]
-            );
+            if (! \masteriyo_is_certificate_enabled_for_course($course_id)
+                || ! \masteriyo_get_course_certificate_id($course_id)
+                || ! \masteriyo_user_has_completed_course($course_id, $user_id)
+            ) {
+                return '';
+            }
+
+            return $this->safe_url($this->scalar_string(\masteriyo_generate_certificate_download_url($course_id)));
         } catch (Throwable) {
             return '';
         }
-
-        if ($certificate_id === null || $certificate_id === false || $certificate_id === '' || (is_numeric($certificate_id) && (int) $certificate_id <= 0)) {
-            return '';
-        }
-
-        if (! function_exists('masteriyo_generate_certificate_download_url')) {
-            return '';
-        }
-
-        try {
-            $url = $this->invoke_function(
-                'masteriyo_generate_certificate_download_url',
-                [[$course_id], [$course_id, $user_id]]
-            );
-        } catch (Throwable) {
-            return '';
-        }
-
-        return $this->safe_url($this->scalar_string($url));
     }
 
     /**
@@ -762,23 +752,6 @@ final class LearningService implements DashboardServiceInterface
         }
 
         return ['found' => true, 'ok' => false, 'value' => null];
-    }
-
-    /**
-     * @param array<int, array<int, mixed>> $variants
-     */
-    private function invoke_function(string $function, array $variants): mixed
-    {
-        $reflection = new \ReflectionFunction($function);
-        foreach ($variants as $arguments) {
-            if (! $this->accepts_arguments($reflection, count($arguments)) || ! $this->arguments_match($reflection, $arguments)) {
-                continue;
-            }
-
-            return $function(...$arguments);
-        }
-
-        return null;
     }
 
     private function accepts_arguments(\ReflectionFunctionAbstract $reflection, int $count): bool

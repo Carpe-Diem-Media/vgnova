@@ -548,4 +548,56 @@ final class LearningServiceTest
         assert_same([42, 412], $provider->progress_arguments);
         assert_same(50, $card['items'][0]['completion_percentage']);
     }
+
+    public function test_native_certificate_requires_enabled_completed_course_and_template(): void
+    {
+        vgpc_register_native_masteriyo_fixtures();
+        if (! function_exists('masteriyo_get_course_progress_by_user_and_course')) {
+            function masteriyo_get_course_progress_by_user_and_course($user, $course)
+            {
+                return new VgpcLearningProgressFixture(['total' => ['completed' => LearningServiceTest::$done, 'total' => 200]]);
+            }
+            function masteriyo_is_certificate_enabled_for_course($course): bool
+            {
+                return LearningServiceTest::$enabled;
+            }
+            function masteriyo_get_course_certificate_id($course): int
+            {
+                return LearningServiceTest::$template;
+            }
+            function masteriyo_user_has_completed_course($course, $user): bool
+            {
+                return $course === 410 && $user === 42 && LearningServiceTest::$completed;
+            }
+            function masteriyo_generate_certificate_download_url($course): string
+            {
+                return '/certificate/' . $course;
+            }
+        }
+
+        $course = new VgpcLearningContinuingCourseFixture(410, 'Kursus', '/course/', '/resume/');
+        VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+            new VgpcLearningUserCourseFixture(410, 42, 'enrolled', $course),
+        ];
+        $service = new LearningService(null, static fn() => '3.5.2');
+        $item = $service->card(42)['items'][0];
+        assert_same(99, $item['completion_percentage']);
+        assert_same('/resume/', $item['next_lesson_url']);
+        assert_same('', $item['certificate_url']);
+
+        self::$done = 200;
+        foreach ([
+            [true, 17, false, ''],
+            [false, 17, true, ''],
+            [true, 0, true, ''],
+            [true, 17, true, '/certificate/410'],
+        ] as [self::$enabled, self::$template, self::$completed, $expected]) {
+            assert_same($expected, $service->card(42)['items'][0]['certificate_url']);
+        }
+    }
+
+    public static int $done = 199;
+    public static bool $enabled = true;
+    public static int $template = 17;
+    public static bool $completed = false;
 }
