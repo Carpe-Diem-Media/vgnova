@@ -32,6 +32,16 @@ final class Plugin
             return;
         }
 
+        // Woo Order Test 4.2 completes an administrator's thank-you order even
+        // when its gateway is disabled. Keep normal Woo payment checks intact.
+        remove_action('woocommerce_thankyou', 'wpfi_admin_auto_complete_order');
+        remove_action('woocommerce_after_checkout_validation', 'wpfi_admin_skip_payment_method_validation');
+        remove_filter('woocommerce_payment_gateways', 'wpfi_add_woo_order_test_gateway');
+        remove_filter('woocommerce_cart_needs_payment', 'wpfi_admin_cart_needs_payment');
+        remove_filter('woocommerce_order_needs_payment', 'wpfi_admin_order_needs_payment');
+        remove_filter('woocommerce_available_payment_gateways', 'wpfi_admin_disable_payment_gateways');
+        remove_filter('wp_mail', 'wpfi_disable_gateway_activation_email');
+
         $this->components = [];
 
         $registry = new DashboardRegistry();
