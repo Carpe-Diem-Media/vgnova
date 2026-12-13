@@ -11,7 +11,16 @@ See the [manual price preview and independent programme matrices](vgn61-renewal-
 - Use one shared perk record for the same free offer across programmes, both audiences, scope `per_user`, limit one per offer period. ClaimService keys that scope by user, perk and period. Duplicating records or using programme quotas defeats the shared limit. Agree period boundaries for each offer before activation.
 - Ordinary cancellation stops renewal. Keep access through the paid period while pending cancellation. At term end remove only the expired source. A failed initial payment grants nothing.
 - On a failed renewal, suspend that subscription's access on hold. Restore it after confirmed payment. There is no extra access window during recovery. Keep Woo Subscriptions' default retry rules. The [retry system](https://woocommerce.com/document/subscriptions/failed-payment-retry/) is disabled locally. Enabling it is a separate operational decision. If enabled and eligible, the default intervals are 12h, 12h, 24h, 48h and 72h.
-- In every transition preserve independent purchases, gifts, complimentary grants and the other programme. A gift belongs to its recipient. Do not infer access from a payer or email match. Gift redemption, expiry, comp authority, switching, refunds, disputes and administrative exceptions still need explicit rules.
+- Under the [VGN-61 owner decision](https://app.plane.so/symphony-development/browse/VGN-61#comment-d24e8128-1cae-4208-b42f-50f26ebb468b), gifts belong to the recipient and require a fixed end date. Complimentary access may be open-ended. Do not infer access from a payer or email match.
+- Preserve independent purchases, grants and access through the other programme. Honour completed course claims and issued tickets after membership expiry. Before activating overlapping manual and subscription access at the same level, prove the manual grant survives subscription cancellation.
+
+## Outstanding decisions and release checks
+
+Gift redemption mechanics, complimentary grant administration and authorisation, switching, exceptions, refunds and disputes remain open. Provider implementation and runtime acceptance are still required.
+
+Controlled staging on schema 7 does not establish canonical source acceptance or migration compatibility. Before upgrading schema 4, verify a supported path to schema 7 and recovery from interrupted bootstrap. Preserve the health fence guard. Never advance version markers manually. Release selection, deployment and benefit activation each require separate approval.
+
+Keep payment recovery, independent grant retention, retained progress, issued tickets, two-user privacy, Woo validation, Store API response headers, ACF and cache checks in the rollout evidence.
 
 ## NATIVE CAPABILITY REVIEW
 
