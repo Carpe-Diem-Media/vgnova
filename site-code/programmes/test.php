@@ -28,7 +28,9 @@ $can_edit = false;
 function is_preview() { global $preview; return $preview; }
 function get_page_by_path($path, ...$args) { return $path === 'programme' ? get_post(1) : null; }
 function get_post($id) { global $pages; return $pages[$id] ?? null; }
-function get_queried_object() { return get_post(2); }
+$route = 2;
+function get_queried_object() { return get_post(get_queried_object_id()); }
+function get_queried_object_id() { global $route; return $route; }
 function wp_get_post_parent_id($id) { return get_post($id)->post_parent; }
 function get_field($name, $id) { global $fields; return $fields[$name] ?? null; }
 function current_time($format) { global $day; return $day; }
@@ -119,3 +121,91 @@ check($query([], [], 'vgprlp')['post__in'] === [0], 'Draft outside preview has n
 $can_edit = false;
 $save = $hooks['acf/pre_update_value'];
 check($save(null, [123], 2, ['key' => 'field_vg_programme_communications']) === false, 'Unauthorised draft CRM edit blocked');
+
+function get_post_ancestors($page) {
+    $ids = [];
+    while ($page->post_parent) {
+        $ids[] = $page->post_parent;
+        $page = get_post($page->post_parent);
+    }
+    return $ids;
+}
+function is_page() { return get_queried_object()->post_type === 'page'; }
+function is_singular($type) { return get_queried_object()->post_type === $type; }
+function status_header($status) { $GLOBALS['status'] = $status; }
+function nocache_headers() { $GLOBALS['private'] = true; }
+$wp_query = new class {
+    public bool $blocked = false;
+    public function set_404() { $this->blocked = true; }
+};
+function visit(int $id, bool $blocked, string $label): void {
+    global $route, $hooks, $wp_query, $status, $private;
+    $route = $id;
+    $status = 200;
+    $private = $wp_query->blocked = false;
+    $hooks['template_redirect']();
+    check($wp_query->blocked === $blocked && $status === ($blocked ? 404 : 200)
+        && (!$blocked || $private), $label);
+}
+
+$pages[6] = new WP_Post(6, 3);
+$pages[7] = new WP_Post(7, 6);
+check(vg_programme_role($pages[6]) === '', 'Application has no editorial role');
+visit(6, true, 'Direct application route under draft programme');
+$pages[2]->post_status = 'private';
+visit(7, true, 'Deep resource route under private programme');
+$pages[2]->post_status = 'publish';
+$pages[3]->post_password = 'protected';
+visit(6, true, 'Published application under password-protected edition');
+$pages[3]->post_password = '';
+$denied = 3;
+visit(7, true, 'PMPro denies edition above nested resource');
+$preview = true;
+visit(7, true, 'Preview without edit permission remains blocked');
+$can_edit = true;
+visit(7, false, 'Authorised preview');
+$preview = $can_edit = false;
+$denied = 4;
+visit(5, false, 'Unrelated hierarchy unaffected');
+check(!$private, 'Unrelated Page cache policy unchanged');
+visit(7, false, 'Accessible nested resource');
+$denied = 0;
+
+function wc_get_product($id) {
+    return new class {
+        public function is_visible() { return $GLOBALS['product_visible']; }
+    };
+}
+$episode = array_column(json_decode(file_get_contents(__DIR__ . '/../foundation/episode.json'),
+    true, flags: JSON_THROW_ON_ERROR), null, 'id');
+$loop = (object) ['element_id' => 'sgrins', 'object_type' => $episode['sgrins']['settings']['query']['objectType']];
+$section = (object) ['id' => $episode['sgrcon']['parent']];
+check($episode['086e4c']['cid'] === '3edc57' && $episode['086e4c']['parent'] === $loop->element_id,
+    'Related card receives all its fields inside the filtered loop');
+foreach ([10 => 'uitsending', 11 => 'post', 12 => 'product', 13 => 'tc_events', 14 => 'post'] as $id => $type) {
+    $pages[$id] = new WP_Post($id, 0);
+    $pages[$id]->post_type = $type;
+}
+$fields['broadcast_related_content'] = [11, 12, 13, 14, 8, 999, 0, -11, 'bad', 4];
+$listed = $product_visible = true;
+visit(10, false, 'Episode route');
+check($private && DONOTCACHEPAGE, 'Viewer-dependent episode response is private');
+$render = $hooks['bricks/element/render'];
+$run = $hooks['bricks/query/run'];
+$cards = static fn() => $run($GLOBALS['fields']['broadcast_related_content'], $loop);
+check($render(true, $section) && !$render(false, $section) && $cards() === [11, 12, 13, 14, 8],
+    'Eligible cards in editorial order only, no invalid or deleted targets');
+$product_visible = false;
+$terms = [(object) ['name' => 'exclude-from-catalog']];
+$pages[13]->post_password = 'protected';
+$denied = 14;
+foreach (['draft', 'pending', 'future', 'private', 'trash'] as $statusName) {
+    $pages[11]->post_status = $statusName;
+    check(!$render(true, $section) && $cards() === [], "$statusName plus restricted targets hide section and cards");
+}
+$denied = 0;
+check($render(true, $section) && $cards() === [14], 'Eligible viewer sees only allowed card');
+$fields['broadcast_related_content'] = [];
+check(!$render(true, $section) && $cards() === [], 'Empty relationship hides heading and section');
+check($run([11], (object) ['element_id' => 'other', 'object_type' => 'post']) === [11],
+    'Unrelated loop unchanged');

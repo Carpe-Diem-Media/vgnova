@@ -140,17 +140,63 @@ function vg_programme_visible(int $id): bool
     return !$post->post_parent || vg_programme_visible($post->post_parent);
 }
 
+function vg_programme_private_response(): void
+{
+    if (!defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+    nocache_headers();
+}
+
 add_action('template_redirect', static function () {
-    if (!is_page() || is_preview() && current_user_can('edit_post', get_queried_object_id())) {
+    // Related cards depend on the current viewer, even when the episode is public.
+    if (is_singular('uitsending')) {
+        vg_programme_private_response();
+        return;
+    }
+    if (!is_page()) {
         return;
     }
     $page = get_queried_object();
-    if ($page instanceof WP_Post && vg_programme_role($page) && !vg_programme_visible($page->ID)) {
+    $root = get_page_by_path('programme', OBJECT, ['page']);
+    if (!$root || !($page instanceof WP_Post) ||
+        ($page->ID !== $root->ID && !in_array($root->ID, get_post_ancestors($page), true))) {
+        return;
+    }
+    // Applications and resources inherit access without becoming editorial editions.
+    vg_programme_private_response();
+    if (!(is_preview() && current_user_can('edit_post', $page->ID)) && !vg_programme_visible($page->ID)) {
         $GLOBALS['wp_query']->set_404();
         status_header(404);
-        nocache_headers();
     }
 }, 1);
+
+// Bricks' ACF loop keeps non-trashed IDs even after a linked post is withdrawn.
+function vg_episode_related_ids($ids): array
+{
+    return array_values(array_filter((array) $ids, static function ($id) {
+        if (!is_int($id) || $id <= 0) {
+            return false;
+        }
+        $post = get_post($id);
+        return $post && in_array($post->post_type, ['post', 'product', 'mto-course', 'tc_events'], true)
+            && vg_programme_visible($id);
+    }));
+}
+
+add_filter('bricks/element/render', static function ($render, $element) {
+    if (!$render || $element->id !== 'sgrsec') {
+        return $render;
+    }
+    return function_exists('get_field') &&
+        vg_episode_related_ids(get_field('broadcast_related_content', get_queried_object_id())) !== [];
+}, 10, 2);
+
+add_filter('bricks/query/run', static function ($results, $query) {
+    // Run after the native ACF provider and before Bricks sets up each card's post.
+    return $query->element_id === 'sgrins' && $query->object_type === 'acf_broadcast_related_content'
+        ? vg_episode_related_ids($results) : $results;
+}, 20, 2);
 
 add_filter('bricks/posts/query_vars', static function ($query, $settings, $element) {
     $fields = ['vgpplp' => 'people', 'vgprlp' => 'resources', 'vgpolp' => 'offers',
