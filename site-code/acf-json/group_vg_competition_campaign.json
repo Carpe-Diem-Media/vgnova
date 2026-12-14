@@ -1,0 +1,189 @@
+{
+    "key": "group_vg_competition_campaign",
+    "title": "Veldtog · Aanbiedinge en kompetisies",
+    "fields": [
+        {
+            "key": "field_vg_campaign_enabled",
+            "name": "campaign_enabled",
+            "label": "Veldtog: Wys veldtoginstellings",
+            "type": "true_false",
+            "instructions": "Vir ’n veldtogblad met die Bricks-veldtoguitleg.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_vg_campaign_intro",
+            "name": "campaign_intro",
+            "label": "Veldtog: Inleiding",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_campaign_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3
+        },
+        {
+            "key": "field_vg_campaign_editions",
+            "name": "campaign_editions",
+            "label": "Veldtog: Kompetisie-uitgawes",
+            "type": "relationship",
+            "instructions": "Die inskrywingstydperke is onafhanklik van besprekings.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_campaign_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "kompetisie"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_campaign_vip",
+            "name": "campaign_vip",
+            "label": "Veldtog: BBP-aanbiedinge",
+            "type": "relationship",
+            "instructions": "WooCommerce beheer voorraad en pryse.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_campaign_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_campaign_booking",
+            "name": "campaign_booking",
+            "label": "Veldtog: Eksterne besprekingskakel",
+            "type": "link",
+            "instructions": "Laat leeg om die skakel te verwyder.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_campaign_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_vg_campaign_offers",
+            "name": "campaign_offers",
+            "label": "Veldtog: Ander aanbiedinge",
+            "type": "relationship",
+            "instructions": "Kies slegs bykomende aanbiedinge.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_campaign_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Veldtog · Aanbiedinge en kompetisies",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797032892
+}

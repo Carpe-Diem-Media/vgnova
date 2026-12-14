@@ -1,0 +1,323 @@
+{
+    "key": "group_vg_competition_edition",
+    "title": "Kompetisie · Uitgawe",
+    "fields": [
+        {
+            "key": "field_vg_competition_guide",
+            "name": "competition_guide",
+            "label": "Kompetisie: Redaksionele proses",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Een rekord per uitgawe. Gebruik die bestaande kompetisietipe vir die reeks. Stoor eers as konsep. Publiseer om die kompetisie te wys. Die datums beheer die status. Hierdie opstelling neem geen inskrywings, betalings of stemme in nie."
+        },
+        {
+            "key": "field_vg_competition_start",
+            "name": "competition_start",
+            "label": "Kompetisie: Open",
+            "type": "date_time_picker",
+            "instructions": "Webwerftyd. Die sluitingstyd is uitgesluit.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d/m/Y H:i",
+            "return_format": "Y-m-d H:i:s",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_competition_end",
+            "name": "competition_end",
+            "label": "Kompetisie: Sluit",
+            "type": "date_time_picker",
+            "instructions": "Webwerftyd. Die sluitingstyd is uitgesluit.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d/m/Y H:i",
+            "return_format": "Y-m-d H:i:s",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_competition_prize",
+            "name": "competition_prize",
+            "label": "Kompetisie: Prys",
+            "type": "textarea",
+            "instructions": "Beskryf die prys sonder om winkelpryse oor te skryf.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3
+        },
+        {
+            "key": "field_vg_competition_version",
+            "name": "competition_version",
+            "label": "Kompetisie: Reëlweergawe",
+            "type": "text",
+            "instructions": "Verhoog die weergawe wanneer die reëls verander.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_vg_competition_rules",
+            "name": "competition_rules",
+            "label": "Kompetisie: Reëls",
+            "type": "textarea",
+            "instructions": "Die reëls vir hierdie uitgawe.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 6
+        },
+        {
+            "key": "field_vg_competition_entry_mode",
+            "name": "competition_entry_mode",
+            "label": "Kompetisie: Inskrywing",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "self": "Selfinskrywing",
+                "nomination": "Benoeming",
+                "both": "Selfinskrywing en benoeming"
+            },
+            "return_format": "value",
+            "ui": 1,
+            "allow_null": 0,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_competition_form",
+            "name": "competition_form",
+            "label": "Kompetisie: Fluent Forms-verwysing",
+            "type": "select",
+            "instructions": "Interne koppeling. Geen vorm word outomaties geaktiveer nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {},
+            "return_format": "value",
+            "ui": 1,
+            "allow_null": 1,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_competition_channels",
+            "name": "competition_channels",
+            "label": "Kompetisie: Deelnameroetes",
+            "type": "checkbox",
+            "instructions": "Slegs beplanning. Betaalde deelname en trekkings vereis afsonderlike goedkeuring.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "free": "Gratis",
+                "product": "Promosie met kwalifiserende produk",
+                "booking": "Bonus vir bevestigde eksterne bespreking",
+                "paid": "Direkte betaalde inskrywing (nie goedgekeur nie)"
+            },
+            "return_format": "value",
+            "layout": "vertical"
+        },
+        {
+            "key": "field_vg_competition_products",
+            "name": "competition_products",
+            "label": "Kompetisie: Kwalifiserende aanbiedinge",
+            "type": "relationship",
+            "instructions": "Kies die werklike WooCommerce-produkte vir die promosie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_competition_selection",
+            "name": "competition_selection",
+            "label": "Kompetisie: Keuring",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "panel": "Beoordelaarspaneel",
+                "vote": "Publieke stemming",
+                "hybrid": "Paneel en stemming",
+                "draw": "Voorgestelde trekking (nie geaktiveer nie)"
+            },
+            "return_format": "value",
+            "ui": 1,
+            "allow_null": 0,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_competition_judges",
+            "name": "competition_judges",
+            "label": "Kompetisie: Beoordelaars in Mense",
+            "type": "relationship",
+            "instructions": "Interne verwysing. Deelnemers word nie as Mense-profiele geskep nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "person"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_competition_sponsors",
+            "name": "competition_sponsors",
+            "label": "Kompetisie: Borge",
+            "type": "relationship",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "vennoot"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ],
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_competition_release",
+            "name": "competition_release",
+            "label": "Kompetisie: Publiseer die uitslag ná sluiting",
+            "type": "true_false",
+            "instructions": "Skakel af om die uitslag te onttrek.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_vg_competition_result",
+            "name": "competition_result",
+            "label": "Kompetisie: Goedgekeurde uitslag",
+            "type": "textarea",
+            "instructions": "Slegs die openbare aankondiging. Geen private inskrywingsdata nie.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_competition_release",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "kompetisie"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Kompetisie · Uitgawe",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797032892
+}

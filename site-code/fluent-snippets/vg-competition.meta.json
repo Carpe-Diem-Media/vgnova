@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-competition.php",
+  "title": "[Bricks] Kompetisies en veldtogte",
+  "description": "ACF and Bricks do not resolve Fluent Forms permissions, edition windows or product visibility in secondary loops. Editorial references only.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "acf,bricks,kompetisie",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}
