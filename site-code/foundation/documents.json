@@ -1,0 +1,127 @@
+{
+  "124": {
+    "elements": "product.json",
+    "templateType": "wc_product",
+    "settings": ""
+  },
+  "614": {
+    "elements": "broadcast-archive.json",
+    "templateType": "archive",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "archiveType",
+          "archiveType": [
+            "postType"
+          ],
+          "archivePostTypes": [
+            "uitsending"
+          ]
+        }
+      ]
+    }
+  },
+  "1090": {
+    "elements": "series.json",
+    "templateType": "archive",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "archiveType",
+          "archiveType": [
+            "term"
+          ],
+          "archiveTerms": [
+            "broadcast_series::all"
+          ]
+        }
+      ]
+    }
+  },
+  "1127": {
+    "elements": "episode.json",
+    "templateType": "content",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "postType",
+          "postType": [
+            "uitsending"
+          ]
+        }
+      ],
+      "templatePreviewType": "single",
+      "templatePreviewPostType": "uitsending",
+      "templatePreviewPostId": 607
+    }
+  },
+  "1859": {
+    "elements": "nuwe-jy-topic.json",
+    "templateType": "archive",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "archiveType",
+          "archiveType": [
+            "term"
+          ],
+          "archiveTerms": [
+            "content_topic::349"
+          ],
+          "archiveTermsIncludeChildren": false
+        }
+      ]
+    }
+  },
+  "2658": {
+    "elements": "../programmes/programme.json",
+    "templateType": "content",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "ids",
+          "ids": [
+            2650
+          ],
+          "idsIncludeChildren": true
+        }
+      ]
+    }
+  },
+  "2575": {
+    "elements": "../competitions/archive.json",
+    "templateType": "archive",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "archiveType",
+          "archiveType": [
+            "postType"
+          ],
+          "archivePostTypes": [
+            "kompetisie"
+          ]
+        }
+      ]
+    }
+  },
+  "2577": {
+    "elements": "../competitions/edition.json",
+    "templateType": "content",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "postType",
+          "postType": [
+            "kompetisie"
+          ]
+        }
+      ]
+    }
+  },
+  "2701": {
+    "elements": "../competitions/campaign.json",
+    "templateType": "",
+    "settings": ""
+  }
+}

@@ -1,0 +1,491 @@
+[
+  {
+    "id": "a00100",
+    "name": "block",
+    "parent": 0,
+    "settings": {
+      "tag": "div",
+      "_cssGlobalClasses": [
+        "89f10c"
+      ],
+      "_cssClasses": "c-vgtopic-hub"
+    },
+    "children": [
+      "nwj001",
+      "vg84f1",
+      "a00102",
+      "a0010e"
+    ]
+  },
+  {
+    "id": "nwj001",
+    "name": "section",
+    "parent": "a00100",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_section--xs"
+      ],
+      "_padding": {
+        "bottom": "var(--space-l)"
+      }
+    },
+    "children": [
+      "nwj002"
+    ]
+  },
+  {
+    "id": "nwj002",
+    "name": "div",
+    "parent": "nwj001",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_content-width"
+      ]
+    },
+    "children": [
+      "nwj003"
+    ]
+  },
+  {
+    "id": "nwj003",
+    "name": "block",
+    "parent": "nwj002",
+    "settings": {
+      "_cssGlobalClasses": [
+        "996dd6"
+      ],
+      "_cssClasses": "c-vgtopic-hub__intro"
+    },
+    "children": [
+      "nwj004",
+      "nwj005",
+      "nwj006",
+      "vgpnwj"
+    ]
+  },
+  {
+    "id": "nwj004",
+    "name": "heading",
+    "parent": "nwj003",
+    "settings": {
+      "text": "{archive_title}",
+      "tag": "h1"
+    },
+    "children": []
+  },
+  {
+    "id": "nwj005",
+    "name": "text-basic",
+    "parent": "nwj003",
+    "settings": {
+      "text": "Verken {archive_description:plain}.",
+      "tag": "p",
+      "_cssGlobalClasses": [
+        "2c9329"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "nwj006",
+    "name": "text-link",
+    "parent": "nwj003",
+    "settings": {
+      "text": "Verken onderwerpe",
+      "link": {
+        "type": "external",
+        "url": "#nuwe-jy-onderwerpe"
+      },
+      "_cssGlobalClasses": [
+        "e8af8e"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "vgpnwj",
+    "name": "text-link",
+    "parent": "nwj003",
+    "children": [],
+    "settings": {
+      "text": "Ontdek die Nuwe Jy-program",
+      "link": {
+        "type": "internal",
+        "postId": "2651"
+      },
+      "_cssClasses": "vgp-discover",
+      "_typography": {
+        "color": {
+          "raw": "var(--primary-dark)"
+        },
+        "font-weight": "600"
+      }
+    }
+  },
+  {
+    "id": "vg84f1",
+    "name": "section",
+    "parent": "a00100",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_section--xs"
+      ],
+      "_padding": {
+        "top": "var(--space-xs)"
+      }
+    },
+    "children": [
+      "vg84f2"
+    ]
+  },
+  {
+    "id": "vg84f2",
+    "name": "div",
+    "parent": "vg84f1",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_content-width"
+      ]
+    },
+    "children": [
+      "vg84f3"
+    ]
+  },
+  {
+    "id": "vg84f3",
+    "name": "div",
+    "parent": "vg84f2",
+    "cid": "b56af6",
+    "children": [],
+    "settings": [],
+    "label": "Featured Content Block"
+  },
+  {
+    "id": "a00102",
+    "name": "section",
+    "parent": "a00100",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_section--xs"
+      ],
+      "_attributes": [
+        {
+          "name": "id",
+          "value": "nuwe-jy-onderwerpe"
+        }
+      ],
+      "_padding": {
+        "top": "var(--space-xs)"
+      }
+    },
+    "children": [
+      "a00103"
+    ]
+  },
+  {
+    "id": "a00103",
+    "name": "div",
+    "parent": "a00102",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_content-width"
+      ],
+      "_cssClasses": "c-vgtopic-hub__topics"
+    },
+    "children": [
+      "a00104",
+      "a00107"
+    ]
+  },
+  {
+    "id": "a00104",
+    "name": "div",
+    "parent": "a00103",
+    "settings": {
+      "_cssGlobalClasses": [
+        "28bb5b"
+      ]
+    },
+    "children": [
+      "a00105",
+      "a00106"
+    ]
+  },
+  {
+    "id": "a00105",
+    "name": "heading",
+    "parent": "a00104",
+    "settings": {
+      "text": "Waarmee kan ons jou help?",
+      "tag": "h2"
+    },
+    "children": []
+  },
+  {
+    "id": "a00106",
+    "name": "text-basic",
+    "parent": "a00104",
+    "settings": {
+      "text": "Kies ’n onderwerp wat die beste by jou vraag pas.",
+      "tag": "p"
+    },
+    "children": []
+  },
+  {
+    "id": "a00107",
+    "name": "block",
+    "parent": "a00103",
+    "settings": {
+      "tag": "nav",
+      "_attributes": [
+        {
+          "name": "aria-label",
+          "value": "Onderwerpe binne Nuwe Jy"
+        }
+      ]
+    },
+    "children": [
+      "a00108"
+    ]
+  },
+  {
+    "id": "a00108",
+    "name": "block",
+    "parent": "a00107",
+    "settings": {
+      "tag": "ul",
+      "_cssGlobalClasses": [
+        "983777"
+      ]
+    },
+    "children": [
+      "a00109"
+    ]
+  },
+  {
+    "id": "a00109",
+    "name": "block",
+    "parent": "a00108",
+    "settings": {
+      "tag": "li",
+      "_cssGlobalClasses": [
+        "195bc5"
+      ],
+      "query": {
+        "objectType": "term",
+        "taxonomy": "content_topic",
+        "parent": "349",
+        "show_empty": true,
+        "number": 0,
+        "orderby": "name",
+        "order": "ASC"
+      },
+      "hasLoop": true
+    },
+    "children": [
+      "a0010a",
+      "a0010b"
+    ]
+  },
+  {
+    "id": "a0010a",
+    "name": "heading",
+    "parent": "a00109",
+    "settings": {
+      "text": "{term_name}",
+      "tag": "h3",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      }
+    },
+    "children": []
+  },
+  {
+    "id": "a0010b",
+    "name": "block",
+    "parent": "a00109",
+    "settings": {
+      "tag": "ul",
+      "_cssGlobalClasses": [
+        "43edfd"
+      ]
+    },
+    "children": [
+      "a0010c"
+    ]
+  },
+  {
+    "id": "a0010c",
+    "name": "block",
+    "parent": "a0010b",
+    "settings": {
+      "tag": "li",
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": "content_topic",
+        "parent": "{term_id}",
+        "show_empty": true,
+        "number": 0,
+        "orderby": "name",
+        "order": "ASC"
+      }
+    },
+    "children": [
+      "a0010d"
+    ]
+  },
+  {
+    "id": "a0010d",
+    "name": "text-link",
+    "parent": "a0010c",
+    "settings": {
+      "text": "{term_name}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      }
+    },
+    "children": []
+  },
+  {
+    "id": "a0010e",
+    "name": "section",
+    "parent": "a00100",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_section--l"
+      ],
+      "_padding": {
+        "top": "var(--space-m)"
+      }
+    },
+    "children": [
+      "a0010f"
+    ]
+  },
+  {
+    "id": "a0010f",
+    "name": "div",
+    "parent": "a0010e",
+    "settings": {
+      "_cssGlobalClasses": [
+        "acss_import_content-width"
+      ],
+      "_cssClasses": "c-vgtopic-hub__articles"
+    },
+    "children": [
+      "a00110",
+      "a00113"
+    ]
+  },
+  {
+    "id": "a00110",
+    "name": "div",
+    "parent": "a0010f",
+    "settings": {
+      "_cssGlobalClasses": [
+        "28bb5b"
+      ]
+    },
+    "children": [
+      "a00111",
+      "a00112"
+    ]
+  },
+  {
+    "id": "a00111",
+    "name": "heading",
+    "parent": "a00110",
+    "settings": {
+      "text": "Artikels vir jou",
+      "tag": "h2"
+    },
+    "children": []
+  },
+  {
+    "id": "a00112",
+    "name": "text-basic",
+    "parent": "a00110",
+    "settings": {
+      "text": "Verken gepubliseerde artikels wat by hierdie onderwerpe pas.",
+      "tag": "p"
+    },
+    "children": []
+  },
+  {
+    "id": "a00113",
+    "name": "div",
+    "parent": "a0010f",
+    "settings": {
+      "_cssGlobalClasses": [
+        "983777"
+      ]
+    },
+    "children": [
+      "a00114"
+    ]
+  },
+  {
+    "id": "a00114",
+    "name": "block",
+    "parent": "a00113",
+    "settings": {
+      "tag": "article",
+      "_cssGlobalClasses": [
+        "195bc5"
+      ],
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post"
+        ],
+        "post_status": "publish",
+        "posts_per_page": 6,
+        "orderby": "date",
+        "order": "DESC",
+        "disable_query_merge": true,
+        "tax_query_advanced": [
+          {
+            "id": "a00117",
+            "taxonomy": "content_topic",
+            "field": "term_id",
+            "terms": "{term_id}",
+            "include_children": true
+          }
+        ],
+        "no_results_text": "<p>Daar is tans geen gepubliseerde artikels oor hierdie onderwerpe nie. Kies ’n onderwerp hier bo om verder te verken.</p>"
+      },
+      "hasLoop": true
+    },
+    "children": [
+      "a00115",
+      "a00116"
+    ]
+  },
+  {
+    "id": "a00115",
+    "name": "heading",
+    "parent": "a00114",
+    "settings": {
+      "text": "{post_title}",
+      "tag": "h3",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      }
+    },
+    "children": []
+  },
+  {
+    "id": "a00116",
+    "name": "text-basic",
+    "parent": "a00114",
+    "settings": {
+      "text": "{post_excerpt}",
+      "tag": "p"
+    },
+    "children": []
+  }
+]

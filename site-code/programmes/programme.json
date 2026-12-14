@@ -1,0 +1,1129 @@
+[
+  {
+    "id": "vgphro",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgplea"
+    ],
+    "settings": {
+      "_cssCustom": "/* Hallmark · brand: Voelgoed · genre: editorial · shape: index-first · theme: Voelgoed ACSS · job: explore · v2.0.0 */\nbody .vgp-hero,body .vgp-shelf{padding:var(--section-space-s) var(--gutter);color:var(--text-dark)}\nbody .vgp-hero{background:var(--primary-ultra-light)}\n.vgp-hero .vgp-lead{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--space-l)}\n.vgp-hero .vgp-copy,.vgp-shelf .vgp-wrap{gap:var(--space-m);align-items:start}\n.vgp-hero .vgp-copy{max-width:65ch}\n.vgp-hero h1,.vgp-shelf :is(h2,h3){font-family:var(--vg-display);font-weight:400;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}\n.vgp-hero h1{font-size:var(--h1);max-width:22ch}\n.vgp-hero .vgp-summary{font-size:var(--text-l);line-height:1.5}\n.vgp-hero .vgp-topics{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--space-s)}\n.vgp-hero .vgp-topic,.vgp-period{font-size:var(--text-s);font-weight:600;color:var(--primary-dark)}\n.vgp-hero .vgp-topic a{text-decoration:underline;text-underline-offset:.2em;color:inherit}\n.vgp-hero .vgp-photo,.vgp-shelf .vgp-photo,.vgp-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n.vgp-shelf .vgp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:var(--grid-gap)}\n.vgp-grid .vgp-item{min-width:0;max-width:45rem}\n.vgp-grid a.vgp-link{display:flex;flex-direction:column;gap:var(--space-s);color:var(--text-dark);text-decoration:none}\n.vgp-grid .vgp-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:.18em}\n.vgp-shelf:not(:has(.vgp-item)),.vgp-hero .vgp-topics:not(:has(.vgp-topic)),.vgp-period:empty{display:none}\n@media(min-width:992px){.vgp-hero .vgp-lead:has(>.vgp-photo){grid-template-columns:1fr 1fr}}\n.vgp-hero .vgp-trail a.item{color:var(--primary-dark);text-decoration:underline;text-underline-offset:.2em}\nbody .vgp-shelf .vgp-item a.vg-medewerker-card__link{background-color:var(--primary-dark);color:var(--white)}\nbody .vgp-shelf .vgp-item a.vg-medewerker-card__link:is(:hover,:focus-visible){background-color:var(--base-dark)}\nbody .vgp-vote{background:var(--primary-ultra-light);padding:var(--section-space-s) var(--gutter)}\nbody .vgp-vote:not(:has(form,p)){display:none}\n.vgp-vote .vgp-ballot{max-width:60ch;color:var(--text-dark)}\n.vgp-vote :is(.vgp-ballot,form,fieldset){display:grid;gap:var(--space-s);min-width:0}\n.vgp-vote fieldset{border:none;padding:0;margin:0}\n.vgp-vote legend{font-weight:600;margin-block-end:var(--space-xs)}\n.vgp-vote label{display:block;cursor:pointer;line-height:1.6}\n.vgp-vote input[type=radio]{accent-color:var(--primary-dark);margin-inline-end:var(--space-xs)}\n.vgp-vote input[type=email]{background:var(--white);border:1px solid var(--base-dark);color:var(--text-dark);padding:var(--space-xs);margin-block-start:var(--space-xs);width:100%;min-width:0}\n.vgp-vote button{background:var(--primary-dark);color:var(--white);padding:var(--space-s) var(--space-m);justify-self:start;cursor:pointer}\n.vgp-vote button:hover{background:var(--base-dark)}\n.vgp-vote button:disabled{cursor:not-allowed;opacity:.6}\n.vgp-vote :is(input,button):focus-visible{outline:3px solid var(--base-dark);outline-offset:3px}\n.vgp-vote button:active{background:var(--base-ultra-dark);box-shadow:inset 0 0 0 2px var(--white)}\nbody .vgp-vote .vgp-ballot form label{color:var(--text-dark)}\n.vgp-vote fieldset label{display:flex;align-items:center;min-height:44px}\n.vgp-vote .vgp-ballot form :is(input[type=email],button){height:50px;min-height:50px;padding-block:0}\n",
+      "_cssClasses": "vgp-hero"
+    },
+    "label": "hero"
+  },
+  {
+    "id": "vgplea",
+    "name": "container",
+    "parent": "vgphro",
+    "children": [
+      "vgpcpy",
+      "vgpimg"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-lead"
+    },
+    "label": "lead"
+  },
+  {
+    "id": "vgpcpy",
+    "name": "block",
+    "parent": "vgplea",
+    "children": [
+      "vgpbrd",
+      "vgphdg",
+      "vgpper",
+      "vgpsum",
+      "vgptps"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-copy"
+    },
+    "label": "copy"
+  },
+  {
+    "id": "vgpbrd",
+    "name": "breadcrumbs",
+    "parent": "vgpcpy",
+    "children": [],
+    "settings": {
+      "homeLabel": "Tuis",
+      "_cssClasses": "vgp-trail"
+    },
+    "label": "trail"
+  },
+  {
+    "id": "vgphdg",
+    "name": "heading",
+    "parent": "vgpcpy",
+    "children": [],
+    "settings": {
+      "tag": "h1",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-title"
+    },
+    "label": "title"
+  },
+  {
+    "id": "vgpper",
+    "name": "text-basic",
+    "parent": "vgpcpy",
+    "children": [],
+    "settings": {
+      "text": "{vg_programme_period}",
+      "_cssClasses": "vgp-period"
+    },
+    "label": "period"
+  },
+  {
+    "id": "vgpsum",
+    "name": "text-basic",
+    "parent": "vgpcpy",
+    "children": [],
+    "settings": {
+      "text": "{acf_programme_summary}",
+      "_conditions": [
+        [
+          {
+            "id": "vgpsmc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_programme_summary}",
+            "compare": "empty_not"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-summary"
+    },
+    "label": "summary"
+  },
+  {
+    "id": "vgptps",
+    "name": "block",
+    "parent": "vgpcpy",
+    "children": [
+      "vgptop"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-topics"
+    },
+    "label": "topics"
+  },
+  {
+    "id": "vgptop",
+    "name": "block",
+    "parent": "vgptps",
+    "children": [
+      "vgptlk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": "content_topic",
+        "show_empty": true,
+        "number": 0,
+        "orderby": "name",
+        "order": "ASC"
+      },
+      "_cssClasses": "vgp-topic"
+    },
+    "label": "topic"
+  },
+  {
+    "id": "vgptlk",
+    "name": "text-link",
+    "parent": "vgptop",
+    "children": [],
+    "settings": {
+      "text": "{term_name}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      },
+      "_cssClasses": "vgp-term"
+    },
+    "label": "term"
+  },
+  {
+    "id": "vgpimg",
+    "name": "image",
+    "parent": "vgplea",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vgpimg",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpisec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpicon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpicon",
+    "name": "container",
+    "parent": "vpisec",
+    "children": [
+      "vpihdg",
+      "vpigrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpihdg",
+    "name": "heading",
+    "parent": "vpicon",
+    "children": [],
+    "settings": {
+      "text": "{vg_programme_index}",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpigrd",
+    "name": "block",
+    "parent": "vpicon",
+    "children": [
+      "vgpidx"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpidx",
+    "name": "block",
+    "parent": "vpigrd",
+    "children": [
+      "vpilnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "page"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpilnk",
+    "name": "block",
+    "parent": "vgpidx",
+    "children": [
+      "vpipic",
+      "vpitim",
+      "vpittl",
+      "vpisum"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpipic",
+    "name": "image",
+    "parent": "vpilnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpipic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpitim",
+    "name": "text-basic",
+    "parent": "vpilnk",
+    "children": [],
+    "settings": {
+      "text": "{vg_programme_period}",
+      "_cssClasses": "vgp-period"
+    },
+    "label": "period"
+  },
+  {
+    "id": "vpittl",
+    "name": "heading",
+    "parent": "vpilnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vpisum",
+    "name": "text-basic",
+    "parent": "vpilnk",
+    "children": [],
+    "settings": {
+      "text": "{acf_programme_summary}",
+      "_cssClasses": "vgp-description"
+    },
+    "label": "description"
+  },
+  {
+    "id": "vpcsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpccon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpccon",
+    "name": "container",
+    "parent": "vpcsec",
+    "children": [
+      "vpchdg",
+      "vpcgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpchdg",
+    "name": "heading",
+    "parent": "vpccon",
+    "children": [],
+    "settings": {
+      "text": "Begin met die uitdaging",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpcgrd",
+    "name": "block",
+    "parent": "vpccon",
+    "children": [
+      "vgpchl"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpchl",
+    "name": "block",
+    "parent": "vpcgrd",
+    "children": [
+      "vpclnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "mto-course"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpclnk",
+    "name": "block",
+    "parent": "vgpchl",
+    "children": [
+      "vpcpic",
+      "vpcttl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpcpic",
+    "name": "image",
+    "parent": "vpclnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpcpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpcttl",
+    "name": "heading",
+    "parent": "vpclnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vpasec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpacon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpacon",
+    "name": "container",
+    "parent": "vpasec",
+    "children": [
+      "vpahdg",
+      "vpagrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpahdg",
+    "name": "heading",
+    "parent": "vpacon",
+    "children": [],
+    "settings": {
+      "text": "Doen aansoek",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpagrd",
+    "name": "block",
+    "parent": "vpacon",
+    "children": [
+      "vgpapp"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpapp",
+    "name": "block",
+    "parent": "vpagrd",
+    "children": [
+      "vpalnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "page"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpalnk",
+    "name": "block",
+    "parent": "vgpapp",
+    "children": [
+      "vpapic",
+      "vpattl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpapic",
+    "name": "image",
+    "parent": "vpalnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpapic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpattl",
+    "name": "heading",
+    "parent": "vpalnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vpfsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpfcon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpfcon",
+    "name": "container",
+    "parent": "vpfsec",
+    "children": [
+      "vpfhdg",
+      "vpfgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpfhdg",
+    "name": "heading",
+    "parent": "vpfcon",
+    "children": [],
+    "settings": {
+      "text": "Ontmoet die deelnemers",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpfgrd",
+    "name": "block",
+    "parent": "vpfcon",
+    "children": [
+      "vgpfin"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpfin",
+    "name": "block",
+    "parent": "vpfgrd",
+    "children": [
+      "vpflnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpflnk",
+    "name": "block",
+    "parent": "vgpfin",
+    "children": [
+      "vpfpic",
+      "vpfttl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpfpic",
+    "name": "image",
+    "parent": "vpflnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpfpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpfttl",
+    "name": "heading",
+    "parent": "vpflnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vppsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vppcon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vppcon",
+    "name": "container",
+    "parent": "vppsec",
+    "children": [
+      "vpphdg",
+      "vppgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpphdg",
+    "name": "heading",
+    "parent": "vppcon",
+    "children": [],
+    "settings": {
+      "text": "Aanbieders",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vppgrd",
+    "name": "block",
+    "parent": "vppcon",
+    "children": [
+      "vgpplp"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpplp",
+    "name": "block",
+    "parent": "vppgrd",
+    "children": [
+      "vppper"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "person"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vppper",
+    "name": "div",
+    "parent": "vgpplp",
+    "children": [],
+    "settings": [],
+    "label": "Mense",
+    "cid": "dc8611"
+  },
+  {
+    "id": "vprsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vprcon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vprcon",
+    "name": "container",
+    "parent": "vprsec",
+    "children": [
+      "vprhdg",
+      "vprgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vprhdg",
+    "name": "heading",
+    "parent": "vprcon",
+    "children": [],
+    "settings": {
+      "text": "Verwante inhoud",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vprgrd",
+    "name": "block",
+    "parent": "vprcon",
+    "children": [
+      "vgprlp"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgprlp",
+    "name": "block",
+    "parent": "vprgrd",
+    "children": [
+      "vprlnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post",
+          "mto-course",
+          "tc_events",
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vprlnk",
+    "name": "block",
+    "parent": "vgprlp",
+    "children": [
+      "vprpic",
+      "vprttl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vprpic",
+    "name": "image",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vprpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vprttl",
+    "name": "heading",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vposec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vpocon"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vpocon",
+    "name": "container",
+    "parent": "vposec",
+    "children": [
+      "vpohdg",
+      "vpogrd"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vpohdg",
+    "name": "heading",
+    "parent": "vpocon",
+    "children": [],
+    "settings": {
+      "text": "Aanbiedinge",
+      "tag": "h2",
+      "_cssClasses": "vgp-heading"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vpogrd",
+    "name": "block",
+    "parent": "vpocon",
+    "children": [
+      "vgpolp"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vgpolp",
+    "name": "block",
+    "parent": "vpogrd",
+    "children": [
+      "vpolnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "product"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": -1,
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ]
+      },
+      "_cssClasses": "vgp-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vpolnk",
+    "name": "block",
+    "parent": "vgpolp",
+    "children": [
+      "vpopic",
+      "vpottl"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vgp-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vpopic",
+    "name": "image",
+    "parent": "vpolnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vpopic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-photo"
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vpottl",
+    "name": "heading",
+    "parent": "vpolnk",
+    "children": [],
+    "settings": {
+      "tag": "h3",
+      "text": "{post_title}",
+      "_cssClasses": "vgp-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vgpvot",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgpvct"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-vote"
+    },
+    "label": "vote"
+  },
+  {
+    "id": "vgpvct",
+    "name": "container",
+    "parent": "vgpvot",
+    "children": [
+      "vgpshc"
+    ],
+    "settings": {
+      "_cssClasses": "vgp-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vgpshc",
+    "name": "shortcode",
+    "parent": "vgpvct",
+    "children": [],
+    "settings": {
+      "shortcode": "[vg_readers_choice]",
+      "_conditions": [
+        [
+          {
+            "id": "vgpcon",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_programme_vote_open}",
+            "compare": "empty_not"
+          }
+        ]
+      ],
+      "_cssClasses": "vgp-ballot"
+    },
+    "label": "ballot"
+  }
+]

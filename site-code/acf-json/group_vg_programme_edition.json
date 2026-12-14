@@ -1,0 +1,222 @@
+{
+    "key": "group_vg_programme_edition",
+    "title": "Program · Uitgawe",
+    "fields": [
+        {
+            "key": "field_vg_programme_schedule",
+            "name": "programme_schedule",
+            "label": "Program: Tydperk",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "choices": {
+                "dated": "Vaste datums",
+                "evergreen": "Deurlopend"
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "ui": 1,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_programme_start",
+            "name": "programme_start",
+            "label": "Program: Begindatum",
+            "type": "date_picker",
+            "instructions": "Volgens die webwerf se plaaslike tyd.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_programme_schedule",
+                        "operator": "==",
+                        "value": "dated"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_programme_end",
+            "name": "programme_end",
+            "label": "Program: Einddatum",
+            "type": "date_picker",
+            "instructions": "Volgens die webwerf se plaaslike tyd.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_programme_schedule",
+                        "operator": "==",
+                        "value": "dated"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_programme_challenge",
+            "name": "programme_challenge",
+            "label": "Program: Voorafgaande LMS-uitdaging",
+            "type": "post_object",
+            "instructions": "Kies die bestaande kursus. Die uitdaging en die keuringsproses bly afsonderlik.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "mto-course"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "ui": 1
+        },
+        {
+            "key": "field_vg_programme_application",
+            "name": "programme_application",
+            "label": "Program: Aansoekblad",
+            "type": "post_object",
+            "instructions": "Kies die goedgekeurde aansoekblad. Hou private voorleggings en onderhoudnotas uit die openbare blad.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "page"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "ui": 1
+        },
+        {
+            "key": "field_vg_programme_finalists",
+            "name": "programme_finalists",
+            "label": "Program: Goedgekeurde deelnemers",
+            "type": "relationship",
+            "instructions": "Slegs openbare stories met publikasietoestemming. Moenie private aansoeke of foto’s hier gebruik nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "post"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "filters": [
+                "search",
+                "post_type"
+            ],
+            "return_format": "id",
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_programme_vote_open",
+            "name": "programme_vote_open",
+            "label": "Program: Leserskeuse begin",
+            "type": "date_picker",
+            "instructions": "Laat albei datums leeg om stemming af te skakel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_programme_vote_close",
+            "name": "programme_vote_close",
+            "label": "Program: Leserskeuse eindig",
+            "type": "date_picker",
+            "instructions": "Die laaste dag is ingesluit.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_vg_programme_show_totals",
+            "name": "programme_show_totals",
+            "label": "Program: Wys stemtellings",
+            "type": "true_false",
+            "instructions": "Laat af om die tellings privaat te hou.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "default_value": 0,
+            "ui": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "vg_programme"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Only for pages in the programme directory. The page hierarchy determines the editorial role.",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797031703
+}
