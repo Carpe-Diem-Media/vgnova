@@ -214,6 +214,24 @@ final class OrganiserAssignmentAdministration
         }
     }
 
+    /**
+     * Register only after the site has provisioned the journal and a trusted
+     * event-scoped reader. No anonymous action or generic report dispatcher.
+     */
+    public function register_attendance_action(Closure $reader): void
+    {
+        add_action('wp_ajax_vg_organiser_attendance', function () use ($reader): void {
+            nocache_headers();
+            $event = $_GET['event'] ?? null;
+            $nonce = $_GET['_ajax_nonce'] ?? null;
+            $valid = ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
+                && is_string($event) && is_string($nonce)
+                && wp_verify_nonce($nonce, 'vg_organiser_attendance_' . $event);
+            $report = $this->report($valid ? OrganiserReportAccess::READ_REPORT : 'unsupported', $event, $reader);
+            wp_send_json($report, $report === null ? 403 : 200);
+        });
+    }
+
     public function report(string $operation, mixed $event, Closure $reader): ?array
     {
         $actor = get_current_user_id();
