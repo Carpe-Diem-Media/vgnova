@@ -428,7 +428,7 @@ final class TicketServiceTest
         assert_same(['upcoming', 'upcoming', 'past', 'past'], array_column($card['items'], 'group'));
     }
 
-    public function test_event_datetimes_use_the_wordpress_timezone_for_timestamps_and_display(): void
+    public function test_event_datetimes_preserve_the_local_date_on_a_johannesburg_site(): void
     {
         $GLOBALS['vgpc_wp_timezone'] = 'Africa/Johannesburg';
         $provider = new VgpcTicketProviderFixture(
@@ -792,6 +792,14 @@ final class TicketServiceTest
             VgpcNativeTickeraOrdersFixture::$tickets = [910 => [904]];
             assert_same('1 komende kaartjie, 0 vorige kaartjies', $service->card(42)['summary']);
 
+            $GLOBALS['vgpc_wp_timezone'] = 'UTC';
+            $GLOBALS['vgpc_native_ticket_event_date'] = '2099-08-15 00:30';
+            $midnight = $service->card(42)['items'][0];
+            assert_same(strtotime('2099-08-14T22:30:00Z'), $midnight['event_timestamp']);
+            assert_same('2099-08-15', $midnight['event_date']);
+            $GLOBALS['vgpc_native_ticket_event_date'] = '2099-08-14T22:30:00Z';
+            assert_same('2099-08-15', $service->card(42)['items'][0]['event_date']);
+
             $GLOBALS['vgpc_native_ticket_event_date'] = '2020-07-01 18:00:00';
             $GLOBALS['vgpc_wp_timezone'] = 'Africa/Johannesburg';
             $legacy_card = $service->card(42);
@@ -809,6 +817,36 @@ final class TicketServiceTest
                 assert_same($expected, $item['status']);
                 assert_same($expected === 'order_paid', isset($item['actions']['download']));
             }
+
+            $GLOBALS['vgpc_ticket_order_query'] = static fn (): object => (object) [
+                'orders' => [new WC_Order(910, 42, 'processing')], 'max_num_pages' => 1, 'total' => 1,
+            ];
+            $GLOBALS['tc_woocommerce_bridge'] = new class {
+                public function allowed_tickets_download(WC_Order $order): bool
+                {
+                    return false;
+                }
+            };
+            assert_same('', $service->card(42)['items'][0]['download_url']);
+
+            // Bridge can permit COD independently of status. The PDF handler still checks status.
+            $GLOBALS['tc_woocommerce_bridge'] = new class {
+                public function allowed_tickets_download(WC_Order $order): bool
+                {
+                    return true;
+                }
+            };
+            $GLOBALS['vgpc_ticket_download_reads'] = [];
+            foreach (['on-hold', 'cancelled', 'refunded', 'failed'] as $denied) {
+                $GLOBALS['vgpc_ticket_order_query'] = static fn (): object => (object) [
+                    'orders' => [new WC_Order(910, 42, $denied)], 'max_num_pages' => 1, 'total' => 1,
+                ];
+                $item = $service->card(42)['items'][0];
+                assert_same('', $item['download_url']);
+                assert_false(isset($item['actions']['qr']));
+                assert_true(isset($item['actions']['order']));
+            }
+            assert_same([], $GLOBALS['vgpc_ticket_download_reads']);
 
             foreach (['draft', 'private', 'trash', 'missing'] as $visibility) {
                 $GLOBALS['vgpc_event_status'] = $visibility;
@@ -837,6 +875,27 @@ final class TicketServiceTest
             VgpcNativeTickeraOrdersFixture::$tickets = null;
             vgpc_set_current_user_id(42);
             vgpc_set_current_user_email('');
+        }
+    }
+
+    public function test_standalone_reversals_keep_history_without_creating_ticket_links(): void
+    {
+        vgpc_register_native_tickera_fixtures();
+        $GLOBALS['vgpc_ticket_download_reads'] = [];
+        try {
+            foreach (['order_paid', 'order_refunded', 'order_cancelled', 'order_fraud', 'order_received', 'order_paid'] as $status) {
+                VgpcNativeTickeraOrdersFixture::$orders = [
+                    (object) ['ID' => 901, 'post_type' => 'tc_orders', 'post_author' => 42, 'post_status' => $status],
+                ];
+                $item = (new TicketService())->card(42)['items'][0];
+                assert_same($status, $item['status']);
+                assert_same($status === 'order_paid', isset($item['actions']['download']));
+                assert_same($status === 'order_paid', isset($item['actions']['qr']));
+            }
+            assert_same([902, 902], $GLOBALS['vgpc_ticket_download_reads']);
+        } finally {
+            VgpcNativeTickeraOrdersFixture::$orders = null;
+            unset($GLOBALS['vgpc_ticket_download_reads']);
         }
     }
 
