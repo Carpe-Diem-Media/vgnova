@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+use Voelgoed\PlatformCore\Bricks\DashboardDynamicData;
+use Voelgoed\PlatformCore\Dashboard\DashboardRegistry;
 use Voelgoed\PlatformCore\Config\AfrikaansLabels;
 use Voelgoed\PlatformCore\Services\SubscriptionService;
 
@@ -112,6 +114,44 @@ final class VgpcSubscriptionProviderFixture
 
 final class SubscriptionServiceTest
 {
+    public function test_dashboard_keeps_payer_and_learner_separate_across_sessions(): void
+    {
+        $oldUri = $_SERVER['REQUEST_URI'] ?? null;
+        $oldUser = $GLOBALS['vgpc_current_user_id'];
+        $_SERVER['REQUEST_URI'] = '/my-voelgoed/';
+        vgpc_register_native_masteriyo_fixtures();
+        $course = new VgpcLearningCourseFixture(410, 'Kursus', '/kursus/voorbeeld/');
+        VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+            new VgpcLearningUserCourseFixture(410, 42, 'active', $course),
+        ];
+        // WCS Gifting can include a purchaser's subscription in the recipient's list.
+        $provider = new VgpcSubscriptionProviderFixture([
+            new VgpcSubscriptionFixture(101, 99, 'pending', [], '', 'Manual', '/my-account/view-subscription/101/'),
+        ], []);
+        $tags = new DashboardDynamicData(new DashboardRegistry([
+            DashboardRegistry::SUBSCRIPTIONS => new SubscriptionService($provider),
+        ]));
+        try {
+            foreach ([
+                [42, '1 kursus', 'Geen subskripsies nie.'],
+                [99, 'Geen kursusse met toegang nie.', '1 subskripsie'],
+                [0, '', ''],
+                [42, '1 kursus', 'Geen subskripsies nie.'],
+            ] as [$actor, $learning, $billing]) {
+                $GLOBALS['vgpc_current_user_id'] = $actor;
+                assert_same($learning, $tags->render_tag('{vg_dashboard_learning_summary}'));
+                assert_same($billing, $tags->render_tag('{vg_dashboard_subscription_summary}'));
+            }
+        } finally {
+            $GLOBALS['vgpc_current_user_id'] = $oldUser;
+            if ($oldUri === null) {
+                unset($_SERVER['REQUEST_URI']);
+            } else {
+                $_SERVER['REQUEST_URI'] = $oldUri;
+            }
+        }
+    }
+
     public function test_populated_user_returns_all_subscription_statuses_and_native_actions(): void
     {
         assert_true(class_exists(SubscriptionService::class));
