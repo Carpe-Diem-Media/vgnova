@@ -414,6 +414,45 @@ final class CachePolicyTest
         vgpc_set_current_user_id(42);
     }
 
+    public function test_programme_view_tracks_current_memberships_only_on_private_dashboard(): void
+    {
+        $original = $_SERVER['REQUEST_URI'] ?? null;
+        $user = get_current_user_id();
+        $access = new class {
+            public array $programmes = [];
+            public function resolve(string $programme): array
+            {
+                return ['can_view_hub' => in_array($programme, $this->programmes, true)];
+            }
+        };
+        $dynamic = new DashboardDynamicData(null, null, $access);
+        $tag = '{vg_dashboard_programme}';
+        try {
+            $_SERVER['REQUEST_URI'] = '/my-voelgoed/';
+            vgpc_set_current_user_id(42);
+            assert_same('', $dynamic->render_tag($tag));
+            $access->programmes = ['vriendinneklub'];
+            assert_same('vriendinneklub', $dynamic->render_tag($tag));
+            $access->programmes[] = 'voelgoednetwerk';
+            assert_same('combined', $dynamic->render_tag($tag));
+            $access->programmes = ['voelgoednetwerk'];
+            assert_same('voelgoednetwerk', $dynamic->render_tag($tag));
+            assert_same('', (new DashboardDynamicData())->render_tag($tag));
+            vgpc_set_current_user_id(0);
+            assert_same('', $dynamic->render_tag($tag));
+            vgpc_set_current_user_id(42);
+            $_SERVER['REQUEST_URI'] = '/content/';
+            assert_same('', $dynamic->render_content($tag));
+        } finally {
+            vgpc_set_current_user_id($user);
+            if ($original === null) {
+                unset($_SERVER['REQUEST_URI']);
+            } else {
+                $_SERVER['REQUEST_URI'] = $original;
+            }
+        }
+    }
+
     public function test_dashboard_dynamic_tags_are_limited_to_approved_fields(): void
     {
         assert_true(class_exists(DashboardDynamicData::class));
@@ -449,6 +488,7 @@ final class CachePolicyTest
         $names = array_column($tags, 'name');
 
         assert_same([
+            '{vg_dashboard_programme}',
             '{vg_dashboard_user_name}',
             '{vg_dashboard_membership_summary}',
             '{vg_dashboard_subscription_summary}',

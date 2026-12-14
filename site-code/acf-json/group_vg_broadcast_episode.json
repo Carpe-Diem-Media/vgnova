@@ -1,0 +1,398 @@
+{
+    "key": "group_vg_broadcast_episode",
+    "title": "Broadcast: Episode Details",
+    "fields": [
+        {
+            "key": "field_vg_broadcast_state",
+            "label": "Broadcast: State",
+            "name": "broadcast_state",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Use live only while the live provider URL is active. Use replay after the YouTube replay is available.",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "scheduled": "Scheduled",
+                "live": "Live",
+                "replay": "Replay",
+                "archived": "Archived"
+            },
+            "default_value": "replay",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": "Select broadcast state",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_vg_broadcast_start_at",
+            "label": "Broadcast: Start",
+            "name": "broadcast_start_at",
+            "aria-label": "",
+            "type": "date_time_picker",
+            "instructions": "Use the site timezone for scheduled and live broadcasts.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d/m/Y H:i",
+            "return_format": "Y-m-d H:i:s",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_vg_broadcast_end_at",
+            "label": "Broadcast: End",
+            "name": "broadcast_end_at",
+            "aria-label": "",
+            "type": "date_time_picker",
+            "instructions": "Use the site timezone for scheduled and live broadcasts.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d/m/Y H:i",
+            "return_format": "Y-m-d H:i:s",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_vg_broadcast_replay_url",
+            "label": "Broadcast: YouTube Replay URL",
+            "name": "broadcast_replay_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Paste the YouTube replay URL. This is the primary replay source.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_broadcast_state",
+                        "operator": "==",
+                        "value": "replay"
+                    }
+                ],
+                [
+                    {
+                        "field": "field_vg_broadcast_state",
+                        "operator": "==",
+                        "value": "archived"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_vg_broadcast_live_url",
+            "label": "Broadcast: Live URL",
+            "name": "broadcast_live_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Use only for the active ReStream or YouTube Live embed.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_broadcast_state",
+                        "operator": "==",
+                        "value": "live"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_vg_broadcast_live_provider",
+            "label": "Broadcast: Live Provider",
+            "name": "broadcast_live_provider",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_broadcast_state",
+                        "operator": "==",
+                        "value": "live"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "restream": "ReStream",
+                "youtube_live": "YouTube Live"
+            },
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 1,
+            "default_value": false,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_vg_broadcast_season_number",
+            "label": "Broadcast: Season number",
+            "name": "broadcast_season_number",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Use the season number within the selected Broadcast Series. Start a new season only when the editorial team decides. Leave blank for unseasoned material.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "step": 1,
+            "default_value": "",
+            "max": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_vg_broadcast_episode_number",
+            "label": "Broadcast: Episode Number",
+            "name": "broadcast_episode_number",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Start at 1 for each new editorial season. Keep this number when moving from scheduled to live or replay.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "step": 1,
+            "default_value": "",
+            "max": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_vg_broadcast_hosts",
+            "label": "Broadcast: Presenters",
+            "name": "broadcast_hosts",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Choose presenters in credit order from Mense. Only public profiles may be linked on the episode page.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "person"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": 0,
+            "max": 0,
+            "bidirectional": 0,
+            "taxonomy": [],
+            "elements": [],
+            "bidirectional_target": [],
+            "post_status": [
+                "publish",
+                "draft",
+                "private"
+            ]
+        },
+        {
+            "key": "field_vg_broadcast_guests",
+            "label": "Broadcast: Guests",
+            "name": "broadcast_guests",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Choose guests in credit order from Mense. Only public profiles may be linked on the episode page.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "person"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": 0,
+            "max": 0,
+            "bidirectional": 0,
+            "taxonomy": [],
+            "elements": [],
+            "bidirectional_target": [],
+            "post_status": [
+                "publish",
+                "draft",
+                "private"
+            ]
+        },
+        {
+            "key": "field_vg_broadcast_related_content",
+            "label": "Broadcast: Related Content",
+            "name": "broadcast_related_content",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Select the articles, courses, products, or events to show below the episode.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "post",
+                "mto-course",
+                "product",
+                "tc_events"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": 0,
+            "max": 0,
+            "bidirectional": 0,
+            "taxonomy": [],
+            "elements": [],
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_broadcast_podcast_origin",
+            "label": "Broadcast: Podcast origin",
+            "name": "broadcast_podcast_origin",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Leave blank for a broadcast without a podcast edition. For audio from this same episode, keep one record. This setting does not publish a feed or grant access.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "independent": "Independent podcast",
+                "same_episode": "Audio edition of this episode",
+                "derived": "Adapted from another record"
+            },
+            "default_value": "",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": "No podcast edition",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_vg_broadcast_podcast_source",
+            "name": "broadcast_podcast_source",
+            "label": "Broadcast: Original content",
+            "type": "post_object",
+            "instructions": "Select the original content, never this episode. The link is editorial and does not grant playback rights.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_vg_broadcast_podcast_origin",
+                        "operator": "==",
+                        "value": "derived"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "uitsending",
+                "post",
+                "tc_events",
+                "mto-course"
+            ],
+            "post_status": [
+                "publish",
+                "draft",
+                "private"
+            ],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "uitsending"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Edit one episode from announcement to replay. Use Broadcast Series for its programme, Broadcast Type for its format and Topics for discovery. Keep the same permalink when the state changes.",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797030093
+}
