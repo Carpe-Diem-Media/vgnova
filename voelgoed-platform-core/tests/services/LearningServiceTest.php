@@ -217,6 +217,7 @@ final class VgpcNativeMasteriyoUserCourseQueryFixture
 
     /** @var array<int, mixed> */
     public static array $courses = [];
+    public static array $active_ids = [410];
 
     /** @param array<string, mixed> $query_args */
     public function __construct(array $query_args = [])
@@ -236,6 +237,13 @@ if (! function_exists('vgpc_register_native_masteriyo_fixtures')) {
     {
         if (! class_exists('Masteriyo\\Query\\UserCourseQuery')) {
             class_alias(VgpcNativeMasteriyoUserCourseQueryFixture::class, 'Masteriyo\\Query\\UserCourseQuery');
+        }
+
+        if (! function_exists('masteriyo_get_user_active_enrolled_course_ids')) {
+            function masteriyo_get_user_active_enrolled_course_ids(int $user): array
+            {
+                return $user === 42 ? VgpcNativeMasteriyoUserCourseQueryFixture::$active_ids : [];
+            }
         }
 
         if (! function_exists('masteriyo_is_user_enrolled_in_course')) {
@@ -534,6 +542,23 @@ final class LearningServiceTest
         );
         assert_same('available', $card['availability']);
         assert_same('410', $card['items'][0]['course_id']);
+    }
+
+    public function test_native_access_is_rechecked_after_withdrawal_and_restoration(): void
+    {
+        vgpc_register_native_masteriyo_fixtures();
+        $course = new VgpcLearningCourseFixture(410, 'Kursus', '/kursus/voorbeeld/');
+        $service = new LearningService();
+        foreach (['active', 'inactive', 'active'] as $state) {
+            VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+                new VgpcLearningUserCourseFixture(410, 42, $state, $course),
+                new VgpcLearningUserCourseFixture(410, 99, 'active', $course),
+            ];
+            VgpcNativeMasteriyoUserCourseQueryFixture::$active_ids = $state === 'active' ? [410] : [];
+            $card = $service->card(42);
+            assert_same($state === 'active' ? ['410'] : [], array_column($card['items'], 'course_id'));
+            assert_same($state === 'active' ? '1 kursus' : 'Geen kursusse met toegang nie.', $card['summary']);
+        }
     }
 
     public function test_provider_user_first_course_methods_keep_user_and_course_order(): void
