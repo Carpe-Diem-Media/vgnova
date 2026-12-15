@@ -66,6 +66,11 @@ final class Plugin
             }
         }
 
+        require_once __DIR__ . '/Commerce/PaystackAttempt.php';
+        Commerce\PaystackAttempt::register();
+        add_filter('woocommerce_payment_gateways', [self::class, 'guard_paystack'], 100);
+        add_action('woocommerce_blocks_payment_method_type_registration', [self::class, 'guard_paystack_block'], 100);
+
         add_action('woocommerce_created_customer', [self::class, 'guard_masteriyo_guest_orders'], PHP_INT_MIN, 0);
         add_filter('woocommerce_checkout_registration_required', [self::class, 'require_checkout_account'], PHP_INT_MAX);
         add_action('woocommerce_customer_email_verified', [self::class, 'remove_bulk_guest_order_linker'], PHP_INT_MIN, 0);
@@ -74,6 +79,38 @@ final class Plugin
         add_filter('woocommerce_admin_user_actions', [self::class, 'remove_legacy_guest_order_link_action']);
         add_filter('gettext_woocommerce', [self::class, 'email_verification_message'], 10, 2);
         $this->registered = true;
+    }
+
+    private static function supports_paystack(): bool
+    {
+        return defined('WC_PAYSTACK_VERSION') && WC_PAYSTACK_VERSION === '5.9.0'
+            && class_exists('WC_Gateway_Paystack')
+            && is_callable([\Automattic\WooCommerce\StoreApi\Utilities\OrderController::class, 'lock_order']);
+    }
+
+    /** The vendor Block assumes its gateway exists whenever the Block is registered. */
+    public static function guard_paystack_block(object $registry): void
+    {
+        if (defined('WC_PAYSTACK_VERSION') && !self::supports_paystack() && $registry->is_registered('paystack')) {
+            $registry->unregister('paystack');
+        }
+    }
+
+    /** Woo Paystack registers its primary gateway at priority 99. */
+    public static function guard_paystack(array $methods): array
+    {
+        foreach ($methods as $index => $method) {
+            if (!in_array($method, ['WC_Gateway_Paystack', 'WC_Gateway_Paystack_Subscriptions'], true)) {
+                continue;
+            }
+            if (!self::supports_paystack()) {
+                unset($methods[$index]);
+                continue;
+            }
+            require_once __DIR__ . '/Commerce/PaystackGateway.php';
+            $methods[$index] = Commerce\PaystackGateway::class;
+        }
+        return $methods;
     }
 
     /** Masteriyo 3.5.1 claims guest orders before WooCommerce verifies account email. */

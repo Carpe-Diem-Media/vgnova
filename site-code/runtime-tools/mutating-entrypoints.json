@@ -879,6 +879,32 @@
         {
             "path": "site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.php",
             "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackAttempt.php",
+            "classification": "explicit_exemption",
+            "reason": "WooCommerce checkout and payment confirmation are ordinary application-domain requests.",
+            "reviewed_scope": "Write the protected Paystack attempt history only through Woo order CRUD under the native order lock. No administrative entry point."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackGateway.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackOrderStore.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-gateway-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-paystack-native.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [
