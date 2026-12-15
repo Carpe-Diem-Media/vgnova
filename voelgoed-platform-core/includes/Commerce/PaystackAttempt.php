@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace Voelgoed\PlatformCore\Commerce;
 
+use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
+use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStoreMeta;
+use Automattic\WooCommerce\Internal\Utilities\DatabaseUtil;
+use Automattic\WooCommerce\Proxies\LegacyProxy;
 use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
 use DomainException;
 use WC_Order;
@@ -15,9 +19,53 @@ final class PaystackAttempt
     // Request-local authority. An applying record alone never authorizes another worker.
     private static ?string $claim = null;
     private static ?WC_Order $writing = null;
+    private static ?array $pending = null;
+
+    /** Woo selects its HPOS instance at priority 999. Leave other stores untouched. */
+    public static function orderStore($store)
+    {
+        if (!is_object($store) || get_class($store) !== OrdersTableDataStore::class) {
+            return $store;
+        }
+        static $guarded;
+        if (!$guarded) {
+            require_once __DIR__ . '/PaystackOrderStore.php';
+            $container = wc_get_container();
+            $guarded = new PaystackOrderStore();
+            $guarded->init(
+                $container->get(OrdersTableDataStoreMeta::class),
+                $container->get(DatabaseUtil::class),
+                $container->get(LegacyProxy::class)
+            );
+        }
+        return $guarded;
+    }
+
+    /** Check both keys because update_meta_data() can rename an existing row by ID. */
+    public static function guardMeta(WC_Order $order, object $meta, object|false|null $stored, bool $delete = false): void
+    {
+        $key = $meta->key ?? null;
+        if ($stored !== false && $key !== self::META && ($stored->meta_key ?? null) !== self::META) {
+            return;
+        }
+        // Null means insert. A failed row lookup cannot authorize a change by ID.
+        $previous = $stored === null ? [] : ($stored->meta_value ?? null);
+        if ($delete || $key !== self::META || self::$writing !== $order || self::$pending === null
+            || ($stored !== null && ($stored->meta_key ?? null) !== self::META)
+            || $previous !== self::$pending['previous'] || $meta->value !== self::$pending['next']
+            || !OrderController::lock_order($order->get_id(), 0)) {
+            wp_die('Protected payment history.', '', ['response' => 409]);
+        }
+        // An insert has no row ID to compare. Recheck under the lease in case this order predates issuance.
+        if ($stored === null && self::read(self::locked($order->get_id())) !== []) {
+            wp_die('Protected payment history.', '', ['response' => 409]);
+        }
+        self::$pending = null;
+    }
 
     public static function register(): void
     {
+        add_filter('woocommerce_order_data_store', [self::class, 'orderStore'], 1000);
         add_action('woocommerce_before_order_object_save', static function ($order) {
             if ($order instanceof WC_Order) {
                 self::guardWriter($order->get_id(), $order);
@@ -66,7 +114,11 @@ final class PaystackAttempt
             $ref = array_key_last($record['attempts']);
             $state = $record['attempts'][$ref]['state'];
             if ($state === 'paid') {
-                // Leave later Woo fulfilment alone, but never let a stale checkout reopen the order.
+                // The vendor may retain a clean pre-completion object. Never persist a changed history.
+                if ($candidate) {
+                    $rows = $candidate->get_meta(self::META, false, 'edit');
+                    self::require(count($rows) === 1 && !reset($rows)->get_changes());
+                }
                 self::require($payment === null && (!$candidate || !$candidate->has_status(['pending', 'failed'])));
                 return;
             }
@@ -80,6 +132,9 @@ final class PaystackAttempt
             self::require($candidate && $candidate->get_payment_method('edit') === 'paystack'
                 && $snapshot === self::snapshot($candidate, $snapshot['merchant'], $snapshot['domain'])
                 && self::read($candidate) === $record);
+            if (array_keys($candidate->get_changes()) === ['date_modified']) {
+                return;
+            }
             if ($state === 'applying') {
                 self::require(self::$claim === $ref && $candidate->get_transaction_id('edit') === $ref
                     && $candidate->is_paid() && $candidate->get_meta('_paystack_txn_ref') === $ref);
@@ -123,6 +178,7 @@ final class PaystackAttempt
         self::require($id > 0 && OrderController::lock_order($id, 0));
         $order = wc_get_order($id);
         self::require($order instanceof WC_Order && $order->get_payment_method('edit') === 'paystack');
+        self::require($order->get_data_store()->get_current_class_name() === PaystackOrderStore::class);
         $order->read_meta_data(true);
         return $order;
     }
@@ -175,12 +231,16 @@ final class PaystackAttempt
 
     private static function write(WC_Order $order, array $record): void
     {
-        self::require(OrderController::lock_order($order->get_id(), 0));
+        self::require($order->get_data_store()->get_current_class_name() === PaystackOrderStore::class
+            && OrderController::lock_order($order->get_id(), 0));
+        $previous = self::read($order);
         $order->update_meta_data(self::META, $record);
+        self::$pending = ['previous' => $previous, 'next' => $record];
         self::$writing = $order;
         try {
             $order->save_meta_data();
         } finally {
+            self::$pending = null;
             self::$writing = null;
         }
         self::require(OrderController::lock_order($order->get_id(), 0));

@@ -891,6 +891,10 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackOrderStore.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/voelgoed-platform-core/tests/paystack-gateway-fixture.php",
             "classification": "test_only"
         },

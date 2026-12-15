@@ -60,6 +60,8 @@ final class WC_Order
     public Line $line;
     public function __construct() { $this->line = new Line(); }
     public function get_id() { return 123; }
+    public function get_data_store() { return $this; }
+    public function get_current_class_name() { return Voelgoed\PlatformCore\Commerce\PaystackOrderStore::class; }
     public function get_customer_id() { return $this->customer; }
     public function get_user_id() { return $this->customer; }
     public function get_billing_email() { return 'fixture@example.invalid'; }

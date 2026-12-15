@@ -83,7 +83,9 @@ function fixture(): int {
     Attempt::canIssue(Attempt::locked($id), 'fixture', 'test');
     $order->update_meta_data('_paystack_txn_ref', $id . '_123');
     $order->save();
+    $stale = Attempt::locked($id);
     Attempt::issue(Attempt::locked($id), 'fixture', 'test', evidence($id));
+    blocked(fn() => Attempt::issue($stale, 'fixture', 'test', evidence($id)));
     return $id;
 }
 function worker(string $mode, int $id = 0): array {
@@ -100,9 +102,61 @@ function finish(array $worker): string {
     ensure(proc_close($proc) === 0, 'Worker failed');
     return trim($result);
 }
+function historyDigest(WC_Order $order): string {
+    $order->read_meta_data(true);
+    $rows = $order->get_meta('_vgpc_paystack_v1', false, 'edit');
+    ensure(count($rows) === 1, 'Expected one attempt history');
+    $row = reset($rows);
+    return hash('sha256', serialize([$row->id, $row->value, $order->get_meta('_paystack_txn_ref')]));
+}
+
+function verifyHistory(int $id, string $state): void {
+    $key = '_vgpc_paystack_v1';
+    $order = wc_get_order($id);
+    $digest = historyDigest($order);
+    $record = $order->get_meta($key);
+    $latest = array_key_last($record['attempts']);
+    ensure($record['attempts'][$latest]['state'] === $state, 'Unexpected lifecycle state');
+    $record['attempts'][array_key_first($record['attempts'])]['state'] = 'rewritten';
+    $rows = $order->get_meta($key, false, 'edit');
+    $rowId = reset($rows)->id;
+
+    // No secondary full save can rescue a metadata-only write in these checks.
+    add_filter('woocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false');
+    foreach (['update', 'delete', 'duplicate', 'rename', 'delete by id', 'full save'] as $operation) {
+        $target = wc_get_order($id);
+        blocked(static function () use ($operation, $target, $key, $record, $rowId) {
+            if ($operation === 'delete by id') {
+                $target->get_data_store()->delete_meta($target, (object) ['id' => $rowId]);
+                return;
+            }
+            match ($operation) {
+                'duplicate' => $target->add_meta_data($key, $record),
+                'delete' => $target->delete_meta_data($key),
+                'rename' => $target->update_meta_data('_other_key', $record, $rowId),
+                default => $target->update_meta_data($key, $record),
+            };
+            $operation === 'full save' ? $target->save() : $target->save_meta_data();
+        });
+    }
+    remove_filter('woocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false');
+    $order->update_meta_data('_fixture_unrelated', 'initial');
+    $order->add_meta_data('_fixture_temporary', 'remove');
+    $order->save_meta_data();
+    $order->delete_meta_data('_fixture_temporary');
+    $order->update_meta_data('_fixture_unrelated', $state);
+    $order->save_meta_data();
+    ensure(finish(worker('read', $id)) === $digest . ':' . $state, 'Fresh HPOS readback failed for ' . $state);
+}
+
 $mode = $argv[2] ?? 'suite';
 $id = (int) ($argv[3] ?? 0);
-if ($mode === 'issue') {
+if ($mode === 'read') {
+    $order = wc_get_order($id);
+    $digest = historyDigest($order);
+    ensure(!$order->meta_exists('_fixture_temporary'), 'Independent metadata delete');
+    echo $digest . ':' . $order->get_meta('_fixture_unrelated');
+} elseif ($mode === 'issue') {
     echo fixture();
 } elseif ($mode === 'takeover') {
     ensure(OrderController::lock_order($id, 0), 'Expired lease takeover');
@@ -126,6 +180,7 @@ if ($mode === 'issue') {
     echo 'paid';
 } elseif ($mode === 'suite') {
     $id = (int) finish(worker('issue'));
+    verifyHistory($id, 'issued');
     $ref = $id . '_123';
     add_filter('woocommerce_is_subscription', '__return_true');
     try {
@@ -135,6 +190,7 @@ if ($mode === 'issue') {
         remove_filter('woocommerce_is_subscription', '__return_true');
     }
     Attempt::rejected($ref, 'invalid_email');
+    verifyHistory($id, 'rejected');
     $retry = Attempt::locked($id);
     $history = $retry->get_meta('_vgpc_paystack_v1')['attempts'];
     ensure($history[$ref]['state'] === 'rejected' && $history[$ref]['code'] === 'invalid_email', 'Rejected evidence');
@@ -151,6 +207,14 @@ if ($mode === 'issue') {
         $attempts = Attempt::locked($id)->get_meta('_vgpc_paystack_v1')['attempts'];
         ensure(count($attempts) === 2 && $attempts[$ref] === $history[$ref]
             && $attempts[$second['reference']] === ['state' => 'declined', 'transaction' => 71], 'Retry history');
+    }
+    verifyHistory($id, 'declined');
+    $id = (int) finish(worker('issue'));
+    try {
+        Attempt::confirm($id . '_123', 'fixture', 'test', ['amount' => 4999] + evidence($id));
+        throw new RuntimeException('Conflict advanced');
+    } catch (DomainException) {
+        verifyHistory($id, 'conflict');
     }
     $id = (int) finish(worker('issue'));
     $order = wc_get_order($id);
@@ -185,6 +249,7 @@ if ($mode === 'issue') {
     blocked(fn() => wc_get_order($id)->payment_complete($id . '_123'));
     remove_action('woocommerce_after_order_object_save', $interrupt);
     Attempt::releaseClaim();
+    verifyHistory($id, 'applying');
     $partial = wc_get_order($id);
     ensure($partial->is_paid() && $partial->get_meta('_vgpc_paystack_v1')['attempts'][$id . '_123']['state'] === 'applying',
         'Interrupted paid order must retain the unresolved claim');
@@ -214,6 +279,13 @@ if ($mode === 'issue') {
         claim($id);
         throw new RuntimeException('Duplicate advanced');
     } catch (DuplicateConfirmation) {
+        verifyHistory($id, 'paid');
+        $digest = historyDigest($order);
+        ensure($order->add_order_note('Offline fulfilment') > 0, 'Ordinary order note');
+        $order->update_status('completed');
+        ensure(wc_get_order($id)->has_status('completed') && finish(worker('read', $id)) === $digest . ':paid'
+            && wc_get_product($item->get_product_id())->get_stock_quantity() === 8, 'Ordinary fulfilment');
+        echo "HPOS history preserved across issued, rejected, declined, conflict, interrupted applying and paid states.\n";
         echo "Native registration, HPOS writes, lease takeover, concurrent completion and stock passed.\n";
     }
 }

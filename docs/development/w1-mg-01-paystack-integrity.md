@@ -14,6 +14,12 @@ Observed on 15 December 2026, against installed source only:
 - WordPress [pre_http_request](https://developer.wordpress.org/reference/hooks/pre_http_request/) can return early. Reject preempted responses. The [http_response](https://developer.wordpress.org/reference/hooks/http_response/) filter runs before the vendor consumes the response. Require the exact HTTPS operation, matching configured authorization, TLS verification and no redirects. Transport failures leave the attempt unresolved. The temporary rehearsal guard informed these checks. Its fixed identities, origin overrides, test-only activation and file state are absent.
 - Woo pre_payment_complete is too late for direct on-hold effects. Woo's wc-stock-functions.php registers reduction on both payment_complete and on-hold. Bricks, ACF and frontend validation cannot enforce this boundary.
 
+### HPOS payment history (W1-MG-01B.1)
+
+In WooCommerce 11.3.1, WC_Data::save_meta_data() calls add_meta, update_meta or delete_meta directly. OrdersTableDataStore persists the row before after_meta_change optionally saves the order. Neither the order save hook nor the metadata actions can prevent that first write. The order data store filter selects a small subclass of the standard HPOS store. It checks the requested key and the stored row by ID before delegating to Woo. Only PaystackAttempt can authorize one exact change under the order lease. A stale first insert must still find no history. The same row remains authoritative after payment. No additional storage is needed.
+
+This integration depends on Woo's internal HPOS store and its initialization contract. Requalify it on Woo upgrades. Other stores remain untouched and cannot issue attempts. The offline suite disables the optional follow-up save for metadata checks and compares row identity, history and the native reference from another PHP process.
+
 ## Authority and lifecycle
 
 Use Woo CRUD for protected order metadata (_vgpc_paystack_v1). Never store credentials. Bind the active credential pair with a site-keyed fingerprint, the explicit mode, Woo customer ID (zero for guest), order ID, exact ZAR minor units and sorted product lines (item ID, product, variation, quantity, total and tax). The merchant boundary is the account authorized by that credential pair. Rotation or site salt changes require review. No independent Paystack dashboard ID is inferred. The vendor reference identifies an attempt only after server-side issuance. Browser input is a lookup hint.
