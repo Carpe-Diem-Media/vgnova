@@ -6,14 +6,27 @@ namespace Voelgoed\PlatformCore\Commerce;
 use DomainException;
 
 /** Keep the vendor's Redirect, signed webhook, Verify request and Woo payment processing. */
-final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
+final class PaystackGateway extends \WC_Gateway_Paystack
 {
     private const INITIALIZE = 'https://api.paystack.co/transaction/initialize/';
     private const VERIFY = 'https://api.paystack.co/transaction/verify/';
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->supports = ['products', 'refunds'];
+        $this->saved_cards = false;
+        remove_action('woocommerce_receipt_' . $this->id, [$this, 'receipt_page']);
+    }
+
+    public function process_token_payment($token, $order_id) { return false; }
+    public function save_card_details($paystack_response, $user_id, $order_id) {}
+    public function save_subscription_payment_token($order_id, $paystack_response) {}
+
     public function is_available()
     {
-        return parent::is_available() && $this->payment_page === 'redirect' && !$this->split_payment;
+        return parent::is_available() && get_woocommerce_currency() === 'ZAR'
+            && $this->payment_page === 'redirect' && !$this->split_payment;
     }
 
     // Never issue a second, unbound inline or saved-card payment for a governed order.
@@ -21,7 +34,8 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
 
     public function process_payment($order_id)
     {
-        if (!in_array($_POST['wc-paystack-payment-token'] ?? 'new', ['', 'new'], true)) {
+        if (!empty($_POST['wc-paystack-new-payment-method'])
+            || !in_array($_POST['wc-paystack-payment-token'] ?? 'new', ['', 'new'], true)) {
             return ['result' => 'failure'];
         }
         return $this->process_redirect_payment_option($order_id);
@@ -53,20 +67,29 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
 
     public function verify_paystack_transaction()
     {
-        $this->confirmation(fn() => parent::verify_paystack_transaction());
+        $this->confirmation(fn() => parent::verify_paystack_transaction(), true);
     }
 
     public function process_webhooks()
     {
-        $this->confirmation(fn() => parent::process_webhooks());
+        $this->confirmation(fn() => parent::process_webhooks(), false);
     }
 
-    private function confirmation(callable $native): void
+    private function confirmation(callable $native, bool $browser): void
     {
         try {
             $this->guard(null, $native);
-        } catch (DuplicateConfirmation) {
-            status_header(200);
+        } catch (DuplicateConfirmation $duplicate) {
+            if ($browser) {
+                $order = $duplicate->order;
+                if (WC()->session?->get('vgpc_paystack_return') !== $order->get_transaction_id()
+                    && !current_user_can('view_order', $order->get_id())) {
+                    wp_die('Order access required.', '', ['response' => 403]);
+                }
+                wp_safe_redirect($this->get_return_url($order));
+            } else {
+                status_header(200);
+            }
             exit;
         } catch (DomainException) {
             wp_die('Payment requires reconciliation.', '', ['response' => 409]);
@@ -78,7 +101,8 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
     {
         [$merchant, $domain] = $this->context();
         $expected = null;
-        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, &$expected) {
+        $issued = null;
+        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, &$expected, &$issued) {
             if (!str_starts_with($url, 'https://api.paystack.co/transaction/')) {
                 return $pre;
             }
@@ -89,6 +113,7 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
                 $body = json_decode($args['body'], true);
                 PaystackAttempt::require(is_array($body) && ($body['callback_url'] ?? null) === WC()->api_request_url('WC_Gateway_Paystack'));
                 PaystackAttempt::issue(PaystackAttempt::locked($issueOrder), $merchant, $domain, $body);
+                $issued = $body['reference'];
             } else {
                 PaystackAttempt::require($args['method'] === 'GET' && str_starts_with($url, self::VERIFY)
                     && preg_match('/^[1-9][0-9]*_[0-9]+$/D', substr($url, strlen(self::VERIFY))) === 1);
@@ -96,19 +121,29 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
             $expected = $url;
             return false;
         };
-        $after = function ($response, $args, $url) use ($issueOrder, $merchant, $domain, &$expected) {
+        $after = function ($response, $args, $url) use ($issueOrder, $merchant, $domain, &$expected, &$issued) {
             if ($url !== $expected) {
                 return $response;
             }
             $body = json_decode(wp_remote_retrieve_body($response), true);
-            PaystackAttempt::require(wp_remote_retrieve_response_code($response) === 200
+            $code = wp_remote_retrieve_response_code($response);
+            if ($issueOrder !== null && $code === 400 && ($body['status'] ?? null) === false
+                && ($body['type'] ?? null) === 'validation_error' && !isset($body['data'])
+                && in_array($body['code'] ?? null, ['invalid_email', 'invalid_params'], true)) {
+                PaystackAttempt::rejected($issued, $body['code']);
+                throw new DomainException('Initialization rejected.');
+            }
+            PaystackAttempt::require($code === 200
                 && ($body['status'] ?? null) === true && is_array($body['data'] ?? null));
             if ($issueOrder !== null) {
                 $order = PaystackAttempt::locked($issueOrder);
-                PaystackAttempt::require(($body['data']['reference'] ?? null) === $order->get_meta('_paystack_txn_ref', true, 'edit')
+                PaystackAttempt::require(($body['data']['reference'] ?? null) === $issued
+                    && $issued === $order->get_meta('_paystack_txn_ref', true, 'edit')
                     && preg_match('~^https://checkout\.paystack\.com/[a-zA-Z0-9_-]+$~D', $body['data']['authorization_url'] ?? '') === 1);
+                WC()->session?->set('vgpc_paystack_return', $issued);
             } else {
                 $ref = substr($url, strlen(self::VERIFY));
+                PaystackAttempt::require(!$this->order_contains_subscription((int) $ref));
                 PaystackAttempt::confirm($ref, $merchant, $domain, $body['data']);
             }
             return $response;
@@ -138,6 +173,7 @@ final class PaystackGateway extends \WC_Gateway_Paystack_Subscriptions
         try {
             return $native();
         } finally {
+            PaystackAttempt::releaseClaim();
             remove_action('http_api_debug', $failed, PHP_INT_MAX);
             remove_filter('http_request_args', $transport, PHP_INT_MAX);
             remove_filter('pre_http_request', $before, PHP_INT_MAX);

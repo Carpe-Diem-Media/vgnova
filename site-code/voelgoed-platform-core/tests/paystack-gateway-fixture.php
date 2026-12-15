@@ -6,10 +6,17 @@ use Voelgoed\PlatformCore\Plugin;
 // The optional plugin path exercises the installed vendor code with the same offline transport.
 define('ABSPATH', __DIR__ . '/');
 define('WC_PAYSTACK_VERSION', '5.9.0');
+function get_woocommerce_currency() { return 'ZAR'; }
+#[AllowDynamicProperties]
 class WC_Payment_Gateway_CC
 {
     public $id = 'paystack';
     public $enabled = 'yes';
+    public function init_settings() {}
+    public function get_option($key) {
+        return ['payment_page' => 'redirect', 'enabled' => 'yes', 'saved_cards' => 'yes', 'testmode' => 'yes',
+            'test_public_key' => 'pk_test_' . 'fixture', 'test_secret_key' => 'sk_test_' . 'fixture'][$key] ?? '';
+    }
     public function get_return_url($order) { return '/receipt'; }
 }
 if (isset($argv[1])) {
@@ -19,9 +26,12 @@ if (isset($argv[1])) {
     require $base . '/includes/class-wc-gateway-paystack-subscriptions.php';
 } else {
     // CI has no vendor installation. Model only the HTTP seam and the first irreversible call.
-    class WC_Gateway_Paystack_Subscriptions extends WC_Payment_Gateway_CC
+    class WC_Gateway_Paystack extends WC_Payment_Gateway_CC
     {
         public $testmode, $payment_page, $split_payment, $public_key, $secret_key;
+        public function __construct() {
+            add_action('woocommerce_receipt_paystack', [$this, 'receipt_page']);
+        }
         public function is_available() { return true; }
         public function order_contains_subscription($id) { return false; }
         public function process_redirect_payment_option($id) {
@@ -33,14 +43,15 @@ if (isset($argv[1])) {
             ]);
             return ['result' => 'success'];
         }
-        public function verify_paystack_transaction() {
+        public function verify_paystack_transaction() { $this->verifyFixture(); }
+        private function verifyFixture() {
             $response = wp_remote_get('https://api.paystack.co/transaction/verify/' . $_REQUEST['reference'], [
                 'headers' => ['Authorization' => 'Bearer ' . $this->secret_key],
             ]);
             wc_get_order(123)->payment_complete(json_decode($response['body'])->data->reference);
             wp_safe_redirect('/receipt');
         }
-        public function process_webhooks() { $this->verify_paystack_transaction(); }
+        public function process_webhooks() { $this->verifyFixture(); }
     }
 }
 
@@ -61,10 +72,15 @@ function apply_filters($name, $value, ...$args) {
 function wp_salt($key) { return 'offline'; }
 function wp_die(...$args) { throw new EndOfRequest('blocked'); }
 function status_header($code) { throw new EndOfRequest('duplicate'); }
-function wp_safe_redirect($url) { throw new EndOfRequest('redirect'); }
-function WC() { return new class {
+function wp_safe_redirect($url) { check($url === '/receipt', 'Receipt target'); throw new EndOfRequest('redirect'); }
+function current_user_can(...$args) { return false; }
+function WC() { static $wc; return $wc ??= new class {
+    public $session;
+    private array $data = [];
+    public function set($key, $value) { $this->data[$key] = $value; }
+    public function get($key) { return $this->data[$key] ?? null; }
     public $cart;
-    public function __construct() { $this->cart = $this; }
+    public function __construct() { $this->session = $this->cart = $this; }
     public function empty_cart() {}
     public function api_request_url($name) { return 'https://example.invalid/' . $name; }
 }; }
@@ -92,18 +108,30 @@ function fixture_transport($method, $url, $args) {
         'reference' => json_decode($args['body'], true)['reference'],
         'authorization_url' => 'https://checkout.paystack.com/fixture',
     ];
+    if ($method === 'POST' && isset($GLOBALS['initError'])) {
+        return apply_filters('http_response', ['code' => 400, 'body' => json_encode($GLOBALS['initError'])], $args, $url);
+    }
     $response = ['code' => $GLOBALS['code'] ?? 200, 'body' => json_encode(['status' => true, 'data' => $data])];
     return apply_filters('http_response', $response, $args, $url);
 }
 
 $methods = Plugin::guard_paystack(['other', 'WC_Gateway_Paystack_Subscriptions']);
 check($methods[0] === 'other' && $methods[1] === Voelgoed\PlatformCore\Commerce\PaystackGateway::class, 'Registration');
-$gateway = (new ReflectionClass($methods[1]))->newInstanceWithoutConstructor();
+$gateway = new $methods[1]();
+$registered = array_filter($filters);
+check($gateway->supports === ['products', 'refunds'] && !$gateway->saved_cards
+    && !isset($registered['woocommerce_receipt_paystack']) && !method_exists($gateway, 'scheduled_subscription_payment')
+    && $gateway->process_token_payment('unused', 123) === false, 'One-off constructor');
 $gateway->testmode = true;
 $gateway->payment_page = 'redirect';
 $gateway->split_payment = false;
 $gateway->public_key = 'pk_test_' . 'fixture';
 $gateway->secret_key = 'sk_test_' . 'fixture';
+foreach (['wc-paystack-new-payment-method', 'wc-paystack-payment-token'] as $field) {
+    $_POST[$field] = '1';
+    check($gateway->process_payment(123)['result'] === 'failure', 'Saved payment path');
+    unset($_POST[$field]);
+}
 function callback($expected, $method = 'verify_paystack_transaction') {
     try {
         $GLOBALS['gateway']->$method();
@@ -111,7 +139,17 @@ function callback($expected, $method = 'verify_paystack_transaction') {
     } catch (EndOfRequest $end) {
         check($end->getMessage() === $expected, $expected);
     }
-    check(!array_filter($GLOBALS['filters']), 'Leaked filter');
+    check(array_filter($GLOBALS['filters']) === $GLOBALS['registered'], 'Leaked filter');
+}
+foreach (['invalid_email', 'duplicate_reference', 'unknown'] as $reason) {
+    $order = new WC_Order();
+    $initError = ['status' => false, 'type' => 'validation_error', 'code' => $reason];
+    check($gateway->process_payment(123)['result'] === 'failure', 'Initialization must stop');
+    $history = $order->get_meta('_vgpc_paystack_v1')['attempts'];
+    $entry = reset($history);
+    check(count($history) === 1 && $entry['state'] === ($reason === 'invalid_email' ? 'rejected' : 'issued')
+        && !$order->paid && $order->stock === 10, 'Rejection classification');
+    unset($initError);
 }
 foreach (['under','over','currency','domain','unissued','unpaid','missing','transport','preempt','merchant','valid'] as $case) {
     $order = new WC_Order();
@@ -136,7 +174,9 @@ foreach (['under','over','currency','domain','unissued','unpaid','missing','tran
         case 'merchant': $gateway->secret_key .= 'changed'; break;
         case 'valid':
             callback('redirect');
-            callback('duplicate');
+            callback('redirect');
+            WC()->session->set('vgpc_paystack_return', null);
+            callback('blocked');
             if (!isset($argv[1])) {
                 callback('duplicate', 'process_webhooks');
             }

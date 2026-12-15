@@ -12,6 +12,105 @@ final class PaystackAttempt
 {
     private const META = '_vgpc_paystack_v1';
 
+    // Request-local authority. An applying record alone never authorizes another worker.
+    private static ?string $claim = null;
+    private static ?WC_Order $writing = null;
+
+    public static function register(): void
+    {
+        add_action('woocommerce_before_order_object_save', static function ($order) {
+            if ($order instanceof WC_Order) {
+                self::guardWriter($order->get_id(), $order);
+            }
+        }, PHP_INT_MAX);
+        foreach (['woocommerce_order_status_processing', 'woocommerce_order_status_completed', 'woocommerce_payment_complete'] as $hook) {
+            add_action($hook, [self::class, 'beforeEffects'], PHP_INT_MIN);
+        }
+        add_action('woocommerce_remove_order_items', static fn($order) => self::guardWriter($order->get_id()));
+        add_action('woocommerce_before_order_item_object_save', static function ($item) {
+            if ($item instanceof \WC_Order_Item_Product && (!$item->get_id() || $item->get_changes())) {
+                if ($item->get_id() && isset($item->get_changes()['order_id'])) {
+                    self::guardWriter(wc_get_order_id_by_order_item_id($item->get_id()));
+                }
+                self::guardWriter($item->get_order_id());
+            }
+        }, PHP_INT_MAX);
+        add_action('woocommerce_before_delete_order_item', static fn($id) => self::guardWriter(wc_get_order_id_by_order_item_id($id)));
+        add_action('woocommerce_pre_payment_complete', static fn($id, $ref) => self::guardWriter($id, null, $ref), PHP_INT_MAX, 2);
+    }
+
+    /** Woo catches Exception in save() and may continue into status hooks. Stop the request before that point. */
+    private static function guardWriter(int $id, ?WC_Order $candidate = null, ?string $payment = null): void
+    {
+        if (!$id) {
+            return;
+        }
+        try {
+            // HPOS after_meta_change() may re-enter save() to persist only date_modified.
+            if ($candidate && $candidate === self::$writing) {
+                self::require(!array_diff(array_keys($candidate->get_changes()), ['date_modified'])
+                    && OrderController::lock_order($id, 0));
+                return;
+            }
+            $stored = wc_get_order($id);
+            if (!$stored || ($stored->get_payment_method('edit') !== 'paystack' && !$stored->meta_exists(self::META))) {
+                return;
+            }
+            $stored->read_meta_data(true);
+            if (!$stored->meta_exists(self::META)) {
+                return;
+            }
+            $order = self::locked($id);
+            $record = self::read($order);
+            self::require($record !== []);
+            $ref = array_key_last($record['attempts']);
+            $state = $record['attempts'][$ref]['state'];
+            if ($state === 'paid') {
+                // Leave later Woo fulfilment alone, but never let a stale checkout reopen the order.
+                self::require($payment === null && (!$candidate || !$candidate->has_status(['pending', 'failed'])));
+                return;
+            }
+            $snapshot = $record['snapshot'];
+            self::require($snapshot === self::snapshot($order, $snapshot['merchant'], $snapshot['domain']));
+            if ($payment !== null) {
+                self::require($state === 'applying' && $ref === self::$claim && $payment === $ref
+                    && $order->has_status(['pending', 'failed']) && !$order->get_date_paid() && !$order->get_transaction_id());
+                return;
+            }
+            self::require($candidate && $candidate->get_payment_method('edit') === 'paystack'
+                && $snapshot === self::snapshot($candidate, $snapshot['merchant'], $snapshot['domain'])
+                && self::read($candidate) === $record);
+            if ($state === 'applying') {
+                self::require(self::$claim === $ref && $candidate->get_transaction_id('edit') === $ref
+                    && $candidate->is_paid() && $candidate->get_meta('_paystack_txn_ref') === $ref);
+            } else {
+                self::require(in_array($state, ['declined', 'rejected'], true)
+                    && $candidate->has_status(['pending', 'failed']) && !$candidate->get_date_paid()
+                    && !$candidate->get_transaction_id());
+            }
+        } catch (DomainException) {
+            wp_die('Payment requires reconciliation.', '', ['response' => 409]);
+        }
+    }
+
+    /** Woo can dispatch status actions even if the underlying save reported an error. */
+    public static function beforeEffects(int $id): void
+    {
+        if (self::$claim === null || (int) self::$claim !== $id) {
+            return;
+        }
+        try {
+            self::completedOrder($id, self::$claim);
+        } catch (DomainException) {
+            wp_die('Payment requires reconciliation.', '', ['response' => 409]);
+        }
+    }
+
+    public static function releaseClaim(): void
+    {
+        self::$claim = null;
+    }
+
     public static function require(bool $condition): void
     {
         if (!$condition) {
@@ -37,6 +136,7 @@ final class PaystackAttempt
 
     private static function snapshot(WC_Order $order, string $merchant, string $domain): array
     {
+        self::require(!$order instanceof \WC_Subscription);
         $amount = self::cents((string) $order->get_total('edit'));
         $currency = $order->get_currency('edit');
         self::require($currency === 'ZAR' && $amount > 0);
@@ -44,6 +144,9 @@ final class PaystackAttempt
         foreach ($order->get_items() as $item) {
             $id = $item->get_id();
             self::require($id > 0 && !isset($lines[$id]) && $item->get_product_id() > 0 && $item->get_quantity() > 0);
+            if (class_exists('WC_Subscriptions_Product')) {
+                self::require(!\WC_Subscriptions_Product::is_subscription($item->get_variation_id() ?: $item->get_product_id()));
+            }
             $lines[$id] = [
                 $item->get_product_id('edit'), $item->get_variation_id('edit'), $item->get_quantity('edit'),
                 (string) $item->get_total('edit'), (string) $item->get_total_tax('edit'),
@@ -74,7 +177,13 @@ final class PaystackAttempt
     {
         self::require(OrderController::lock_order($order->get_id(), 0));
         $order->update_meta_data(self::META, $record);
-        $order->save_meta_data();
+        self::$writing = $order;
+        try {
+            $order->save_meta_data();
+        } finally {
+            self::$writing = null;
+        }
+        self::require(OrderController::lock_order($order->get_id(), 0));
         $order->read_meta_data(true);
         self::require(self::read($order) === $record);
     }
@@ -92,12 +201,14 @@ final class PaystackAttempt
             return;
         }
         self::require($snapshot === $record['snapshot'] && $current === array_key_last($record['attempts'])
-            && $record['attempts'][$current]['state'] === 'declined');
+            && in_array($record['attempts'][$current]['state'], ['declined', 'rejected'], true));
     }
 
     /** Verify the persisted vendor reference and outgoing payload before transport. */
     public static function issue(WC_Order $order, string $merchant, string $domain, array $body): void
     {
+        self::require($order->has_status(['pending', 'failed']) && !$order->get_date_paid()
+            && !$order->get_transaction_id() && $order->needs_payment());
         $snapshot = self::snapshot($order, $merchant, $domain);
         $record = self::read($order) ?: ['snapshot' => $snapshot, 'attempts' => []];
         $ref = $order->get_meta('_paystack_txn_ref', true, 'edit');
@@ -105,7 +216,23 @@ final class PaystackAttempt
             && !isset($record['attempts'][$ref]) && $record['snapshot'] === $snapshot
             && ($body['reference'] ?? null) === $ref && ($body['amount'] ?? null) === $snapshot['amount']
             && ($body['currency'] ?? null) === $snapshot['currency'] && !isset($body['subaccount']));
+        if ($record['attempts']) {
+            $last = $record['attempts'][array_key_last($record['attempts'])];
+            self::require(in_array($last['state'], ['declined', 'rejected'], true));
+        }
         $record['attempts'][$ref] = ['state' => 'issued', 'transaction' => null];
+        self::write($order, $record);
+    }
+
+    /** Only the response to this exact initialization can close it as rejected. */
+    public static function rejected(string $ref, string $code): void
+    {
+        $order = self::locked((int) $ref);
+        $record = self::read($order);
+        self::require($record && array_key_last($record['attempts']) === $ref
+            && $order->get_meta('_paystack_txn_ref') === $ref
+            && $record['attempts'][$ref] === ['state' => 'issued', 'transaction' => null]);
+        $record['attempts'][$ref] = ['state' => 'rejected', 'transaction' => null, 'code' => $code];
         self::write($order, $record);
     }
 
@@ -127,7 +254,7 @@ final class PaystackAttempt
 
         if ($attempt['state'] === 'paid') {
             self::require($matches && $status === 'success' && $order->is_paid() && $order->get_transaction_id() === $ref);
-            throw new DuplicateConfirmation();
+            throw new DuplicateConfirmation($order);
         }
         self::require($attempt['state'] === 'issued');
         if (!$matches || !$order->has_status(['pending', 'failed']) || $order->get_date_paid() || $order->get_transaction_id()) {
@@ -142,18 +269,32 @@ final class PaystackAttempt
         }
         self::write($order, $record);
         self::require($attempt['state'] === 'applying');
+        self::$claim = $ref;
+    }
+
+    private static function completedOrder(int $id, string $ref): WC_Order
+    {
+        $order = self::locked($id);
+        $record = self::read($order);
+        self::require(self::$claim === $ref && ($record['attempts'][$ref]['state'] ?? null) === 'applying'
+            && $order->get_meta('_paystack_txn_ref') === $ref
+            && self::snapshot($order, $record['snapshot']['merchant'], $record['snapshot']['domain']) === $record['snapshot']
+            && $order->is_paid() && $order->get_transaction_id() === $ref);
+        return $order;
     }
 
     /** A crash before this point leaves a durable claim for manual reconciliation. */
     public static function paid(int $id, string $ref): void
     {
-        $order = self::locked($id);
+        $order = self::completedOrder($id, $ref);
         $record = self::read($order);
-        self::require(($record['attempts'][$ref]['state'] ?? null) === 'applying'
-            && $order->is_paid() && $order->get_transaction_id() === $ref);
         $record['attempts'][$ref]['state'] = 'paid';
         self::write($order, $record);
+        self::releaseClaim();
     }
 }
 
-final class DuplicateConfirmation extends DomainException {}
+final class DuplicateConfirmation extends DomainException
+{
+    public function __construct(public readonly WC_Order $order) { parent::__construct(); }
+}

@@ -1,0 +1,219 @@
+<?php
+declare(strict_types=1);
+
+use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
+use Automattic\WooCommerce\Utilities\OrderUtil;
+use Voelgoed\PlatformCore\Commerce\PaystackAttempt as Attempt;
+use Voelgoed\PlatformCore\Commerce\DuplicateConfirmation;
+use Voelgoed\PlatformCore\Commerce\PaystackGateway;
+use Voelgoed\PlatformCore\Plugin;
+
+// Run only in a private, newly installed offline WordPress fixture. Never bootstrap a project site.
+$root = realpath($argv[1] ?? '');
+if (PHP_SAPI !== 'cli' || !$root || !preg_match('~^/tmp/vg134\.[a-zA-Z0-9]+/wp$~D', $root)) {
+    exit(2);
+}
+function ensure(bool $ok, string $message): void {
+    if (!$ok) {
+        throw new RuntimeException($message);
+    }
+}
+require dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Plugin.php';
+require dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Commerce/PaystackAttempt.php';
+$_SERVER['HTTP_HOST'] = 'vg134.invalid';
+$_SERVER['REQUEST_URI'] = '/';
+require $root . '/wp-load.php';
+ensure(DB_NAME === 'vg134_test' && DB_HOST === 'localhost:' . dirname($root) . '/test.sock'
+    && WP_HTTP_BLOCK_EXTERNAL && DISABLE_WP_CRON && home_url() === 'http://vg134.invalid'
+    && has_filter('pre_wp_mail', '__return_true') !== false && has_filter('pre_http_request')
+    && OrderUtil::custom_orders_table_usage_is_enabled(), 'Disposable offline HPOS fixture required');
+ensure(WC_VERSION === '11.3.1' && WC_PAYSTACK_VERSION === '5.9.0' && class_exists('WC_Subscriptions_Order')
+    && get_file_data(WP_PLUGIN_DIR . '/woocommerce-subscriptions/woocommerce-subscriptions.php', ['v' => 'Version'])['v'] === '9.4.1',
+    'Unqualified native versions');
+foreach ([
+    'woo-paystack.php' => 'ec283589ef2a477d0d28d4532cdc5e10797ec734aee2bb4e2892976695b4007d',
+    'includes/class-wc-gateway-paystack.php' => 'e297b49b403d97b7bc16f98c46d8a3a989c4e529630106bee9594adddf8bcfac',
+    'includes/class-wc-gateway-paystack-subscriptions.php' => 'd61225932de6b12cae820238b0b33bb23f59bf724c263d996eeb3e46beeb7591',
+    'includes/class-wc-gateway-paystack-blocks-support.php' => 'dc6ebee1ddc8d3bc2ffa504599ff1eac7888692f040f6c26141626e7a3eb9295',
+] as $file => $digest) {
+    ensure(hash_file('sha256', WP_PLUGIN_DIR . '/woo-paystack/' . $file) === $digest, 'Paystack source drift');
+}
+ensure(in_array('WC_Gateway_Paystack_Subscriptions', tbz_wc_add_paystack_gateway([]), true), 'Vendor registration');
+add_filter('woocommerce_payment_gateways', [Plugin::class, 'guard_paystack'], 100);
+Attempt::register();
+$gateways = WC()->payment_gateways()->payment_gateways();
+$gateway = $gateways['paystack'];
+ensure($gateway instanceof PaystackGateway && $gateway->supports === ['products', 'refunds']
+    && !$gateway->saved_cards && !$gateway->supports('subscriptions') && !$gateway->supports('tokenization')
+    && !has_action('woocommerce_scheduled_subscription_payment_paystack')
+    && !has_action('woocommerce_receipt_paystack', [$gateway, 'receipt_page'])
+    && has_action('woocommerce_api_wc_gateway_paystack', [$gateway, 'verify_paystack_transaction']) === 10
+    && has_action('woocommerce_api_tbz_wc_paystack_webhook', [$gateway, 'process_webhooks']) === 10, 'Gateway isolation');
+$block = new WC_Gateway_Paystack_Blocks_Support();
+$block->initialize();
+$settings = $block->get_payment_method_data();
+ensure(!$settings['allow_saved_cards'] && $settings['supports'] === ['products', 'refunds'], 'Checkout Block scope');
+final class StoppedWriter extends Error {}
+add_filter('wp_die_handler', static fn() => static function () { throw new StoppedWriter(); });
+function blocked(callable $write): void {
+    try {
+        $write();
+    } catch (StoppedWriter) {
+        return;
+    }
+    throw new RuntimeException('Writer advanced');
+}
+function evidence(int $id): array {
+    return ['id' => 71, 'domain' => 'test', 'status' => 'success', 'reference' => $id . '_123', 'amount' => 5000, 'currency' => 'ZAR'];
+}
+function claim(int $id): void {
+    Attempt::confirm($id . '_123', 'fixture', 'test', evidence($id));
+}
+function fixture(): int {
+    $product = new WC_Product_Simple();
+    $product->set_regular_price('25');
+    $product->set_manage_stock(true);
+    $product->set_stock_quantity(10);
+    $product->save();
+    $order = wc_create_order();
+    $order->set_payment_method('paystack');
+    $order->add_product($product, 2);
+    $order->calculate_totals(false);
+    $id = $order->get_id();
+    Attempt::canIssue(Attempt::locked($id), 'fixture', 'test');
+    $order->update_meta_data('_paystack_txn_ref', $id . '_123');
+    $order->save();
+    Attempt::issue(Attempt::locked($id), 'fixture', 'test', evidence($id));
+    return $id;
+}
+function worker(string $mode, int $id = 0): array {
+    $proc = proc_open([PHP_BINARY, __FILE__, $GLOBALS['root'], $mode, (string) $id],
+        [['pipe','r'], ['pipe','w'], STDERR], $pipes);
+    ensure(is_resource($proc), 'Worker start');
+    return [$proc, $pipes];
+}
+function finish(array $worker): string {
+    [$proc, $pipes] = $worker;
+    fclose($pipes[0]);
+    $result = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    ensure(proc_close($proc) === 0, 'Worker failed');
+    return trim($result);
+}
+$mode = $argv[2] ?? 'suite';
+$id = (int) ($argv[3] ?? 0);
+if ($mode === 'issue') {
+    echo fixture();
+} elseif ($mode === 'takeover') {
+    ensure(OrderController::lock_order($id, 0), 'Expired lease takeover');
+    try {
+        claim($id);
+        throw new RuntimeException('Replayed applying');
+    } catch (DomainException) {
+        echo 'isolated';
+    }
+} elseif ($mode === 'race') {
+    echo "ready\n";
+    flush();
+    fgets(STDIN);
+    try {
+        claim($id);
+    } catch (DomainException) {
+        exit('blocked');
+    }
+    add_action('woocommerce_payment_complete', [Attempt::class, 'paid'], PHP_INT_MAX, 2);
+    ensure(wc_get_order($id)->payment_complete($id . '_123'), 'Native completion');
+    echo 'paid';
+} elseif ($mode === 'suite') {
+    $id = (int) finish(worker('issue'));
+    $ref = $id . '_123';
+    add_filter('woocommerce_is_subscription', '__return_true');
+    try {
+        claim($id);
+        throw new RuntimeException('Subscription line accepted');
+    } catch (DomainException) {
+        remove_filter('woocommerce_is_subscription', '__return_true');
+    }
+    Attempt::rejected($ref, 'invalid_email');
+    $retry = Attempt::locked($id);
+    $history = $retry->get_meta('_vgpc_paystack_v1')['attempts'];
+    ensure($history[$ref]['state'] === 'rejected' && $history[$ref]['code'] === 'invalid_email', 'Rejected evidence');
+    Attempt::canIssue($retry, 'fixture', 'test');
+    $retry->set_billing_email('corrected@example.invalid');
+    $retry->update_meta_data('_paystack_txn_ref', $id . '_124');
+    $retry->save();
+    $second = ['reference' => $id . '_124'] + evidence($id);
+    Attempt::issue(Attempt::locked($id), 'fixture', 'test', $second);
+    try {
+        Attempt::confirm($second['reference'], 'fixture', 'test', ['status' => 'failed'] + $second);
+        throw new RuntimeException('Decline advanced');
+    } catch (DomainException) {
+        $attempts = Attempt::locked($id)->get_meta('_vgpc_paystack_v1')['attempts'];
+        ensure(count($attempts) === 2 && $attempts[$ref] === $history[$ref]
+            && $attempts[$second['reference']] === ['state' => 'declined', 'transaction' => 71], 'Retry history');
+    }
+    $id = (int) finish(worker('issue'));
+    $order = wc_get_order($id);
+    $item = current($order->get_items());
+    $product = $item->get_product_id();
+    $item->set_quantity(3);
+    blocked(fn() => $item->save());
+    blocked(fn() => $order->remove_order_items());
+    blocked(fn() => $item->delete());
+    $order->set_payment_method('other');
+    blocked(fn() => $order->save());
+    blocked(fn() => wc_get_order($id)->payment_complete($id . '_123'));
+    $other = wc_create_order();
+    $other->set_payment_method('bacs');
+    $other->save();
+    ensure(wc_get_order($other->get_id())->get_payment_method() === 'bacs', 'Unrelated writer');
+    claim($id);
+    // Advance only this disposable fixture's lease, then let a separate Woo request take ownership.
+    update_option(OrderController::ORDER_LOCK_OPTION_PREFIX . $id, '1.000000');
+    ensure(finish(worker('takeover', $id)) === 'isolated', 'Takeover failed');
+    blocked(fn() => wc_get_order($id)->payment_complete($id . '_123'));
+    ensure(!wc_get_order($id)->is_paid() && wc_get_product($product)->get_stock_quantity() === 10, 'Stale owner effects');
+    Attempt::releaseClaim();
+    $id = (int) finish(worker('issue'));
+    claim($id);
+    $interrupt = static function ($saved) use ($id) {
+        if ($saved->get_id() === $id && $saved->is_paid()) {
+            throw new StoppedWriter();
+        }
+    };
+    add_action('woocommerce_after_order_object_save', $interrupt);
+    blocked(fn() => wc_get_order($id)->payment_complete($id . '_123'));
+    remove_action('woocommerce_after_order_object_save', $interrupt);
+    Attempt::releaseClaim();
+    $partial = wc_get_order($id);
+    ensure($partial->is_paid() && $partial->get_meta('_vgpc_paystack_v1')['attempts'][$id . '_123']['state'] === 'applying',
+        'Interrupted paid order must retain the unresolved claim');
+    try {
+        claim($id);
+        throw new RuntimeException('Interrupted order replayed');
+    } catch (DomainException) {
+        ensure(wc_get_product(current($partial->get_items())->get_product_id())->get_stock_quantity() === 10, 'Interrupted stock');
+    }
+    $id = (int) finish(worker('issue'));
+    $workers = [worker('race', $id), worker('race', $id)];
+    foreach ($workers as [, $pipes]) {
+        ensure(trim(fgets($pipes[1])) === 'ready', 'Race barrier');
+    }
+    foreach ($workers as [, $pipes]) {
+        fwrite($pipes[0], "go\n");
+    }
+    $results = array_map('finish', $workers);
+    sort($results);
+    ensure($results === ['blocked', 'paid'], 'Expected one winning worker');
+    $order = wc_get_order($id);
+    $item = current($order->get_items());
+    ensure($order->is_paid() && $order->get_transaction_id() === $id . '_123'
+        && wc_get_product($item->get_product_id())->get_stock_quantity() === 8
+        && (int) $item->get_meta('_reduced_stock') === 2, 'Paid/stock readback');
+    try {
+        claim($id);
+        throw new RuntimeException('Duplicate advanced');
+    } catch (DuplicateConfirmation) {
+        echo "Native registration, HPOS writes, lease takeover, concurrent completion and stock passed.\n";
+    }
+}
