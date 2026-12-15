@@ -42,9 +42,6 @@ final class Plugin
         remove_filter('woocommerce_available_payment_gateways', 'wpfi_admin_disable_payment_gateways');
         remove_filter('wp_mail', 'wpfi_disable_gateway_activation_email');
 
-        add_filter('woocommerce_payment_gateways', [self::class, 'guard_paystack'], 100);
-        add_action('woocommerce_blocks_payment_method_type_registration', [self::class, 'guard_paystack_block'], 100);
-
         $this->components = [];
 
         $registry = new DashboardRegistry();
@@ -68,6 +65,9 @@ final class Plugin
                 $component->register();
             }
         }
+
+        add_filter('woocommerce_payment_gateways', [self::class, 'guard_paystack'], 100);
+        add_action('woocommerce_blocks_payment_method_type_registration', [self::class, 'guard_paystack_block'], 100);
 
         add_action('woocommerce_created_customer', [self::class, 'guard_masteriyo_guest_orders'], PHP_INT_MIN, 0);
         add_filter('woocommerce_checkout_registration_required', [self::class, 'require_checkout_account'], PHP_INT_MAX);
