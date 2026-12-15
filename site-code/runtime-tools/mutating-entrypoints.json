@@ -892,7 +892,9 @@
         },
         {
             "path": "voelgoed-platform-core/includes/Commerce/PaystackOrderStore.php",
-            "classification": "library"
+            "classification": "explicit_exemption",
+            "reason": "WooCommerce invokes the order store through its native order CRUD lifecycle. The store exposes no standalone administrative command.",
+            "reviewed_scope": "Preserve WooCommerce HPOS cleanup on permanent deletion of the supplied order only. Delete the synchronized post when sync is enabled or use WooCommerce's deferred deletion helper when disabled. Existing payment metadata guards remain in force."
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/paystack-gateway-fixture.php",
