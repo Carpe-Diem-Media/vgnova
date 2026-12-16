@@ -106,6 +106,86 @@ add_action('wp_enqueue_scripts', function () {
     wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($translations) . ', "woocommerce");', 'after');
 }, 20);
 
+// Restrict the extra labels to the two configured pages, never order endpoints.
+add_action('wp', static function () {
+    if (!function_exists('wc_get_page_id') || is_wc_endpoint_url() || is_admin() || wp_doing_ajax()
+        || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return;
+    }
+    $page = get_queried_object_id();
+    $checkout = $page === wc_get_page_id('checkout');
+    if (!$page || !is_page() || (!$checkout && $page !== wc_get_page_id('cart'))) {
+        return;
+    }
+
+    // WordPress creates the live-region label on DOM ready in the default JS domain.
+    add_action('wp_enqueue_scripts', static function () {
+        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData({"Notifications":["Kennisgewings"]}, "default");', 'after');
+    }, 21);
+
+    if (!$checkout) {
+        return;
+    }
+
+    // The Bridge renders Tickera's owner field titles, not its localized first_name/last_name strings.
+    add_filter('tcwb_checkout_fields_script_data', static function ($data) {
+        foreach ($data['owner_fields'] ?? [] as $product => $fields) {
+            foreach ($fields as $index => $field) {
+                $label = match ([$field['field_name'] ?? '', $field['field_title'] ?? '']) {
+                    ['first_name', 'First Name'] => 'Naam',
+                    ['last_name', 'Last Name'] => 'Van',
+                    default => null,
+                };
+                if ($label !== null) {
+                    $data['owner_fields'][$product][$index]['field_title'] = $label;
+                }
+            }
+        }
+        return $data;
+    }, 20);
+
+    // Woo 11.3.1 queues wcSettings at priority 1. Append before the bundle reads it.
+    add_action('wp_print_footer_scripts', static function () {
+        wp_add_inline_script('wc-settings', <<<'JS'
+(() => {
+    const settings = window.wcSettings;
+    if (!settings) return;
+    const labels = {
+        country: ['Country/Region', 'Land / Streek'],
+        address_1: ['Address', 'Adres'],
+        address_2: ['Apartment, suite, etc.', 'Woonstel, suite, ens.'],
+        city: ['City', 'Dorp / Stad'],
+        postcode: ['Postal code', 'Poskode'],
+        phone: ['Phone', 'Telefoon'],
+    };
+    for (const [key, [original, label]] of Object.entries(labels)) {
+        const field = settings.defaultFields?.[key];
+        if (field?.label === original) field.label = label;
+        if (field?.optionalLabel === original + ' (optional)') field.optionalLabel = label + ' (opsioneel)';
+    }
+
+    if (settings.countries?.ZA === 'South Africa') settings.countries.ZA = 'Suid-Afrika';
+    const za = settings.countryData?.ZA;
+    if (za?.locale?.state?.label === 'Province') za.locale.state.label = 'Provinsie';
+    const provinces = {
+        EC: ['Eastern Cape', 'Oos-Kaap'], FS: ['Free State', 'Vrystaat'],
+        NC: ['Northern Cape', 'Noord-Kaap'], NW: ['North West', 'Noordwes'], WC: ['Western Cape', 'Wes-Kaap'],
+    };
+    for (const [code, [original, name]] of Object.entries(provinces)) {
+        if (za?.states?.[code] === original) za.states[code] = name;
+    }
+})();
+JS, 'before');
+
+        // wp_localize_script prints the Bridge dictionary before its frontend script.
+        wp_add_inline_script('tc_woobridge-block-frontend', <<<'JS'
+if (window.tc_woobridge_block?.attendee_info === 'Attendee Info') {
+    window.tc_woobridge_block.attendee_info = 'Deelnemerbesonderhede';
+}
+JS, 'before');
+    }, 2);
+});
+
 add_filter('fluentform/rendering_field_data_input_email', function ($field, $form) {
     if (is_front_page() && (int) $form->id === 2) $field['attributes']['placeholder'] = 'Jou e-posadres';
     return $field;
