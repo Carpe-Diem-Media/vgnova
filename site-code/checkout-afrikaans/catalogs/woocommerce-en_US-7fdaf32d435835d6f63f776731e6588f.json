@@ -1,0 +1,132 @@
+{
+    "domain": "woocommerce",
+    "source": "assets/client/blocks/checkout-frontend.js",
+    "locale_data": {
+        "woocommerce": {
+            "": {
+                "domain": "woocommerce",
+                "lang": "af",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Add coupons": [
+                "Voeg koepons by"
+            ],
+            "Estimated total": [
+                "Beraamde totaal"
+            ],
+            "Free": [
+                "Gratis"
+            ],
+            "free": [
+                "gratis"
+            ],
+            "Free shipping": [
+                "Gratis aflewering"
+            ],
+            "Coupons": [
+                "Koepons"
+            ],
+            "Coupon: %s": [
+                "Koepon: %s"
+            ],
+            "Applying coupon…": [
+                "Koepon word toegepas…"
+            ],
+            "Removing coupon…": [
+                "Koepon word verwyder…"
+            ],
+            "Remove": [
+                "Verwyder"
+            ],
+            "Product": [
+                "Produk"
+            ],
+            "Details": [
+                "Besonderhede"
+            ],
+            "Products in cart": [
+                "Produkte in jou mandjie"
+            ],
+            "Log in": [
+                "Teken aan"
+            ],
+            "You are currently checking out as a guest.": [
+                "Jy koop tans as ’n gas."
+            ],
+            "Create an account with %s": [
+                "Skep ’n rekening by %s"
+            ],
+            "Create a password": [
+                "Skep ’n wagwoord"
+            ],
+            "Password strength": [
+                "Wagwoordsterkte"
+            ],
+            "Shipping address": [
+                "Afleweringsadres"
+            ],
+            "Shipping options": [
+                "Afleweringsopsies"
+            ],
+            "Use same address for billing": [
+                "Gebruik dieselfde adres vir fakturering"
+            ],
+            "Select a %s": [
+                "Kies ’n %s"
+            ],
+            "+ Add %s": [
+                "+ Voeg %s by"
+            ],
+            "%s (optional)": [
+                "%s (opsioneel)"
+            ],
+            "There are no payment methods available. Please contact us for help placing your order.": [
+                "Geen betaalmetodes is beskikbaar nie. Kontak ons vir hulp met jou bestelling."
+            ],
+            "Return to Cart": [
+                "Terug na jou mandjie"
+            ],
+            "Add a note to your order": [
+                "Voeg ’n nota by jou bestelling"
+            ],
+            "Notes about your order, e.g. special notes for delivery.": [
+                "Notas oor jou bestelling, bv. spesiale afleweringsinstruksies."
+            ],
+            "Place Order": [
+                "Plaas bestelling"
+            ],
+            "Edit shipping address": [
+                "Wysig afleweringsadres"
+            ],
+            "Edit billing address": [
+                "Wysig faktuuradres"
+            ],
+            "Previous price:": [
+                "Vorige prys:"
+            ],
+            "Discounted price:": [
+                "Afslagprys:"
+            ],
+            "Save %s": [
+                "Bespaar %s"
+            ],
+            "%d item": [
+                "%d item",
+                "%d items"
+            ],
+            "Total price for <quantity/> <productName/> item: <price/>": [
+                "Totale prys vir <quantity/> <productName/>: <price/>",
+                "Totale prys vir <quantity/> <productName/>: <price/>"
+            ],
+            "Terms and Conditions": [
+                "Bepalings en voorwaardes"
+            ],
+            "Privacy Policy": [
+                "Privaatheidsbeleid"
+            ],
+            "By proceeding with your purchase you agree to our %1$s and %2$s": [
+                "Deur met jou aankoop voort te gaan, stem jy in tot ons %1$s en %2$s"
+            ]
+        }
+    }
+}

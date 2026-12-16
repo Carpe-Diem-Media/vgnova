@@ -97,6 +97,14 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/fluent-snippets/10-local-afrikaans-frontend-labels.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/checkout-labels-fixture.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/10-vg-bricks-medewerker-queries.php",
             "classification": "library"
         },
