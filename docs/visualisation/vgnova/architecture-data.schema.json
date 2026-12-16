@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Carpe-Diem-Media/vgnova/docs/visualisation/vgnova/architecture-data.schema.json",
+  "title": "VG Nova architecture explorer dataset",
+  "description": "Shared data model for the VG Nova Architecture Explorer. Fragments in data/fragments/ use the same top-level arrays; scripts/build-data.mjs merges them into architecture-data.json. The explorer is a derived, dated view; the business register, reconciliation register and Plane remain the authorities.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "#/$defs/meta" },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+    "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } },
+    "requirements": { "type": "array", "items": { "$ref": "#/$defs/requirement" } },
+    "gaps": { "type": "array", "items": { "$ref": "#/$defs/gap" } },
+    "lifecycles": { "type": "array", "items": { "$ref": "#/$defs/lifecycle" } },
+    "journeys": { "type": "array", "items": { "$ref": "#/$defs/journey" } },
+    "legacy": { "type": "array", "items": { "$ref": "#/$defs/legacy" } },
+    "roadmap": { "type": "array", "items": { "$ref": "#/$defs/roadmapPackage" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+:[A-Za-z0-9_.\\-/]+$" },
+    "plainId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$" },
+    "planeRef": { "type": "string", "pattern": "^VGN-[0-9]+$" },
+    "date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "domain": {
+      "enum": ["presentation", "content", "identity", "commerce", "memberships", "learning", "events", "media", "crm", "operations", "platform"]
+    },
+    "evidenceState": { "enum": ["YES", "PARTIAL", "NO", "UNKNOWN", "NOT_APPLICABLE"] },
+    "visual": {
+      "description": "Primary colour: verified=green (verified within stated scope), implemented=blue (implemented, not fully verified), partial=amber, missing=red (confirmed missing requirement, defect or blocker), decision=purple (outstanding decision), unknown=grey.",
+      "enum": ["verified", "implemented", "partial", "missing", "decision", "unknown"]
+    },
+    "marker": { "enum": [null, "legacy", "proposed", "deferred"] },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc"],
+      "properties": {
+        "doc": { "type": "string", "description": "Repo-relative path, or a Plane/GitHub reference such as 'plane:VGN-57' or 'github:PR#98'." },
+        "loc": { "type": "string", "description": "Section, line range or row ID inside the document." },
+        "date": { "$ref": "#/$defs/date", "description": "Date the evidence was observed, not the date it was copied." },
+        "note": { "type": "string" }
+      }
+    },
+    "evidenceList": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visual"],
+      "properties": {
+        "visual": { "$ref": "#/$defs/visual" },
+        "marker": { "$ref": "#/$defs/marker" },
+        "source_confirmed": { "$ref": "#/$defs/evidenceState" },
+        "source_merged": { "$ref": "#/$defs/evidenceState" },
+        "runtime_applied": { "$ref": "#/$defs/evidenceState" },
+        "behavior_verified": { "$ref": "#/$defs/evidenceState" },
+        "business_approved": { "$ref": "#/$defs/evidenceState" },
+        "migration_ready": { "$ref": "#/$defs/evidenceState" },
+        "launch_ready": { "$ref": "#/$defs/evidenceState" },
+        "note": { "type": "string" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "generated_at": { "type": "string" },
+        "repository": { "type": "string" },
+        "baseline_commit": { "type": "string" },
+        "sources": { "type": "array" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "domain", "type", "classification", "status", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "domains": { "type": "array", "items": { "$ref": "#/$defs/domain" }, "description": "Additional business domains served." },
+        "type": {
+          "enum": ["actor", "wp_core", "plugin", "custom_plugin", "mu_plugin", "snippet", "theme", "code_module", "external", "cpt", "taxonomy", "acf_group", "options_page", "bricks_template", "entity", "identity", "storage", "operation"]
+        },
+        "layer": {
+          "enum": ["actor", "presentation", "platform", "domain_plugin", "adapter", "storage", "external", "operations", "data_model"]
+        },
+        "classification": {
+          "enum": ["wp_core", "third_party", "custom_plugin", "mu_plugin", "snippet", "theme", "external", "logical", "acf_managed", "plugin_registered", "platform_core"]
+        },
+        "canonical": { "enum": ["canonical", "legacy", "transitional", "internal", "proposed", "deferred", "not_applicable"] },
+        "owner": { "type": "string", "description": "Registration owner or authoritative system." },
+        "authority_for": { "type": "array", "items": { "type": "string" }, "description": "Business facts this component is authoritative for." },
+        "summary": { "type": "string" },
+        "version": { "type": "string" },
+        "observed_at": { "$ref": "#/$defs/date" },
+        "status": { "$ref": "#/$defs/status" },
+        "dependencies": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/plainId" } },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "gaps": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "details": { "type": "object", "description": "Type-specific detail. See README for cpt, taxonomy, acf_group, plugin and code_module shapes." }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "type", "mechanism", "status", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "source": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "type": { "enum": ["depends_on", "owns", "stores", "relates_to", "derives", "integrates", "consumes", "grants", "attached_to", "replaces", "renders", "links_identity", "flows_to"] },
+        "mechanism": { "enum": ["native_table", "wp_postmeta", "wp_usermeta", "wp_options", "acf_relationship", "acf_bidirectional", "taxonomy_assignment", "post_parent", "logical", "external_api", "hook", "code_dependency", "plugin_dependency", "rendering", "unknown"] },
+        "direction": { "enum": ["forward", "bidirectional"] },
+        "cardinality": { "type": "string" },
+        "authority": { "type": "string" },
+        "editable": { "enum": ["editable", "derived", "mixed", "unknown", "not_applicable"] },
+        "consumer": { "type": "string" },
+        "views": { "type": "array", "items": { "enum": ["overview", "plugins", "cpt", "erd", "identity", "code"] } },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "note": { "type": "string" }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "domain", "title", "confirmation", "coverage", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/plainId" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "register_domain": { "type": "string", "description": "Register prefix such as ED, MP, MB, CO, LE, EV, PG, KT, BR, AU, ID." },
+        "title": { "type": "string" },
+        "statement": { "type": "string" },
+        "confirmation": { "enum": ["owner_confirmed", "partially_confirmed", "unresolved", "superseded"] },
+        "implementation": { "type": "string" },
+        "provider": { "type": "string" },
+        "supports": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "coverage": { "enum": ["covered_verified", "implemented_unverified", "partial", "gap", "decision", "deferred", "not_started", "unknown"] },
+        "reconciliation_class": { "type": "string", "description": "Classification used by the reconciliation register row, copied verbatim." },
+        "gap": { "type": "string" },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "action", "domain", "evidence"],
+      "allOf": [
+        { "if": { "properties": { "action": { "const": "CREATE" } } }, "then": { "required": ["native_insufficiency"] } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/plainId" },
+        "title": { "type": "string" },
+        "action": { "enum": ["KEEP", "CREATE", "CONFIGURE", "CORRECT", "INTEGRATE", "VERIFY", "DECIDE", "RECONCILE", "DEFER", "LEGACY"] },
+        "domain": { "$ref": "#/$defs/domain" },
+        "severity": { "enum": ["blocker", "high", "medium", "low"] },
+        "description": { "type": "string" },
+        "native_insufficiency": { "type": "string", "description": "Required for CREATE: evidence that native or existing plugin functionality is insufficient." },
+        "components": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/plainId" } },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "package": { "type": "string", "description": "Roadmap package such as F-04." },
+        "source_ref": { "type": "string", "description": "Row ID in the source register, for example a reconciliation contradiction or verification backlog ID." },
+        "owner_action": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "domain", "state_kind", "states", "transitions", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/plainId" },
+        "name": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "provider": { "type": "string" },
+        "contract_ref": { "type": "string", "description": "Lifecycle contract row ID such as LC-12." },
+        "state_kind": { "enum": ["persisted", "computed", "provider_native", "proposed", "mixed"] },
+        "summary": { "type": "string" },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "$ref": "#/$defs/plainId" },
+              "label": { "type": "string" },
+              "kind": { "enum": ["persisted", "computed", "provider_native", "proposed"] },
+              "terminal": { "type": "boolean" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "status"],
+            "properties": {
+              "from": { "$ref": "#/$defs/plainId" },
+              "to": { "$ref": "#/$defs/plainId" },
+              "trigger": { "type": "string" },
+              "actor": { "type": "string" },
+              "preconditions": { "type": "string" },
+              "authorization": { "type": "string" },
+              "guards": { "type": "string" },
+              "side_effects": { "type": "string" },
+              "effective_time": { "type": "string" },
+              "idempotency": { "type": "string" },
+              "retry": { "type": "string" },
+              "failure": { "type": "string" },
+              "recovery": { "type": "string" },
+              "audit": { "type": "string" },
+              "status": { "enum": ["verified", "implemented_unverified", "unverified", "unresolved_policy", "proposed"] }
+            }
+          }
+        },
+        "unresolved": { "type": "array", "items": { "type": "string" } },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "journey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "steps", "transitions", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/plainId" },
+        "name": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "summary": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "status"],
+            "properties": {
+              "id": { "$ref": "#/$defs/plainId" },
+              "label": { "type": "string" },
+              "components": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+              "status": { "$ref": "#/$defs/visual" },
+              "note": { "type": "string" },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "verified"],
+            "properties": {
+              "from": { "$ref": "#/$defs/plainId" },
+              "to": { "$ref": "#/$defs/plainId" },
+              "verified": { "$ref": "#/$defs/evidenceState" },
+              "note": { "type": "string" },
+              "evidence": { "$ref": "#/$defs/evidenceList" }
+            }
+          }
+        },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "legacy_item", "disposition", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/plainId" },
+        "register_ref": { "type": "string" },
+        "legacy_item": { "type": "string" },
+        "legacy_components": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "canonical_replacement": { "type": "string" },
+        "replacement_components": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "domain": { "$ref": "#/$defs/domain" },
+        "consumers": { "type": "array", "items": { "type": "string" } },
+        "source_mapping_dependencies": { "type": "string" },
+        "overlap": { "type": "string" },
+        "migration_requirements": { "type": "string" },
+        "blockers": { "type": "array", "items": { "type": "string" } },
+        "disposition": { "type": "string", "description": "Approved disposition copied from the register, or NONE_APPROVED." },
+        "lifecycle_stage": { "enum": ["discover", "design", "implement", "migrate_data", "migrate_consumers", "verify", "decommission", "verify_removal", "removed", "unknown"] },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    },
+    "roadmapPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "plane", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^F-[0-9]{2}[A-Z]?$" },
+        "name": { "type": "string" },
+        "domain": { "$ref": "#/$defs/domain" },
+        "plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "plane_state": { "type": "string" },
+        "plane_state_register": { "type": ["string", "null"], "description": "Plane state as recorded by the execution register, before the live overlay." },
+        "plane_state_observed_at": { "$ref": "#/$defs/date" },
+        "priority": { "type": "string" },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "blocked_by_plane": { "type": "array", "items": { "$ref": "#/$defs/planeRef" } },
+        "readiness": { "enum": ["ready", "in_progress", "blocked", "deferred", "gate", "done", "unknown"] },
+        "scope": { "type": "string" },
+        "existing_implementation": { "type": "string" },
+        "next_action": { "type": "string" },
+        "owner_decisions": { "type": "array", "items": { "type": "string" } },
+        "slices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "plane": { "$ref": "#/$defs/planeRef" },
+              "state": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "evidence": { "$ref": "#/$defs/evidenceList" }
+      }
+    }
+  }
+}

@@ -1,0 +1,3711 @@
+{
+  "fragment": "gaps-b",
+  "agent_notes": [
+    "Skipped 3 superseded ledger rows covering two distinct IDs (F-12 and F-20). Used only the latest partial row for F-25, F-27 and F-32.",
+    "The C-01, C-03 and C-04 historical conflict entries are outside this decision extraction. C-02 remains open. S1-Q13 through S1-Q17 remain deferred in RECON §15.",
+    "Identical decision IDs in BIZ and RECON appear once. S1-Q12B is an explicit question within the broader F-32 topic.",
+    "The B01–B10 narrative amendments add context to existing rows and supply no separate backlog IDs. §16.2 has fourteen unnumbered table rows, assigned gap-b IDs.",
+    "PR #98 status is supplied by the assignment. The decision text was read from the local remote-tracking ref. No live issue, PR, CI or runtime status was checked.",
+    "Where the source lacks a severity, requirement link or explicit issue mapping, optional fields are omitted. Package associations follow the execution register domain scopes."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§15–17, L3063–3442"
+    },
+    {
+      "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+      "sections": "Opening role question, §3, §16.5 and decision/verification references through §27"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+      "sections": "Package scopes and §9"
+    },
+    {
+      "doc": "github:PR#98",
+      "sections": "Decision record v0.1.1 from local remote-tracking ref"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "F-21",
+      "title": "Allocation timing",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm allocation timing, gaps, duplicate handling, special episodes, corrections and reassignment remain unspecified.",
+      "source_ref": "F-21 · RECON §15 and BIZ L544 §11 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3072"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§11 L544"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern allocation timing, gaps, duplicate handling, special episodes, corrections and reassignment remain unspecified?"
+    },
+    {
+      "id": "F-25",
+      "title": "Episode publication requirements",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "At each transition, what metadata and live media references are required, and who may authorize publication?",
+      "source_ref": "F-25 · RECON §15 and BIZ L815 §15 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3076"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L815"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "At each transition, what metadata and live media references are required, and who may authorize publication?"
+    },
+    {
+      "id": "F-27",
+      "title": "Broadcast participant roles and visibility",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "What minimum counts, role overlap, display rules and profile privacy exceptions apply to broadcast participants?",
+      "source_ref": "F-27 · RECON §15 and BIZ L746 §14 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3075"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§14 L746"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "What minimum counts, role overlap, display rules and profile privacy exceptions apply to broadcast participants?"
+    },
+    {
+      "id": "F-31",
+      "title": "Timing and authority for lifecycle transitions",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm timing and authority for lifecycle transitions, delayed/failed playback, postponement/cancellation/withdrawal, and terminal/recovery policies.",
+      "source_ref": "F-31 · RECON §15 and BIZ L816 §15 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3077"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L816"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern timing and authority for lifecycle transitions, delayed/failed playback, postponement/cancellation/withdrawal, and terminal/recovery policies?"
+    },
+    {
+      "id": "F-32",
+      "title": "Broadcast archive eligibility and override precedence",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Which upcoming, live and replay episodes qualify for the archive, and can an editorial override take precedence over a live broadcast?",
+      "source_ref": "F-32 · RECON §15 and BIZ L890 §16 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3079"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16 L890"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "Which upcoming, live and replay episodes qualify for the archive, and can an editorial override take precedence over a live broadcast?"
+    },
+    {
+      "id": "F-34",
+      "title": "Within-category ordering",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm within-category ordering, overlapping broadcasts, replay recency, eligibility and empty/failure fallback behaviour.",
+      "source_ref": "F-34 · RECON §15 and BIZ L891 §16 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3080"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16 L891"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern within-category ordering, overlapping broadcasts, replay recency, eligibility and empty/failure fallback behaviour?"
+    },
+    {
+      "id": "F-39",
+      "title": "Commercial internal topic metadata",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm commercial internal topic metadata, global search, permitted promotional surfaces, sponsorship disclosure, campaign scheduling, publication, expiry and archive behavior.",
+      "source_ref": "F-39 · RECON §15 and BIZ L1025 §18 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3081"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1025"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09",
+      "owner_action": "What rules should govern commercial internal topic metadata, global search, permitted promotional surfaces, sponsorship disclosure, campaign scheduling, publication, expiry and archive behavior?"
+    },
+    {
+      "id": "F-40",
+      "title": "Paid membership entitlements",
+      "action": "DECIDE",
+      "domain": "memberships",
+      "description": "Confirm paid membership entitlements, teaser rules, content visibility, editorial publication permissions and transitions.",
+      "source_ref": "F-40 · RECON §15 and BIZ L1026 §18 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3082"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1026"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro"
+      ],
+      "package": "F-05",
+      "owner_action": "What rules should govern paid membership entitlements, teaser rules, content visibility, editorial publication permissions and transitions?"
+    },
+    {
+      "id": "F-44",
+      "title": "One-off promotion attribution",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "What identity or attribution, if any, should a one-off promotion reference?",
+      "source_ref": "F-44 · RECON §15 and BIZ L1087 §19 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3083"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1087"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02",
+      "requirements": [
+        "MP-04"
+      ],
+      "owner_action": "What identity or attribution, if any, should a one-off promotion reference?"
+    },
+    {
+      "id": "F-45",
+      "title": "Public profile publication prerequisites",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "Confirm public profile publication prerequisites, consent/privacy restrictions, draft and withdrawn profiles, archive retention, duplicate matching/merges and historical credits; reconcile MP-02 with current documented statuses.",
+      "source_ref": "F-45 · RECON §15 and BIZ L1104 §19 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3084"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1104"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02",
+      "owner_action": "What rules should govern public profile publication prerequisites, consent/privacy restrictions, draft and withdrawn profiles, archive retention, duplicate matching/merges and historical credits; reconcile MP-02 with current documented statuses?"
+    },
+    {
+      "id": "F-46",
+      "title": "Vennote qualification and activation/expiry/renewal/termination",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "Confirm vennote qualification and activation/expiry/renewal/termination, historical campaign attribution, one-off advertiser identity and required links, sponsor disclosure and Voelgoed self-promotion. Distinguish partner relationship lifecycle from campaign and content lifecycle.",
+      "source_ref": "F-46 · RECON §15 and BIZ L1105 §19 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3085"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1105"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02",
+      "owner_action": "What rules should govern vennote qualification and activation/expiry/renewal/termination, historical campaign attribution, one-off advertiser identity and required links, sponsor disclosure and Voelgoed self-promotion. Distinguish partner relationship lifecycle from campaign and content lifecycle?"
+    },
+    {
+      "id": "F-53",
+      "title": "Confirm tier offer/price/cap matrix",
+      "action": "DECIDE",
+      "domain": "memberships",
+      "description": "Confirm tier offer/price/cap matrix, simultaneous programme enrolment, switching and recipient/gift/complimentary grant policy.",
+      "source_ref": "F-53 · RECON §15 and BIZ L1197 §20 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3086"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1197"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05",
+      "owner_action": "What rules should govern tier offer/price/cap matrix, simultaneous programme enrolment, switching and recipient/gift/complimentary grant policy?"
+    },
+    {
+      "id": "F-54",
+      "title": "Benefit-by-tier matrix",
+      "action": "DECIDE",
+      "domain": "memberships",
+      "description": "Confirm benefit-by-tier matrix, inheritance eligibility across all domains, competing perk resolution, quotas, repeat claims, already-acquired entitlements and discount stacking/selection.",
+      "source_ref": "F-54 · RECON §15 and BIZ L1198 §20 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3087"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1198"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05",
+      "owner_action": "What rules should govern benefit-by-tier matrix, inheritance eligibility across all domains, competing perk resolution, quotas, repeat claims, already-acquired entitlements and discount stacking/selection?"
+    },
+    {
+      "id": "F-55",
+      "title": "Grace duration/timing and access rules",
+      "action": "DECIDE",
+      "domain": "memberships",
+      "description": "Confirm grace duration/timing and access rules; cancellation at paid-through boundary; failed renewal retries, recovery, initial payment failure, expiry, upgrades/downgrades, refunds/chargebacks and administrative controls.",
+      "source_ref": "F-55 · RECON §15 and BIZ L1199 §20 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3088"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1199"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05",
+      "owner_action": "What rules should govern grace duration/timing and access rules; cancellation at paid-through boundary; failed renewal retries, recovery, initial payment failure, expiry, upgrades/downgrades, refunds/chargebacks and administrative controls?"
+    },
+    {
+      "id": "F-61",
+      "title": "Inclusion/visibility per offering",
+      "action": "DECIDE",
+      "domain": "commerce",
+      "description": "Confirm inclusion/visibility per offering, central catalogue categories/search/filtering, dedicated landing pages, catalogue and product URL governance.",
+      "source_ref": "F-61 · RECON §15 and BIZ L1281 §21 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3089"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1281"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04",
+      "owner_action": "What rules should govern inclusion/visibility per offering, central catalogue categories/search/filtering, dedicated landing pages, catalogue and product URL governance?"
+    },
+    {
+      "id": "F-62",
+      "title": "Mixed-cart compatibility matrix",
+      "action": "DECIDE",
+      "domain": "commerce",
+      "description": "Confirm mixed-cart compatibility matrix, identity enforcement on mixed purchases, guest ticket holder vs purchaser, account deduplication and payment/renewal constraints.",
+      "source_ref": "F-62 · RECON §15 and BIZ L1282 §21 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3090"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1282"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04",
+      "owner_action": "What rules should govern mixed-cart compatibility matrix, identity enforcement on mixed purchases, guest ticket holder vs purchaser, account deduplication and payment/renewal constraints?"
+    },
+    {
+      "id": "F-63",
+      "title": "Purchased vs membership-granted digital entitlement duration",
+      "action": "DECIDE",
+      "domain": "commerce",
+      "description": "Confirm purchased vs membership-granted digital entitlement duration, common library identity/reader authority, app and browser integration, file security, publisher/content rights, offline/download and refund behavior.",
+      "source_ref": "F-63 · RECON §15 and BIZ L1283 §21 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3091"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1283"
+        }
+      ],
+      "components": [
+        "entity:digital-library-item"
+      ],
+      "package": "F-08",
+      "owner_action": "What rules should govern purchased vs membership-granted digital entitlement duration, common library identity/reader authority, app and browser integration, file security, publisher/content rights, offline/download and refund behavior?"
+    },
+    {
+      "id": "F-64",
+      "title": "Payment/fulfilment triggers and manual review eligibility",
+      "action": "DECIDE",
+      "domain": "commerce",
+      "description": "Confirm payment/fulfilment triggers and manual review eligibility, exception handling, delivery, partial refunds, returns, chargebacks, consumed entitlements, stock, reconciliation and customer communications.",
+      "source_ref": "F-64 · RECON §15 and BIZ L1284 §21 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3092"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1284"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04",
+      "owner_action": "What rules should govern payment/fulfilment triggers and manual review eligibility, exception handling, delivery, partial refunds, returns, chargebacks, consumed entitlements, stock, reconciliation and customer communications?"
+    },
+    {
+      "id": "F-70",
+      "title": "Specific course purchase-vs-membership-vs-gift entitlement ownership",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm course purchase-vs-membership-vs-gift entitlement ownership, access duration, stacking and expiry; existing enrolments after billing changes, withdrawals and course retirement.",
+      "source_ref": "F-70 · RECON §15 and BIZ L1372 §22 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3093"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1372"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06",
+      "owner_action": "What rules should govern course purchase-vs-membership-vs-gift entitlement ownership, access duration, stacking and expiry; existing enrolments after billing changes, withdrawals and course retirement?"
+    },
+    {
+      "id": "F-71",
+      "title": "Scheduled/cohort definition",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm scheduled/cohort definition, instructor assignment, date/seat capacity, enrolment, schedule/drip constraints, changes, notifications and completion.",
+      "source_ref": "F-71 · RECON §15 and BIZ L1373 §22 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3094"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1373"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06",
+      "owner_action": "What rules should govern scheduled/cohort definition, instructor assignment, date/seat capacity, enrolment, schedule/drip constraints, changes, notifications and completion?"
+    },
+    {
+      "id": "F-72",
+      "title": "Assessment types",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm assessment types, passing rules, retries, progress/completion criteria, certificates/verification and retention of historical learning records.",
+      "source_ref": "F-72 · RECON §15 and BIZ L1374 §22 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3095"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1374"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06",
+      "owner_action": "What rules should govern assessment types, passing rules, retries, progress/completion criteria, certificates/verification and retention of historical learning records?"
+    },
+    {
+      "id": "F-73",
+      "title": "Mentorklas eligible programme/tier",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm mentorklas eligible programme/tier, course vs non-course resources, release calendar, exceptions and dedicated destination vs shared catalogue.",
+      "source_ref": "F-73 · RECON §15 and BIZ L1375 §22 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3096"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1375"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06",
+      "owner_action": "What rules should govern mentorklas eligible programme/tier, course vs non-course resources, release calendar, exceptions and dedicated destination vs shared catalogue?"
+    },
+    {
+      "id": "F-80",
+      "title": "Seat/ticket inventory",
+      "action": "DECIDE",
+      "domain": "events",
+      "description": "Confirm seat/ticket inventory, conditional attendee names, transfer/change eligibility, complimentary/group issuance authority, member discounts/claims, refund/cancellation/postponement and virtual/hybrid viewing entitlement.",
+      "source_ref": "F-80 · RECON §15 and BIZ L1461 §23 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3097"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1461"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07",
+      "owner_action": "What rules should govern seat/ticket inventory, conditional attendee names, transfer/change eligibility, complimentary/group issuance authority, member discounts/claims, refund/cancellation/postponement and virtual/hybrid viewing entitlement?"
+    },
+    {
+      "id": "F-81",
+      "title": "Precise sync SLA",
+      "action": "DECIDE",
+      "domain": "events",
+      "description": "Confirm sync SLA, reconciliation cadence and identity keys, Fast Check-in offline guarantee and conflict policy, late issuance, manual overrides, QR/unique-token security and duplicate prevention.",
+      "source_ref": "F-81 · RECON §15 and BIZ L1462 §23 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3098"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1462"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07",
+      "owner_action": "What rules should govern sync SLA, reconciliation cadence and identity keys, Fast Check-in offline guarantee and conflict policy, late issuance, manual overrides, QR/unique-token security and duplicate prevention?"
+    },
+    {
+      "id": "F-82",
+      "title": "External organiser account identity",
+      "action": "DECIDE",
+      "domain": "events",
+      "description": "Confirm external organiser account identity, specific event/report access, approved sales definitions (gross/net/fees/refunds), attendee/privacy exposure, refresh cadence, analytics attribution, EventSales launch and data-source authority.",
+      "source_ref": "F-82 · RECON §15 and BIZ L1463 §23 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3099"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1463"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07",
+      "owner_action": "What rules should govern external organiser account identity, specific event/report access, approved sales definitions (gross/net/fees/refunds), attendee/privacy exposure, refresh cadence, analytics attribution, EventSales launch and data-source authority?"
+    },
+    {
+      "id": "F-84",
+      "title": "Walk in Faith programme classification",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Does Walk in Faith belong in the recurring Voelgoed programme catalogue, and under which classification?",
+      "source_ref": "F-84 · RECON §15 and BIZ L1519 §24 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3100"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1519"
+        }
+      ],
+      "package": "F-11A",
+      "owner_action": "Does Walk in Faith belong in the recurring Voelgoed programme catalogue, and under which classification?"
+    },
+    {
+      "id": "F-89",
+      "title": "Exact recurring programme catalogue and relationships",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm recurring programme catalogue and relationships: Nuwe Jy ↔ 60 Dae, Walk in Faith inclusion/status, Mentorklas membership targeting, other unnamed programmes and website ownership.",
+      "source_ref": "F-89 · RECON §15 and BIZ L1552 §24 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3101"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1552"
+        }
+      ],
+      "package": "F-11A",
+      "owner_action": "What rules should govern recurring programme catalogue and relationships: Nuwe Jy ↔ 60 Dae, Walk in Faith inclusion/status, Mentorklas membership targeting, other unnamed programmes and website ownership?"
+    },
+    {
+      "id": "F-90",
+      "title": "Participant registration/account identity",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm participant registration/account identity, multiple enrolment sources and cancellations, access expiry, paid versus member-granted rights and independent progress retention after an edition ends.",
+      "source_ref": "F-90 · RECON §15 and BIZ L1553 §24 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3102"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1553"
+        }
+      ],
+      "package": "F-11A",
+      "owner_action": "What rules should govern participant registration/account identity, multiple enrolment sources and cancellations, access expiry, paid versus member-granted rights and independent progress retention after an edition ends?"
+    },
+    {
+      "id": "F-91",
+      "title": "Edition capacity/calendar",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm edition capacity/calendar, content release policy, late participants, repeating runs, use of existing media/course/editorial content, organiser/staff controls and time boundaries.",
+      "source_ref": "F-91 · RECON §15 and BIZ L1554 §24 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3103"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1554"
+        }
+      ],
+      "package": "F-11A",
+      "owner_action": "What rules should govern edition capacity/calendar, content release policy, late participants, repeating runs, use of existing media/course/editorial content, organiser/staff controls and time boundaries?"
+    },
+    {
+      "id": "F-92",
+      "title": "Which programmes enable check-ins/progress",
+      "action": "DECIDE",
+      "domain": "learning",
+      "description": "Confirm which programmes enable check-ins/progress, groups, reminders, community, certificates/awards/prizes and reporting; evidence required, eligibility/anti-abuse, moderation and personal data protections.",
+      "source_ref": "F-92 · RECON §15 and BIZ L1555 §24 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3104"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1555"
+        }
+      ],
+      "package": "F-11A",
+      "owner_action": "What rules should govern which programmes enable check-ins/progress, groups, reminders, community, certificates/awards/prizes and reporting; evidence required, eligibility/anti-abuse, moderation and personal data protections?"
+    },
+    {
+      "id": "F-98",
+      "title": "Exact Inspirasievrou edition cadence and other competition types",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm inspirasievrou edition cadence and other competition types; published/closed/archive rules and competition ownership.",
+      "source_ref": "F-98 · RECON §15 and BIZ L1641 §25 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3105"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1641"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B",
+      "owner_action": "What rules should govern inspirasievrou edition cadence and other competition types; published/closed/archive rules and competition ownership?"
+    },
+    {
+      "id": "F-99",
+      "title": "Nominee/entrant/voter identity",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm nominee/entrant/voter identity; consent for third-party nominations; personal data visibility, acceptance, duplicates, changes, withdrawal, disqualification and appeals.",
+      "source_ref": "F-99 · RECON §15 and BIZ L1642 §25 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3106"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1642"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B",
+      "owner_action": "What rules should govern nominee/entrant/voter identity; consent for third-party nominations; personal data visibility, acceptance, duplicates, changes, withdrawal, disqualification and appeals?"
+    },
+    {
+      "id": "F-100",
+      "title": "Judging scores",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm judging scores, judge conflicts, public voting eligibility and rate limits, ties, fraud review, audit, hybrid outcome formulas and result corrections.",
+      "source_ref": "F-100 · RECON §15 and BIZ L1643 §25 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3107"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1643"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B",
+      "owner_action": "What rules should govern judging scores, judge conflicts, public voting eligibility and rate limits, ties, fraud review, audit, hybrid outcome formulas and result corrections?"
+    },
+    {
+      "id": "F-101",
+      "title": "Commercial purchase/entry relationship",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm commercial purchase/entry relationship, sponsorship scope, prize delivery, paid-entry refund/disqualification policy, member privileges if any.",
+      "source_ref": "F-101 · RECON §15 and BIZ L1644 §25 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3108"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1644"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B",
+      "owner_action": "What rules should govern commercial purchase/entry relationship, sponsorship scope, prize delivery, paid-entry refund/disqualification policy, member privileges if any?"
+    },
+    {
+      "id": "F-102",
+      "title": "Per-competition publication/visibility and historic-results retention",
+      "action": "DECIDE",
+      "domain": "content",
+      "description": "Confirm per-competition publication/visibility and historic-results retention, including candidates who never become finalists or winners.",
+      "source_ref": "F-102 · RECON §15 and BIZ L1645 §25 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3109"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1645"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B",
+      "owner_action": "What rules should govern per-competition publication/visibility and historic-results retention, including candidates who never become finalists or winners?"
+    },
+    {
+      "id": "F-108",
+      "title": "Canonical series/episode identity",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm canonical series/episode identity, representation and URLs; derived-audio linkage to a parent video/article; whether feeds reference identical or separately edited assets.",
+      "source_ref": "F-108 · RECON §15 and BIZ L1735 §26 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3110"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1735"
+        }
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern canonical series/episode identity, representation and URLs; derived-audio linkage to a parent video/article; whether feeds reference identical or separately edited assets?"
+    },
+    {
+      "id": "F-109",
+      "title": "Exact programme/episode access modes",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm programme/episode access modes, member-tier rules, free previews and external-platform accessibility limits; honour PMPro access authority and current free LIVE decisions.",
+      "source_ref": "F-109 · RECON §15 and BIZ L1736 §26 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3111"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1736"
+        }
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern programme/episode access modes, member-tier rules, free previews and external-platform accessibility limits; honour PMPro access authority and current free LIVE decisions?"
+    },
+    {
+      "id": "F-110",
+      "title": "Approved podcast hosting/publishing/analytics provider(s)",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm approved podcast hosting/publishing/analytics provider(s), platform distribution constraints, feed/metadata rules, discovery/SEO, syndication changes and corrections.",
+      "source_ref": "F-110 · RECON §15 and BIZ L1737 §26 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3112"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1737"
+        }
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern approved podcast hosting/publishing/analytics provider(s), platform distribution constraints, feed/metadata rules, discovery/SEO, syndication changes and corrections?"
+    },
+    {
+      "id": "F-111",
+      "title": "Storage inventory",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm storage inventory, original master custody, backup/restore, usage/licensing/reuse consent, artwork and captions/transcripts policy, retention/deletion and provider failures.",
+      "source_ref": "F-111 · RECON §15 and BIZ L1738 §26 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3113"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1738"
+        }
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern storage inventory, original master custody, backup/restore, usage/licensing/reuse consent, artwork and captions/transcripts policy, retention/deletion and provider failures?"
+    },
+    {
+      "id": "F-112",
+      "title": "Programme-by-programme clip/highlight creation",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm programme-by-programme clip/highlight creation, attribution, editorial approval, publication, promotions, sponsorship and takedowns; external clips versus on-site content.",
+      "source_ref": "F-112 · RECON §15 and BIZ L1739 §26 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3114"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1739"
+        }
+      ],
+      "package": "F-10",
+      "owner_action": "What rules should govern programme-by-programme clip/highlight creation, attribution, editorial approval, publication, promotions, sponsorship and takedowns; external clips versus on-site content?"
+    },
+    {
+      "id": "F-119",
+      "title": "verified legacy account mapping",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "Confirm verified legacy account mapping, duplicate/compromised accounts, account claim/auth/reader app, cross-service guest-to-account linking and ownership proofs.",
+      "source_ref": "F-119 · RECON §15 and BIZ L1830 §27 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3115"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1830"
+        }
+      ],
+      "components": [
+        "wp:users"
+      ],
+      "package": "F-03",
+      "owner_action": "What rules should govern verified legacy account mapping, duplicate/compromised accounts, account claim/auth/reader app, cross-service guest-to-account linking and ownership proofs?"
+    },
+    {
+      "id": "F-120",
+      "title": "FluentCRM contact model",
+      "action": "DECIDE",
+      "domain": "crm",
+      "description": "Confirm fluentCRM contact model, consent/segmentation/channel preferences, transactional delivery routing, customer suppression, retention and data protection.",
+      "source_ref": "F-120 · RECON §15 and BIZ L1831 §27 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3116"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1831"
+        }
+      ],
+      "components": [
+        "plugin:fluent-crm"
+      ],
+      "package": "F-12A",
+      "owner_action": "What rules should govern fluentCRM contact model, consent/segmentation/channel preferences, transactional delivery routing, customer suppression, retention and data protection?"
+    },
+    {
+      "id": "F-121",
+      "title": "roles/permissions",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "Confirm roles/permissions, EventSales organiser scoping, privileged access and audit trail retention.",
+      "source_ref": "F-121 · RECON §15 and BIZ L1832 §27 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3117"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1832"
+        }
+      ],
+      "components": [
+        "wp:users"
+      ],
+      "package": "F-03",
+      "owner_action": "What rules should govern roles/permissions, EventSales organiser scoping, privileged access and audit trail retention?"
+    },
+    {
+      "id": "F-122",
+      "title": "alert categories/severities",
+      "action": "DECIDE",
+      "domain": "operations",
+      "description": "Confirm alert categories/severities, source-of-truth reconciliation keys, job retry/recovery, dashboards, support operations, backups and disaster recovery.",
+      "source_ref": "F-122 · RECON §15 and BIZ L1833 §27 (same ID, counted once)",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 L3118"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1833"
+        }
+      ],
+      "components": [
+        "ops:wp-cron"
+      ],
+      "package": "F-12B",
+      "owner_action": "What rules should govern alert categories/severities, source-of-truth reconciliation keys, job retry/recovery, dashboards, support operations, backups and disaster recovery?"
+    },
+    {
+      "id": "S1-Q12B",
+      "title": "Editorial override during a live broadcast",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "Confirm featured-position precedence when an episode goes live. F-32 tracks the broader archive and placement rules.",
+      "source_ref": "BIZ §16.5 S1-Q12B",
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16.5 L898–904"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "When a live episode is actually being broadcast, should it always take the featured position, or may an active editorial override continue featuring another episode or highlight?"
+    },
+    {
+      "id": "C-02",
+      "title": "Current broadcast schedule",
+      "action": "DECIDE",
+      "domain": "media",
+      "description": "The source records Wednesday and Friday at 20:00 as conflicting historical schedules.",
+      "source_ref": "BIZ §3 C-02 and RECON §15 historical conflict ledger",
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§3 L200"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "owner_action": "What is the current Voelgoed LIVE schedule, including any seasonal variation?"
+    },
+    {
+      "id": "gap-b-personas",
+      "title": "Business-role inventory",
+      "action": "DECIDE",
+      "domain": "identity",
+      "description": "The opening ten-role list still awaits confirmation.",
+      "source_ref": "BIZ opening question and RECON §15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L64–79"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15"
+        }
+      ],
+      "owner_action": "Does this table accurately represent all the different types of customers, users and business partners Voelgoed currently serves?"
+    },
+    {
+      "id": "TV-01",
+      "title": "Identify uitsending CPT registration authority, attached taxonomies, actual ACF fields/relationships, legacy alternatives,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Identify uitsending CPT registration authority, attached taxonomies, actual ACF fields/relationships, legacy alternatives, field counts. Repo file paths, current runtime registration, documented allowed values.",
+      "source_ref": "TV-01 · BIZ:L244 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3151"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L244"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-55",
+        "VGN-56",
+        "VGN-24"
+      ]
+    },
+    {
+      "id": "TV-02",
+      "title": "Inspect all existing Voelgoed LIVE / Twintig Twintig programme pages, Bricks templates and query loops",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect all existing Voelgoed LIVE / Twintig Twintig programme pages, Bricks templates and query loops. Current WP IDs/slugs, rendered URLs, SSR/html content, correct programme filtering.",
+      "source_ref": "TV-02 · BIZ:L245 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3152"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L245"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-55",
+        "VGN-29"
+      ]
+    },
+    {
+      "id": "TV-03",
+      "title": "Verify individually addressable episodes and programme hub really work",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify individually addressable episodes and programme hub really work. Create/edit in controlled test only with permission, stable URLs, published listing and no duplicate state.",
+      "source_ref": "TV-03 · BIZ:L246 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3153"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L246"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-56"
+      ]
+    },
+    {
+      "id": "TV-04",
+      "title": "Verify YouTube embed fields, validation, fallback, video meta and clip relationships",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify YouTube embed fields, validation, fallback, video meta and clip relationships. Current ACF/Bricks binding and rendered browser verification.",
+      "source_ref": "TV-04 · BIZ:L247 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3154"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L247"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-24",
+        "VGN-25"
+      ]
+    },
+    {
+      "id": "TV-05",
+      "title": "Confirm free/public guest access remains intact, including cache/consent/embeds",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Confirm free/public guest access remains intact, including cache/consent/embeds. Guest browser and server access proof; no accidental PMPro restriction.",
+      "source_ref": "TV-05 · BIZ:L248 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3155"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L248"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-56",
+        "VGN-29"
+      ]
+    },
+    {
+      "id": "TV-06",
+      "title": "Inventory production Twintig Twintig posts, shared page, videos, highlights and archive links",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inventory production Twintig Twintig posts, shared page, videos, highlights and archive links. Read-only source site ID/URL map; compare target semantics.",
+      "source_ref": "TV-06 · BIZ:L249 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3156"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L249"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-23",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "TV-07",
+      "title": "Determine historical permalink preservation/redirect strategy for old one-page workflow",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Determine historical permalink preservation/redirect strategy for old one-page workflow. Source URL/traffic/indexing inventory and approved redirects; no invented episode URLs.",
+      "source_ref": "TV-07 · BIZ:L250 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3157"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L250"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-30"
+      ]
+    },
+    {
+      "id": "TV-08",
+      "title": "Model programme/episode/clip lifecycles before implementation approval",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Model programme/episode/clip lifecycles before implementation approval. States, transitions, guards, side effects, terminal/archived states, publishing and withdrawal.",
+      "source_ref": "TV-08 · BIZ:L251 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3158"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L251"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10",
+      "plane": [
+        "VGN-56"
+      ]
+    },
+    {
+      "id": "TV-09",
+      "title": "Identify any redundant old broadcast taxonomies or field groups and their consumers",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Identify any redundant old broadcast taxonomies or field groups and their consumers. Usage inventory, dependency map, existing decommission register entry and approved removal gate  /  Existing legacy register.",
+      "source_ref": "TV-09 · BIZ:L252 §5",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3159"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§5 L252"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-10",
+      "title": "Inventory existing VG Nova season, series and episode representations (uitsending/ACF/taxonomies), including any season names…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inventory existing VG Nova season, series and episode representations (uitsending/ACF/taxonomies), including any season names and episode-number fields.  /  Current repo registration, WordPress schema, ACF definition and representative entries; no duplicate objects created.",
+      "source_ref": "TV-10 · BIZ:L422 §9",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3160"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§9 L422"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-11",
+      "title": "Compare the target formal-season structure with current canonical ACF and Bricks query capabilities",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Compare the target formal-season structure with current canonical ACF and Bricks query capabilities; determine minimal data shape and authority.  /  Current authority references, design alternatives, implications for historic content and editorial control.",
+      "source_ref": "TV-11 · BIZ:L423 §9",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3161"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§9 L423"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-12",
+      "title": "Eventually exercise one programme with multiple formal seasons, numbered episodes, chronological programme hub and editor…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Eventually exercise one programme with multiple formal seasons, numbered episodes, chronological programme hub and editor feature override.  /  Runtime/browser evidence and positive/negative cases only after the necessary implementation is authorised.",
+      "source_ref": "TV-12 · BIZ:L424 §9",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3162"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§9 L424"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-13",
+      "title": "Map legacy episodes to seasons where records allow it, without inventing historic season labels/episode numbers",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Map legacy episodes to seasons where records allow it, without inventing historic season labels/episode numbers.  /  Source inventory and explicit handling for unknown/unassigned legacy records; agreed URLs/redirects.",
+      "source_ref": "TV-13 · BIZ:L425 §9",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3163"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§9 L425"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-14",
+      "title": "Inspect current VG Nova programme/season/episode entities, ACF fields and Bricks templates for independent editorial start/end…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect current VG Nova programme/season/episode entities, ACF fields and Bricks templates for independent editorial start/end controls.",
+      "source_ref": "TV-14 · BIZ:L487 §10",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3164"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§10 L487"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-15",
+      "title": "Verify draft, scheduled and published episodes stay linked to the correct season and display consistently after season…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify draft, scheduled and published episodes stay linked to the correct season and display consistently after season closing, reopening or changes.",
+      "source_ref": "TV-15 · BIZ:L488 §10",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3165"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§10 L488"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-16",
+      "title": "Identify editorial permission/authority, collision rules, numbering uniqueness, season archive URLs and the permitted season…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Identify editorial permission/authority, collision rules, numbering uniqueness, season archive URLs and the permitted season lifecycle.",
+      "source_ref": "TV-16 · BIZ:L489 §10",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3166"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§10 L489"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-17",
+      "title": "Determine whether current VG Nova season/episode representation, ACF fields and Bricks output support season-local numbers",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Determine whether current VG Nova season/episode representation, ACF fields and Bricks output support season-local numbers; inspect repository and runtime configuration rather than assuming fields exist.",
+      "source_ref": "TV-17 · BIZ:L545 §11",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3167"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§11 L545"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-18",
+      "title": "After design and implementation approval, verify two seasons can each contain Episode 1, regular episode number conflicts are…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "After design and implementation approval, verify two seasons can each contain Episode 1, regular episode number conflicts are handled under the approved rules, and archive sorting, programme hub and visible episode labels remain correct. Verify published links remain stable during permitted corrections.",
+      "source_ref": "TV-18 · BIZ:L546 §11",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3168"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§11 L546"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-19",
+      "title": "Reconcile legacy episodes against reliable season and numbering evidence",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Reconcile legacy episodes against reliable season and numbering evidence; flag unknown or conflicting records, never fabricate numbers.",
+      "source_ref": "TV-19 · BIZ:L547 §11",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3169"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§11 L547"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-20",
+      "title": "Inventory actual uitsending registration, native WP fields, ACF JSON/config, taxonomy and relationship consumers, and Bricks…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inventory actual uitsending registration, native WP fields, ACF JSON/config, taxonomy and relationship consumers, and Bricks output; map each EM item without creating duplicate fields.",
+      "source_ref": "TV-20 · BIZ:L634 §12",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3170"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§12 L634"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-21",
+      "title": "Once lifecycle and design are approved, test required-metadata validation at each permitted transition, absent optional…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Once lifecycle and design are approved, test required-metadata validation at each permitted transition, absent optional metadata, correct season-local numbering, YouTube playback, thumbnail, valid publication and programme archive/featured fallback.",
+      "source_ref": "TV-21 · BIZ:L635 §12",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3171"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§12 L635"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-22",
+      "title": "Profile historical episodes against all required concepts",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Profile historical episodes against all required concepts; identify missing/conflicting values and source evidence; record exceptions without inventing data.",
+      "source_ref": "TV-22 · BIZ:L636 §12",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3172"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§12 L636"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-23",
+      "title": "Verify existing related content/product, Partner/sponsor and canonical editorial-topic relationships against authoritative rules",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify existing related content/product, Partner/sponsor and canonical editorial-topic relationships against authoritative rules. Confirm optional transcript exclusion is not a deletion or accessibility waiver.",
+      "source_ref": "TV-23 · BIZ:L637 §12",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3173"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§12 L637"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-24",
+      "title": "Inspect exact current Person authority, uitsending registration, ACF relationship fields, existing relationship/role…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect exact current Person authority, uitsending registration, ACF relationship fields, existing relationship/role representation, Bricks consumers and any existing canonical participant-related architecture. Reuse supported structures rather than duplicating them.",
+      "source_ref": "TV-24 · BIZ:L697 §13",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3174"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§13 L697"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-25",
+      "title": "After approval, demonstrate that a single episode can associate and correctly display at least two distinct presenters and two…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "After approval, demonstrate that a single episode can associate and correctly display at least two distinct presenters and two distinct guests. Verify reusable people across episodes, no role confusion, correct permissions and the approved minimum-count/validation policy. Test duplicate or conflicting assignments, corrections and missing/withdrawn people against the eventual approved contract.",
+      "source_ref": "TV-25 · BIZ:L698 §13",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3175"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§13 L698"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-26",
+      "title": "Reconcile existing historical presenter/guest credits with canonical identity evidence",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Reconcile existing historical presenter/guest credits with canonical identity evidence. Flag ambiguous identity matches and missing records; do not silently merge distinct people, fabricate identities or discard historical credits.",
+      "source_ref": "TV-26 · BIZ:L699 §13",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3176"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§13 L699"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-27",
+      "title": "Read current repository and Mense/Person authority references, actual ACF registrations/relationship definitions and relevant…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Read current repository and Mense/Person authority references, actual ACF registrations/relationship definitions and relevant plugins; inspect real editor workflow and Bricks consumers. Establish what exists, what is missing and whether any legacy competing person model still has consumers.",
+      "source_ref": "TV-27 · BIZ:L747 §14",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3177"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§14 L747"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-28",
+      "title": "Following approved design, demonstrate creating a new person through Mense, selecting an existing person, assigning multiple…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Following approved design, demonstrate creating a new person through Mense, selecting an existing person, assigning multiple presenters and guests to an episode, and rendering the correct roles without duplicate person records. Check identity reuse, permissions, visibility and preservation of historical credits against approved rules.",
+      "source_ref": "TV-28 · BIZ:L748 §14",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3178"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§14 L748"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-29",
+      "title": "Reconcile existing uitsending, native WordPress publication controls, ACF media/scheduling configuration, MU/custom plugin…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Reconcile existing uitsending, native WordPress publication controls, ACF media/scheduling configuration, MU/custom plugin responsibilities and Bricks templates with the required permanent episode journey. Determine whether existing structures already support it and avoid duplication.",
+      "source_ref": "TV-29 · BIZ:L818 §15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3179"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L818"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-30",
+      "title": "After design approval, test a public upcoming episode without an available replay, live embed when actually available,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "After design approval, test a public upcoming episode without an available replay, live embed when actually available, replay-pending fallback, and subsequent valid YouTube playback on the identical URL/record. Verify no duplicate records and no misleading playback or access status.",
+      "source_ref": "TV-30 · BIZ:L819 §15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3180"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L819"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-31",
+      "title": "Under approved transitions and guards, test schedule changes, failed/unavailable live streams, delayed replay,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Under approved transitions and guards, test schedule changes, failed/unavailable live streams, delayed replay, cancellation/postponement, corrections, withdrawal, public access, cache/indexing and programme hub/featured behaviour. Confirm authorisation and stable episode identity.",
+      "source_ref": "TV-31 · BIZ:L820 §15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3181"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L820"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-32",
+      "title": "Establish real Restream/YouTube live/replay embed identifiers, permissions, provider dependencies and availability handling",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Establish real Restream/YouTube live/replay embed identifiers, permissions, provider dependencies and availability handling; do not assume Restream stores video or that a scheduled broadcast automatically becomes live.",
+      "source_ref": "TV-32 · BIZ:L821 §15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3182"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§15 L821"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-33",
+      "title": "Inspect actual programme-hub templates, Bricks queries, existing feature/override and episode selection authorities,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect actual programme-hub templates, Bricks queries, existing feature/override and episode selection authorities, lifecycle/media eligibility data and cache consumers. Identify what is already supported without duplicating existing architecture.",
+      "source_ref": "TV-33 · BIZ:L892 §16",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3183"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16 L892"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-34",
+      "title": "Following approval, verify automatic selection of live over upcoming/replay, upcoming over replay absent live, and latest…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Following approval, verify automatic selection of live over upcoming/replay, upcoming over replay absent live, and latest eligible replay absent both. Test publication/access filtering, overlap, tie-breaking, stale live status, provider failure and no eligible candidates against approved rules.",
+      "source_ref": "TV-34 · BIZ:L893 §16",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3184"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16 L893"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-35",
+      "title": "Verify that the existing archive and optional editorial override remain supported, with the eventual confirmed override…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify that the existing archive and optional editorial override remain supported, with the eventual confirmed override precedence, expiry, cancellation and recovery semantics. Verify stable episode identity/URLs and accurate presentation during lifecycle transitions, including cache refresh.",
+      "source_ref": "TV-35 · BIZ:L894 §16",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3185"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§16 L894"
+        }
+      ],
+      "components": [
+        "cpt:uitsending",
+        "theme:bricks"
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-36",
+      "title": "Inspect actual content types, taxonomy roots/children/associations and legacy consumers",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Inspect actual content types, taxonomy roots/children/associations and legacy consumers; reconcile source-to-target mappings against written authorities.",
+      "source_ref": "TV-36 · BIZ:L1027 §18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3186"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1027"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09"
+    },
+    {
+      "id": "TV-37",
+      "title": "Test shared topic queries and format filters with representative content across supported formats and approved visibility policies",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Test shared topic queries and format filters with representative content across supported formats and approved visibility policies.",
+      "source_ref": "TV-37 · BIZ:L1028 §18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3187"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1028"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09"
+    },
+    {
+      "id": "TV-38",
+      "title": "Prove commercial content exclusion from ordinary editorial listings and inclusion in dedicated commercial areas",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Prove commercial content exclusion from ordinary editorial listings and inclusion in dedicated commercial areas; later verify global search and promotional placements against approved policy.",
+      "source_ref": "TV-38 · BIZ:L1029 §18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3188"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1029"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09"
+    },
+    {
+      "id": "TV-39",
+      "title": "Verify PMPro content access end to end, including anonymous, ineligible, eligible and expired users, direct URLs, rendered…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Verify PMPro content access end to end, including anonymous, ineligible, eligible and expired users, direct URLs, rendered queries, cache/indexing and media delivery under approved policies.",
+      "source_ref": "TV-39 · BIZ:L1030 §18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3189"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1030"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09"
+    },
+    {
+      "id": "TV-40",
+      "title": "Map legacy editorial/promotional content and classifications, preserve historical evidence and URLs, flag ambiguous records,…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Map legacy editorial/promotional content and classifications, preserve historical evidence and URLs, flag ambiguous records, verify all decommission gates before removal.",
+      "source_ref": "TV-40 · BIZ:L1031 §18",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3190"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§18 L1031"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "theme:bricks"
+      ],
+      "package": "F-09"
+    },
+    {
+      "id": "TV-41",
+      "title": "Inventory actual Mense/medewerker registration, ACF, contextual relationships, role authority, public templates and profile…",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "Inventory actual Mense/medewerker registration, ACF, contextual relationships, role authority, public templates and profile state consumers, in source and selected runtime. Verify contributor scope across articles, courses, products, events, broadcasts and programmes without duplicate identity stores.",
+      "source_ref": "TV-41 · BIZ:L1106 §19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3191"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1106"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02"
+    },
+    {
+      "id": "TV-42",
+      "title": "After policy approval, prove a new once-off contributor can be created and related, receives an accurate public profile under…",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "After policy approval, prove a new once-off contributor can be created and related, receives an accurate public profile under approved publication rules, and is reusable. Verify privacy, permissions, indexing, historical credits, relationship removal and correction/merge behavior without conflating site accounts with Mense.",
+      "source_ref": "TV-42 · BIZ:L1107 §19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3192"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1107"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02"
+    },
+    {
+      "id": "TV-43",
+      "title": "Reconcile vennoot, Leefstyl, ordinary promotional content, current partner/category mappings and commercial attribution consumers",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "Reconcile vennoot, Leefstyl, ordinary promotional content, current partner/category mappings and commercial attribution consumers. Identify what exists without inventing another advertiser directory.",
+      "source_ref": "TV-43 · BIZ:L1108 §19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3193"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1108"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02"
+    },
+    {
+      "id": "TV-44",
+      "title": "Demonstrate long-term partner and once-off promotion cases under approved rules",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "Demonstrate long-term partner and once-off promotion cases under approved rules; verify editorial exclusion, correct partner attribution where required, sponsorship disclosure, expiry, archive and historical links.",
+      "source_ref": "TV-44 · BIZ:L1109 §19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3194"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1109"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02"
+    },
+    {
+      "id": "TV-45",
+      "title": "Map existing people and partner/commercial records to target identity and relationship scope, flag duplicate/ambiguous data…",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "Map existing people and partner/commercial records to target identity and relationship scope, flag duplicate/ambiguous data and legacy consumers; satisfy separate migration/decommission gates before removal or redirect changes.",
+      "source_ref": "TV-45 · BIZ:L1110 §19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3195"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§19 L1110"
+        }
+      ],
+      "components": [
+        "cpt:person",
+        "cpt:vennoot"
+      ],
+      "package": "F-02"
+    },
+    {
+      "id": "TV-46",
+      "title": "Reinspect current PMPro, Woo Subscriptions/add-on and Member Perks configuration, exact source refs/authorities, programme…",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "description": "Reinspect current PMPro, Woo Subscriptions/add-on and Member Perks configuration, exact source refs/authorities, programme mappings, tier ordering, billing variations, flags, legacy consumers and dashboard. Do not hardcode historical IDs.",
+      "source_ref": "TV-46 · BIZ:L1200 §20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3196"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1200"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05"
+    },
+    {
+      "id": "TV-47",
+      "title": "After approved mapping, prove purchase and successful billing -> correct PMPro entitlement -> inherited benefits, across both…",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "description": "After approved mapping, prove purchase and successful billing -> correct PMPro entitlement -> inherited benefits, across both programmes, including month/year variants and all nine benefit categories. Test no cross-programme leakage, lower-tier denial, higher-tier eligibility, overlapping benefits without duplicate grants or competing price owners.",
+      "source_ref": "TV-47 · BIZ:L1201 §20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3197"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1201"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05"
+    },
+    {
+      "id": "TV-48",
+      "title": "Under approved grant policies verify gift purchaser vs recipient, complimentary grant, expiry/redeem/revoke, paid-through…",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "description": "Under approved grant policies verify gift purchaser vs recipient, complimentary grant, expiry/redeem/revoke, paid-through cancellation, failed renewal grace, recovery and eventual expiry/refund under controlled test conditions. Verify repeated/out-of-order events, access and cache consistency; avoid unintended charges.",
+      "source_ref": "TV-48 · BIZ:L1202 §20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3198"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1202"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05"
+    },
+    {
+      "id": "TV-49",
+      "title": "Reconcile existing production memberships, billing relationships and historical entitlements to target programme/tier and…",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "description": "Reconcile existing production memberships, billing relationships and historical entitlements to target programme/tier and account identity; flag unmatched or duplicate records and missing lineage, preserve paid-through dates and prevent accidental renewal/rebilling or access loss during migration.",
+      "source_ref": "TV-49 · BIZ:L1203 §20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3199"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1203"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05"
+    },
+    {
+      "id": "TV-50",
+      "title": "Verify separate purchased vs member-granted course/product/ticket entitlements with provider authority, expiry, benefit claim…",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "description": "Verify separate purchased vs member-granted course/product/ticket entitlements with provider authority, expiry, benefit claim and fulfilment history, cancellation/reversal rules and authenticated dashboard.",
+      "source_ref": "TV-50 · BIZ:L1204 §20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3200"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§20 L1204"
+        }
+      ],
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions",
+        "plugin:voelgoed-member-perks"
+      ],
+      "package": "F-05"
+    },
+    {
+      "id": "TV-51",
+      "title": "Inventory actual Woo product types/categories/statuses, provider associations, catalogue/Bricks queries and templates,…",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "description": "Inventory actual Woo product types/categories/statuses, provider associations, catalogue/Bricks queries and templates, existing domain landing pages and URL consumers. Verify no duplicated canonical purchase records or legacy conflicts.",
+      "source_ref": "TV-51 · BIZ:L1285 §21",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3201"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1285"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04"
+    },
+    {
+      "id": "TV-52",
+      "title": "Test compatible/incompatible mixed baskets and account policy including guest-only baskets, mixed guest/account-required…",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "description": "Test compatible/incompatible mixed baskets and account policy including guest-only baskets, mixed guest/account-required baskets, existing customers, identity verification and provider-specific payment constraints.",
+      "source_ref": "TV-52 · BIZ:L1286 §21",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3202"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1286"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04"
+    },
+    {
+      "id": "TV-53",
+      "title": "Audit existing reader app/data/API/rights and historical Woo-to-reader entitlement lineage",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "description": "Audit existing reader app/data/API/rights and historical Woo-to-reader entitlement lineage; verify one authoritative entitlement is recognised by both app and web reader under approved security and rights policy. Check access denial and migration mapping.",
+      "source_ref": "TV-53 · BIZ:L1287 §21",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3203"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1287"
+        }
+      ],
+      "components": [
+        "entity:digital-library-item"
+      ],
+      "package": "F-08"
+    },
+    {
+      "id": "TV-54",
+      "title": "Prove actual paid/granted order and independent fulfilment by line/product type, including Masteriyo, Tickera, membership and…",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "description": "Prove actual paid/granted order and independent fulfilment by line/product type, including Masteriyo, Tickera, membership and digital delivery, failure recovery/idempotency, accurate email/dashboard, and no accidental duplicate communications.",
+      "source_ref": "TV-54 · BIZ:L1288 §21",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3204"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1288"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04"
+    },
+    {
+      "id": "TV-55",
+      "title": "Test refund review and approved partial/full reversal outcomes, independent ownership preservation, consumed ticket/access…",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "description": "Test refund review and approved partial/full reversal outcomes, independent ownership preservation, consumed ticket/access cases, returns and failed fulfilment support; verify source/target data lineage before migration.",
+      "source_ref": "TV-55 · BIZ:L1289 §21",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3205"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§21 L1289"
+        }
+      ],
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "package": "F-04"
+    },
+    {
+      "id": "TV-56",
+      "title": "Inventory actual Masteriyo configuration/features and integrations, course/lesson/product links, published listings, ACF…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Inventory actual Masteriyo configuration/features and integrations, course/lesson/product links, published listings, ACF Person relations, Bricks templates, gift/cohort/assessment/certificate support and registration/role controls.",
+      "source_ref": "TV-56 · BIZ:L1376 §22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3206"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1376"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06"
+    },
+    {
+      "id": "TV-57",
+      "title": "After approval, prove free enrolment, standalone purchase-to-enrolment, PMPro/Member Perks included access and pricing, gifts,…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "After approval, prove free enrolment, standalone purchase-to-enrolment, PMPro/Member Perks included access and pricing, gifts, appropriate account identity, duplicates/idempotency and access expiry/renewal.",
+      "source_ref": "TV-57 · BIZ:L1377 §22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3207"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1377"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06"
+    },
+    {
+      "id": "TV-58",
+      "title": "Verify self-paced resume/progress, scheduled/cohort delivery and changes, assessments, certificate issuance/verification under…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Verify self-paced resume/progress, scheduled/cohort delivery and changes, assessments, certificate issuance/verification under approved conditions; test failure/recovery and cross-user isolation.",
+      "source_ref": "TV-58 · BIZ:L1378 §22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3208"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1378"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06"
+    },
+    {
+      "id": "TV-59",
+      "title": "Reconcile My Voelgoed unified learner views, session/cache, course ownership/source, entitlement changes, progress…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Reconcile My Voelgoed unified learner views, session/cache, course ownership/source, entitlement changes, progress persistence, history/certificates under approved retention rules and Bricks presentation.",
+      "source_ref": "TV-59 · BIZ:L1379 §22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3209"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1379"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06"
+    },
+    {
+      "id": "TV-60",
+      "title": "Inventory old LearnDash/LearnPress course structures and student progress, source account identity and provenance,…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Inventory old LearnDash/LearnPress course structures and student progress, source account identity and provenance, duplicates/revisions, unmappable assessment/certificate records; flag exceptions and preserve evidence rather than fabricating completions.",
+      "source_ref": "TV-60 · BIZ:L1380 §22",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3210"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§22 L1380"
+        }
+      ],
+      "components": [
+        "plugin:learning-management-system"
+      ],
+      "package": "F-06"
+    },
+    {
+      "id": "TV-61",
+      "title": "Inventory actual tc_events, event_category, Tickera ticket/seat/attendee hooks and Woo mapping, event contributor…",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "Inventory actual tc_events, event_category, Tickera ticket/seat/attendee hooks and Woo mapping, event contributor relationships, Member Perks ticket claim flags and current Bricks event views.",
+      "source_ref": "TV-61 · BIZ:L1464 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3211"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1464"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-62",
+      "title": "With authorised test data, reconcile Woo completed orders/items to authoritative Tickera issued tickets, attendees, Fast…",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "With authorised test data, reconcile Woo completed orders/items to authoritative Tickera issued tickets, attendees, Fast Check-in stored attendee rows and scanner device datasets by stable IDs and statuses, not just aggregate counts. Include guest, free, group, VIP, reserved seat and late sale scenarios as applicable.",
+      "source_ref": "TV-62 · BIZ:L1465 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3212"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1465"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-63",
+      "title": "Observe near-real-time sync delays, retries, deletes/voids/refunds/transfers, periodic full reconciliation, offline scans,…",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "Observe near-real-time sync delays, retries, deletes/voids/refunds/transfers, periodic full reconciliation, offline scans, conflict resolution, duplicate detection across devices and loss/replay recovery; verify operational runbooks.",
+      "source_ref": "TV-63 · BIZ:L1466 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3213"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1466"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-64",
+      "title": "Inspect actual EventSales source, environment, ingest connectors and reporting permissions",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "Inspect actual EventSales source, environment, ingest connectors and reporting permissions; map authoritative order/payment/ticket/check-in sources, event scope, refund status, timezone, reconciliation and freshness before asserting organiser analytics readiness.",
+      "source_ref": "TV-64 · BIZ:L1467 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3214"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1467"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-65",
+      "title": "Prove organiser read-only event-scoped reporting (including direct URLs/API), disallow refunds/changes for organisers, verify…",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "Prove organiser read-only event-scoped reporting (including direct URLs/API), disallow refunds/changes for organisers, verify staff permissions, privacy, audit logs and failure modes.",
+      "source_ref": "TV-65 · BIZ:L1468 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3215"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1468"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-66",
+      "title": "Reconcile legacy event, ticket, buyer, attendee, seat, check-in and reporting identities and statuses",
+      "action": "VERIFY",
+      "domain": "events",
+      "description": "Reconcile legacy event, ticket, buyer, attendee, seat, check-in and reporting identities and statuses. Preserve historical tickets and check-in events; no fabricated attendees or reissued tickets during migration.",
+      "source_ref": "TV-66 · BIZ:L1469 §23",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3216"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§23 L1469"
+        }
+      ],
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "package": "F-07"
+    },
+    {
+      "id": "TV-67",
+      "title": "Inspect existing WordPress programme/ACF/taxonomy/configuration and Bricks views, plus separate challenge platforms/services…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Inspect existing WordPress programme/ACF/taxonomy/configuration and Bricks views, plus separate challenge platforms/services where applicable; identify actual content and relations without duplicating Course, Product, Event or Person models.",
+      "source_ref": "TV-67 · BIZ:L1556 §24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3217"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1556"
+        }
+      ],
+      "package": "F-11A"
+    },
+    {
+      "id": "TV-68",
+      "title": "Reconcile free, paid and member-included access for programmes/editions and underlying courses/editorial content, ensuring no…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Reconcile free, paid and member-included access for programmes/editions and underlying courses/editorial content, ensuring no cross-programme entitlement leakage or duplicate participant records.",
+      "source_ref": "TV-68 · BIZ:L1557 §24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3218"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1557"
+        }
+      ],
+      "package": "F-11A"
+    },
+    {
+      "id": "TV-69",
+      "title": "Under later approved rules test dated editions, evergreen runs, registration and cancellation, content scheduling/release,…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Under later approved rules test dated editions, evergreen runs, registration and cancellation, content scheduling/release, late joining, progress/check-ins, retry/correction, award issuance and terminal/recovery semantics; no runtime proof performed now.",
+      "source_ref": "TV-69 · BIZ:L1558 §24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3219"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1558"
+        }
+      ],
+      "package": "F-11A"
+    },
+    {
+      "id": "TV-70",
+      "title": "Inventory actual notification, CRM, community/group, analytics and reporting systems, delivery consent, participant IDs,…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Inventory actual notification, CRM, community/group, analytics and reporting systems, delivery consent, participant IDs, retention and access controls. Do not assume any selected capability is installed.",
+      "source_ref": "TV-70 · BIZ:L1559 §24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3220"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1559"
+        }
+      ],
+      "package": "F-11A"
+    },
+    {
+      "id": "TV-71",
+      "title": "Reconcile historical editions, participants, subscriptions/payments, content links, completions, results and awards,…",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Reconcile historical editions, participants, subscriptions/payments, content links, completions, results and awards, preserving provenance and rejecting fabricated progress or grant history.",
+      "source_ref": "TV-71 · BIZ:L1560 §24",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3221"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§24 L1560"
+        }
+      ],
+      "package": "F-11A"
+    },
+    {
+      "id": "TV-72",
+      "title": "Resolve competition/competition_entry versus kompetisie/kompetisie_inskrywing conflict against approved architecture, current…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Resolve competition/competition_entry versus kompetisie/kompetisie_inskrywing conflict against approved architecture, current registered CPTs, existing content, ACF and consumers before any schema/migration decision.",
+      "source_ref": "TV-72 · BIZ:L1646 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3222"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1646"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-73",
+      "title": "Inspect entry and nominee workflows, existing form data, permissions, private/public status, eligibility/consent checks,…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Inspect entry and nominee workflows, existing form data, permissions, private/public status, eligibility/consent checks, duplicate prevention and audit records in actual source and runtime.",
+      "source_ref": "TV-73 · BIZ:L1647 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3223"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1647"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-74",
+      "title": "Inspect any current judging, voting, scoring, fraud protection and result publication implementation",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Inspect any current judging, voting, scoring, fraud protection and result publication implementation. Validate vote integrity and test retries, race conditions, fraud scenarios and administrator override only under later approved policy.",
+      "source_ref": "TV-74 · BIZ:L1648 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3224"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1648"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-75",
+      "title": "Map paid entries and sponsorship to authoritative Woo orders, payment/refund status and prize commitments, and inspect member…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Map paid entries and sponsorship to authoritative Woo orders, payment/refund status and prize commitments, and inspect member benefit/discount applicability if any.",
+      "source_ref": "TV-75 · BIZ:L1649 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3225"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1649"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-76",
+      "title": "Test publication and access across competition/edition/entry/nominee/finalist/results stages including drafts, revisions,…",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Test publication and access across competition/edition/entry/nominee/finalist/results stages including drafts, revisions, withdrawal, archive, indexing, cache and private data leakage.",
+      "source_ref": "TV-76 · BIZ:L1650 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3226"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1650"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-77",
+      "title": "Preserve edition, nomination, judged/voted and prize outcomes, consent provenance, URL/history and relevant audit evidence",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Preserve edition, nomination, judged/voted and prize outcomes, consent provenance, URL/history and relevant audit evidence. Do not invent winners or re-import duplicate votes/entries.",
+      "source_ref": "TV-77 · BIZ:L1651 §25",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3227"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§25 L1651"
+        }
+      ],
+      "components": [
+        "cpt:kompetisie"
+      ],
+      "package": "F-11B"
+    },
+    {
+      "id": "TV-78",
+      "title": "Inspect actual WordPress podcast content types, posts, taxonomies, ACF metadata, Person and programme associations, Bricks…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect actual WordPress podcast content types, posts, taxonomies, ACF metadata, Person and programme associations, Bricks templates and published routes, preserving old feeds/episode URLs.",
+      "source_ref": "TV-78 · BIZ:L1740 §26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3228"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1740"
+        }
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-79",
+      "title": "Inspect real podcast accounts/host, RSS/feed configuration, Spotify/Apple/YouTube episode destinations, on-site player,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Inspect real podcast accounts/host, RSS/feed configuration, Spotify/Apple/YouTube episode destinations, on-site player, analytics, updates and removals; confirm platform compatibility and provider authority.",
+      "source_ref": "TV-79 · BIZ:L1741 §26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3229"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1741"
+        }
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-80",
+      "title": "Verify per-series/per-episode access, PMPro entitlement checks, external-public copies, media URL exposure, embeds, cache,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Verify per-series/per-episode access, PMPro entitlement checks, external-public copies, media URL exposure, embeds, cache, member/non-member results and failure/expiry behavior once business choices are resolved.",
+      "source_ref": "TV-80 · BIZ:L1742 §26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3230"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1742"
+        }
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-81",
+      "title": "Trace a master → produced audio/video → promo derivative → public provider and on-site link, checking location, licence/right,…",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Trace a master → produced audio/video → promo derivative → public provider and on-site link, checking location, licence/right, backup, metadata, retention, staff access and recovery.",
+      "source_ref": "TV-81 · BIZ:L1743 §26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3231"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1743"
+        }
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-82",
+      "title": "Reconcile historical podcasts, media IDs, RSS GUIDs, player embeds, source episodes, contributor credits and analytics",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Reconcile historical podcasts, media IDs, RSS GUIDs, player embeds, source episodes, contributor credits and analytics; preserve subscriptions/listeners and redirects where valid, without silently duplicating episodes or publishing paid assets freely.",
+      "source_ref": "TV-82 · BIZ:L1744 §26",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3232"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§26 L1744"
+        }
+      ],
+      "package": "F-10"
+    },
+    {
+      "id": "TV-83",
+      "title": "inspect WordPress users, account providers, old source account IDs, Woo/PMPro/Masteriyo/Tickera/reader mappings and secure…",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "inspect WordPress users, account providers, old source account IDs, Woo/PMPro/Masteriyo/Tickera/reader mappings and secure identity claim/merge controls.",
+      "source_ref": "TV-83 · BIZ:L1834 §27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3233"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1834"
+        }
+      ],
+      "components": [
+        "wp:users"
+      ],
+      "package": "F-03"
+    },
+    {
+      "id": "TV-84",
+      "title": "inspect FluentCRM version/configuration, segments, source consent, event sync, email delivery, unsubscribes and suppression",
+      "action": "VERIFY",
+      "domain": "crm",
+      "description": "inspect FluentCRM version/configuration, segments, source consent, event sync, email delivery, unsubscribes and suppression; trace opt-in and transactional paths separately.",
+      "source_ref": "TV-84 · BIZ:L1835 §27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3234"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1835"
+        }
+      ],
+      "components": [
+        "plugin:fluent-crm"
+      ],
+      "package": "F-12A"
+    },
+    {
+      "id": "TV-85",
+      "title": "test role/event/account scoping, direct API/admin/Bricks endpoints, privileged audit logs and cross-event read-only…",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "test role/event/account scoping, direct API/admin/Bricks endpoints, privileged audit logs and cross-event read-only restrictions with safe test identities.",
+      "source_ref": "TV-85 · BIZ:L1836 §27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3235"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1836"
+        }
+      ],
+      "components": [
+        "wp:users"
+      ],
+      "package": "F-03"
+    },
+    {
+      "id": "TV-86",
+      "title": "observe jobs/webhooks/cron/queues/alerts/logs, provider recovery and cross-domain reconciliation",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "observe jobs/webhooks/cron/queues/alerts/logs, provider recovery and cross-domain reconciliation; test idempotent duplicate/out-of-order events and escalation under approved safe fixtures.",
+      "source_ref": "TV-86 · BIZ:L1837 §27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3236"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1837"
+        }
+      ],
+      "components": [
+        "ops:wp-cron"
+      ],
+      "package": "F-12B"
+    },
+    {
+      "id": "TV-87",
+      "title": "inspect backup and restore evidence, current VPS/Cloudflare/LocalWP network exposure, secrets, retention and data protection…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "inspect backup and restore evidence, current VPS/Cloudflare/LocalWP network exposure, secrets, retention and data protection controls; verify functional restore in approved isolated environment.",
+      "source_ref": "TV-87 · BIZ:L1838 §27",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16 L3237"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27 L1838"
+        }
+      ],
+      "components": [
+        "ops:wp-cron"
+      ],
+      "package": "F-12B"
+    },
+    {
+      "id": "E02-E20",
+      "title": "Refresh exact main/submodule/artifact/installed journal, loaded entrypoints and consumer hashes",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Refresh exact main/submodule/artifact/installed journal, loaded entrypoints and consumer hashes; reconcile stale ledger, not rerun deployment.",
+      "source_ref": "E02/E20",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3243"
+        }
+      ],
+      "plane": [
+        "VGN-21",
+        "VGN-50",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Identify exact accepted Perks release/pin and compare production/all-file populations",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Identify exact accepted Perks release/pin and compare production/all-file populations; inspect scoped AGENTS and runtime-only additions; no flag enable.",
+      "source_ref": "E03",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3244"
+        }
+      ],
+      "plane": [
+        "VGN-6",
+        "VGN-18",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E04-E06",
+      "title": "Resolve ACF local-label semantics, orphan terms and reverse Course 1896",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Resolve ACF local-label semantics, orphan terms and reverse Course 1896; verify consumer/role and exclusion gates without deletion.",
+      "source_ref": "E04/E06",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3245"
+        }
+      ],
+      "plane": [
+        "VGN-24",
+        "VGN-43",
+        "VGN-44",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E08-E09-E16",
+      "title": "Select representative Course path, safe route reproduction, admin callback and cancel guards before separately approved order",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Select representative Course path, safe route reproduction, admin callback and cancel guards before separately approved order; prove line access/refund/retry.",
+      "source_ref": "E08/E09/E16",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3246"
+        }
+      ],
+      "plane": [
+        "VGN-18",
+        "VGN-53",
+        "VGN-45",
+        "VGN-8",
+        "VGN-6"
+      ]
+    },
+    {
+      "id": "E11-E15",
+      "title": "Preserve bounded historical acceptance, prove activation handoff, connected price/access, cross-user and screen-reader when…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Preserve bounded historical acceptance, prove activation handoff, connected price/access, cross-user and screen-reader when applicable.",
+      "source_ref": "E11/E15",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3247"
+        }
+      ],
+      "plane": [
+        "VGN-5",
+        "VGN-6",
+        "VGN-7",
+        "VGN-10",
+        "VGN-46"
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "Compare count/admission predicates, Woo order/ticket/attendee stable IDs, paid/refunded/offline/device conflict",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Compare count/admission predicates, Woo order/ticket/attendee stable IDs, paid/refunded/offline/device conflict; Event/ordinary Product regression.",
+      "source_ref": "E10",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3248"
+        }
+      ],
+      "plane": [
+        "VGN-9",
+        "VGN-28"
+      ]
+    },
+    {
+      "id": "E14",
+      "title": "Establish actual mail sink/transport and message ownership/marker/retries, consent, queue and recovery",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Establish actual mail sink/transport and message ownership/marker/retries, consent, queue and recovery.",
+      "source_ref": "E14",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3249"
+        }
+      ],
+      "plane": [
+        "VGN-19",
+        "VGN-10",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E12-E13",
+      "title": "Rendered routes, navigation/footer, responsiveness, accessibility, SEO/sitemaps/rights and FCM consumer map",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Rendered routes, navigation/footer, responsiveness, accessibility, SEO/sitemaps/rights and FCM consumer map; preserve drafts/design.",
+      "source_ref": "E12/E13",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3250"
+        }
+      ],
+      "plane": [
+        "VGN-3",
+        "VGN-10",
+        "VGN-16",
+        "VGN-17",
+        "VGN-20",
+        "VGN-29",
+        "VGN-46",
+        "VGN-51",
+        "VGN-52"
+      ]
+    },
+    {
+      "id": "E17-E18-E19",
+      "title": "Separate incident containment, current ingress/host scheduler, whole-site restore, three-source inventories and mapping",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Separate incident containment, current ingress/host scheduler, whole-site restore, three-source inventories and mapping; no secret-bearing tools.",
+      "source_ref": "E17/E18/E19",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3251"
+        }
+      ],
+      "plane": [
+        "VGN-55",
+        "VGN-23",
+        "VGN-56"
+      ]
+    },
+    {
+      "id": "E25-E28-E32-E35",
+      "title": "Define safe inspection allowlist",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Define safe inspection allowlist; no admin thank-you, HappyFiles admin_init/term hooks, attendance getter/get_event_essentials, schedule reconciliation or SMTP diagnostics without side-effect assessment. Current marker, safe raw-read alternative, owner-approved mutation/rollback boundaries required.",
+      "source_ref": "E25/E28/E32/E35",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3252"
+        }
+      ],
+      "plane": [
+        "VGN-55",
+        "VGN-21",
+        "VGN-24",
+        "VGN-9",
+        "VGN-28",
+        "VGN-19"
+      ]
+    },
+    {
+      "id": "E27-E30",
+      "title": "Compare exact accepted Perks release and nested authority, scope-per-order policy and deeper validator",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Compare exact accepted Perks release and nested authority, scope-per-order policy and deeper validator; verify fail-closed negative claims without enabling flags in R-2.",
+      "source_ref": "E27/E30",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3253"
+        }
+      ],
+      "plane": [
+        "VGN-6",
+        "VGN-7",
+        "VGN-18",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E29-E30-E32",
+      "title": "Resolve order/gateway/status and cancellation action ownership",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Resolve order/gateway/status and cancellation action ownership; marker vs actual delivery; refund/untrash and count/admission guards. No live tests under this batch.",
+      "source_ref": "E29/E30/E32",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3254"
+        }
+      ],
+      "plane": [
+        "VGN-18",
+        "VGN-53",
+        "VGN-6",
+        "VGN-19",
+        "VGN-9",
+        "VGN-45"
+      ]
+    },
+    {
+      "id": "E36-E37",
+      "title": "Verify report manifest identity against the final intake and preserve the report 08 erratum",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Verify report manifest identity against the final intake and preserve the report 08 erratum. Apply the parent review corrections to scores and headings.",
+      "source_ref": "E36/E37",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3255"
+        }
+      ],
+      "plane": [
+        "VGN-55",
+        "VGN-56"
+      ]
+    },
+    {
+      "id": "E38-E41",
+      "title": "On each later report verify manifest identity, full content and exact scope/authority, actual evidence versus required…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "On each later report verify manifest identity, full content and exact scope/authority, actual evidence versus required headings/fields; preserve parent corrections; confirm critical claim provenance without reopening secret output. Check raw execution timeline only if separately needed and safely available; no new runtime action.",
+      "source_ref": "E38–E41",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3256"
+        }
+      ],
+      "plane": [
+        "VGN-55",
+        "VGN-56"
+      ]
+    },
+    {
+      "id": "E39-E40",
+      "title": "In domain intake distinguish configured MCP endpoint vs actual connection, PHP shell vs Local FPM, advisory flock instruction…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "In domain intake distinguish configured MCP endpoint vs actual connection, PHP shell vs Local FPM, advisory flock instruction vs observed use, direct authority read vs listed path, and safe read vs incidental mutations. Preserve exact target, no unapproved environment or transaction.",
+      "source_ref": "E39/E40",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3257"
+        }
+      ],
+      "plane": [
+        "VGN-1",
+        "VGN-21",
+        "VGN-55"
+      ]
+    },
+    {
+      "id": "E42-E43",
+      "title": "Refresh exact registered target, socket and SAPI",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Refresh exact registered target, socket and SAPI; safely test dynamic route/alias/redirect/cookie and request OPcache invalidation, not repeated module inventory; never flush rewrites by default.",
+      "source_ref": "E42/E43",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3265"
+        }
+      ]
+    },
+    {
+      "id": "E44-E45",
+      "title": "Reconcile authority/status ledger, supported MySQL lock semantics and failure/recovery",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Reconcile authority/status ledger, supported MySQL lock semantics and failure/recovery; fresh source-bound artifact verification only for next separately authorized deployment; retain rollback, no failure injection now.",
+      "source_ref": "E44/E45",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3266"
+        }
+      ]
+    },
+    {
+      "id": "E46",
+      "title": "Host scheduler, per-job owners/ages/retries/retention, actual cache/transport and full restore",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Host scheduler, per-job owners/ages/retries/retention, actual cache/transport and full restore; no execution or cleanup.",
+      "source_ref": "E46",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3267"
+        }
+      ]
+    },
+    {
+      "id": "E47-E51",
+      "title": "Exact package entrypoints/dependencies and version provenance, ClassicMonks, admin/add-on consumers, role/export/seat/terms…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Exact package entrypoints/dependencies and version provenance, ClassicMonks, admin/add-on consumers, role/export/seat/terms and MCP abilities/clients/ingress.",
+      "source_ref": "E47/E51",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3268"
+        }
+      ]
+    },
+    {
+      "id": "E48-E49",
+      "title": "Accepted Perks release/mode/flag semantics, gateway visibility/sandbox/recurring/fallback, role and scope controls,…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Accepted Perks release/mode/flag semantics, gateway visibility/sandbox/recurring/fallback, role and scope controls, billing/grants/negative cases; parent test gateway/cancel safety first.",
+      "source_ref": "E48/E49",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3269"
+        }
+      ]
+    },
+    {
+      "id": "E50",
+      "title": "Snippet error-file exclusions, actual consumers, exact source/rollback, regeneration contract, MU/child theme lineage,…",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Snippet error-file exclusions, actual consumers, exact source/rollback, regeneration contract, MU/child theme lineage, HappyFiles and retention side effects; no write.",
+      "source_ref": "E50",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3270"
+        }
+      ]
+    },
+    {
+      "id": "E52",
+      "title": "Apply the historical review corrections and verify any remaining report evidence against the final intake",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Apply the historical review corrections and verify any remaining report evidence against the final intake.",
+      "source_ref": "E52",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.1 L3271"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-01",
+      "title": "What is the live consumer map for all eight untracked snippets?",
+      "action": "VERIFY",
+      "domain": "platform",
+      "description": "Exact stored Bricks callers, hook execution, source owners, and snippet conditions.",
+      "source_ref": "RECON §16.2 L3289",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3289"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-02",
+      "title": "What is the current source authority for the MU course-product plugin and Bricks child theme?",
+      "action": "VERIFY",
+      "domain": "platform",
+      "description": "Repository source, deployment history, native settings, full route/query consumer set.",
+      "source_ref": "RECON §16.2 L3290",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3290"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-03",
+      "title": "Which template/component records directly reference 134, 690, 731, 137, 280, 1919, 879, and 1172?",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "description": "Complete reference map and rendered selection.",
+      "source_ref": "RECON §16.2 L3291",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3291"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-04",
+      "title": "Which routes and template assignments render now?",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "description": "No current browser render, selection trace, responsive, focus, or accessibility evidence.",
+      "source_ref": "RECON §16.2 L3292",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3292"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-05",
+      "title": "Are PRs 91/92 ready for any integration decision?",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Current exact diff/base/head review, CI, required checks, and independent review.",
+      "source_ref": "RECON §16.2 L3293",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3293"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-06",
+      "title": "What is the exact sidebar promo field/value owner?",
+      "action": "VERIFY",
+      "domain": "content",
+      "description": "Report04 records aggregate term-meta occupancy but not the value or consuming code.",
+      "source_ref": "RECON §16.2 L3294",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3294"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-07",
+      "title": "What is the forward source for stale reverse Course 1896?",
+      "action": "VERIFY",
+      "domain": "learning",
+      "description": "Current valid Course 1889 plus missing 1896 reverse reference; source history was not resolved.",
+      "source_ref": "RECON §16.2 L3295",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3295"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-08",
+      "title": "Which legacy Person/Event/Product edges have approved provenance?",
+      "action": "VERIFY",
+      "domain": "identity",
+      "description": "Event 763 edges are excluded; other source data and per-edge roles require review.",
+      "source_ref": "RECON §16.2 L3296",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3296"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-09",
+      "title": "Are old broadcast taxonomies semantically equivalent?",
+      "action": "VERIFY",
+      "domain": "media",
+      "description": "Term-level meaning, current archive consumers, page 1096 links, folder mappings, SEO and series relationships.",
+      "source_ref": "RECON §16.2 L3297",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3297"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-10",
+      "title": "What is the actual mail provider and email ownership?",
+      "action": "VERIFY",
+      "domain": "crm",
+      "description": "No effective transport or delivery test; VGN-19 ownership/idempotency remains open.",
+      "source_ref": "RECON §16.2 L3298",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3298"
+        }
+      ],
+      "plane": [
+        "VGN-19"
+      ]
+    },
+    {
+      "id": "gap-b-11",
+      "title": "What is the status of queue cleanup and the one-week retention policy?",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Callback execution, cleaner history, and policy approval are unknown.",
+      "source_ref": "RECON §16.2 L3299",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3299"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-12",
+      "title": "Are plugin-level optional features overlapping in current use?",
+      "action": "VERIFY",
+      "domain": "platform",
+      "description": "Relevant configuration for ASE, FluentAuth, Frames, ClassicMonks package identity, gateway fallback and other add-ons.",
+      "source_ref": "RECON §16.2 L3300",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3300"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-13",
+      "title": "What containment action is appropriate for the two audit-output incidents?",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "Validity/scope/retention/access evidence remains owner-controlled; no raw output was reviewed here.",
+      "source_ref": "RECON §16.2 L3301",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3301"
+        }
+      ]
+    },
+    {
+      "id": "gap-b-14",
+      "title": "Are current ingress, backups, media offload, analytics/consent, and full restoration configured?",
+      "action": "VERIFY",
+      "domain": "operations",
+      "description": "The operations report marks these UNKNOWN or partial; no current infrastructure or browser evidence.",
+      "source_ref": "RECON §16.2 L3302",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§16.2 L3302"
+        }
+      ]
+    },
+    {
+      "id": "F-01.1",
+      "title": "Accept the canonical model decision record",
+      "action": "DECIDE",
+      "domain": "platform",
+      "description": "The candidate records a documentation-only gap for the scoped model. Acceptance awaits independent Master Gate review and exact-head CI. PR #98 is recorded as open and unmerged.",
+      "source_ref": "Execution Register §9 F-01.1 and PR #98 v0.1.1",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§9"
+        },
+        {
+          "doc": "github:PR#98",
+          "loc": "v0.1.1, Remaining F-01 delta"
+        }
+      ],
+      "components": [
+        "tax:content_topic",
+        "cpt:person",
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "package": "F-01",
+      "plane": [
+        "VGN-57"
+      ],
+      "requirements": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04",
+        "MP-01"
+      ],
+      "owner_action": "Should the independent Master Gate accept the F-01.1 model decision record after exact-head review and CI?",
+      "severity": "blocker"
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+ "source": "Plane project VGN (Voelgoed Nova — Rebuild & Launch), read via Plane API",
+ "observed_at": "2026-11-30",
+ "note": "Read-only snapshot of work item states and parents. Plane remains the authority; refresh before acting.",
+ "items": [
+  {
+   "id": "VGN-1",
+   "name": "VS1-000 — Fresh source/runtime authority, safety & release preflight",
+   "priority": "high",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-1/"
+  },
+  {
+   "id": "VGN-2",
+   "name": "VS1-001 — Pairing approved; source rights, roles and Masteriyo migration pending",
+   "priority": "urgent",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-2/"
+  },
+  {
+   "id": "VGN-3",
+   "name": "VS1-002 — Local synthetic Golden Journey proof in progress (VGN-43)",
+   "priority": "high",
+   "parent": null,
+   "state": "In Progress",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-3/"
+  },
+  {
+   "id": "VGN-4",
+   "name": "VS1-003 — Vriendinne contextual offer, entry and tier comparison",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-4/"
+  },
+  {
+   "id": "VGN-5",
+   "name": "VS1-004 — One-active-intent membership return lifecycle",
+   "priority": "high",
+   "parent": null,
+   "state": "In Progress",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-5/"
+  },
+  {
+   "id": "VGN-6",
+   "name": "VS1-005 — Woo Subscription → PMPro tier → Perks → validated return",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-6/"
+  },
+  {
+   "id": "VGN-7",
+   "name": "VS1-006 — Tier-correct Course sale and checkout",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-7/"
+  },
+  {
+   "id": "VGN-8",
+   "name": "VS1-007 — Course purchase → Masteriyo access → My Voelgoed → email",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-8/"
+  },
+  {
+   "id": "VGN-9",
+   "name": "VS1-008 — Event and ordinary Product regression suite",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-9/"
+  },
+  {
+   "id": "VGN-10",
+   "name": "VS1-009 — SEO/analytics/accessibility/mobile/cache/security hardening",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-10/"
+  },
+  {
+   "id": "VGN-11",
+   "name": "VS1-010 — Golden Journey E2E acceptance (NOT production launch)",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-11/"
+  },
+  {
+   "id": "VGN-12",
+   "name": "QA-003F — PR #82 merged; exact-tree and post-merge CI verified",
+   "priority": "high",
+   "parent": null,
+   "state": "Done",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-12/"
+  },
+  {
+   "id": "VGN-13",
+   "name": "QA-LEGACY — Audit four stale zero-Person QA expectations",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-13/"
+  },
+  {
+   "id": "VGN-14",
+   "name": "PRELAUNCH — Review local test Products before external sharing or release",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-14/"
+  },
+  {
+   "id": "VGN-15",
+   "name": "PRELAUNCH — Preserve and classify Product 846 local test-order history",
+   "priority": "low",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-15/"
+  },
+  {
+   "id": "VGN-16",
+   "name": "SEC-OG — Stop Bricks Shop/Category og:title=Event Test leak",
+   "priority": "medium",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-16/"
+  },
+  {
+   "id": "VGN-17",
+   "name": "SEC-SITEMAP — Verify all public product feeds, REST, sitemaps and robots",
+   "priority": "medium",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-17/"
+  },
+  {
+   "id": "VGN-18",
+   "name": "COMM-COURSE — Decide native Course↔Woo mapping & tier benefit rules",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-18/"
+  },
+  {
+   "id": "VGN-19",
+   "name": "FULFIL-EMAIL — Resolve Course access and transactional-email gaps",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-19/"
+  },
+  {
+   "id": "VGN-20",
+   "name": "FRONT-HALLMARK — Triage shared header and 31 page-quality failures",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-20/"
+  },
+  {
+   "id": "VGN-21",
+   "name": "GOV-LEDGER — Reconcile stale implementation ledger and Person PR status",
+   "priority": "medium",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-21/"
+  },
+  {
+   "id": "VGN-22",
+   "name": "LEGACY-DOCS — Review 40 historical Drive items and obtain owner disposition",
+   "priority": "medium",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-22/"
+  },
+  {
+   "id": "VGN-23",
+   "name": "POST-VS1 — Govern full three-site migration scope and cross-domain data contracts",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-23/"
+  },
+  {
+   "id": "VGN-24",
+   "name": "FULL-ED — Inventory and design migration of Articles, Topics & editorial media",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-24/"
+  },
+  {
+   "id": "VGN-25",
+   "name": "FULL-MEDIA — Plan digital books, audiovisual assets, access and delivery continuity",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-25/"
+  },
+  {
+   "id": "VGN-26",
+   "name": "FULL-LMS — Plan LearnDash→Masteriyo Course, learner, quiz and progress migration",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-26/"
+  },
+  {
+   "id": "VGN-27",
+   "name": "FULL-SHOP — Plan Woo catalogue, order history, customer and subscription continuity",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-27/"
+  },
+  {
+   "id": "VGN-28",
+   "name": "FULL-EVENT — Plan Tickera Events, tickets and attendee/history migration",
+   "priority": "high",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-28/"
+  },
+  {
+   "id": "VGN-29",
+   "name": "FULL-BRAND — Audit reusable Bricks components, brand channels & editorial admin flows",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-29/"
+  },
+  {
+   "id": "VGN-30",
+   "name": "FULL-CUTOVER — Production release, 301 redirects, DNS, rollback & source-site retirement",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-30/"
+  },
+  {
+   "id": "VGN-31",
+   "name": "ANA-LEGACY — Reject obsolete GA4 pseudo-client-ID and unverified consent assumptions",
+   "priority": "medium",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-31/"
+  },
+  {
+   "id": "VGN-32",
+   "name": "FULL-ED-EXEC — Governed article/topic/media migration and reconciliation",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-32/"
+  },
+  {
+   "id": "VGN-33",
+   "name": "FULL-LMS-EXEC — Governed LearnDash→Masteriyo learner/progress cutover",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-33/"
+  },
+  {
+   "id": "VGN-34",
+   "name": "FULL-SHOP-EXEC — Governed product/customer/order/membership migration",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-34/"
+  },
+  {
+   "id": "VGN-35",
+   "name": "FULL-EVENT-EXEC — Governed Tickera ticket and event cutover",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-35/"
+  },
+  {
+   "id": "VGN-36",
+   "name": "FULL-BRAND-EXEC — Implement approved remaining templates and editor workflows",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-36/"
+  },
+  {
+   "id": "VGN-37",
+   "name": "GOV-TRACK — Assign decision owners, review cadence and blocker SLAs",
+   "priority": "high",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-37/"
+  },
+  {
+   "id": "VGN-38",
+   "name": "GOV-SYNC — Specify Plane ↔ GitHub reconciliation and drift detection",
+   "priority": "high",
+   "parent": null,
+   "state": "Todo",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-38/"
+  },
+  {
+   "id": "VGN-39",
+   "name": "DEV AUDIT — Local test Product visibility documented (VGN-39)",
+   "priority": "low",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-39/"
+  },
+  {
+   "id": "VGN-40",
+   "name": "DEV AUDIT — Product 846 local test-ledger documented (VGN-40)",
+   "priority": "low",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-40/"
+  },
+  {
+   "id": "VGN-41",
+   "name": "SEC-003B — External tunnel investigation deferred (local development only)",
+   "priority": "low",
+   "parent": null,
+   "state": "Cancelled",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-41/"
+  },
+  {
+   "id": "VGN-42",
+   "name": "PRELAUNCH — Check whether O01–O06, O09 and O10 are real obligations",
+   "priority": "low",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-42/"
+  },
+  {
+   "id": "VGN-43",
+   "name": "VS1-QA — Local synthetic Article → Person → Masteriyo Course browser proof",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-43/"
+  },
+  {
+   "id": "VGN-44",
+   "name": "VS1-UX — Hide Person Course-role headings when no published Courses render",
+   "priority": "medium",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-44/"
+  },
+  {
+   "id": "VGN-45",
+   "name": "VS1-LMS — Isolate and prove Masteriyo learner enrolment, progress and completion",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-45/"
+  },
+  {
+   "id": "VGN-46",
+   "name": "VS1-UX — Triage page-wide Hallmark failures against Person template baseline",
+   "priority": "high",
+   "parent": null,
+   "state": "Blocked",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-46/"
+  },
+  {
+   "id": "VGN-47",
+   "name": "VGN-5B — Unblock PE-007 database locks and native Bricks dismissal UX (read-only gate)",
+   "priority": "high",
+   "parent": "VGN-5",
+   "state": "Done",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-47/"
+  },
+  {
+   "id": "VGN-48",
+   "name": "VGN-5B — Refresh PR #86 current navigation to v0.1.1 and prepare source gate",
+   "priority": "high",
+   "parent": "VGN-5",
+   "state": "Done",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-48/"
+  },
+  {
+   "id": "VGN-49",
+   "name": "CI blocker — eliminate redundant ShellCheck APT install and bound Canonical Source runtime",
+   "priority": "high",
+   "parent": "VGN-48",
+   "state": "Done",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-49/"
+  },
+  {
+   "id": "VGN-50",
+   "name": "VGN-5C — First guarded PE-008 LocalWP Platform Core deployment (owner execution gate)",
+   "priority": "high",
+   "parent": "VGN-5",
+   "state": "Done",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-50/"
+  },
+  {
+   "id": "VGN-51",
+   "name": "Create separate Frames event landing template for Tickera",
+   "priority": "none",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-51/"
+  },
+  {
+   "id": "VGN-52",
+   "name": "Build Frames homepage draft using approved layout A",
+   "priority": "medium",
+   "parent": null,
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-52/"
+  },
+  {
+   "id": "VGN-53",
+   "name": "Product 1935 permalink returns 404",
+   "priority": "none",
+   "parent": "VGN-18",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-53/"
+  },
+  {
+   "id": "VGN-54",
+   "name": "SEC-CACHE-SALT — Classify local tool-output disclosure and retention",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-54/"
+  },
+  {
+   "id": "VGN-55",
+   "name": "FOUNDATION-AUDIT — Full VG Nova inventory, architecture reconciliation and decommission gates",
+   "priority": "medium",
+   "parent": null,
+   "state": "In Progress",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-55/"
+  },
+  {
+   "id": "VGN-56",
+   "name": "FOUNDATION-READY — Prove integrated VG Nova backend before bulk migration",
+   "priority": "high",
+   "parent": "VGN-23",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-56/"
+  },
+  {
+   "id": "VGN-57",
+   "name": "FOUNDATION F-01 — Complete canonical content schema and relationship authority",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "In Review",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-57/"
+  },
+  {
+   "id": "VGN-58",
+   "name": "FOUNDATION F-02 — Complete Mense and Vennote target identity and role model",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-58/"
+  },
+  {
+   "id": "VGN-59",
+   "name": "FOUNDATION F-03 — Shared account and entitlement boundaries",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-59/"
+  },
+  {
+   "id": "VGN-60",
+   "name": "FOUNDATION F-04 — Core checkout and order-line fulfilment controls",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-60/"
+  },
+  {
+   "id": "VGN-61",
+   "name": "FOUNDATION F-05 — Member Perks release reconciliation and complete benefit policy",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-61/"
+  },
+  {
+   "id": "VGN-62",
+   "name": "FOUNDATION F-06 — Complete learning and Mentorklas capability beyond Golden Journey",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-62/"
+  },
+  {
+   "id": "VGN-63",
+   "name": "FOUNDATION F-07 — Complete target ticket lifecycle and external event integrations",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-63/"
+  },
+  {
+   "id": "VGN-64",
+   "name": "FOUNDATION F-08 — Digital library and app/web reader entitlement continuity",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-64/"
+  },
+  {
+   "id": "VGN-65",
+   "name": "FOUNDATION F-09 — Complete editorial discovery and commercial placements",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-65/"
+  },
+  {
+   "id": "VGN-66",
+   "name": "FOUNDATION F-10 — Complete Voelgoed LIVE, podcasts and media authority",
+   "priority": "medium",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-66/"
+  },
+  {
+   "id": "VGN-67",
+   "name": "FOUNDATION F-11A — Programmes, editions and participant lifecycle",
+   "priority": "medium",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-67/"
+  },
+  {
+   "id": "VGN-68",
+   "name": "FOUNDATION F-11B — Competition entry, selection and results lifecycle",
+   "priority": "medium",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-68/"
+  },
+  {
+   "id": "VGN-69",
+   "name": "FOUNDATION F-12A — FluentCRM and communication integration",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-69/"
+  },
+  {
+   "id": "VGN-70",
+   "name": "FOUNDATION F-12B — Operational jobs, reconciliation and monitoring",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-70/"
+  },
+  {
+   "id": "VGN-71",
+   "name": "FOUNDATION F-00 — Deferred comprehensive security and pre-launch hardening",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-71/"
+  },
+  {
+   "id": "VGN-72",
+   "name": "SEC-READ-SCOPE — Classify reported Frames credential tool-output incident",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-72/"
+  },
+  {
+   "id": "VGN-73",
+   "name": "SEC-READ-SCOPE — Classify reported sibling-workspace tool-output incident",
+   "priority": "high",
+   "parent": "VGN-56",
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-73/"
+  },
+  {
+   "id": "VGN-74",
+   "name": "Topic classification — distinguish taxonomy read failure from empty assignment",
+   "priority": "medium",
+   "parent": null,
+   "state": "Backlog",
+   "url": "https://app.plane.so/symphony-development/browse/VGN-74/"
+  }
+ ]
+}

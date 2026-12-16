@@ -1,0 +1,882 @@
+{
+  "fragment": "roadmap",
+  "agent_notes": [
+    "Plane states are the 25 November execution register snapshot. Existing is the register label for reused issues. Readiness describes package sequencing, with independent planning and approved sub-slices possible.",
+    "F-01 was Todo in the execution register. The later open decision PR puts its bounded reconciliation into review. F-00 security audit follows functional development per the execution register sequencing decision, while the historical audit safety gate remains blocked.",
+    "Some older issues are cited as groups. Notes for those issues describe documented scope context. VGN-74 does not appear in the assigned registers and its purpose is unknown.",
+    "VGN-1 | Runtime identity and preflight",
+    "VGN-2 | Person migration and fixture exclusions",
+    "VGN-3 | Editorial discovery and homepage proof",
+    "VGN-4 | Golden Journey membership offer",
+    "VGN-5 | Journey Intent and bounded VS1 handoff",
+    "VGN-6 | Member Perks release and policy",
+    "VGN-7 | Benefits and cancellation lineage",
+    "VGN-8 | Account learning access and native routes",
+    "VGN-9 | Tickera regression",
+    "VGN-10 | Quality, scoped access and cache",
+    "VGN-11 | Bounded VS1 acceptance",
+    "VGN-13 | Person fixtures and identity exclusions",
+    "VGN-14 | Product 846 and local test ledger",
+    "VGN-15 | Local test ledger and visibility obligations",
+    "VGN-16 | Disclosure and public route evidence",
+    "VGN-17 | SEO visibility and disclosure",
+    "VGN-18 | Representative native course purchase and fulfilment",
+    "VGN-19 | Masteriyo transactional email",
+    "VGN-20 | Shared header and navigation",
+    "VGN-21 | Source custody and stale deployment ledger",
+    "VGN-22 | Historical Drive review",
+    "VGN-23 | Source and target mapping and consolidation",
+    "VGN-24 | Editorial, people and taxonomy source mapping",
+    "VGN-25 | Media source inventory and rights",
+    "VGN-26 | Learning source migration plan",
+    "VGN-27 | Commerce and membership source lineage",
+    "VGN-28 | Event and ticket source plan",
+    "VGN-29 | Frontend and editor design plan",
+    "VGN-30 | Separate production cutover",
+    "VGN-31 | Analytics and consent",
+    "VGN-32 | Controlled editorial migration",
+    "VGN-33 | Controlled learning migration",
+    "VGN-34 | Controlled commerce and membership migration",
+    "VGN-35 | Controlled event migration",
+    "VGN-36 | Approved frontend implementation",
+    "VGN-37 | Governance owners and cadence",
+    "VGN-38 | Source-to-Plane governance",
+    "VGN-39 | Product test or visibility evidence",
+    "VGN-40 | Product test or visibility evidence",
+    "VGN-41 | Deferred tunnel investigation",
+    "VGN-42 | Backups, restore and test data safeguards",
+    "VGN-43 | Person and contextual relationship verification",
+    "VGN-44 | Person headings and role queries",
+    "VGN-45 | Representative course enrolment and progress",
+    "VGN-46 | Page quality and accessibility",
+    "VGN-50 | Historical deployment evidence",
+    "VGN-51 | Draft Event frontend",
+    "VGN-52 | Draft homepage",
+    "VGN-53 | Standalone course-product route review",
+    "VGN-54 | Separate cache-key salt incident",
+    "VGN-55 | Audit evidence and source/runtime parity",
+    "VGN-56 | Integrated foundation acceptance",
+    "VGN-57 | Canonical content schema and relationship authority",
+    "VGN-58 | Mense and Vennote identity and role model",
+    "VGN-59 | Shared account, permissions and independent entitlement boundaries",
+    "VGN-60 | Core checkout and order-line fulfilment",
+    "VGN-61 | Member Perks release and full benefit policy",
+    "VGN-62 | Learning and Mentorklas beyond Golden Journey",
+    "VGN-63 | Ticket lifecycle and external event integrations",
+    "VGN-64 | Digital library, reader and app/web entitlements",
+    "VGN-65 | Editorial discovery and commercial placement",
+    "VGN-66 | LIVE, podcasts and media",
+    "VGN-67 | Programmes, editions and participants",
+    "VGN-68 | Competitions, selection and results",
+    "VGN-69 | FluentCRM and communications",
+    "VGN-70 | Jobs, monitoring and reconciliation",
+    "VGN-71 | Comprehensive security and pre-launch hardening",
+    "VGN-72 | Frames tool-output incident",
+    "VGN-73 | Sibling-workspace tool-output incident",
+    "VGN-74 | UNKNOWN"
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+      "sections": "Full register"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§15 owner decision rows, §17 L3306–3442 and §19 L3463–3498"
+    },
+    {
+      "doc": "github:PR#98",
+      "sections": "VGN-57_F-01.1_DECISION_v0.1.1.md, local remote-tracking ref"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "F-01",
+      "name": "Canonical content schema and relationship authority",
+      "domain": "content",
+      "plane": [
+        "VGN-57"
+      ],
+      "plane_state": "Todo",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [],
+      "blocked_by_plane": [],
+      "readiness": "in_progress",
+      "scope": "Canonical content schema and relationship authority",
+      "existing_implementation": "Platform Core owns the seven canonical Topic roots. ACF defines seven Article/Course attribution mappings, and contextual Event and Product roles have separate owners.",
+      "next_action": "Obtain independent review, exact-head CI and acceptance of F-01.1. The decision record identifies a documentation gap only.",
+      "owner_decisions": [],
+      "slices": [
+        {
+          "id": "F-01.1",
+          "title": "Canonical model reconciliation",
+          "plane": "VGN-57",
+          "state": "Open PR",
+          "note": "PR #98 is open. Acceptance is the remaining gate for this documentation-only decision."
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-01",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§9",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "github:PR#98",
+          "loc": "Remaining F-01 delta",
+          "date": "2026-11-28",
+          "note": "Open decision record. Current runtime parity is unknown."
+        }
+      ]
+    },
+    {
+      "id": "F-02",
+      "name": "Mense and Vennote identity and role model",
+      "domain": "identity",
+      "plane": [
+        "VGN-58"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-01"
+      ],
+      "blocked_by_plane": [
+        "VGN-57"
+      ],
+      "readiness": "blocked",
+      "scope": "Mense and Vennote identity and role model",
+      "existing_implementation": "Canonical Person coexists with Medewerker. ACF handles Article/Course roles and existing contextual models handle Event/Product roles.",
+      "next_action": "After F-01 acceptance and scoped authorization, verify contributor reuse and visibility and one Vennote placement with fixtures.",
+      "owner_decisions": [
+        "F-45",
+        "F-46"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-02",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        },
+        {
+          "doc": "github:PR#98",
+          "loc": "Proposed first VGN-58 staging slice",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "F-03",
+      "name": "Shared account, permissions and independent entitlement boundaries",
+      "domain": "identity",
+      "plane": [
+        "VGN-59"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-01"
+      ],
+      "blocked_by_plane": [
+        "VGN-57"
+      ],
+      "readiness": "blocked",
+      "scope": "Shared account, permissions and independent entitlement boundaries",
+      "existing_implementation": "WordPress supplies accounts. WooCommerce, PMPro, Masteriyo and Tickera supply native actions alongside My Voelgoed and Journey Intent.",
+      "next_action": "Define verified account linking, guest claiming, scoped permissions and independent grants. Test isolation using two synthetic identities.",
+      "owner_decisions": [
+        "F-119",
+        "F-121",
+        "F-62"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-03",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-04",
+      "name": "Core checkout and order-line fulfilment",
+      "domain": "commerce",
+      "plane": [
+        "VGN-60"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-03"
+      ],
+      "blocked_by_plane": [
+        "VGN-59"
+      ],
+      "readiness": "blocked",
+      "scope": "Core checkout and order-line fulfilment",
+      "existing_implementation": "WooCommerce owns cart, orders and payment. Native bridges exist, including four reciprocal course/product links at the historical baseline.",
+      "next_action": "Resolve checkout and fulfilment policy, then verify guest and account checkout, payment, line fulfilment, reversals and retries in approved test scope.",
+      "owner_decisions": [
+        "F-62",
+        "F-64"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-04",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-05",
+      "name": "Member Perks release and full benefit policy",
+      "domain": "memberships",
+      "plane": [
+        "VGN-61"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-04"
+      ],
+      "blocked_by_plane": [
+        "VGN-60"
+      ],
+      "readiness": "blocked",
+      "scope": "Member Perks release and full benefit policy",
+      "existing_implementation": "WooCommerce Subscriptions bills, PMPro controls access and Member Perks handles benefits. The historical baseline records seven levels, fourteen variations and disabled execution flags.",
+      "next_action": "Verify release and runtime provenance, approve the benefit matrix and test the full billing, access and benefit lifecycle.",
+      "owner_decisions": [
+        "F-53",
+        "F-54",
+        "F-55"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-05",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-06",
+      "name": "Learning and Mentorklas beyond Golden Journey",
+      "domain": "learning",
+      "plane": [
+        "VGN-62"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-05"
+      ],
+      "blocked_by_plane": [
+        "VGN-61"
+      ],
+      "readiness": "blocked",
+      "scope": "Learning and Mentorklas beyond Golden Journey",
+      "existing_implementation": "Masteriyo supplies learning and four stored reciprocal WooCommerce links. Only the synthetic course had curriculum in the historical snapshot.",
+      "next_action": "Review native learning capabilities and define Mentorklas scope. Verify access, progress, completion and recovery for approved offerings.",
+      "owner_decisions": [
+        "F-70",
+        "F-71",
+        "F-72",
+        "F-73"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-06",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-07",
+      "name": "Ticket lifecycle and external event integrations",
+      "domain": "events",
+      "plane": [
+        "VGN-63"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-05"
+      ],
+      "blocked_by_plane": [
+        "VGN-61"
+      ],
+      "readiness": "blocked",
+      "scope": "Ticket lifecycle and external event integrations",
+      "existing_implementation": "Tickera, Woo Bridge and add-ons supply ticketing. Event Participation handles contributors.",
+      "next_action": "Define issuance, admission, refund and organiser reporting rules. Verify external contracts and reconcile ticket and scan identifiers.",
+      "owner_decisions": [
+        "F-80",
+        "F-81",
+        "F-82",
+        "F-121"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-07",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-08",
+      "name": "Digital library, reader and app/web entitlements",
+      "domain": "commerce",
+      "plane": [
+        "VGN-64"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-05"
+      ],
+      "blocked_by_plane": [
+        "VGN-61"
+      ],
+      "readiness": "blocked",
+      "scope": "Digital library, reader and app/web entitlements",
+      "existing_implementation": "The owner reports an existing reader app. WooCommerce supplies commerce and the reader integration still needs inspection.",
+      "next_action": "Approve licence and digital entitlement rules and prove consistent access and reversal in web and app.",
+      "owner_decisions": [
+        "F-63",
+        "F-119"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-08",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-09",
+      "name": "Editorial discovery and commercial placement",
+      "domain": "content",
+      "plane": [
+        "VGN-65"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-02",
+        "F-05"
+      ],
+      "blocked_by_plane": [
+        "VGN-58",
+        "VGN-61"
+      ],
+      "readiness": "blocked",
+      "scope": "Editorial discovery and commercial placement",
+      "existing_implementation": "Canonical Topics, editorial format and collection, Bricks queries, FCM and legacy consumer mappings are available.",
+      "next_action": "Define commercial placement, editorial publication and featured or related precedence. Verify public and member discovery.",
+      "owner_decisions": [
+        "F-39",
+        "F-40",
+        "F-44",
+        "F-46"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-09",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-10",
+      "name": "LIVE, podcasts and media",
+      "domain": "media",
+      "plane": [
+        "VGN-66"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "Medium",
+      "depends_on": [
+        "F-09"
+      ],
+      "blocked_by_plane": [
+        "VGN-65"
+      ],
+      "readiness": "blocked",
+      "scope": "LIVE, podcasts and media",
+      "existing_implementation": "Existing uitsending records use two observed taxonomy generations. The owner reports Restream and YouTube distribution and replay roles.",
+      "next_action": "Reconcile programme and season identity, publication priority and override, episode URLs and podcast rights and feeds.",
+      "owner_decisions": [
+        "F-25",
+        "F-31",
+        "F-32",
+        "F-34",
+        "F-108",
+        "F-109",
+        "F-110",
+        "F-111",
+        "F-112",
+        "S1-Q12B"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-10",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-11A",
+      "name": "Programmes, editions and participants",
+      "domain": "learning",
+      "plane": [
+        "VGN-67"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "Medium",
+      "depends_on": [
+        "F-02",
+        "F-06"
+      ],
+      "blocked_by_plane": [
+        "VGN-58",
+        "VGN-62"
+      ],
+      "readiness": "blocked",
+      "scope": "Programmes, editions and participants",
+      "existing_implementation": "UNKNOWN",
+      "next_action": "Confirm programme boundaries and review native capabilities. Prove an approved dated run and evergreen offering.",
+      "owner_decisions": [
+        "F-89",
+        "F-90",
+        "F-91",
+        "F-92"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-11A",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-11B",
+      "name": "Competitions, selection and results",
+      "domain": "content",
+      "plane": [
+        "VGN-68"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "Medium",
+      "depends_on": [
+        "F-02",
+        "F-04"
+      ],
+      "blocked_by_plane": [
+        "VGN-58",
+        "VGN-60"
+      ],
+      "readiness": "blocked",
+      "scope": "Competitions, selection and results",
+      "existing_implementation": "The historical registry shows kompetisie and kompetisie_entry. The inspected storage scope had no rows.",
+      "next_action": "Reconcile conflicting registration keys before any change and evaluate native forms for entry, consent, selection and results.",
+      "owner_decisions": [
+        "F-98",
+        "F-99",
+        "F-100",
+        "F-101",
+        "F-102"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-11B",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-12A",
+      "name": "FluentCRM and communications",
+      "domain": "crm",
+      "plane": [
+        "VGN-69"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-03"
+      ],
+      "blocked_by_plane": [
+        "VGN-59"
+      ],
+      "readiness": "blocked",
+      "scope": "FluentCRM and communications",
+      "existing_implementation": "The owner selected FluentCRM, Fluent Forms and FluentSMTP or approved transport. VGN-19 already owns course email.",
+      "next_action": "Define event, contact, consent and delivery rules. Test opt-in, suppression, transactional delivery and retries with synthetic data.",
+      "owner_decisions": [
+        "F-120"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-12A",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-12B",
+      "name": "Jobs, monitoring and reconciliation",
+      "domain": "operations",
+      "plane": [
+        "VGN-70"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [
+        "F-04"
+      ],
+      "blocked_by_plane": [
+        "VGN-60"
+      ],
+      "readiness": "blocked",
+      "scope": "Jobs, monitoring and reconciliation",
+      "existing_implementation": "WP-Cron, Action Scheduler and provider jobs exist. Historical aggregates leave job health unknown.",
+      "next_action": "Define job ownership, visibility, safe retries and escalation. Verify reconciliation using stable identifiers and synthetic failures.",
+      "owner_decisions": [
+        "F-122"
+      ],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-12B",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-13",
+      "name": "Bricks templates/components, editorial/admin workflows and browser QA",
+      "domain": "presentation",
+      "plane": [
+        "VGN-29",
+        "VGN-36",
+        "VGN-20",
+        "VGN-46",
+        "VGN-51",
+        "VGN-52",
+        "VGN-44"
+      ],
+      "plane_state": "Existing",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High",
+      "depends_on": [],
+      "blocked_by_plane": [],
+      "readiness": "gate",
+      "scope": "Bricks templates/components, editorial/admin workflows and browser QA",
+      "existing_implementation": "Bricks, ACSS, Frames and existing templates, queries and components are available. Historical counts describe saved configuration.",
+      "next_action": "Verify approved templates, editor workflows, accessibility and responsive behavior alongside each domain. Review exact draft PR evidence before any recommendation.",
+      "owner_decisions": [],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-13",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        }
+      ]
+    },
+    {
+      "id": "F-00",
+      "name": "Comprehensive security and pre-launch hardening",
+      "domain": "operations",
+      "plane": [
+        "VGN-71",
+        "VGN-72",
+        "VGN-73"
+      ],
+      "plane_state": "Backlog",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "High (deferred)",
+      "depends_on": [
+        "F-07",
+        "F-08",
+        "F-10",
+        "F-11A",
+        "F-11B",
+        "F-12A",
+        "F-12B",
+        "F-13"
+      ],
+      "blocked_by_plane": [
+        "VGN-63",
+        "VGN-64",
+        "VGN-66",
+        "VGN-67",
+        "VGN-68",
+        "VGN-69",
+        "VGN-70",
+        "VGN-36"
+      ],
+      "readiness": "deferred",
+      "scope": "Comprehensive security and pre-launch hardening",
+      "existing_implementation": "The audit records two distinct tool-output incidents. Containment and compromise remain unverified.",
+      "next_action": "Triage incidents separately where safe use requires it. After functional development, complete the approved security audit and verify remediation and restore.",
+      "owner_decisions": [
+        "F-121",
+        "F-122"
+      ],
+      "slices": [
+        {
+          "id": "F-00 incident A",
+          "title": "Frames tool-output incident",
+          "plane": "VGN-72",
+          "state": "Backlog"
+        },
+        {
+          "id": "F-00 incident B",
+          "title": "Sibling-workspace tool-output incident",
+          "plane": "VGN-73",
+          "state": "Backlog"
+        }
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-00",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§15 owner decisions"
+        }
+      ]
+    },
+    {
+      "id": "F-14",
+      "name": "Redundancy review and migration preparation",
+      "domain": "operations",
+      "plane": [
+        "VGN-55",
+        "VGN-23",
+        "VGN-24",
+        "VGN-25",
+        "VGN-26",
+        "VGN-27",
+        "VGN-28",
+        "VGN-29",
+        "VGN-42",
+        "VGN-21"
+      ],
+      "plane_state": "Existing",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "Gated",
+      "depends_on": [],
+      "blocked_by_plane": [],
+      "readiness": "gate",
+      "scope": "Redundancy review and migration preparation",
+      "existing_implementation": "The reconciliation evaluated 42 legacy candidates and proposed 21 register amendments. It established zero removal candidates and one documentation-only archive candidate.",
+      "next_action": "Review the current Legacy Decommission Register and finish source inventories and mappings. Require proven replacements, reversible steps and owner approval for each disposition.",
+      "owner_decisions": [],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-14",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        }
+      ]
+    },
+    {
+      "id": "F-15",
+      "name": "Foundation acceptance; VGN-11 remains VS1-only",
+      "domain": "platform",
+      "plane": [
+        "VGN-56",
+        "VGN-11"
+      ],
+      "plane_state": "Existing",
+      "plane_state_observed_at": "2026-11-25",
+      "priority": "Gate",
+      "depends_on": [],
+      "blocked_by_plane": [],
+      "readiness": "gate",
+      "scope": "Foundation acceptance; VGN-11 remains VS1-only",
+      "existing_implementation": "The documentary inventory is complete and all 13 historical domain assessments remain partial.",
+      "next_action": "Complete per-capability evidence and obtain owner acceptance under VGN-56. Keep bounded VS1 acceptance, migration rehearsal and production cutover separately gated.",
+      "owner_decisions": [],
+      "slices": [],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§3–5, F-15",
+          "date": "2026-11-25"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§17 and §19"
+        }
+      ]
+    }
+  ]
+}
