@@ -149,6 +149,96 @@ function verifyHistory(int $id, string $state): void {
     ensure(finish(worker('read', $id)) === $digest . ':' . $state, 'Fresh HPOS readback failed for ' . $state);
 }
 
+function verifyDeletion(int $id, bool $deferred = false, bool $suppress = false): void {
+    global $wpdb;
+    $order = wc_get_order($id);
+    $note = $order->add_order_note('Deletion fixture');
+    ensure($note > 0, 'Deletion fixture note');
+    $events = [];
+    $before = static function ($deleted, $subject) use ($id, $order, $note, &$events) {
+        if ($deleted === $id) {
+            ensure($subject === $order && get_comment($note) && get_post($id), 'Before-delete state');
+            $events[] = 'before';
+        }
+    };
+    $check = static function () use ($wpdb, $id, $deferred) {
+        $count = static fn($table, $column) => (int) $wpdb->get_var(
+            $wpdb->prepare("SELECT COUNT(*) FROM %i WHERE %i = %d", $table, $column, $id)
+        );
+        ensure(!$count($wpdb->prefix . 'wc_orders', 'id') && !$count($wpdb->prefix . 'woocommerce_order_items', 'order_id'),
+            'HPOS order or items survived');
+        ensure(!$count($wpdb->comments, 'comment_post_ID'), 'Order notes survived permanent deletion');
+        ensure(get_post_type($id) === ($deferred ? 'shop_order' : false), 'Unexpected backup post');
+        $meta = $wpdb->get_results($wpdb->prepare(
+            "SELECT meta_key, meta_value FROM {$wpdb->prefix}wc_orders_meta WHERE order_id = %d", $id
+        ), ARRAY_A);
+        ensure($meta === ($deferred ? [['meta_key' => '_deleted_from', 'meta_value' => 'orders_table']] : []),
+            'Unexpected residual metadata or deferred deletion marker');
+    };
+    $after = static function ($deleted) use ($id, $check, &$events) {
+        if ($deleted === $id) {
+            $check();
+            $events[] = 'after';
+        }
+    };
+    add_action('woocommerce_before_delete_order', $before, 10, 2);
+    add_action('woocommerce_delete_order', $after, PHP_INT_MIN);
+    try {
+        if ($suppress) {
+            $order->get_data_store()->delete($order, ['force_delete' => true, 'suppress_filters' => true]);
+        } else {
+            $order->delete(true);
+        }
+        ensure($order->get_id() === 0 && $events === ($suppress ? [] : ['before', 'after']), 'Deletion callbacks');
+        $check();
+    } finally {
+        remove_action('woocommerce_before_delete_order', $before);
+        remove_action('woocommerce_delete_order', $after, PHP_INT_MIN);
+    }
+}
+
+function verifyNativeDeletion(int $paidId): void {
+    $option = 'woocommerce_custom_orders_table_data_sync_enabled';
+    $original = get_option($option);
+    try {
+        update_option($option, 'no');
+        $ordinary = wc_create_order();
+        $id = $ordinary->get_id();
+        $note = $ordinary->add_order_note('Keep through trash');
+        $stop = static function () { throw new StoppedWriter(); };
+        add_action('woocommerce_before_delete_order', $stop);
+        try {
+            blocked(fn() => $ordinary->delete(true));
+        } finally {
+            remove_action('woocommerce_before_delete_order', $stop);
+        }
+        ensure(wc_get_order($id) && get_comment($note) && get_post($id), 'Interrupted delete removed data');
+        $ordinary->delete(false);
+        ensure(wc_get_order($id)->has_status('trash') && get_comment($note)
+            && get_post_type($id) === 'shop_order_placehold', 'Trash must preserve note and placeholder');
+        verifyDeletion($id);
+        verifyDeletion($paidId);
+
+        update_option($option, 'yes');
+        $parent = wc_create_order();
+        $refund = new WC_Order_Refund();
+        $refund->set_parent_id($parent->get_id());
+        $refundId = $refund->save();
+        ensure(get_post_type($parent->get_id()) === 'shop_order' && get_post_type($refundId) === 'shop_order_refund',
+            'Expected synchronized parent and refund');
+        verifyDeletion($parent->get_id());
+        ensure(!wc_get_order($refundId) && !get_post($refundId), 'Native child refund deletion');
+
+        $backup = wc_create_order()->get_id();
+        ensure(get_post_type($backup) === 'shop_order', 'Expected full backup');
+        update_option($option, 'no');
+        verifyDeletion($backup, true, true);
+    } finally {
+        update_option($option, $original);
+    }
+    echo "HPOS trash, permanent deletion, callbacks, refund and deferred backup passed.\n";
+}
+
 $mode = $argv[2] ?? 'suite';
 $id = (int) ($argv[3] ?? 0);
 if ($mode === 'read') {
@@ -285,6 +375,7 @@ if ($mode === 'read') {
         $order->update_status('completed');
         ensure(wc_get_order($id)->has_status('completed') && finish(worker('read', $id)) === $digest . ':paid'
             && wc_get_product($item->get_product_id())->get_stock_quantity() === 8, 'Ordinary fulfilment');
+        verifyNativeDeletion($id);
         echo "HPOS history preserved across issued, rejected, declined, conflict, interrupted applying and paid states.\n";
         echo "Native registration, HPOS writes, lease takeover, concurrent completion and stock passed.\n";
     }
