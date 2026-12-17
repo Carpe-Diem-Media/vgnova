@@ -1,0 +1,63 @@
+%root% .c-campaign__content,
+%root% .c-purchase-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+    container-type: inline-size;
+}
+%root% .c-purchase-panel,
+%root% .c-discovery__card {
+    display: grid;
+    align-items: start;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: 1px solid var(--base-light);
+    border-radius: var(--radius-m);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+%root% .c-purchase-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    margin-block: 0;
+}
+%root% .c-purchase-panel__body,
+%root% .product-card__info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+%root% .c-purchase-panel__body > * { margin-block: 0; max-width: 100%; }
+%root% .c-purchase-panel img,
+%root% .product-card__image,
+%root% .product-card__image img {
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+    max-height: 20rem;
+}
+%root% .c-purchase-panel :is(select, table) { max-width: 100%; }
+%root% .c-purchase-panel :is(form.cart, .variations_button) { flex-wrap: wrap; }
+%root% .c-purchase-panel:has(.single_variation .woocommerce-variation-price:not(:empty)):has(.variation_id:not([value="0"],[value=""])) .wp-block-woocommerce-product-price { display: none; }
+%root% .c-discovery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gap);
+}
+%root% .c-discovery__card { grid-template-rows: auto 1fr; align-items: stretch; }
+%root% .product-card__image { aspect-ratio: 4/3; }
+%root% .product-card__price-row { flex-direction: row; flex-wrap: wrap; gap: var(--space-xs); }
+%root% .product-card__btn { margin-block-start: auto; }
+%root% :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@container (max-width: 58em) {
+    %root% .c-discovery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 40em) {
+    %root% .c-purchase-panel,
+    %root% .c-discovery__grid { grid-template-columns: minmax(0, 1fr); }
+    %root% .c-discovery__card { grid-template-columns: 30% minmax(0, 1fr); grid-template-rows: auto; }
+    %root% .c-purchase-panel .variations :is(th, td) { display: block; width: 100%; }
+}
+%root% .c-purchase-panel__prompt { display: none; }
+%root% .c-purchase-panel__body:has(.variations select option[value=""]:checked) .c-purchase-panel__prompt { display: block; }
