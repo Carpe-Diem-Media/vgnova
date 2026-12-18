@@ -70,7 +70,10 @@ try {
             '--dump-dom', pathToFileURL(html).href]);
         const receipt = dom.match(/<pre id="receipts">([^<]+)<\/pre>/);
         assert.ok(receipt, 'Chromium did not execute the detached fixture');
-        for (const row of JSON.parse(receipt[1])) {
+        const rows = JSON.parse(receipt[1]);
+        assert.deepEqual(rows.map(({name}) => name).sort(), ['A', 'B', 'narrow', 'one'],
+            width + 'px: missing, duplicate or unexpected browser scenario');
+        for (const row of rows) {
             const {cards, container:c, name} = row;
             const check = (ok, reason) => { if (!ok) failures.push(width + 'px ' + name + ': ' + reason); };
             const cWidth = (name === 'narrow' ? 280 : width);
