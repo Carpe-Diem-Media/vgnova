@@ -20,6 +20,14 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     margin-block: 0;
 }
+/* Only a pair changes composition. One panel retains its media/form split. */
+%root% .c-purchase-panels:has(> .c-purchase-panel ~ .c-purchase-panel) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+}
+%root% .c-purchase-panels:has(> .c-purchase-panel ~ .c-purchase-panel) > .c-purchase-panel {
+    grid-template-columns: minmax(0, 1fr);
+}
 %root% .c-purchase-panel__body,
 %root% .product-card__info {
     display: flex;

@@ -23,6 +23,8 @@ The simple and variation button templates use the same posted quantity before in
 
 ## Qualification and recovery
 
+[Detached pair-layout correction and saved-block checks](../../docs/development/vgn86-campaign-layout-qualification.md) document the local regression, reproduction commands and the native checks still required.
+
 Run the two campaign tests through site-code/bin/check-source.sh. Detached PHP 8.5 / WooCommerce 11.3.1 template and handler tests used a recording cart, simulated validation and an extension default. Values are simple, variable and unrelated simple. GET was 2/3/2. Native POST repeated the submitted quantity across all three. Corrected accepted requests produced 4/3/4 and 2/6/6, rejected requests 5/3/5 and 2/7/7. Only accepted requests reached the recording cart. WordPress parsed both page orders. This does not prove editor round trips, actual hook loading or hydrated behavior.
 
 - Save and reopen A and B independently, change one eligible selection at a time and restore it. Compare parsed slots, untouched page hashes, revisions, template precedence and all four existing consumers. Confirm no invalid blocks and no synchronization loss.
