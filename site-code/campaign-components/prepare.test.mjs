@@ -7,6 +7,16 @@ const bindings = [811,812,101,202,303];
 for (const bad of [bindings, [811,811,101,202,303,101], [...bindings,101,101], [...bindings,0]]) {
     assert.notEqual(run(...bad).status, 0);
 }
+// A manifest is reviewed against inventoried WP IDs. Reject alternate spellings
+// before binding any of the page, purchase or discovery identifiers.
+for (const [index, alias] of [[0,'8.11e2'],[1,'0x32c'],[2,'+101'],[3,'0202'],
+    [4,'303.0'],[5,' 101'],[6,'202\n'],[0,'9007199254740993']]) {
+    const args = [...bindings,'101','202'];
+    args[index] = alias;
+    const rejected = run(...args);
+    assert.notEqual(rejected.status,0,`accepted non-canonical ID: ${JSON.stringify(alias)}`);
+    assert.strictEqual(rejected.stdout,'','invalid input must not emit review material');
+}
 const result = run(...bindings,303,101);
 assert.equal(result.status,0,result.stderr);
 const {pages,template,snippet} = JSON.parse(result.stdout);

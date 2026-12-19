@@ -8,7 +8,7 @@ This package writes only to stdout. It is a review manifest, not an importer. Th
 
 1. Obtain separate approval for contained LocalWP startup and creation of exactly two new, empty staging drafts on vgnova-local-10039 (nAZNpFs99). Give VGN-86 · Veldtog A and VGN-86 · Veldtog B distinct passwords through WordPress before any frontend exposure. Keep passwords out of source, exports and evidence. Verify anonymous denial including discovery. No reuse of old pilot IDs.
 2. Inventory assigned IDs, revisions, existing media and published, visible, unprotected physical products. S1 and S2 must be simple, V1 variable. Exclude providers, courses, tickets, subscriptions, downloads, virtual items, duplicate parents, other forms, shared attribute controls and ambiguous destinations. Recheck eligibility after product edits. Use up to four reviewed discovery products with native product destinations. Stop for separate fixture approval if coverage is missing.
-3. Generate the exact proposed changes offline from the repository root. The first two arguments are the new page IDs. The trailing ordered list must contain one to four product IDs.
+3. Generate the exact proposed changes offline from the repository root. The first two arguments are the new page IDs. The trailing ordered list must contain one to four product IDs. Enter every ID exactly as its positive decimal WordPress identifier (for example, 811, not 0811 or 8.11e2). Alternate spellings and out-of-range integers are rejected without generating a manifest.
 
        node site-code/campaign-components/prepare.mjs A B S1 V1 S2 CARD1 [CARD2 CARD3 CARD4]
 

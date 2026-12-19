@@ -1,12 +1,13 @@
 // Offline only. Emit review material, never write to WordPress.
 import {readFileSync} from 'node:fs';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
-const ids = process.argv.slice(2).map(Number);
+const rawIds = process.argv.slice(2);
+const ids = rawIds.map(Number);
 const [a, b, simple, variable, second, ...cards] = ids;
-if (!cards.length || cards.length > 4 || ids.some(id => !Number.isSafeInteger(id) || id <= 0)
+if (!cards.length || cards.length > 4 || ids.some((id, i) => !Number.isSafeInteger(id) || id <= 0 || String(id) !== rawIds[i])
     || new Set(ids.slice(0, 5)).size !== 5 || new Set(cards).size !== cards.length
     || cards.includes(a) || cards.includes(b)) {
-    throw Error('Expected two distinct page IDs, three distinct product IDs (S1 V1 S2) and 1–4 discovery IDs');
+    throw Error('Expected two distinct page IDs, three distinct product IDs (S1 V1 S2) and 1–4 discovery IDs, each written in canonical positive decimal notation');
 }
 
 function panel(productId, slot) {
