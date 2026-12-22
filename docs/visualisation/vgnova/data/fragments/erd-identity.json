@@ -1,0 +1,3072 @@
+{
+  "fragment": "erd-identity",
+  "agent_notes": [
+    "The parent review counts one current Event and two legacy profile links. A second stored owner is a revision.",
+    "A stale derived Course reference does not prove a broken Person section. Synthetic links and excluded legacy fixtures do not establish real contributor assignments.",
+    "Both broadcast taxonomy generations have stored evidence. The canonical series model and attribution policy remain open."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§4.3, §4.12, §5.6, §5.9–5.13, §6"
+    },
+    {
+      "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+      "sections": "MP-01–04 and I-01–03"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Reports 04, 08–10 corrections"
+    },
+    {
+      "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+      "sections": "§2–3"
+    },
+    {
+      "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+      "sections": "ACF activation and relationship contract"
+    },
+    {
+      "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+      "sections": "Relationship storage, roles and pair validation"
+    },
+    {
+      "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+      "sections": "Relationship identity, roles and source Event"
+    },
+    {
+      "doc": "docs/architecture/PRODUCT_CONTRIBUTION_HANDOFF.md",
+      "sections": "Role vocabulary and boundaries"
+    },
+    {
+      "doc": "docs/architecture/PERSON_MIGRATION_ARCHITECTURE_v1.1.0.md",
+      "sections": "Profile identity and migration exclusions"
+    },
+    {
+      "doc": "docs/evaluation/04_ACF_RELATIONSHIPS_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/evaluation/10_CONTENT_EDITORIAL_v0.1.0.md",
+      "sections": "Relationship facts and storage"
+    },
+    {
+      "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-amendment_v0.1.1.md",
+      "sections": "Editor and publication guards"
+    },
+    {
+      "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-amendment_v0.1.2.md",
+      "sections": "Editor and publication guards"
+    }
+  ],
+  "components": [
+    {
+      "id": "entity:woo-order-line",
+      "name": "WooCommerce order line",
+      "domain": "commerce",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "WooCommerce",
+      "details": {
+        "storage": "WooCommerce order-item and order-item-meta tables",
+        "owner": "WooCommerce"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Order and fulfilment boundaries",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:fulfilment",
+      "name": "Line fulfilment",
+      "domain": "commerce",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Destination provider",
+      "details": {
+        "storage": "Provider-specific records. No unified store evidenced.",
+        "owner": "Destination provider"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Payment → order line → fulfilment",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:pmpro-membership",
+      "name": "PMPro membership",
+      "domain": "memberships",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "PMPro",
+      "details": {
+        "storage": "PMPro level and user membership tables",
+        "owner": "PMPro"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/07_MEMBERSHIPS_v0.1.0.md",
+          "loc": "Membership authority and restriction tables",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:member-benefit",
+      "name": "Member benefit",
+      "domain": "memberships",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Voelgoed Member Perks",
+      "details": {
+        "storage": "vg_perk CPT and ACF postmeta",
+        "owner": "Voelgoed Member Perks"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 Perks configuration and execution",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:benefit-claim",
+      "name": "Benefit claim",
+      "domain": "memberships",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Voelgoed Member Perks",
+      "details": {
+        "storage": "Member Perks claim ledger",
+        "owner": "Voelgoed Member Perks"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 Claim ledger and feature flags",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:entitlement",
+      "name": "Entitlement",
+      "domain": "memberships",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "PMPro and domain providers",
+      "details": {
+        "storage": "Provider-specific access state. Reader storage UNKNOWN.",
+        "owner": "PMPro and domain providers"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Billing and Course dependencies",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:masteriyo-enrolment",
+      "name": "Masteriyo enrolment",
+      "domain": "learning",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Masteriyo",
+      "details": {
+        "storage": "Masteriyo user-course table",
+        "owner": "Masteriyo"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "Learner, progress, certificate and benefit aggregates",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:masteriyo-section",
+      "name": "Masteriyo section",
+      "domain": "learning",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Masteriyo",
+      "details": {
+        "storage": "mto-section CPT",
+        "owner": "Masteriyo"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L168–173",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:masteriyo-lesson",
+      "name": "Masteriyo lesson",
+      "domain": "learning",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Masteriyo",
+      "details": {
+        "storage": "mto-lesson CPT",
+        "owner": "Masteriyo"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L168–173",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:masteriyo-progress",
+      "name": "Masteriyo progress",
+      "domain": "learning",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Masteriyo",
+      "details": {
+        "storage": "Masteriyo course progress records",
+        "owner": "Masteriyo"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L114–125",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:ticket-type",
+      "name": "Ticket type",
+      "domain": "events",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Tickera",
+      "details": {
+        "storage": "tc_tickets CPT and postmeta",
+        "owner": "Tickera"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L48, L91–104",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:ticket-instance",
+      "name": "Ticket instance",
+      "domain": "events",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Tickera",
+      "details": {
+        "storage": "tc_tickets_instances CPT and postmeta",
+        "owner": "Tickera"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L49, L110–125",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:attendee",
+      "name": "Attendee",
+      "domain": "events",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Tickera",
+      "details": {
+        "storage": "Attendee data on tc_tickets_instances",
+        "owner": "Tickera"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L49, L110–125",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "entity:admission-check-in",
+      "name": "Admission and check-in",
+      "domain": "events",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Tickera",
+      "details": {
+        "storage": "tc_checkins postmeta on the ticket instance",
+        "owner": "Tickera"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Events report 09, attendance getter",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:broadcast-series",
+      "name": "Broadcast series",
+      "domain": "media",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "UNKNOWN",
+      "details": {
+        "storage": "broadcast_series and uitsending_series taxonomy generations. Canonical storage unresolved.",
+        "owner": "UNKNOWN"
+      },
+      "status": {
+        "visual": "decision",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Broadcast and DC-16/17",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:broadcast-episode",
+      "name": "Broadcast episode",
+      "domain": "media",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "WordPress and ACF",
+      "details": {
+        "storage": "uitsending CPT and ACF postmeta",
+        "owner": "WordPress and ACF"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Broadcast, E60/E100/E101",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:podcast-episode",
+      "name": "Podcast episode",
+      "domain": "media",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "UNKNOWN",
+      "details": {
+        "storage": "UNKNOWN",
+        "owner": "UNKNOWN"
+      },
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Podcast derivative",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:digital-library-item",
+      "name": "Digital library item",
+      "domain": "commerce",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "UNKNOWN",
+      "details": {
+        "storage": "UNKNOWN",
+        "owner": "UNKNOWN"
+      },
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-01, §27.2 cross-check",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "entity:vennoot-placement",
+      "name": "Vennote placement",
+      "domain": "commerce",
+      "type": "entity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "UNKNOWN",
+      "details": {
+        "storage": "Legacy category mapping and manual/hide configuration. Canonical placement store UNKNOWN.",
+        "owner": "UNKNOWN"
+      },
+      "status": {
+        "visual": "decision",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-03 and MP-04",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:wp-user",
+      "name": "WordPress user",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "WordPress",
+      "details": {
+        "storage": "WordPress users and usermeta tables",
+        "owner": "WordPress",
+        "created_by": "WordPress account creation and Woo registration where enabled",
+        "linkage": "Provider associations use the local WordPress user ID where documented. Legacy ownership verification is separate.",
+        "linkage_policy": "documented",
+        "decision_id": "I-01/I-02"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12, E115/E116",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:woo-customer",
+      "name": "WooCommerce customer",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "WooCommerce",
+      "details": {
+        "storage": "WordPress user for registered customer. Guest order data stays on the Woo order.",
+        "owner": "WooCommerce",
+        "created_by": "WooCommerce account registration or guest checkout",
+        "linkage": "WordPress user via Woo order customer ID for account-linked orders",
+        "linkage_policy": "documented",
+        "decision_id": "I-01/C-03"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Checkout and account settings",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-01",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:pmpro-member",
+      "name": "PMPro member",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "PMPro",
+      "details": {
+        "storage": "PMPro user membership tables",
+        "owner": "PMPro",
+        "created_by": "PMPro membership integration or provider actions",
+        "linkage": "WordPress user via PMPro user membership association",
+        "linkage_policy": "documented",
+        "decision_id": "I-01"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 and §6 Billing → membership → perk",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:masteriyo-learner",
+      "name": "Masteriyo learner",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Masteriyo",
+      "details": {
+        "storage": "WordPress user and Masteriyo user-course table",
+        "owner": "Masteriyo",
+        "created_by": "Masteriyo enrolment path, including native Woo integration",
+        "linkage": "WordPress user via the user-course user ID",
+        "linkage_policy": "documented",
+        "decision_id": "I-01"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L116–125, L176–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "ident:tickera-attendee",
+      "name": "Tickera attendee",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Tickera",
+      "details": {
+        "storage": "Attendee fields on ticket-instance CPT",
+        "owner": "Tickera",
+        "created_by": "Tickera or Woo Bridge ticket issuance",
+        "linkage": "Ticket instance links to the order. Person-to-account key UNKNOWN.",
+        "linkage_policy": "unresolved",
+        "decision_id": "I-01/I-02"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L110–125",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-01/I-02",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:canonical-person",
+      "name": "Canonical Person",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "Voelgoed Platform Core and ACF",
+      "details": {
+        "storage": "person CPT and ACF postmeta",
+        "owner": "Voelgoed Platform Core and ACF",
+        "created_by": "Mense editorial workflow",
+        "linkage": "Approved legacy profile mappings preserve provenance. A customer account does not automatically create a public Person profile.",
+        "linkage_policy": "unresolved",
+        "decision_id": "MP-01/MP-02 and I-02",
+        "role_mappings": {
+          "primary_author": "Primary Author",
+          "additional_authors": "Additional Authors",
+          "expert_contributors": "Expert Contributors",
+          "reviewed_by": "Reviewed By",
+          "lead_instructor": "Lead Instructor",
+          "additional_instructors": "Additional Instructors",
+          "experts": "Experts"
+        },
+        "contextual_models": "Event Participation and Product Contribution own distinct contextual roles, display order and relationship lifecycle. Each model validates its own Event or Product and Person pair. Event roles do not establish Product roles."
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-01/02, §6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27.2 cross-check",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PERSON_MIGRATION_ARCHITECTURE_v1.1.0.md",
+          "loc": "Approved scope and exclusions",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:legacy-medewerker",
+      "name": "Legacy Medewerker",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "ACF",
+      "details": {
+        "storage": "medewerker CPT and ACF postmeta",
+        "owner": "ACF",
+        "created_by": "Legacy editorial profile workflow",
+        "linkage": "Canonical Person only via reviewed migration mapping. Mechanical global-role conversion is excluded.",
+        "linkage_policy": "unresolved",
+        "decision_id": "MP-01/MP-02"
+      },
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 and §6 Person relationships",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:vennoot",
+      "name": "Vennoot",
+      "domain": "identity",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "ACF and Vennote editorial workflow",
+      "details": {
+        "storage": "vennoot CPT and ACF postmeta",
+        "owner": "ACF and Vennote editorial workflow",
+        "created_by": "Vennote editorial workflow",
+        "linkage": "CRM identity linkage UNKNOWN. One-off promotion attribution remains open.",
+        "linkage_policy": "unresolved",
+        "decision_id": "MP-03/MP-04"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-03/04",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "ident:fluentcrm-contact",
+      "name": "FluentCRM contact",
+      "domain": "crm",
+      "type": "identity",
+      "classification": "logical",
+      "layer": "data_model",
+      "owner": "FluentCRM",
+      "details": {
+        "storage": "FluentCRM contact store. Exact table/key UNKNOWN.",
+        "owner": "FluentCRM",
+        "created_by": "UNKNOWN",
+        "linkage": "Exact WordPress identity linkage and consent handling unresolved.",
+        "linkage_policy": "unresolved",
+        "decision_id": "I-03"
+      },
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-03",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 I-03",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel:post--primary_author--person",
+      "source": "cpt:post",
+      "target": "cpt:person",
+      "label": "primary_author",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..1 per source",
+      "authority": "Article ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:post--additional_authors--person",
+      "source": "cpt:post",
+      "target": "cpt:person",
+      "label": "additional_authors",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..n per source",
+      "authority": "Article ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:post--expert_contributors--person",
+      "source": "cpt:post",
+      "target": "cpt:person",
+      "label": "expert_contributors",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..n per source",
+      "authority": "Article ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:post--reviewed_by--person",
+      "source": "cpt:post",
+      "target": "cpt:person",
+      "label": "reviewed_by",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..n per source",
+      "authority": "Article ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:mto-course--lead_instructor--person",
+      "source": "cpt:mto-course",
+      "target": "cpt:person",
+      "label": "lead_instructor",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..1 per source",
+      "authority": "Course ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:mto-course--additional_instructors--person",
+      "source": "cpt:mto-course",
+      "target": "cpt:person",
+      "label": "additional_instructors",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..n per source",
+      "authority": "Course ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:mto-course--experts--person",
+      "source": "cpt:mto-course",
+      "target": "cpt:person",
+      "label": "experts",
+      "type": "relates_to",
+      "mechanism": "acf_bidirectional",
+      "direction": "bidirectional",
+      "cardinality": "0..n per source",
+      "authority": "Course ACF",
+      "editable": "mixed",
+      "consumer": "Article 372 or Course 1733 and Person 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ content/course",
+          "date": null
+        },
+        {
+          "doc": "docs/superpowers/specs/2026-10-27-simple-person-relationship-architecture-design_v0.1.0.md",
+          "loc": "§2–3",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/NATIVE_PERSON_RELATIONSHIPS_RUNTIME_ACTIVATION_v1.0.0.md",
+          "loc": "ACF activation and relationship contract",
+          "date": null
+        }
+      ],
+      "note": "Editors write the forward field. ACF maintains the hidden reverse field."
+    },
+    {
+      "id": "rel:tc_events--relates_to--event_participation",
+      "source": "cpt:tc_events",
+      "target": "cpt:event_participation",
+      "label": "Contextual records",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "0..n per source",
+      "authority": "Voelgoed Platform Core",
+      "editable": "derived",
+      "consumer": "Event template 774",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "The junction stores the source reference. The current reconciliation records zero canonical rows."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ],
+      "note": "The junction stores the source reference. The current reconciliation records zero canonical rows."
+    },
+    {
+      "id": "rel:event_participation--relates_to--person",
+      "source": "cpt:event_participation",
+      "target": "cpt:person",
+      "label": "Assigned Person",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "1 per junction",
+      "authority": "Voelgoed Platform Core",
+      "editable": "editable",
+      "consumer": "Event template 774",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:event_participation--relates_to--event_role",
+      "source": "cpt:event_participation",
+      "target": "tax:event_role",
+      "label": "Contextual roles",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per Event participation",
+      "authority": "Voelgoed Platform Core",
+      "editable": "editable",
+      "consumer": "Event template 774",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:canonical-person--relates_to--event_participation",
+      "source": "ident:canonical-person",
+      "target": "cpt:event_participation",
+      "label": "Reverse contextual lookup",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "0..n per Person",
+      "authority": "Voelgoed Platform Core",
+      "editable": "derived",
+      "consumer": "Event template 774",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/EVENT_PARTICIPATION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:product--relates_to--product_contribution",
+      "source": "cpt:product",
+      "target": "cpt:product_contribution",
+      "label": "Contextual records",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "0..n per source",
+      "authority": "Voelgoed Platform Core",
+      "editable": "derived",
+      "consumer": "Product template 124 and Person template 1734",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "The junction stores the source reference. The current reconciliation records zero canonical rows."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ],
+      "note": "The junction stores the source reference. The current reconciliation records zero canonical rows."
+    },
+    {
+      "id": "rel:product_contribution--relates_to--person",
+      "source": "cpt:product_contribution",
+      "target": "cpt:person",
+      "label": "Assigned Person",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "1 per junction",
+      "authority": "Voelgoed Platform Core",
+      "editable": "editable",
+      "consumer": "Product template 124 and Person template 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:product_contribution--relates_to--product_role",
+      "source": "cpt:product_contribution",
+      "target": "tax:product_role",
+      "label": "Contextual roles",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "1..n per Product contribution",
+      "authority": "Voelgoed Platform Core",
+      "editable": "editable",
+      "consumer": "Product template 124 and Person template 1734",
+      "views": [
+        "erd",
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:canonical-person--relates_to--product_contribution",
+      "source": "ident:canonical-person",
+      "target": "cpt:product_contribution",
+      "label": "Reverse contextual lookup",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "0..n per Person",
+      "authority": "Voelgoed Platform Core",
+      "editable": "derived",
+      "consumer": "Product template 124 and Person template 1734",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ event/product",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PRODUCT_CONTRIBUTION_IMPLEMENTATION.md",
+          "loc": "Endpoints, roles and relationship identity",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:mto-course--native-course-product--product",
+      "source": "cpt:mto-course",
+      "target": "cpt:product",
+      "label": "_wc_product_id / _masteriyo_course_id",
+      "type": "relates_to",
+      "mechanism": "wp_postmeta",
+      "direction": "bidirectional",
+      "cardinality": "0..1 in either direction",
+      "authority": "Masteriyo Woo integration",
+      "editable": "editable",
+      "consumer": "Woo and Masteriyo checkout",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Four reciprocal pairs were observed. Stored pairs do not establish enrolment provenance."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.11 and §6 Course ↔ Woo",
+          "date": null
+        },
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L98–113",
+          "date": "2026-11-19"
+        }
+      ],
+      "note": "Four reciprocal pairs were observed. Stored pairs do not establish enrolment provenance."
+    },
+    {
+      "id": "rel:shop_order--relates_to--woo-order-line",
+      "source": "cpt:shop_order",
+      "target": "entity:woo-order-line",
+      "label": "Order items",
+      "type": "relates_to",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "0..n per order",
+      "authority": "WooCommerce",
+      "editable": "mixed",
+      "consumer": "Woo order and fulfilment adapters",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Order inventory and fulfilment",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:woo-order-line--flows_to--fulfilment",
+      "source": "entity:woo-order-line",
+      "target": "entity:fulfilment",
+      "label": "Provider fulfilment",
+      "type": "flows_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Woo order line and destination provider",
+      "editable": "derived",
+      "consumer": "Tickera, Masteriyo, reader and PMPro",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "A completed order alone does not prove every line granted its intended rights."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Payment → order line → fulfilment",
+          "date": null
+        }
+      ],
+      "note": "A completed order alone does not prove every line granted its intended rights."
+    },
+    {
+      "id": "rel:shop_subscription--grants--pmpro-membership",
+      "source": "cpt:shop_subscription",
+      "target": "entity:pmpro-membership",
+      "label": "Mapped membership access",
+      "type": "grants",
+      "mechanism": "hook",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Woo Subscriptions billing and PMPro Woo mapping",
+      "editable": "derived",
+      "consumer": "PMPro",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Saved mappings exist. Paid-through cancellation and grace behavior remain unverified."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 and §6 Billing → membership → perk",
+          "date": null
+        }
+      ],
+      "note": "Saved mappings exist. Paid-through cancellation and grace behavior remain unverified."
+    },
+    {
+      "id": "rel:pmpro-membership--relates_to--member-benefit",
+      "source": "entity:pmpro-membership",
+      "target": "entity:member-benefit",
+      "label": "Programme and tier eligibility",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "PMPro and Member Perks",
+      "editable": "derived",
+      "consumer": "Member Perks eligibility resolver",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 and §6 Billing → membership → perk",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:member-benefit--relates_to--benefit-claim",
+      "source": "entity:member-benefit",
+      "target": "entity:benefit-claim",
+      "label": "Claim ledger entry",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "0..n per benefit",
+      "authority": "Voelgoed Member Perks",
+      "editable": "derived",
+      "consumer": "Member Perks claim services",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 Claim ledger and execution flags",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:pmpro-membership--grants--entitlement",
+      "source": "entity:pmpro-membership",
+      "target": "entity:entitlement",
+      "label": "Membership access",
+      "type": "grants",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "PMPro",
+      "editable": "derived",
+      "consumer": "Restriction and benefit consumers",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10 and §6 Billing → membership → perk",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:mto-course--relates_to--masteriyo-enrolment",
+      "source": "cpt:mto-course",
+      "target": "entity:masteriyo-enrolment",
+      "label": "User-course association",
+      "type": "relates_to",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "0..n per Course",
+      "authority": "Masteriyo",
+      "editable": "derived",
+      "consumer": "Masteriyo",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L116–125 and L168–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:mto-course--relates_to--masteriyo-section",
+      "source": "cpt:mto-course",
+      "target": "entity:masteriyo-section",
+      "label": "Course curriculum",
+      "type": "relates_to",
+      "mechanism": "post_parent",
+      "direction": "forward",
+      "cardinality": "0..n per Course",
+      "authority": "Masteriyo",
+      "editable": "editable",
+      "consumer": "Masteriyo",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L116–125 and L168–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:masteriyo-section--relates_to--masteriyo-lesson",
+      "source": "entity:masteriyo-section",
+      "target": "entity:masteriyo-lesson",
+      "label": "Section lessons",
+      "type": "relates_to",
+      "mechanism": "post_parent",
+      "direction": "forward",
+      "cardinality": "0..n per Section",
+      "authority": "Masteriyo",
+      "editable": "editable",
+      "consumer": "Masteriyo",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L116–125 and L168–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:mto-course--relates_to--masteriyo-progress",
+      "source": "cpt:mto-course",
+      "target": "entity:masteriyo-progress",
+      "label": "Course progress",
+      "type": "relates_to",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "0..n per Course",
+      "authority": "Masteriyo",
+      "editable": "derived",
+      "consumer": "Masteriyo",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L116–125 and L168–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:fulfilment--grants--masteriyo-enrolment",
+      "source": "entity:fulfilment",
+      "target": "entity:masteriyo-enrolment",
+      "label": "Course grant and order lineage",
+      "type": "grants",
+      "mechanism": "hook",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Masteriyo Woo integration",
+      "editable": "derived",
+      "consumer": "Masteriyo access",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Course ↔ Woo / membership",
+          "date": null
+        },
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "L175–178",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:tc_events--relates_to--ticket-type",
+      "source": "cpt:tc_events",
+      "target": "entity:ticket-type",
+      "label": "Ticket event reference",
+      "type": "relates_to",
+      "mechanism": "wp_postmeta",
+      "direction": "forward",
+      "cardinality": "0..n per Event",
+      "authority": "Tickera",
+      "editable": "editable",
+      "consumer": "Tickera ticket inventory",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L91–104",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:woo-order-line--flows_to--ticket-instance",
+      "source": "entity:woo-order-line",
+      "target": "entity:ticket-instance",
+      "label": "Woo Bridge issues by line quantity",
+      "type": "flows_to",
+      "mechanism": "hook",
+      "direction": "forward",
+      "cardinality": "0..n per line",
+      "authority": "Tickera Woo Bridge",
+      "editable": "derived",
+      "consumer": "Tickera ticket administration",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L110–125",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.12 and §6 Ticket → attendee",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:ticket-instance--relates_to--attendee",
+      "source": "entity:ticket-instance",
+      "target": "entity:attendee",
+      "label": "Per-attendee ticket data",
+      "type": "relates_to",
+      "mechanism": "wp_postmeta",
+      "direction": "forward",
+      "cardinality": "1 attendee record context per instance",
+      "authority": "Tickera",
+      "editable": "mixed",
+      "consumer": "Ticket issuance and listing",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L49, L110–125",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:ticket-instance--relates_to--admission-check-in",
+      "source": "entity:ticket-instance",
+      "target": "entity:admission-check-in",
+      "label": "Check-in history",
+      "type": "relates_to",
+      "mechanism": "wp_postmeta",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Tickera",
+      "editable": "derived",
+      "consumer": "Fast Check-in and EventSales",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "The parent review distinguishes sold-ticket counts from admission and records no external scan proof."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Ticket → attendee → scan → report",
+          "date": null
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "Events report 09",
+          "date": null
+        }
+      ],
+      "note": "The parent review distinguishes sold-ticket counts from admission and records no external scan proof."
+    },
+    {
+      "id": "rel:post--relates_to--content_topic",
+      "source": "cpt:post",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:mto-course--relates_to--content_topic",
+      "source": "cpt:mto-course",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:product--relates_to--content_topic",
+      "source": "cpt:product",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:tc_events--relates_to--content_topic",
+      "source": "cpt:tc_events",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:uitsending--relates_to--content_topic",
+      "source": "cpt:uitsending",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:page--relates_to--content_topic",
+      "source": "cpt:page",
+      "target": "tax:content_topic",
+      "label": "Direct semantic topic assignment",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "0..n per record",
+      "authority": "Voelgoed Platform Core and WordPress",
+      "editable": "editable",
+      "consumer": "Discovery and Bricks",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Taxonomy attachment does not establish a populated edge for this content type."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.6 and §6 Topic ↔ relevant content",
+          "date": null
+        }
+      ],
+      "note": "Taxonomy attachment does not establish a populated edge for this content type."
+    },
+    {
+      "id": "rel:post--relates_to--vennoot-placement",
+      "source": "cpt:post",
+      "target": "entity:vennoot-placement",
+      "label": "Editorial placement attribution",
+      "type": "relates_to",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "UNKNOWN",
+      "editable": "unknown",
+      "consumer": "UNKNOWN",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for a canonical content placement link"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-04 and §6 Vennote ↔ promotion",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for a canonical content placement link"
+    },
+    {
+      "id": "rel:vennoot-placement--relates_to--vennoot",
+      "source": "entity:vennoot-placement",
+      "target": "cpt:vennoot",
+      "label": "Legacy selection and unresolved attribution",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Vennote legacy configuration",
+      "editable": "mixed",
+      "consumer": "Partner shortcode",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "decision",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-03/04 and §6 Vennote ↔ promotion",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:broadcast-episode--relates_to--uitsending",
+      "source": "entity:broadcast-episode",
+      "target": "cpt:uitsending",
+      "label": "Episode storage",
+      "type": "relates_to",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "1 per stored episode",
+      "authority": "ACF",
+      "editable": "editable",
+      "consumer": "Voelgoed Live",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Broadcast, E100/E101",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:uitsending--relates_to--broadcast-series",
+      "source": "cpt:uitsending",
+      "target": "entity:broadcast-series",
+      "label": "Series vocabularies",
+      "type": "relates_to",
+      "mechanism": "taxonomy_assignment",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "ACF",
+      "editable": "editable",
+      "consumer": "Bricks 614, 1090 and 1127",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "decision",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "Both taxonomy generations exist. Canonical series and season semantics remain open."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Broadcast and B10 DC-16/17",
+          "date": null
+        }
+      ],
+      "note": "Both taxonomy generations exist. Canonical series and season semantics remain open."
+    },
+    {
+      "id": "rel:uitsending--broadcast_hosts--medewerker",
+      "source": "cpt:uitsending",
+      "target": "cpt:medewerker",
+      "label": "broadcast_hosts",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "0..n per episode",
+      "authority": "ACF",
+      "editable": "editable",
+      "consumer": "Voelgoed Live 1127",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ episode/programme",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:uitsending--broadcast_guests--medewerker",
+      "source": "cpt:uitsending",
+      "target": "cpt:medewerker",
+      "label": "broadcast_guests",
+      "type": "relates_to",
+      "mechanism": "acf_relationship",
+      "direction": "forward",
+      "cardinality": "0..n per episode",
+      "authority": "ACF",
+      "editable": "editable",
+      "consumer": "Voelgoed Live 1127",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ episode/programme",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:uitsending--relates_to--person",
+      "source": "cpt:uitsending",
+      "target": "cpt:person",
+      "label": "Canonical participants",
+      "type": "relates_to",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Mense",
+      "editable": "unknown",
+      "consumer": "Voelgoed Live",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for a canonical Person assignment"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Person ↔ episode/programme",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for a canonical Person assignment"
+    },
+    {
+      "id": "rel:podcast-episode--relates_to--broadcast-episode",
+      "source": "entity:podcast-episode",
+      "target": "entity:broadcast-episode",
+      "label": "Source broadcast link",
+      "type": "relates_to",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "UNKNOWN",
+      "editable": "unknown",
+      "consumer": "UNKNOWN",
+      "views": [
+        "erd"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for a stored source link"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Podcast derivative → source/master/feed",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for a stored source link"
+    },
+    {
+      "id": "rel:woo-customer--links_identity--wp-user",
+      "source": "ident:woo-customer",
+      "target": "ident:wp-user",
+      "label": "Account-linked order customer ID",
+      "type": "links_identity",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "0..1 user for a Woo customer context",
+      "authority": "WooCommerce",
+      "editable": "derived",
+      "consumer": "Orders and customer dashboard",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-01",
+          "date": null
+        },
+        {
+          "doc": "docs/evaluation/06_WOOCOMMERCE_v0.1.0.md",
+          "loc": "Checkout and accounts",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:pmpro-member--links_identity--wp-user",
+      "source": "ident:pmpro-member",
+      "target": "ident:wp-user",
+      "label": "Membership user association",
+      "type": "links_identity",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "1 user per membership assignment",
+      "authority": "PMPro",
+      "editable": "derived",
+      "consumer": "PMPro access and dashboard",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§5.10, §6 Billing",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:masteriyo-learner--links_identity--wp-user",
+      "source": "ident:masteriyo-learner",
+      "target": "ident:wp-user",
+      "label": "User-course association",
+      "type": "links_identity",
+      "mechanism": "native_table",
+      "direction": "forward",
+      "cardinality": "1 user per enrolment",
+      "authority": "Masteriyo",
+      "editable": "derived",
+      "consumer": "Masteriyo access and progress",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/08_LMS_COURSES_v0.1.0.md",
+          "loc": "Learner aggregates and enrolment source",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:tickera-attendee--links_identity--ticket-instance",
+      "source": "ident:tickera-attendee",
+      "target": "entity:ticket-instance",
+      "label": "Attendee data on instance",
+      "type": "links_identity",
+      "mechanism": "wp_postmeta",
+      "direction": "forward",
+      "cardinality": "1 instance per attendee record context",
+      "authority": "Tickera",
+      "editable": "mixed",
+      "consumer": "Tickera",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "implemented",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/evaluation/09_EVENTS_TICKETING_v0.1.0.md",
+          "loc": "L49, L110–125",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "rel:tickera-attendee--links_identity--wp-user",
+      "source": "ident:tickera-attendee",
+      "target": "ident:wp-user",
+      "label": "Account-linked ticket visibility",
+      "type": "links_identity",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "UNKNOWN",
+      "editable": "unknown",
+      "consumer": "Customer dashboard",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for direct attendee-to-user binding"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-01/I-02",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§6 Customer ↔ legacy identities",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for direct attendee-to-user binding"
+    },
+    {
+      "id": "rel:legacy-medewerker--links_identity--canonical-person",
+      "source": "ident:legacy-medewerker",
+      "target": "ident:canonical-person",
+      "label": "Reviewed profile migration",
+      "type": "links_identity",
+      "mechanism": "logical",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "Mense migration",
+      "editable": "editable",
+      "consumer": "Mense and legacy profile readers",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "partial",
+        "marker": null,
+        "source_confirmed": "YES",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.3 MP-01/02",
+          "date": null
+        },
+        {
+          "doc": "docs/architecture/PERSON_MIGRATION_ARCHITECTURE_v1.1.0.md",
+          "loc": "Approved identity and migration exclusions",
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": "rel:wp-user--links_identity--canonical-person",
+      "source": "ident:wp-user",
+      "target": "ident:canonical-person",
+      "label": "Optional contributor identity linkage",
+      "type": "links_identity",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "UNKNOWN",
+      "editable": "unknown",
+      "consumer": "Mense",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for an account-to-Person key. Customer accounts do not automatically create public profiles."
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "§27.2 cross-check and MP-01/02",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for an account-to-Person key. Customer accounts do not automatically create public profiles."
+    },
+    {
+      "id": "rel:fluentcrm-contact--links_identity--wp-user",
+      "source": "ident:fluentcrm-contact",
+      "target": "ident:wp-user",
+      "label": "Customer/contact linkage",
+      "type": "links_identity",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "FluentCRM",
+      "editable": "unknown",
+      "consumer": "Consent-based marketing",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for the configured identity key"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "I-03",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for the configured identity key"
+    },
+    {
+      "id": "rel:vennoot--links_identity--fluentcrm-contact",
+      "source": "ident:vennoot",
+      "target": "ident:fluentcrm-contact",
+      "label": "Partner/contact linkage",
+      "type": "links_identity",
+      "mechanism": "unknown",
+      "direction": "forward",
+      "cardinality": "UNKNOWN",
+      "authority": "UNKNOWN",
+      "editable": "unknown",
+      "consumer": "UNKNOWN",
+      "views": [
+        "identity"
+      ],
+      "status": {
+        "visual": "unknown",
+        "marker": null,
+        "source_confirmed": "UNKNOWN",
+        "source_merged": "UNKNOWN",
+        "runtime_applied": "UNKNOWN",
+        "behavior_verified": "UNKNOWN",
+        "business_approved": "UNKNOWN",
+        "migration_ready": "UNKNOWN",
+        "launch_ready": "UNKNOWN",
+        "note": "no evidence found for the linkage key"
+      },
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "MP-03 and §27.2 cross-check",
+          "date": null
+        }
+      ],
+      "note": "no evidence found for the linkage key"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VG Nova architecture explorer</title>
+<meta name="description" content="Offline, evidence-linked explorer of the VG Nova platform architecture, gaps, legacy items and foundation roadmap.">
+<link rel="stylesheet" href="../styles/explorer.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="topbar">
+    <button class="btn menu-toggle" id="menu" type="button" aria-controls="sidebar" aria-label="Show views">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+    </button>
+    <div class="brand">
+      <strong>VG Nova architecture explorer</strong>
+      <span>Derived from the registers, the evaluation and Plane. Not an authority.</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <label class="visually-hidden" for="search">Search components, fields, gaps and Plane items</label>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search keys, names, VGN-57 (press /)" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+    <button class="btn hide-sm" id="print" type="button" title="Print this view">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 10h8v4H4z"/></svg>
+      <span>Print</span>
+    </button>
+    <button class="btn" id="theme" type="button">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
+      <span class="t">Dark mode</span>
+    </button>
+  </header>
+  <nav class="sidebar" id="sidebar" aria-label="Views"><div id="nav"></div></nav>
+  <main id="main" tabindex="-1">
+    <div class="state" id="loading">
+      <h2>Loading the dataset</h2>
+      <div class="skeleton" aria-hidden="true"></div>
+      <p>Reading data/bundle.js. This takes a moment on first open.</p>
+    </div>
+    <noscript>
+      <div class="state error">
+        <h2>This explorer needs JavaScript</h2>
+        <p>The same data is available as plain files beside this page: architecture-data.json, gap-register.json, roadmap-data.json and evidence-register.json. README.md explains each one.</p>
+      </div>
+    </noscript>
+  </main>
+  <aside class="inspector" id="inspector" aria-label="Inspector" hidden></aside>
+</div>
+<script src="../vendor/cytoscape-3.34.4.min.js"></script>
+<script src="../vendor/dagre-0.8.5.min.js"></script>
+<script src="../vendor/cytoscape-dagre-2.5.0.js"></script>
+<script src="../data/bundle.js"></script>
+<script src="../scripts/graph-model.js"></script>
+<script src="../scripts/explorer.js"></script>
+<script>
+  // If a script failed to load, replace the loading state with an explanation instead of waiting forever.
+  window.addEventListener('load', function () {
+    if (window.VGNExplorer) return;
+    var main = document.getElementById('main');
+    var box = document.createElement('div'); box.className = 'state error';
+    var head = document.createElement('h2'); head.textContent = 'The explorer could not start';
+    var text = document.createElement('p');
+    text.textContent = 'A script did not load or failed while starting. Open VG_NOVA_ARCHITECTURE_EXPLORER.html from docs/visualisation/vgnova, or rebuild it with npm run build.';
+    box.append(head, text); main.replaceChildren(box);
+  });
+</script>
+</body>
+</html>

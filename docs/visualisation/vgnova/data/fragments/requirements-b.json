@@ -1,0 +1,2102 @@
+{
+  "fragment": "requirements-b",
+  "agent_notes": [
+    "The cited matrix uses R-prefixed trace keys, including R-X-01 through R-X-05. No BR-07 or P56-03 keys occur in the cited rows.",
+    "PG uses the content domain for its cross-provider programme experience because programme authority remains unresolved.",
+    "The R-X rows are source-confirmed governance requirements with pending business acceptance. The confirmation enum has no governance-only value, so unresolved refers to acceptance. VGN-30 is referenced separately for cutover in R-X-04.",
+    "S1-Q12A refines the historical default in R-BR-343. The archive requirement remains in scope. Owner-confirmed rows can still contain open implementation or policy qualifications.",
+    "Implementation evidence is historical, generally from 2026-11-19. Business references use the register edition date. Plane references are documentary mappings."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§4.1, §4.8–4.13, §17"
+    },
+    {
+      "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+      "sections": "§3, §§8–16, §§24–27; matrix BIZ anchors"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-PG-1518",
+      "register_domain": "PG",
+      "domain": "content",
+      "title": "Programme catalogue",
+      "statement": "Nuwe Jy, 60 Dae Uitdaging, Mentorklas and other recurring Voelgoed programmes are within the programme experience. Do not infer these are all independent programme entities, mutually exclusive, or each need their own CPT. Nuwe Jy and 60 Dae Uitdaging relationship (umbrella, subprogramme, edition, separate offering) is OPEN.",
+      "confirmation": "owner_confirmed",
+      "implementation": "UNKNOWN. Legacy folder and broadcast records do not establish programme identity or migration.",
+      "provider": "Programme authority unresolved; WordPress, ACF, Masteriyo, WooCommerce, PMPro and Member Perks by fact",
+      "supports": [],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Programme hierarchy and authority remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1518",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.8 L234; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-PG-1520",
+      "register_domain": "PG",
+      "domain": "content",
+      "title": "Participation and access",
+      "statement": "Each programme can determine whether participation is free, a standalone paid entitlement or included through membership. Programme-specific prices, participant identity, eligibility, trial/complimentary rules and access duration are OPEN. The distinction between enrolment/participation and underlying product/course purchase must remain explicit.",
+      "confirmation": "owner_confirmed",
+      "implementation": "UNKNOWN.",
+      "provider": "Programme authority unresolved; WordPress, ACF, Masteriyo, WooCommerce, PMPro and Member Perks by fact",
+      "supports": [
+        "plugin:woocommerce",
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Pricing, eligibility, participant identity and access duration remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1520",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.8 L235; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-PG-1521",
+      "register_domain": "PG",
+      "domain": "content",
+      "title": "Dated and evergreen programmes",
+      "statement": "Support both individual dated runs/editions and evergreen programmes. A permanent programme identity can be associated with zero or multiple scheduled runs where applicable; exact edition cardinality, repeated participant entry and publication rules still require explicit design approval. Do not force all programmes into a dated-edition model.",
+      "confirmation": "owner_confirmed",
+      "implementation": "UNKNOWN.",
+      "provider": "Programme authority unresolved; WordPress, ACF, Masteriyo, WooCommerce, PMPro and Member Perks by fact",
+      "supports": [],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Edition cardinality, repeat entry and publication rules remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1521",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.8 L236; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-PG-1522",
+      "register_domain": "PG",
+      "domain": "content",
+      "title": "Content release modes",
+      "statement": "Support structured content schedules/releases and self-directed programme content, selected per programme/run. Exact drip timing, timezone, late joining, progress catch-up, edition reuse and whether content is duplicated between editions are OPEN.",
+      "confirmation": "owner_confirmed",
+      "implementation": "UNKNOWN.",
+      "provider": "Programme authority unresolved; WordPress, ACF, Masteriyo, WooCommerce, PMPro and Member Perks by fact",
+      "supports": [
+        "plugin:learning-management-system"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Release timing, catch-up and edition reuse remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1522",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.8 L237; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-PG-1523",
+      "register_domain": "PG",
+      "domain": "content",
+      "title": "Participation capabilities",
+      "statement": "Support all seven selected capabilities: scheduled daily/weekly content; participant progress; reminders/notifications; community/group interactions; activity/challenge check-ins; certificates/awards/prizes; participant and management reporting. This is capability scope, NOT a requirement that every programme/run must enable all capabilities or that any existing integration is already operational.",
+      "confirmation": "owner_confirmed",
+      "implementation": "UNKNOWN.",
+      "provider": "Programme authority unresolved; WordPress, ACF, Masteriyo, WooCommerce, PMPro and Member Perks by fact",
+      "supports": [
+        "plugin:learning-management-system",
+        "plugin:fluent-crm",
+        "plugin:voelgoed-member-perks"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Capability wiring and participation behaviour require evidence.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1523",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.8 L238; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-KT-1610",
+      "register_domain": "KT",
+      "domain": "content",
+      "title": "Competition catalogue and editions",
+      "statement": "Support Inspirasievrou plus other future recurring and one-off competitions. A recurring competition may have multiple editions; the exact edition ownership, schedule and historic URL policies require separate approval. A competition offering prizes is not automatically identical to a programme/challenge with prizes.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Both competition CPTs were registered and empty. The legacy and intended archive routes differ.",
+      "provider": "Competition authority unresolved; Fluent Forms candidate, WooCommerce for payments",
+      "supports": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Canonical entity keys, edition policy and URLs remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1610",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.9 L246; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-KT-1611",
+      "register_domain": "KT",
+      "domain": "content",
+      "title": "Self-entry and nominations",
+      "statement": "Per-competition configuration supports self-entry, nomination of a different person, or both. This does not approve mandatory customer accounts for nominators/nominees, unrestricted public entry, duplicate handling, identity verification, or publication without consent.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The entry CPT requires a parent competition. No nomination workflow was verified.",
+      "provider": "Competition authority unresolved; Fluent Forms candidate, WooCommerce for payments",
+      "supports": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry",
+        "plugin:fluentform"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "No verified nomination or consent workflow.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1611",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.9 L247; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-KT-1612",
+      "register_domain": "KT",
+      "domain": "content",
+      "title": "Judging and voting",
+      "statement": "Per-competition winner/shortlist selection may be by judging panel, public voting, or a hybrid. Exact voting eligibility, votes per user, vote weights, tie-breaking, judge conflicts, score privacy and tamper/fraud controls remain OPEN; no public-voting backend is presumed to exist.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The competition CPTs were empty. Judging and voting behaviour were unverified.",
+      "provider": "Competition authority unresolved; Fluent Forms candidate, WooCommerce for payments",
+      "supports": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Voting rules and integrity controls remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1612",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.9 L248; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-KT-1613",
+      "register_domain": "KT",
+      "domain": "content",
+      "title": "Entry fees, sponsorship and prizes",
+      "statement": "Competition-level configuration supports free/paid entries, sponsorship and prizes. The choice does not define whether nominations, votes, entrant verification or other actions cost money, nor the treatment of a rejected/refunded paid entry. Woo order/payment authority remains separate from entry eligibility and winning logic. Long-term Vennote is not automatically required for a one-off commercial sponsor (MP-03/MP-04).",
+      "confirmation": "owner_confirmed",
+      "implementation": "Partner records and commerce configuration were observed. Entry payment and prize behaviour were unverified.",
+      "provider": "Competition authority unresolved; Fluent Forms candidate, WooCommerce for payments",
+      "supports": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry",
+        "plugin:woocommerce"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Payment, eligibility, refund and prize handling require verification.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1613",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.9 L249; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-KT-1614",
+      "register_domain": "KT",
+      "domain": "content",
+      "title": "Publication and consent",
+      "statement": "The competition defines publication rules for nominees, finalists, voting, winners and past results. Public profile availability, consent, publication timing, moderation, anonymity, takedown/withdrawal, results corrections and historic results retention require later policy. A nominee is not automatically a public Mense contributor (MP-01/MP-02 apply to contributors), and third-party nomination does not imply permission to publish personal data.",
+      "confirmation": "owner_confirmed",
+      "implementation": "A generic archive candidate was recorded. Results publication and consent were unverified.",
+      "provider": "Competition authority unresolved; Fluent Forms candidate, WooCommerce for payments",
+      "supports": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Publication consent, retention and historic routes remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1614",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.9 L250; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-187",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Active offering coverage",
+      "statement": "Seven named offerings currently active. Keep all seven in coverage; business detail interviews still required.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Catalogue and cadence require verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L187",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L258; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-188",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Voelgoed LIVE brand",
+      "statement": "Voelgoed LIVE is umbrella broadcast brand. Do not model it exclusively as an event series; preserve brand identity.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Brand and taxonomy consumers require reconciliation.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L188",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L259; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-189",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Twintig Twintig programme",
+      "statement": "Twintig Twintig is an active programme under Voelgoed LIVE. Programme/episode association needed conceptually; technical shape pending.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Programme and episode association remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L189",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L260; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-190",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Live distribution",
+      "statement": "Live stream uses Restream to social platforms. Distinguish distribution from canonical media ownership.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Actual social delivery and custody require verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L190",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L261; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-191",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Full replay hosting",
+      "statement": "Full replays are YouTube-hosted, site-embedded. No automatic need for duplicate full-resolution website video files.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Public embedded replay requires verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L191",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L262; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-192",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Highlight placements",
+      "statement": "Highlights use mixed social and on-site publishing. Support both placements; clip content ownership unverified.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Clip ownership and actual placements require verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L192",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L263; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-193",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Public broadcast access",
+      "statement": "All current broadcasts, full episodes and highlights are public/free. No present PMPro paywall; preserve public browsing.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Public guest access requires verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L193",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L264; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-195",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Legacy publishing practice",
+      "statement": "Current episode publication reuses one main page. Needs migration of editorial practice/links without overwriting older content.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Editorial links and legacy publishing history require mapping.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L195",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L265; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-196",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Programme hub and episode pages",
+      "statement": "Target is programme hub plus separate individual episode pages. Foundation acceptance must validate this end-to-end.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Saved Bricks templates and five published broadcasts were recorded. Programme-specific rendering was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Programme-specific rendering remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L196",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L266; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-343",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Default feature and archive",
+      "statement": "The programme page should dynamically show the latest published Twintig Twintig episode and an archive.. Resolves `F-12 OPEN` in the earlier v0.1.0 snapshot; S1-Q08.",
+      "confirmation": "superseded",
+      "implementation": "Saved Bricks templates and five published broadcasts were recorded. Programme-specific rendering was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "S1-Q12A refines the earlier default feature rule.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L343",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L267; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-344",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Editorial feature override",
+      "statement": "Editorial staff can optionally override the featured item with another episode or a highlight.. Adds an explicit editorial curation requirement; S1-Q08.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Saved Bricks templates and five published broadcasts were recorded. Programme-specific rendering was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Override eligibility and rendered behaviour require verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L344",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L268; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-433",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Formal seasons",
+      "statement": "Twintig Twintig is structured into formal seasons with explicit season identity — `S1-Q09`.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Formal season identity remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L433",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L269; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-434",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Episode numbering",
+      "statement": "Episodes have explicit episode numbering in the formal season structure — `S1-Q09`; reset/uniqueness rules remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Numbering uniqueness and allocation require approval.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L434",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L270; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-485",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Editorial season boundaries",
+      "statement": "Twintig Twintig formal season boundaries are editorially decided, not automatically determined by year or episode quota.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Editorial season handling remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L485",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L271; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-543",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Season numbering reset",
+      "statement": "S1-Q09B: episode numbering restarts at 1 in every season.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Allocation and concurrent edits remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L543",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L272; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-630",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Required episode metadata",
+      "statement": "Required metadata: title, summary, broadcast date/time, YouTube replay URL, image, programme, season, episode number.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Required-field enforcement remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L630",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L273; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-631",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Optional episode metadata",
+      "statement": "Optional: longer show notes, highlights, editorial topics, related articles/products, sponsor information.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Optional-field consumers remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L631",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L274; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-632",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Transcript scope",
+      "statement": "Transcript is outside current required/optional episode metadata scope.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Preserve existing data and accessibility obligations.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L632",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L275; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-695",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Episode participant roles",
+      "statement": "Twintig Twintig episodes support multiple presenters and multiple guests, with distinguishable assignments.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "cpt:person",
+        "cpt:medewerker"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Canonical Person assignments and role distinction remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L695",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L276; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-744",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Mense participant records",
+      "statement": "Add and assign presenters and guests through the existing Mense (Person) setup. No parallel broadcast-only people system is requested.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "cpt:person",
+        "cpt:medewerker"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Legacy host and guest fields do not establish canonical wiring.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L744",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L277; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-814",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Permanent episode page",
+      "statement": "One permanent individual episode page supports upcoming promotion, live embedding and subsequent replay.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Saved Bricks templates and five published broadcasts were recorded. Programme-specific rendering was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Stable URL and upcoming, live and replay behaviour remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L814",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L278; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-889",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Automatic feature priority",
+      "statement": "Automatic programme hub feature priority: live, then upcoming, then latest replay.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Saved Bricks templates and five published broadcasts were recorded. Programme-specific rendering was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Feature priority and fallback remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L889",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L279; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-OFFERINGS",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Active offering names",
+      "statement": "Active labels: Voelgoed editorial, Leefstyl, Mentorklas, Twintig Twintig, Podsendings, Inspirasievrou, 60 dae-uitdaging / Nuwe Jy. Voelgoed LIVE initially to clarify; umbrella identity resolved Q02, actual catalogue/frequency not proven. Other offering status open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Actual catalogue and schedule remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L70–81",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L280; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-601",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Episode title",
+      "statement": "Episode title: REQUIRED. A meaningful title; not a substitute for stable record identity.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Title enforcement remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L601",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L281; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-602",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Episode summary",
+      "statement": "Short description / summary: REQUIRED. Concise editorial description; reuse native excerpt if proven suitable.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Summary rendering remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L602",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L282; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-603",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Broadcast date and time",
+      "statement": "Broadcast date and time: REQUIRED. Actual and/or planned time semantics, timezone handling and corrections remain to be defined. Do not conflate with WordPress publication timestamp.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Timing semantics and corrections remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L603",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L283; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-604",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "YouTube replay URL",
+      "statement": "YouTube replay URL: REQUIRED. Required business metadata; enforcement stage for upcoming/live versus replay-ready episodes remains open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Replay URL enforcement stage remains open.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L604",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L284; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-605",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Episode thumbnail",
+      "statement": "Featured image / thumbnail: REQUIRED. Reuse native featured image if suitable; image ownership and fallback policy unverified.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Image ownership and fallbacks remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L605",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L285; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-606",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Programme, season and episode number",
+      "statement": "Programme, season and episode number: REQUIRED. Each concept required; Q02, Q09, Q09A and Q09B remain authoritative. Do not assume one compound field or global unique episode number.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:broadcast_series"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Season linkage and numbering behaviour remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L606",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L286; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-607",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Show notes",
+      "statement": "Longer show notes: OPTIONAL. Not a publication prerequisite; assess native editor/body.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Show notes rendering remains unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L607",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L287; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-608",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Transcript metadata",
+      "statement": "Transcript: NOT NEEDED. No dedicated transcript requirement for this offering in current scope. Not an instruction to delete old data or abandon accessibility/caption obligations.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Preserve existing data and accessibility obligations.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L608",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L288; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-609",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Highlights and clips",
+      "statement": "Highlights / short clips: OPTIONAL. Episode may have no highlights. Existing mixed social/site distribution confirmed in Q04.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Clip placement and ownership remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L609",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L289; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-610",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Editorial topics",
+      "statement": "Editorial topics / categories: OPTIONAL. Reconcile with canonical content_topic authority before choosing classification implementation; no additional taxonomy approved.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending",
+        "tax:content_topic"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Canonical topic consumers need verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L610",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L290; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-611",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Related articles and products",
+      "statement": "Related articles or products: OPTIONAL. Reuse existing content and commercial relationships where supported; no duplication of product records.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Relationship consumers require verification.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L611",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L291; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-BR-612",
+      "register_domain": "BR",
+      "domain": "media",
+      "title": "Sponsor information",
+      "statement": "Sponsor / advertiser information: OPTIONAL. Must not require free editorial episodes to have a sponsor. Existing Partner model is a verification lead, not an approved mapping; actual disclosure requirements remain open.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Five published broadcasts and two series/type taxonomy generations were recorded in the dated audit. Requirement-level behaviour was unverified.",
+      "provider": "WordPress, ACF and Bricks; Restream for live distribution and YouTube for replays",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Sponsor mapping and disclosure remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L612",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.10 L292; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-AU-1700",
+      "register_domain": "AU",
+      "domain": "media",
+      "title": "Independent and derived podcasts",
+      "statement": "Support independent podcast series with episodes and podcast/audio editions derived from existing programme or other content. Their identities and source relationships must be distinguishable so an audio edition does not automatically produce an unrelated duplicated canonical programme/episode. Exact editorial identifiers, URLs, source linkage and representation are not yet approved.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Two broadcast records had audio/podcast assignments. Separate podcast identity was unverified.",
+      "provider": "WordPress, ACF and Bricks candidate presentation; PMPro access; media custody unresolved",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Canonical podcast identity and source links remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1700",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.11 L300; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-AU-1701",
+      "register_domain": "AU",
+      "domain": "media",
+      "title": "Listening and distribution",
+      "statement": "Support on-site podcast listening and distribution to Spotify, Apple Podcasts, YouTube and other relevant platforms. No podcast host, feed manager, RSS publication mechanism, native player, service integration, auto-sync or existing platform connection was approved or runtime-verified here. Rights and individual platform constraints must be respected; do not assert every podcast is already distributed.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Two broadcast records had audio/podcast assignments. No host or feed delivery was verified.",
+      "provider": "WordPress, ACF and Bricks candidate presentation; PMPro access; media custody unresolved",
+      "supports": [],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Feed, host, player, rights and delivery are unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1701",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.11 L301; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-AU-1702",
+      "register_domain": "AU",
+      "domain": "media",
+      "title": "Configurable podcast access",
+      "statement": "Podcast listening/access is configurable per podcast series or individual episode. The exact choices (public, PMPro member-only, specific member tiers, purchase-only, embargo, teaser) and exception precedence need later approval. Do not infer that all podcasts are paid, all are free or that a customer who has an audiobook owns podcast access. Preserve S1-Q05: current Voelgoed LIVE episodes/highlights remain free/public until separately changed.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Audio assignments existed. Podcast listening and access enforcement were unverified.",
+      "provider": "WordPress, ACF and Bricks candidate presentation; PMPro access; media custody unresolved",
+      "supports": [
+        "plugin:paid-memberships-pro"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Access choices and exception precedence remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1702",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.11 L302; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-AU-1703",
+      "register_domain": "AU",
+      "domain": "media",
+      "title": "Programme media reuse",
+      "statement": "Programme-level configuration governs reuse of full episodes, short clips, highlights, cross-links and related content. This allows different promotion and cross-publishing policies between programmes rather than forcing a universal clip/archive rule. Actual per-asset licensing, content provenance, approvals, reuse targets and embedding vs duplication are unresolved. Preserve S1-Q03/Q04 on social distribution and on-site/social highlight use.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Audio assignments existed. Reuse policy and lineage were unverified.",
+      "provider": "WordPress, ACF and Bricks candidate presentation; PMPro access; media custody unresolved",
+      "supports": [
+        "cpt:uitsending"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Licensing, provenance and reuse targets remain open.",
+      "plane": [
+        "VGN-25",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1703",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.11 L303; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-AU-1704",
+      "register_domain": "AU",
+      "domain": "media",
+      "title": "Master and derivative custody",
+      "statement": "Distinguish original/master media, publicly distributed episode media and promotional/derived media with potentially different storage, security and retention arrangements. The owner did not approve a particular storage provider or guarantee that original masters, public podcasts and campaign derivatives reside in one repository. No ownership, backup, restore, expiry, DRM or licensing policy is inferred.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The audit found 92 local attachment files. Master custody, licensing and restore were unverified.",
+      "provider": "WordPress, ACF and Bricks candidate presentation; PMPro access; media custody unresolved",
+      "supports": [
+        "wp:media-library"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Master custody, rights, retention and restore remain unverified.",
+      "plane": [
+        "VGN-25",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1704",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.11 L304; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-ID-1796",
+      "register_domain": "ID",
+      "domain": "identity",
+      "title": "Shared customer login",
+      "statement": "One shared Voelgoed customer account/login across the consolidated website ecosystem, including Woo purchases, subscriptions/PMPro, courses, digital library/reader, membership and ticket views where account-linked. Guest checkout remains allowed where C-03 already permits physical products and tickets. A guest ticket holder is not automatically required to create an account, nor is a WordPress customer a public Mense contributor. The exact identity provider, account creation/claim process and reader-app single sign-on are NOT approved or verified.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Native account pages and a My Voelgoed projection existed. Unified identity and reader login were unverified.",
+      "provider": "WordPress accounts and provider-owned rights",
+      "supports": [
+        "wp:users",
+        "plugin:woocommerce",
+        "plugin:paid-memberships-pro",
+        "plugin:learning-management-system",
+        "plugin:tickera"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Cross-provider identity and reader login remain unverified.",
+      "plane": [
+        "VGN-23",
+        "VGN-27",
+        "VGN-10",
+        "VGN-30",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1796",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 L312; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-ID-1797",
+      "register_domain": "ID",
+      "domain": "identity",
+      "title": "Verified legacy identity linking",
+      "statement": "Preserve legacy accounts, purchase history and entitlements through identity linking whose ownership is verified. Do not merge legacy identities solely by matching email, name, phone, cookie or WordPress numeric user ID. Preserve source provenance, billing lineage, digital access, order/ticket history, course enrolments/progress and existing entitlements; actual source and destination mappings and account conflicts are OPEN.",
+      "confirmation": "owner_confirmed",
+      "implementation": "No verified three-source identity and rights mapping was recorded.",
+      "provider": "WordPress accounts and provider-owned rights",
+      "supports": [
+        "wp:users"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Three-source ownership and entitlement mapping remain unverified.",
+      "plane": [
+        "VGN-23",
+        "VGN-27",
+        "VGN-10",
+        "VGN-30",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1797",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 L313; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-ID-1798",
+      "register_domain": "ID",
+      "domain": "crm",
+      "title": "Central CRM and consent",
+      "statement": "A single central CRM enables segmentation and consent-based marketing, while transactional notifications obey their distinct customer/business-event obligations. FluentCRM is the owner-selected CRM on the VG Nova site. FluentCRM is not authoritative for orders, subscription billing, membership entitlement, course progression, ticket issuance or digital book ownership. The exact canonical contact identity, opt-in source/consent, segmentation, unsubscribe handling and integration trigger map are OPEN. Do not conflate marketing unsubscribe with suppressing necessary service notifications.",
+      "confirmation": "owner_confirmed",
+      "implementation": "FluentCRM, Fluent Forms and FluentSMTP were installed. Consent, triggers and delivery were unverified.",
+      "provider": "FluentCRM for marketing; provider-owned transactional notifications",
+      "supports": [
+        "plugin:fluent-crm",
+        "plugin:fluentform",
+        "plugin:fluent-smtp"
+      ],
+      "coverage": "implemented_unverified",
+      "reconciliation_class": "CONFIGURED",
+      "gap": "Consent, integration triggers and delivery remain unverified.",
+      "plane": [
+        "VGN-23",
+        "VGN-27",
+        "VGN-10",
+        "VGN-30",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1798",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 L314; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-ID-1799",
+      "register_domain": "ID",
+      "domain": "operations",
+      "title": "Staff permissions and audit trails",
+      "statement": "Role-based permissions and audit trails govern editorial, membership support, commerce, courses, event operations, marketing and other responsibilities. Keep EV-05 external organiser permissions read-only and event-scoped; future EventSales analytics does not grant access to change refunds, attendee data or other organisers' events. Exact role matrix, delegated scopes, separation of duties, impersonation and privileged break-glass controls remain OPEN.",
+      "confirmation": "owner_confirmed",
+      "implementation": "The audit recorded scoped source checks. Staff and organiser permissions and audit trails were unverified.",
+      "provider": "WordPress accounts and provider-owned rights",
+      "supports": [
+        "wp:roles-capabilities"
+      ],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Role matrix, event-scoped isolation and audit behaviour remain unverified.",
+      "plane": [
+        "VGN-23",
+        "VGN-27",
+        "VGN-10",
+        "VGN-30",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1799",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 L315; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-ID-1800",
+      "register_domain": "ID",
+      "domain": "operations",
+      "title": "Central monitoring and reconciliation",
+      "statement": "Central monitoring includes failed jobs, payment/order/ledger consistency, billing-to-entitlement projection, ticket/attendee/check-in synchronisation, digital rights/course fulfilment, external integrations and data reconciliation. Monitoring must distinguish detected discrepancies from automatically correcting financial/customer records; alert severity, SLAs, privacy-safe logging, on-call ownership, retries and recovery are OPEN.",
+      "confirmation": "owner_confirmed",
+      "implementation": "Native schedulers and selected queues existed. Central reconciliation and alerting were unverified.",
+      "provider": "Native schedulers and provider queues; central monitoring authority unresolved",
+      "supports": [
+        "ops:wp-cron",
+        "ops:monitoring"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Central reconciliation, alerting and recovery remain unverified.",
+      "plane": [
+        "VGN-23",
+        "VGN-27",
+        "VGN-10",
+        "VGN-30",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.10.md",
+          "loc": "L1800",
+          "date": "2026-11-21"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.12 L316; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-X-01",
+      "register_domain": "P56",
+      "domain": "content",
+      "title": "Featured and related content",
+      "statement": "Featured Content Manager, related content, editorial featuring, commercial placements and cross/upselling: slot/channel, timing, dedupe, disclosure and eligibility; native Woo upsells/cross-sells where suitable; verify actual consumers.",
+      "confirmation": "unresolved",
+      "implementation": "The FCM selector was configured. The separate optional homepage target was unset.",
+      "provider": "P56 scope 9; FCM ownership to verify; editorial, commerce, Bricks",
+      "supports": [
+        "theme:bricks",
+        "plugin:woocommerce"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Actual placement, eligibility and fallback consumers remain unverified.",
+      "plane": [
+        "VGN-24",
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.13 L324; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-X-02",
+      "register_domain": "P56",
+      "domain": "presentation",
+      "title": "Bricks presentation quality",
+      "statement": "Responsive accessible performant Bricks/ACSS components, reusable templates, accurate navigation/query/search and permission-aware SSR/cache. Prove representative browser and editor journeys; no hardcoded duplicate content.",
+      "confirmation": "unresolved",
+      "implementation": "Saved Bricks resources existed. Current rendering and accessibility were unverified.",
+      "provider": "ROOT, P56 scope 10; Bricks/ACSS/Frames",
+      "supports": [
+        "theme:bricks",
+        "plugin:automatic-css",
+        "plugin:frames-plugin"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Render, accessibility, responsive behaviour and route checks remain open.",
+      "plane": [
+        "VGN-29",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.13 L325; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-X-03",
+      "register_domain": "P56",
+      "domain": "operations",
+      "title": "Source and runtime parity",
+      "statement": "Source-controlled code/deployments, PHP 8.5 CI, safe runtime parity and reproducible restores. Exact source/CI/config evidence and approved deployment tests.",
+      "confirmation": "unresolved",
+      "implementation": "The audit recorded scoped Core parity and historical CI evidence, plus Perks and runtime glue drift. Restore remained unverified.",
+      "provider": "ROOT, P55; component-specific governance",
+      "supports": [
+        "plugin:voelgoed-platform-core",
+        "plugin:voelgoed-member-perks",
+        "ops:backups"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Exact CI, release custody, runtime glue and restore evidence remain open.",
+      "plane": [
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.13 L326; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-X-04",
+      "register_domain": "P56",
+      "domain": "operations",
+      "title": "Three-source migration inventory",
+      "statement": "Complete three-source inventory, identity/URL/SEO/redirect/retention mapping; no silent omission or duplicate import; prove lineage, exceptions and reversible rehearsal.",
+      "confirmation": "unresolved",
+      "implementation": "A limited staging corpus was inventoried. Three-source mapping and rehearsal remained open.",
+      "provider": "P23, P56; Rank Math, provider data owners",
+      "supports": [],
+      "coverage": "unknown",
+      "reconciliation_class": "UNKNOWN",
+      "gap": "Source lineage, rights, redirects and reversible rehearsal remain open.",
+      "plane": [
+        "VGN-23",
+        "VGN-24",
+        "VGN-25",
+        "VGN-26",
+        "VGN-27",
+        "VGN-28",
+        "VGN-29",
+        "VGN-32",
+        "VGN-33",
+        "VGN-34",
+        "VGN-35",
+        "VGN-36"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.13 L327; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "R-X-05",
+      "register_domain": "P56",
+      "domain": "operations",
+      "title": "Operational integrations and recovery",
+      "statement": "Analytics/consent, forms, mail, cron, webhooks, operations, staff permissions and security; verify actual producers and consumers, failure and restore.",
+      "confirmation": "unresolved",
+      "implementation": "Selected integrations and queues existed. End-to-end operation and recovery were unverified.",
+      "provider": "ROOT/P56, FluentCRM, Fluent Forms, FluentSMTP, GTM/GA4/Meta, Cloudflare",
+      "supports": [
+        "plugin:fluent-crm",
+        "plugin:fluentform",
+        "plugin:fluent-smtp",
+        "ext:gtm",
+        "ext:ga4",
+        "ext:meta-pixel",
+        "ext:cloudflare"
+      ],
+      "coverage": "partial",
+      "reconciliation_class": "PARTIALLY_IMPLEMENTED",
+      "gap": "Consent, delivery, ingress, incident containment and restore remain unverified.",
+      "plane": [
+        "VGN-10",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§4.13 L328; §17",
+          "date": "2026-11-25"
+        }
+      ]
+    }
+  ]
+}

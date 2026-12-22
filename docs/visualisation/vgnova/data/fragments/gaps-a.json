@@ -1,0 +1,4100 @@
+{
+  "fragment": "gaps-a",
+  "agent_notes": [
+    "Historical document extraction. Current runtime, commercial behavior, incident containment, approvals and tracker states were outside scope.",
+    "Repeated findings share an entry where the parent reconciliation preserves the same disposition. Sections 15 and 16 were excluded.",
+    "No replacement subsystem had documented native insufficiency. Package references denote roadmap scope."
+  ],
+  "sources_read": [
+    {
+      "doc": "docs/visualisation/vgnova/data/EXTRACTION_CONTRACT.md",
+      "sections": "Full"
+    },
+    {
+      "doc": "docs/visualisation/vgnova/architecture-data.schema.json",
+      "sections": "Full"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+      "sections": "§8–11, §13, §18–19"
+    },
+    {
+      "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+      "sections": "§3–5"
+    },
+    {
+      "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+      "sections": "§G, §I–J"
+    },
+    {
+      "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+      "sections": "Domain corrections and final reconciliation"
+    },
+    {
+      "doc": "docs/evaluation/REPORT_VALIDATION_v0.1.0.md",
+      "sections": "Document checks, preserved erratum and verification limits"
+    },
+    {
+      "doc": "docs/evaluation/REPORT_NORMALISATION_v0.1.0.md",
+      "sections": "Normalization scope"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "CF-01",
+      "title": "Competition post type naming",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The dated registry identified kompetisie and kompetisie_entry. Written definitions still disagree.",
+      "components": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "requirements": [
+        "K-01"
+      ],
+      "plane": [
+        "VGN-23",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "package": "F-11B",
+      "source_ref": "CF-01",
+      "owner_action": "Reconcile the naming contract before changing registration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-01 L2614"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-11B"
+        }
+      ]
+    },
+    {
+      "id": "CF-02",
+      "title": "Contributor visibility and consent",
+      "action": "DECIDE",
+      "domain": "identity",
+      "severity": "medium",
+      "description": "Public profile policy needs to account for privacy and withdrawal controls.",
+      "components": [
+        "ident:canonical-person",
+        "ident:legacy-medewerker"
+      ],
+      "requirements": [
+        "MP-02"
+      ],
+      "plane": [],
+      "package": "F-02",
+      "source_ref": "CF-02",
+      "owner_action": "Decide consent and withdrawal rules.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-02 L2615"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-02"
+        }
+      ]
+    },
+    {
+      "id": "CF-03",
+      "title": "Canonical Topics and legacy categories",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Seven semantic roots control. Older eight-category template descriptions include legacy commercial classifications.",
+      "components": [
+        "tax:content_topic",
+        "tax:content_category",
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-24",
+        "VGN-55"
+      ],
+      "package": "F-09",
+      "source_ref": "CF-03",
+      "owner_action": "Trace category and template consumers.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-03 L2616"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-09"
+        }
+      ]
+    },
+    {
+      "id": "CF-04",
+      "title": "Member Perks release provenance",
+      "action": "RECONCILE",
+      "domain": "memberships",
+      "severity": "high",
+      "description": "Historical comparisons establish source/runtime drift. Production-only and all-file counts use different populations.",
+      "components": [
+        "plugin:voelgoed-member-perks"
+      ],
+      "requirements": [
+        "M-01",
+        "M-02"
+      ],
+      "plane": [
+        "VGN-6",
+        "VGN-18",
+        "VGN-55",
+        "VGN-56"
+      ],
+      "package": "F-05",
+      "source_ref": "CF-04",
+      "owner_action": "Identify the accepted artifact before enabling benefits.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-04 L2617 (also CF-12, CF-44, CF-68, CF-98, CF-116)"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-05",
+      "title": "Live broadcast editorial override",
+      "action": "DECIDE",
+      "domain": "media",
+      "severity": "medium",
+      "description": "Automatic priority is confirmed. An override during a live episode remains open.",
+      "components": [
+        "cpt:uitsending"
+      ],
+      "requirements": [
+        "S1-Q12B"
+      ],
+      "plane": [],
+      "package": "F-10",
+      "source_ref": "CF-05",
+      "owner_action": "Resolve the override policy.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-05 L2618"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-10"
+        }
+      ]
+    },
+    {
+      "id": "CF-06",
+      "title": "Scoped registration exceptions",
+      "action": "KEEP",
+      "domain": "platform",
+      "severity": "low",
+      "description": "Platform Core owns content_topic and rich contextual relationships have scoped exceptions to broad ACF guidance.",
+      "components": [
+        "code:platform-core-taxonomy",
+        "tax:content_topic"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-06",
+      "owner_action": "Preserve the documented ownership boundaries.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-06 L2619"
+        }
+      ]
+    },
+    {
+      "id": "CF-07",
+      "title": "Twintig Twintig terminology",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Owner-confirmed Twintig Twintig supersedes the older 2020 wording.",
+      "components": [],
+      "requirements": [
+        "S1-Q02"
+      ],
+      "plane": [],
+      "package": "F-11A",
+      "source_ref": "CF-07",
+      "owner_action": "Use confirmed terminology in authority documents.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-07 L2620"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-11A"
+        }
+      ]
+    },
+    {
+      "id": "CF-08",
+      "title": "Superseded reconciliation sequence",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "R-2 supersedes the earlier R-0 recommendation. Baseline freshness and source inventory obligations remain.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-08",
+      "owner_action": "Use the current sequence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-08 L2621"
+        }
+      ]
+    },
+    {
+      "id": "CF-09",
+      "title": "Paid podcasts and external copies",
+      "action": "DECIDE",
+      "domain": "media",
+      "severity": "medium",
+      "description": "External public copies may affect the intended paid-access policy. Exposure remains unverified.",
+      "components": [
+        "entity:podcast-episode",
+        "entity:entitlement"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-10",
+      "source_ref": "CF-09",
+      "owner_action": "Resolve licensing and distribution rules.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-09 L2622"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-10"
+        }
+      ]
+    },
+    {
+      "id": "CF-10",
+      "title": "Legacy event-to-product copy",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The legacy ACF copy may overlap canonical Event Participation and Product Contribution facts.",
+      "components": [
+        "snippet:9-acf-product-copy",
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-01",
+      "source_ref": "CF-10",
+      "owner_action": "Trace current writers and consumers before disposition.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-10 L2623"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-11",
+      "title": "Platform Core deployment ledger",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The finalized journal supersedes the older no-deployment entry. File parity does not establish behavior.",
+      "components": [
+        "code:platform-core-runtime"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-50"
+      ],
+      "source_ref": "CF-11",
+      "owner_action": "Use the finalized journal and verify fresh artifact reproduction.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-11 L2629"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "CF-13",
+      "title": "Dashboard provider actions",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Five tracked assembly-base files matched runtime. Actual rendered actions remain unverified.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-13",
+      "owner_action": "Verify the dashboard bindings and provider actions.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-13 L2631 (also CF-79, CF-119)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-14",
+      "title": "Snippet source custody",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The tracked medewerker query body matches the runtime body. Eight snippets lacked identified counterparts in scope.",
+      "components": [
+        "plugin:easy-code-manager",
+        "snippet:10-vg-bricks-medewerker-queries"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-14",
+      "owner_action": "Identify sources and consumers before changes.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-14 L2632 (also CF-67)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "CF-15",
+      "title": "ACF schema precedence",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "List and getter labels come from ACF local metadata. Matching JSON leaves effective load/save precedence open.",
+      "components": [
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-01",
+      "source_ref": "CF-15",
+      "owner_action": "Reconcile DB-managed schema with Local JSON.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-15 L2633"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-16",
+      "title": "Real editorial Topic assignments",
+      "action": "CORRECT",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The observed Topic edge belongs to a synthetic article. Real classification remains outstanding.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-09",
+      "source_ref": "CF-16",
+      "owner_action": "Map and assign approved editorial content.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-16 L2634"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-09"
+        }
+      ]
+    },
+    {
+      "id": "CF-17",
+      "title": "Excluded legacy Event edges",
+      "action": "LEGACY",
+      "domain": "identity",
+      "severity": "medium",
+      "description": "One Event and its revision accounted for the historical raw rows. The owner excluded the fixture edges from migration.",
+      "components": [
+        "ident:canonical-person",
+        "ident:legacy-medewerker"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "CF-17",
+      "owner_action": "Preserve the records and gate legacy consumer migration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-17 L2635"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "CF-18",
+      "title": "Optional homepage feature",
+      "action": "KEEP",
+      "domain": "presentation",
+      "severity": "low",
+      "description": "Page-specific inspection corrected the earlier populated claim. The optional destination was unset.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-18",
+      "owner_action": "Keep placement optional and subject to approval.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-18 L2636 (also CF-105)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-19",
+      "title": "Native Course product delivery",
+      "action": "KEEP",
+      "domain": "learning",
+      "severity": "low",
+      "description": "Masteriyo Course products can use the downloadable flag without Woo files. The purchase grants enrolment.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-25"
+      ],
+      "package": "F-06",
+      "source_ref": "CF-19",
+      "owner_action": "Keep native delivery and verify enrolment separately.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-19 L2637 (also CF-99)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-20",
+      "title": "Guest payment availability",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "severity": "high",
+      "description": "An enabled admin test gateway can coexist with no guest payment methods. The guest observation is dated.",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-04",
+      "source_ref": "CF-20",
+      "owner_action": "Verify supported guest methods under approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-20 L2638"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "CF-21",
+      "title": "Linked Product route exclusion",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "severity": "high",
+      "description": "A controlled harness reproduced self-exclusion. The live response and root cause remain open.",
+      "components": [
+        "mu:vg-masteriyo-course-products",
+        "cpt:product"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-53"
+      ],
+      "package": "F-04",
+      "source_ref": "CF-21",
+      "owner_action": "Reproduce safely before changing routes.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-21 L2639"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "CF-22",
+      "title": "Cancellation ownership and paid-through access",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "high",
+      "description": "A PMPro cancel action can diverge from WCS billing. Actual exposure, grace and independent grant behavior remain open.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-6"
+      ],
+      "package": "F-05",
+      "source_ref": "CF-22",
+      "owner_action": "Verify provider actions and approved access timing.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-22 L2640 (also CF-74, CF-81)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-23",
+      "title": "Ticket counts and scan eligibility",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "HPOS summaries admit placeholder draft status. The paid scan guard checks completed or processing orders.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-9",
+        "VGN-28"
+      ],
+      "package": "F-07",
+      "source_ref": "CF-23",
+      "owner_action": "Reconcile line status and verify counts against admission.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-23 L2641 (also CF-91)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "CF-24",
+      "title": "Bricks connection coverage",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "The configured alias points to the Bricks adapter. Effective access varied by agent and some used fallback reads.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-24",
+      "owner_action": "Verify the approved connection for the affected task.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-24 L2642 (also CF-108)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-25",
+      "title": "Queue count decrease",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Complete actions fell from 5,001 to 4,205 across samples. The cause remains unknown.",
+      "components": [
+        "ops:wp-cron"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-25",
+      "owner_action": "Check retention and runner evidence without attributing cleanup.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-25 L2643 (also CF-110)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "CF-26",
+      "title": "Member Perks execution flags",
+      "action": "KEEP",
+      "domain": "memberships",
+      "severity": "low",
+      "description": "The parent confirmed selected disabled flags in the same historical audit session. Execution behavior remains open.",
+      "components": [
+        "plugin:voelgoed-member-perks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-26",
+      "owner_action": "Retain the dated configuration evidence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-26 L2644 (also CF-117)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-27",
+      "title": "FCM selector and homepage placement",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The legacy FCM selector and optional homepage feature are independent. The FCM selector has an empty legacy classification and uneven option mapping.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-09",
+      "source_ref": "CF-27",
+      "owner_action": "Trace selector consumers separately from homepage selection.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-27 L2645 (also CF-63, CF-118)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§G",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-09"
+        }
+      ]
+    },
+    {
+      "id": "CF-28",
+      "title": "Assembly contract supersession",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The assembly header predates the effective deployment contract.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-28",
+      "owner_action": "Verify the exact effective contract.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-28 L2646"
+        }
+      ]
+    },
+    {
+      "id": "CF-29",
+      "title": "Native Course and Woo links",
+      "action": "KEEP",
+      "domain": "learning",
+      "severity": "low",
+      "description": "Four reciprocal configuration pairs supersede the earlier zero-mapping observation.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-29",
+      "owner_action": "Retain native mappings and verify purchase separately.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-29 L2647"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-30",
+      "title": "Dated Platform Core file populations",
+      "action": "KEEP",
+      "domain": "platform",
+      "severity": "low",
+      "description": "The 62-file and 63-file checks refer to distinct dates and trees.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-30",
+      "owner_action": "Keep the comparison scope with each observation.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-30 L2648"
+        }
+      ]
+    },
+    {
+      "id": "CF-31",
+      "title": "Connected Course journey",
+      "action": "INTEGRATE",
+      "domain": "learning",
+      "severity": "high",
+      "description": "The curriculum/intent fixture and commerce fixture are distinct. Neither proves the full connected journey.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-31",
+      "owner_action": "Select an approved representative Course and connect discovery, checkout and access.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-31 L2649"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-32",
+      "title": "Audit delivery and safety status",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "blocker",
+      "description": "Document delivery completed with eight passing criteria, one failure and one unverified criterion. Audit safety remains blocked.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-32",
+      "owner_action": "Preserve the parent assessment and domain coverage limits.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-32 L2650"
+        }
+      ]
+    },
+    {
+      "id": "CF-33",
+      "title": "Assembled Core artifact reproducibility",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Two bootstrap differences in a raw comparison are expected before applying the integration patch.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-33",
+      "owner_action": "Reproduce the source-bound artifact before deployment acceptance.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-33 L2651"
+        }
+      ]
+    },
+    {
+      "id": "CF-34",
+      "title": "Member Perks registration authority",
+      "action": "RECONCILE",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "Nested plugin governance qualifies the root ACF rule. An explicit vg_perk registration exception was not located.",
+      "components": [
+        "plugin:voelgoed-member-perks",
+        "cpt:vg_perk"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-34",
+      "owner_action": "Reconcile the written authority before changing ownership.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-34 L2652"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-35",
+      "title": "Membership report criterion count",
+      "action": "CORRECT",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The explicit table contains five verified and five partially verified criteria.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-35",
+      "owner_action": "Use the ten-item table when citing audit coverage.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-35 L2653"
+        }
+      ]
+    },
+    {
+      "id": "CF-36",
+      "title": "Membership content access",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "A bounded absence of page/category restrictions leaves other hooks and gates in scope. PMPro zero amounts reflect access-only configuration.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-36",
+      "owner_action": "Verify entitlement at actual routes.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-36 L2654"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-37",
+      "title": "Course benefit claim divergence",
+      "action": "RECONCILE",
+      "domain": "memberships",
+      "severity": "high",
+      "description": "The inspected source rejects per-order scope explicitly. Runtime adds an availability check and omits that rejection, with execution disabled.",
+      "components": [
+        "plugin:voelgoed-member-perks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-37",
+      "owner_action": "Resolve release and approved claim semantics before execution.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-37 L2655"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-38",
+      "title": "Safe HTTP inspection boundary",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The historical task admitted safely assessed reads. Dynamic requests were avoided because of possible side effects.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-38",
+      "owner_action": "Use the approved scope and assess read side effects.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-38 L2656 (also CF-101)"
+        }
+      ]
+    },
+    {
+      "id": "CF-39",
+      "title": "Rendered SEO evidence",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Rank Math was absent from the recognized plugin list. Actual schema, sitemap, canonical tags and indexability remain open.",
+      "components": [
+        "wp:core",
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-09",
+      "source_ref": "CF-39",
+      "owner_action": "Verify rendered metadata and reconcile provider choice.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-39 L2657 (also CF-100)"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-09"
+        }
+      ]
+    },
+    {
+      "id": "CF-40",
+      "title": "Audit scope and confidentiality failure",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "blocker",
+      "description": "Two reported incidents invalidate a blanket safety pass. The parent gate remains blocked.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-40",
+      "owner_action": "Preserve the failure in the audit record.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-40 L2658 (also CF-115)"
+        }
+      ]
+    },
+    {
+      "id": "CF-41",
+      "title": "Child confidence and coverage",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "low",
+      "description": "Child scores describe report execution. All thirteen domains remained partial in the parent assessment.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-41",
+      "owner_action": "Use direct evidence for acceptance.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-41 L2659 (also CF-78, CF-102)"
+        }
+      ]
+    },
+    {
+      "id": "CF-42",
+      "title": "Audit link and heading validation",
+      "action": "CORRECT",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The LMS link fragment has a documented erratum. Reports using level-one numbered headings passed the structure check.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-42",
+      "owner_action": "Use the documented target and accept both heading levels.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-42 L2660 (also CF-90)"
+        }
+      ]
+    },
+    {
+      "id": "CF-43",
+      "title": "Broadcast inventory evidence",
+      "action": "KEEP",
+      "domain": "media",
+      "severity": "low",
+      "description": "The successful bounded inventory records the taxonomy populations. A separate follow-up query failed.",
+      "components": [
+        "cpt:uitsending"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-10",
+      "source_ref": "CF-43",
+      "owner_action": "Use the inventory counts within scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-43 L2661"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-10"
+        }
+      ]
+    },
+    {
+      "id": "CF-44",
+      "title": "Parent risk priorities",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Perks provenance is a P1 release gate. Ticket count and scan divergence is a P2 conditional regression.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-44",
+      "owner_action": "Apply the parent priorities.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-44 L2662"
+        }
+      ]
+    },
+    {
+      "id": "CF-45",
+      "title": "Draft frontend source parity",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Draft source exists in unmerged PRs. Runtime parity and activation approval remain open.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-45",
+      "owner_action": "Verify exact draft candidates and placement.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-45 L2663"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-46",
+      "title": "Audit delegation scope",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The child brief prohibited further delegation. The parent ledger records thirteen bounded child assignments.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-46",
+      "owner_action": "Preserve the distinction in audit references.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-46 L2664"
+        }
+      ]
+    },
+    {
+      "id": "CF-47",
+      "title": "Audit execution trace",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The ledger records requested settings and reported model confirmation. Actual reasoning effort and orchestration timeline were not independently replayed.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-47",
+      "owner_action": "Limit claims to recorded evidence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-47 L2665"
+        }
+      ]
+    },
+    {
+      "id": "CF-48",
+      "title": "Remaining audit scope checks",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The documents establish report coverage but leave exact lock, diagnostic and authority-read compliance open.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-48",
+      "owner_action": "Require scoped side-effect review for future verification.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-48 L2666"
+        }
+      ]
+    },
+    {
+      "id": "CF-49",
+      "title": "PHP version documentation",
+      "action": "CORRECT",
+      "domain": "operations",
+      "severity": "low",
+      "description": "Registry, CLI and active FPM observations differ. The observed FPM version satisfies the platform contract.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-1",
+        "VGN-21"
+      ],
+      "source_ref": "CF-49",
+      "owner_action": "Document the correct SAPI and version.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-49 L2672"
+        }
+      ]
+    },
+    {
+      "id": "CF-50",
+      "title": "Database transport and engine documentation",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The default client socket failed before SQL. The registered transport worked for the scoped check, and the observed engine differs from contract wording.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-1",
+        "VGN-21",
+        "VGN-55"
+      ],
+      "source_ref": "CF-50",
+      "owner_action": "Reconcile transport and engine documentation.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-50 L2673"
+        }
+      ]
+    },
+    {
+      "id": "CF-51",
+      "title": "Local alias and canonical routing",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Local registry aliases and WordPress URLs describe different settings. Current route and cookie behavior remains open.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-10",
+        "VGN-55",
+        "VGN-41"
+      ],
+      "source_ref": "CF-51",
+      "owner_action": "Verify scoped routing and sessions.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-51 L2674"
+        }
+      ]
+    },
+    {
+      "id": "CF-52",
+      "title": "Member Perks environment setting",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "A production label was found on local staging. Its execution and transaction effects remain unknown.",
+      "components": [
+        "plugin:voelgoed-member-perks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-6",
+        "VGN-18",
+        "VGN-55"
+      ],
+      "package": "F-05",
+      "source_ref": "CF-52",
+      "owner_action": "Verify mode semantics before enabling execution.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-52 L2675"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-53",
+      "title": "FluentSnippets index drift",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The published index and installed version differ. Execution and error exclusions remain open.",
+      "components": [
+        "plugin:easy-code-manager"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-55"
+      ],
+      "source_ref": "CF-53",
+      "owner_action": "Inspect index provenance and safe regeneration requirements.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-53 L2676"
+        }
+      ]
+    },
+    {
+      "id": "CF-54",
+      "title": "Seating Charts entrypoint",
+      "action": "RECONCILE",
+      "domain": "events",
+      "severity": "medium",
+      "description": "Two reports identify different entrypoints for the same observed package.",
+      "components": [
+        "plugin:seating-charts"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-28",
+        "VGN-55"
+      ],
+      "package": "F-07",
+      "source_ref": "CF-54",
+      "owner_action": "Verify the active entrypoint.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-54 L2677"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "CF-55",
+      "title": "ClassicMonks dependency",
+      "action": "RECONCILE",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "The documented package was absent from the recognized installed list. Required features and consumers remain open.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-29",
+        "VGN-55"
+      ],
+      "package": "F-13",
+      "source_ref": "CF-55",
+      "owner_action": "Confirm owner requirements before changing dependencies.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-55 L2678"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-56",
+      "title": "Request-level OPcache behavior",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The audit inspected effective FPM configuration. Request invalidation remains untested.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-56",
+      "owner_action": "Verify invalidation on the approved runtime.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-56 L2679"
+        }
+      ]
+    },
+    {
+      "id": "CF-57",
+      "title": "Competition taxonomy authority",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "A registered taxonomy and an unregistered historical vocabulary share a term slug. Attachment reports differ in detail.",
+      "components": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-23",
+        "VGN-55"
+      ],
+      "package": "F-11B",
+      "source_ref": "CF-57",
+      "owner_action": "Reconcile attachments and consumers before renaming.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-57 L2685"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-11B"
+        }
+      ]
+    },
+    {
+      "id": "CF-58",
+      "title": "Broadcast taxonomy generations",
+      "action": "RECONCILE",
+      "domain": "media",
+      "severity": "medium",
+      "description": "Both vocabularies are registered with different assignments. Authority and active consumers remain open.",
+      "components": [
+        "cpt:uitsending",
+        "entity:broadcast-series"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-24",
+        "VGN-29"
+      ],
+      "package": "F-10",
+      "source_ref": "CF-58",
+      "owner_action": "Retain both until assignments and consumers are reconciled.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-58 L2686"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-10"
+        }
+      ]
+    },
+    {
+      "id": "CF-59",
+      "title": "Detached core category count",
+      "action": "CORRECT",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The stored count was zero while one direct relation existed.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-24"
+      ],
+      "package": "F-01",
+      "source_ref": "CF-59",
+      "owner_action": "Investigate provenance before any recount or removal.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-59 L2687"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-60",
+      "title": "ACF generation references",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The observed active generation supersedes the older design pointer within the inspected scope.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21"
+      ],
+      "package": "F-01",
+      "source_ref": "CF-60",
+      "owner_action": "Use the dated activation record and verify current authority.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-60 L2688"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-61",
+      "title": "ACF group activation metadata",
+      "action": "RECONCILE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "One of seventeen list-classified DB groups was explicitly inactive. Some schema metadata differed from source.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-55"
+      ],
+      "package": "F-01",
+      "source_ref": "CF-61",
+      "owner_action": "Reconcile active schema and portability.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-61 L2689"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-62",
+      "title": "Canonical contextual relationship adoption",
+      "action": "INTEGRATE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Canonical Event/Product schemas exist with zero records. Product mode was unset and the canonical resolver had no legacy fallback.",
+      "components": [
+        "cpt:event_participation",
+        "cpt:product_contribution"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-2",
+        "VGN-24",
+        "VGN-28"
+      ],
+      "package": "F-01",
+      "source_ref": "CF-62",
+      "owner_action": "Map approved edges and configure consumers under the gated migration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-62 L2690"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-64",
+      "title": "Relationship writer and query guards",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Registration flags and required fields leave actual admin, alternative writer and query behavior unverified.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-10",
+        "VGN-17",
+        "VGN-44",
+        "VGN-55"
+      ],
+      "package": "F-01",
+      "source_ref": "CF-64",
+      "owner_action": "Verify safe writes, denial and recovery on approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-64 L2692"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-65",
+      "title": "Unresolved legacy storage provenance",
+      "action": "LEGACY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Unregistered storage and obsolete media/calendar terms have unresolved ownership.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-24",
+        "VGN-26",
+        "VGN-29"
+      ],
+      "package": "F-14",
+      "source_ref": "CF-65",
+      "owner_action": "Preserve and map producers and consumers.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-65 L2693"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "CF-66",
+      "title": "Perk projection eligibility",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "Owner-object and Perk counts cover different populations. The Active projection can include drafts.",
+      "components": [
+        "plugin:voelgoed-member-perks",
+        "cpt:vg_perk"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-6",
+        "VGN-7",
+        "VGN-55"
+      ],
+      "package": "F-05",
+      "source_ref": "CF-66",
+      "owner_action": "Verify eligibility and claim state independently.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-66 L2694"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-69",
+      "title": "Journey Intent activation handoff",
+      "action": "INTEGRATE",
+      "domain": "memberships",
+      "severity": "high",
+      "description": "The inspected slice declares completion but does not persist it. Replacement alone leaves no durable supersession history.",
+      "components": [
+        "code:platform-core-journeyintent"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-03",
+      "source_ref": "CF-69",
+      "owner_action": "Connect validated return to authoritative activation under the approved lifecycle.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-69 L2702"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-03"
+        }
+      ]
+    },
+    {
+      "id": "CF-70",
+      "title": "Rich relationship update and recovery",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Source includes admin, retirement and future-date guards. Alternative writers and concurrency behavior remain unverified.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-01",
+      "source_ref": "CF-70",
+      "owner_action": "Verify update, retry and recovery under approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-70 L2703"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "CF-71",
+      "title": "Admin thank-you payment mutation",
+      "action": "CORRECT",
+      "domain": "commerce",
+      "severity": "high",
+      "description": "The inspected callback lacks gateway, status and bypass guards. No unpaid completion was observed.",
+      "components": [
+        "plugin:woo-order-test",
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-04",
+      "source_ref": "CF-71",
+      "owner_action": "Resolve the callback guard before controlled transaction proof.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-71 L2704"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "CF-72",
+      "title": "Stale Course mapping issue text",
+      "action": "RECONCILE",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Dated evidence found four reciprocal pairs and two published unlinked Courses. Configured permalinks leave route behavior open.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-72",
+      "owner_action": "Reconcile issue wording against scoped mapping evidence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-72 L2705"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-73",
+      "title": "Tax and shipping rules",
+      "action": "DECIDE",
+      "domain": "commerce",
+      "severity": "high",
+      "description": "The audit found disabled taxes, no rate rows and nonvirtual ticket and parent products. Checkout totals remain unverified.",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "requirements": [
+        "C-01",
+        "C-02"
+      ],
+      "plane": [],
+      "package": "F-04",
+      "source_ref": "CF-73",
+      "owner_action": "Approve tax, shipping and compatibility before sales.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-73 L2706"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "CF-75",
+      "title": "Course relink partial failure",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "The inspected link path can report success after a conversion exception and uses asymmetric conflict guards.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-75",
+      "owner_action": "Verify rollback, retry and access preservation.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-75 L2708"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-76",
+      "title": "Enrolment order lineage and reversal",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "high",
+      "description": "Repeat completion may replace an enrolment's order link. Provider refund paths leave independent grant behavior open.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-76",
+      "owner_action": "Test repeat completion, refund and preservation of independent rights.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-76 L2709"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-77",
+      "title": "Child theme runtime code custody",
+      "action": "RECONCILE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Runtime theme hooks write event data and emit raw title markup. The old mentor predicate remains a consumer question.",
+      "components": [
+        "theme:bricks-child"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-77",
+      "owner_action": "Reconcile source custody and inspect the actual consumer.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-77 L2710"
+        }
+      ]
+    },
+    {
+      "id": "CF-80",
+      "title": "Member hub flag and fail-closed link",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "The hub option alone does not resolve the public dashboard flag in the inspected path.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-80",
+      "owner_action": "Verify the member link under the intended configuration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-80 L2713"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-82",
+      "title": "Membership offer configuration",
+      "action": "CONFIGURE",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "PMPro access-only levels have zero amounts. Woo contains priced draft subscription parents.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-82",
+      "owner_action": "Configure approved public offers and prove billing/access.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-82 L2715"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-83",
+      "title": "Benefit matrix and enabled execution",
+      "action": "DECIDE",
+      "domain": "memberships",
+      "severity": "high",
+      "description": "Published Perk records include incomplete and QA entries. Claim and discount execution were disabled.",
+      "components": [
+        "plugin:voelgoed-member-perks",
+        "cpt:vg_perk"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "CF-83",
+      "owner_action": "Approve tier eligibility and price interaction before enabling benefits.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-83 L2716"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "CF-84",
+      "title": "Account requirement for mixed checkout",
+      "action": "VERIFY",
+      "domain": "identity",
+      "severity": "medium",
+      "description": "Masteriyo availability and bypass settings leave required-account checkout behavior unverified.",
+      "components": [
+        "wp:users",
+        "plugin:woocommerce",
+        "plugin:learning-management-system"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-03",
+      "source_ref": "CF-84",
+      "owner_action": "Verify required-account enforcement for mixed carts.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-84 L2717"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-03"
+        }
+      ]
+    },
+    {
+      "id": "CF-85",
+      "title": "Legacy and native Course linkage fields",
+      "action": "RECONCILE",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Native reciprocal fields and Perk targets differ from the legacy issue description.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-85",
+      "owner_action": "Use the current native schema while retaining historical lineage.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-85 L2718"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-86",
+      "title": "Grant and redemption recovery",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "high",
+      "description": "A provider grant can succeed before ledger completion fails. Compensation remains unverified.",
+      "components": [
+        "plugin:voelgoed-member-perks",
+        "entity:masteriyo-enrolment"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-86",
+      "owner_action": "Test retry and recovery without duplicate grants.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-86 L2719"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-87",
+      "title": "Existing enrolment provenance",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Six active enrolments and four started records lack authoritative purchase history in the inspected evidence.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-87",
+      "owner_action": "Map grants and verify progress and access.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-87 L2720"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-88",
+      "title": "Course certificate settings",
+      "action": "CONFIGURE",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "The global certificate integration was enabled, while four linked Courses had certificates disabled.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-88",
+      "owner_action": "Configure only approved Courses and verify issuance and downloads.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-88 L2721"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-89",
+      "title": "Legacy LMS storage lineage",
+      "action": "LEGACY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "The audit observed 21 unregistered LMS-like rows and did not establish source lineage.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "CF-89",
+      "owner_action": "Preserve rows pending source inventory and cutover mapping.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-89 L2722"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "CF-92",
+      "title": "Published ticket status and refund recovery",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "The inspected bridge trashes cancelled instances and restores other statuses. Published instances alone leave payment eligibility open.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-07",
+      "source_ref": "CF-92",
+      "owner_action": "Reconcile issuance and refund against authoritative order lines.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-92 L2725"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "CF-93",
+      "title": "Event ticket price query scope",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "Saved Event product loops lack a ticket predicate. The audit did not render an incorrect product.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-07",
+      "source_ref": "CF-93",
+      "owner_action": "Test ticket and non-ticket cases before changing queries.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-93 L2726"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "CF-94",
+      "title": "Draft Event Landing source and placement",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "The landing remained unassigned and its PR was unmerged. One workflow run did not establish candidate acceptance.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-94",
+      "owner_action": "Verify exact candidate and placement approval.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-94 L2727"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-95",
+      "title": "Event testimonial query provider",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "The provider was not located in the bounded search. No render failure was shown.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-95",
+      "owner_action": "Check native ACF loops and actual registration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-95 L2728"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-96",
+      "title": "External event integrations",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "The bounded local scan did not establish Fast Check-in or EventSales behavior.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-07",
+      "source_ref": "CF-96",
+      "owner_action": "Inspect authorized provider evidence and reconcile downstream consumers.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-96 L2729"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "CF-97",
+      "title": "Editorial publication and source rights",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Staging publish status leaves source approval, rights and identity mapping open.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "CF-97",
+      "owner_action": "Obtain approved corpus and rights evidence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-97 L2730"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "CF-103",
+      "title": "Stale Course reverse reference",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Course 1896 was absent. The saved query may suppress the reference and the deletion history remains unknown.",
+      "components": [
+        "acf:group_vg_course_people",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-06",
+      "source_ref": "CF-103",
+      "owner_action": "Verify rendering and provenance before correction.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-103 L2736"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "CF-104",
+      "title": "Dated Plane status observations",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Detailed issue state and older workflow-group snapshots use different scopes.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-104",
+      "owner_action": "Retain dates and refresh only when authorized.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-104 L2737"
+        }
+      ]
+    },
+    {
+      "id": "CF-106",
+      "title": "Template default selection",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Stored default rules leave effective route selection unverified. Footer 78 has an empty tree.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-106",
+      "owner_action": "Verify actual template selection on representative routes and identify which routes use Footer 78.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-106 L2739"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-107",
+      "title": "Draft navigation severity",
+      "action": "RECONCILE",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Approved transitional links and optional empty data do not establish a P1 visitor failure. Missing index and navigation evidence still need release review.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-107",
+      "owner_action": "Apply the parent severity and verify destinations.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-107 L2740"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-109",
+      "title": "Draft approval and exact merge candidate",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Draft design approval and historical CI leave exact candidate acceptance open.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "CF-109",
+      "owner_action": "Check exact diff, CI and current placement authority.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-109 L2742"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "CF-111",
+      "title": "Scheduler vendor arbitration",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Bundled scheduler copies share storage. Effective loader arbitration and host launches remain unverified.",
+      "components": [
+        "ops:wp-cron"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-12B",
+      "source_ref": "CF-111",
+      "owner_action": "Identify the active runner and prove safe retry behavior.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-111 L2744"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12B"
+        }
+      ]
+    },
+    {
+      "id": "CF-112",
+      "title": "Effective mail transport",
+      "action": "VERIFY",
+      "domain": "crm",
+      "severity": "medium",
+      "description": "The registered local mail service and missing SMTP option leave delivery and safe sink unverified.",
+      "components": [
+        "plugin:fluent-smtp",
+        "ext:smtp-provider"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-12A",
+      "source_ref": "CF-112",
+      "owner_action": "Verify effective transport and isolated delivery.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-112 L2745"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12A"
+        }
+      ]
+    },
+    {
+      "id": "CF-113",
+      "title": "Registration and guest checkout settings",
+      "action": "VERIFY",
+      "domain": "identity",
+      "severity": "medium",
+      "description": "General signup and checkout signup use separate switches. Mixed-cart account enforcement remains open.",
+      "components": [
+        "wp:users",
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-03",
+      "source_ref": "CF-113",
+      "owner_action": "Verify the required-account boundary.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-113 L2746"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-03"
+        }
+      ]
+    },
+    {
+      "id": "CF-114",
+      "title": "Broad security and exposure review",
+      "action": "DEFER",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Selected REST, webhook, cache and analytics facts leave current ingress, exposure, cache isolation and broad role and API permissions unresolved.",
+      "components": [
+        "ext:cloudflare",
+        "wp:roles-capabilities",
+        "wp:rest-api"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-71"
+      ],
+      "package": "F-00",
+      "source_ref": "CF-114",
+      "owner_action": "Carry comprehensive review to VGN-71.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-114 L2747"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-00"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "CF-120",
+      "title": "Legacy consumer and route proof",
+      "action": "LEGACY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Stored references and static code leave rendered consumers unverified. A superseded route label leaves live route behavior open.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "CF-120",
+      "owner_action": "Retain candidates until replacement, consumer and rollback checks pass.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-120 L2753"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "CF-121",
+      "title": "Research completion and risk carryover",
+      "action": "RECONCILE",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The redundancy report did not establish a new critical incident. Existing unsafe callbacks and audit failures still govern acceptance.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "CF-121",
+      "owner_action": "Keep parent blockers attached to the applicable work.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-121 L2754"
+        }
+      ]
+    },
+    {
+      "id": "CF-122",
+      "title": "Legacy programme classifications",
+      "action": "LEGACY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Observed series assignments do not establish one programme owner. Analytical proposals lack approved LEG dispositions.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "CF-122",
+      "owner_action": "Verify series identity and retain existing LEG authority.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§11 CF-122 L2755"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-01",
+      "title": "Installed Platform Core and ACF definitions",
+      "action": "KEEP",
+      "domain": "platform",
+      "severity": "low",
+      "description": "Dated checks found 63 matching Core files and 15 matching root ACF JSON definitions.",
+      "components": [
+        "code:platform-core-runtime",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§8",
+      "owner_action": "Retain the assembly and source-controlled schema.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-02",
+      "title": "Native Article, Course and Person relations",
+      "action": "KEEP",
+      "domain": "content",
+      "severity": "low",
+      "description": "The audit observed valid simple native fixture relationships.",
+      "components": [
+        "acf:group_vg_article_people",
+        "acf:group_vg_course_people",
+        "cpt:person"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-01",
+      "source_ref": "§8",
+      "owner_action": "Retain ACF and native Bricks queries for these relationships.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-03",
+      "title": "Native subscription billing and membership projection",
+      "action": "KEEP",
+      "domain": "memberships",
+      "severity": "low",
+      "description": "Seven PMPro mappings and fourteen priced Woo variations were observed.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-05",
+      "source_ref": "§8",
+      "owner_action": "Keep WCS billing and PMPro access ownership.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-04",
+      "title": "Native event and ticketing records",
+      "action": "KEEP",
+      "domain": "events",
+      "severity": "low",
+      "description": "The audit observed Tickera registration, 17 Events and 17 published instances. These counts do not establish admission.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-07",
+      "source_ref": "§8",
+      "owner_action": "Retain Tickera and its Woo bridge.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-05",
+      "title": "Saved Bricks templates and forms",
+      "action": "KEEP",
+      "domain": "presentation",
+      "severity": "low",
+      "description": "The audit inventoried 32 non-trashed templates and saved forms.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-13",
+      "source_ref": "§8",
+      "owner_action": "Reuse saved Bricks and ACSS resources.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-06",
+      "title": "Native job infrastructure",
+      "action": "KEEP",
+      "domain": "operations",
+      "severity": "low",
+      "description": "The audit observed WP-Cron and Action Scheduler configuration and runner source.",
+      "components": [
+        "ops:wp-cron",
+        "wp:cron"
+      ],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§8",
+      "owner_action": "Retain existing provider jobs and scheduler ownership.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-07",
+      "title": "Local attachment inventory",
+      "action": "KEEP",
+      "domain": "content",
+      "severity": "low",
+      "description": "The audit confirmed 92 local attachment paths within scope.",
+      "components": [
+        "wp:media-library"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-01",
+      "source_ref": "§8",
+      "owner_action": "Preserve the files and verify rights before migration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§8 L2542-2557"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-08",
+      "title": "Home to Topic render",
+      "action": "VERIFY",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "A draft seven-root loop and header link exist. Current activation and render remain open.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-3",
+        "VGN-52"
+      ],
+      "package": "F-13",
+      "source_ref": "§9",
+      "owner_action": "Verify the current render and approved placement.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-09",
+      "title": "Topic to Article query",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Saved template 1859 and a synthetic edge provide a scoped fixture.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-3",
+        "VGN-43"
+      ],
+      "package": "F-01",
+      "source_ref": "§9",
+      "owner_action": "Verify query and render with approved content.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-10",
+      "title": "Article to Person role output",
+      "action": "VERIFY",
+      "domain": "identity",
+      "severity": "medium",
+      "description": "A synthetic contributor edge and saved role loops exist.",
+      "components": [
+        "ident:canonical-person",
+        "ident:legacy-medewerker"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-43",
+        "VGN-2"
+      ],
+      "package": "F-02",
+      "source_ref": "§9",
+      "owner_action": "Verify rendered role output and approved rights.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-02"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-11",
+      "title": "Course contextual offer guard",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Historical intent proof and a saved form exist.",
+      "components": [
+        "code:platform-core-journeyintent",
+        "cpt:mto-course",
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-4",
+        "VGN-5"
+      ],
+      "package": "F-06",
+      "source_ref": "§9",
+      "owner_action": "Verify explicit action, safe return and current behavior.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-12",
+      "title": "Membership activation on purchase",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "Native mappings exist. Actual activation, grace, cancellation and recovery remain open.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-6",
+        "VGN-18"
+      ],
+      "package": "F-05",
+      "source_ref": "§9",
+      "owner_action": "Verify the approved billing and access lifecycle.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-13",
+      "title": "Tier price on return",
+      "action": "VERIFY",
+      "domain": "memberships",
+      "severity": "medium",
+      "description": "Woo prices exist and Perks execution was disabled.",
+      "components": [
+        "plugin:paid-memberships-pro",
+        "plugin:woocommerce-subscriptions"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-7",
+        "VGN-18"
+      ],
+      "package": "F-05",
+      "source_ref": "§9",
+      "owner_action": "Verify server-calculated member and guest prices after policy approval.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-05"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-14",
+      "title": "Course checkout and order eligibility",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "severity": "medium",
+      "description": "Stored mappings do not establish paid-order behavior, identity or notification safety.",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-18",
+        "VGN-53"
+      ],
+      "package": "F-04",
+      "source_ref": "§9",
+      "owner_action": "Verify controlled checkout against provider order state.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-15",
+      "title": "Learning start and dashboard privacy",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Saved pages and an adapter exist. Current-user isolation and progress behavior remain open.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-8",
+        "VGN-45"
+      ],
+      "package": "F-06",
+      "source_ref": "§9",
+      "owner_action": "Verify access, progress, completion and error paths.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-16",
+      "title": "Ordinary Product regression",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "severity": "medium",
+      "description": "Native Woo configuration is present. Checkout totals, route and status behavior remain open.",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-9",
+        "VGN-53"
+      ],
+      "package": "F-04",
+      "source_ref": "§9",
+      "owner_action": "Verify native Product regression alongside the connected Course slice.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-17",
+      "title": "Native Event purchase regression",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "The bridge and stored instances exist. Guest issue, refund, PDF and delivery behavior remain open.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-9",
+        "VGN-28"
+      ],
+      "package": "F-07",
+      "source_ref": "§9",
+      "owner_action": "Verify the native Event path with approved fixture orders.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§9 L2558-2593"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-18",
+      "title": "Editorial Course curriculum",
+      "action": "CONFIGURE",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Five editorial Courses had no stored Section or Lesson rows in scope.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-45"
+      ],
+      "package": "F-06",
+      "source_ref": "§10",
+      "owner_action": "Populate approved representative curriculum and verify the learner flow.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-19",
+      "title": "Course 532 offer and visibility",
+      "action": "DECIDE",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "Course 532 had no native product link. The separate synthetic free Course was intentionally unlinked.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-18",
+        "VGN-45"
+      ],
+      "package": "F-06",
+      "source_ref": "§10",
+      "owner_action": "Decide free or paid visibility before linking.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-20",
+      "title": "Editorial index placement",
+      "action": "CONFIGURE",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "The stored configuration had no published content index.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-20",
+        "VGN-29",
+        "VGN-46",
+        "VGN-24"
+      ],
+      "package": "F-13",
+      "source_ref": "§10",
+      "owner_action": "Configure approved index placement and verify the selected template and route.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-21",
+      "title": "Editorial format and collection assignments",
+      "action": "CONFIGURE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "No assignments were observed in the scoped snapshot.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-24"
+      ],
+      "package": "F-01",
+      "source_ref": "§10",
+      "owner_action": "Map and configure approved classification.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-22",
+      "title": "Primary Topic behavior",
+      "action": "VERIFY",
+      "domain": "content",
+      "severity": "medium",
+      "description": "The audit did not establish a Primary Topic value or behavior.",
+      "components": [
+        "tax:content_topic",
+        "plugin:advanced-custom-fields-pro"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-24"
+      ],
+      "package": "F-01",
+      "source_ref": "§10",
+      "owner_action": "Verify the approved Primary Topic requirement and native capability.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-01"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-23",
+      "title": "Assessment and certificate lifecycle",
+      "action": "VERIFY",
+      "domain": "learning",
+      "severity": "medium",
+      "description": "The inspected rows did not establish completed learning, quiz attempts or issuance.",
+      "components": [
+        "plugin:learning-management-system",
+        "cpt:mto-course"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-45",
+        "VGN-8"
+      ],
+      "package": "F-06",
+      "source_ref": "§10",
+      "owner_action": "Verify the approved learner lifecycle using native features.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-06"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-24",
+      "title": "Attendance, seating and special ticket types",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "medium",
+      "description": "No current attendance metadata was observed and special ticket flows were not run.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-28"
+      ],
+      "package": "F-07",
+      "source_ref": "§10",
+      "owner_action": "Verify seating and approved VIP, group and comp cases.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-25",
+      "title": "CRM campaigns and webhook integrations",
+      "action": "VERIFY",
+      "domain": "crm",
+      "severity": "medium",
+      "description": "Selected campaign, funnel and Woo webhook tables were empty. Other integrations were outside scope.",
+      "components": [
+        "plugin:fluent-crm"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-31"
+      ],
+      "package": "F-12A",
+      "source_ref": "§10",
+      "owner_action": "Map approved CRM producers and verify opt-in, consent and transport.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12A"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-26",
+      "title": "Programme model and lifecycle",
+      "action": "DECIDE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "Stored evidence did not establish scheduled and evergreen programme behavior.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "package": "F-11A",
+      "source_ref": "§10",
+      "owner_action": "Confirm programme boundaries and native capabilities.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-11A"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-27",
+      "title": "Competition lifecycle and selection",
+      "action": "DECIDE",
+      "domain": "content",
+      "severity": "medium",
+      "description": "No competition or entry rows were observed in scope.",
+      "components": [
+        "cpt:kompetisie",
+        "cpt:kompetisie_entry"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-23",
+        "VGN-55"
+      ],
+      "package": "F-11B",
+      "source_ref": "§10",
+      "owner_action": "Agree the approved entry, consent, voting and result model before configuration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-11B"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-28",
+      "title": "Podcast lifecycle and distribution",
+      "action": "DECIDE",
+      "domain": "media",
+      "severity": "medium",
+      "description": "The inspected material did not establish podcast workflows.",
+      "components": [
+        "cpt:uitsending"
+      ],
+      "requirements": [],
+      "plane": [],
+      "package": "F-10",
+      "source_ref": "§10",
+      "owner_action": "Confirm feed, rights and access decisions before choosing native configuration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-10"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-29",
+      "title": "Reader and digital rights",
+      "action": "VERIFY",
+      "domain": "media",
+      "severity": "medium",
+      "description": "The audit did not establish reader API or app/web access behavior.",
+      "components": [
+        "entity:digital-library-item",
+        "entity:entitlement"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-25",
+        "VGN-27",
+        "VGN-34"
+      ],
+      "package": "F-08",
+      "source_ref": "§10",
+      "owner_action": "Verify the existing reader and approved entitlement authority.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-08"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-30",
+      "title": "HappyFiles sync write and marker",
+      "action": "CORRECT",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The legacy sync can write classifications during admin initialization and mark completion without verifying each operation.",
+      "components": [
+        "plugin:happyfiles-pro",
+        "wp:terms"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-24",
+        "VGN-55"
+      ],
+      "source_ref": "§13",
+      "owner_action": "Review sequencing and validate safe recovery within approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-31",
+      "title": "Attendance getter writes",
+      "action": "VERIFY",
+      "domain": "events",
+      "severity": "high",
+      "description": "The inspected attendance getter can normalize and persist attendance data. No mutation was observed.",
+      "components": [
+        "plugin:tickera",
+        "plugin:bridge-for-woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-9",
+        "VGN-28",
+        "VGN-55"
+      ],
+      "package": "F-07",
+      "source_ref": "§13",
+      "owner_action": "Use safe read paths and verify operation under approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-07"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-32",
+      "title": "Course email delivery and retry",
+      "action": "VERIFY",
+      "domain": "crm",
+      "severity": "high",
+      "description": "Masteriyo sets the sent marker after invoking delivery without proving transport success.",
+      "components": [
+        "plugin:learning-management-system",
+        "plugin:fluent-smtp"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-19"
+      ],
+      "package": "F-12A",
+      "source_ref": "§13",
+      "owner_action": "Verify notification ownership, delivery and retry without duplicate messages.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12A"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-33",
+      "title": "Journey Intent read side effects",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "A dynamic intent read can persist expiry or invalidity.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-5",
+        "VGN-20",
+        "VGN-46"
+      ],
+      "source_ref": "§13",
+      "owner_action": "Use safe evidence and verify transitions in approved runtime work.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-34",
+      "title": "Scheduler and SMTP diagnostic side effects",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Diagnostic and reconciliation paths may write. Aggregates do not establish runner health.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-19",
+        "VGN-55"
+      ],
+      "package": "F-12B",
+      "source_ref": "§13",
+      "owner_action": "Use scoped safe evidence and verify recovery before exercising runners.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12B"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-35",
+      "title": "Failed and overdue scheduled work",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The audit identified old pattern-fetch failures and overdue pending jobs. Wider effects remain unknown.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-10",
+        "VGN-55"
+      ],
+      "package": "F-12B",
+      "source_ref": "§13",
+      "owner_action": "Identify the owning job and prove safe retry before intervention.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12B"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-36",
+      "title": "Published test ticket fixture reachability",
+      "action": "VERIFY",
+      "domain": "commerce",
+      "severity": "medium",
+      "description": "An in-stock published fixture had no selected exclusion. Public query behavior was not observed.",
+      "components": [
+        "plugin:woocommerce"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-18",
+        "VGN-28",
+        "VGN-29"
+      ],
+      "package": "F-04",
+      "source_ref": "§13",
+      "owner_action": "Classify and verify visibility with the fixture retained.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-04"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-37",
+      "title": "Whole-site backup and restore",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "high",
+      "description": "Core rollback covers the deployment artifact. Database and uploads restore remain unverified.",
+      "components": [
+        "ops:backups"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-21",
+        "VGN-55"
+      ],
+      "package": "F-12B",
+      "source_ref": "§13",
+      "owner_action": "Obtain approved recovery evidence with backup and restore owners.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-12B"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-38",
+      "title": "Analytics and consent behavior",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Selected settings and code do not establish consent enforcement or tracking behavior.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-10",
+        "VGN-31"
+      ],
+      "source_ref": "§13",
+      "owner_action": "Verify consent and event collection with approved operational scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-39",
+      "title": "Organiser and scanner security review",
+      "action": "DEFER",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "Organiser scope, scanner permissions and offline reconciliation carry potential access and integrity risks.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-71"
+      ],
+      "package": "F-00",
+      "source_ref": "§13",
+      "owner_action": "Track broad hardening in VGN-71 and retain scoped ticket tests.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-00"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-41",
+      "title": "Frames audit output incident",
+      "action": "DECIDE",
+      "domain": "operations",
+      "severity": "blocker",
+      "description": "The historical audit reported a credential disclosure in settings output. Validity, access and containment remain open.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-72"
+      ],
+      "package": "F-00",
+      "source_ref": "§13",
+      "owner_action": "Have the owner classify and approve any containment under VGN-72.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "L125-130",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-00"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-42",
+      "title": "Sibling workspace audit output incident",
+      "action": "DECIDE",
+      "domain": "operations",
+      "severity": "blocker",
+      "description": "An overbroad search emitted credential-shaped artifacts outside scope. Validity and containment remain open.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-73"
+      ],
+      "package": "F-00",
+      "source_ref": "§13",
+      "owner_action": "Have the owner classify the separate VGN-73 incident.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§13 L2856-2950"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/evaluation/PARENT_REVIEW_NOTES_v0.1.0.md",
+          "loc": "L135-140",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-00"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-43",
+      "title": "Three production source inventories",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "high",
+      "description": "Production inventories, identities, rights and financial and entitlement lineage remain outstanding.",
+      "components": [],
+      "requirements": [],
+      "plane": [
+        "VGN-23"
+      ],
+      "package": "F-14",
+      "source_ref": "§18",
+      "owner_action": "Complete VGN-23 source-to-target mapping before migration.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§18 L3443-3462"
+        },
+        {
+          "doc": "docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md",
+          "loc": "§I–J",
+          "date": "2026-11-19"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-44",
+      "title": "R-0 baseline freshness",
+      "action": "VERIFY",
+      "domain": "operations",
+      "severity": "medium",
+      "description": "The 19 November baseline is historically scoped and audit safety remains blocked.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§19",
+      "owner_action": "Refresh affected evidence where authorized.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-45",
+      "title": "R-2 scoped reconciliation",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "All thirteen original domain reports were ingested. Current source, consumer and policy reconciliation remains open.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§19",
+      "owner_action": "Reconcile per capability using current authority.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-46",
+      "title": "R-3 lifecycle contracts",
+      "action": "DECIDE",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Explicit lifecycles and approved owner policies remain open.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§19",
+      "owner_action": "Approve contracts by capability before implementation.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-47",
+      "title": "R-4 verification acceptance",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Approved scope and passing behavioral evidence remain outstanding.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "source_ref": "§19",
+      "owner_action": "Verify permissions, failures, idempotency and cross-domain behavior under approved scope.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-48",
+      "title": "R-5 decommission gate",
+      "action": "LEGACY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "The register evaluated 42 candidates and 21 proposed amendments. No removal is approved.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "package": "F-14",
+      "source_ref": "§19",
+      "owner_action": "Obtain exact LEG disposition, verified replacement and rollback evidence.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-14"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-49",
+      "title": "R-6 foundation and migration gate",
+      "action": "VERIFY",
+      "domain": "platform",
+      "severity": "medium",
+      "description": "Foundation acceptance and migration readiness remain unestablished.",
+      "components": [],
+      "requirements": [],
+      "plane": [],
+      "package": "F-15",
+      "source_ref": "§19",
+      "owner_action": "Prove source mapping, restore, bounded rehearsal and financial and rights reconciliation before owner sign-off.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§19 L3463-3498"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-15"
+        }
+      ]
+    },
+    {
+      "id": "gap-a-50",
+      "title": "Footer navigation configuration",
+      "action": "CONFIGURE",
+      "domain": "presentation",
+      "severity": "medium",
+      "description": "Footer 78 had an empty element tree. Its current visitor impact remains unverified.",
+      "components": [
+        "theme:bricks"
+      ],
+      "requirements": [],
+      "plane": [
+        "VGN-20",
+        "VGN-29",
+        "VGN-46",
+        "VGN-24"
+      ],
+      "package": "F-13",
+      "source_ref": "§10",
+      "owner_action": "Configure approved footer navigation and verify mobile and keyboard behavior.",
+      "evidence": [
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md",
+          "loc": "§10 L2594-2609"
+        },
+        {
+          "doc": "docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md",
+          "loc": "§4–5 F-13"
+        }
+      ]
+    }
+  ]
+}
