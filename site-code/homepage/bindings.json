@@ -1,0 +1,116 @@
+{
+    "hm0005": {
+        "text": "{acf_home_intro_title}"
+    },
+    "hm0006": {
+        "text": "{acf_home_intro_copy}"
+    },
+    "vgfoto": {
+        "image": {
+            "useDynamicData": "{acf_home_intro_image}",
+            "size": "large"
+        }
+    },
+    "vghed0": {
+        "text": "{acf_home_card_1_title}"
+    },
+    "vgdes0": {
+        "text": "{acf_home_card_1_copy}"
+    },
+    "vgcrd0": {
+        "link": {
+            "type": "meta",
+            "useDynamicData": "{acf_home_card_1_link}"
+        },
+        "_conditions": [
+            [
+                {
+                    "id": "hc1url",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_1_link}",
+                    "compare": "empty_not"
+                },
+                {
+                    "id": "hc1ttl",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_1_title}",
+                    "compare": "empty_not"
+                }
+            ]
+        ]
+    },
+    "vgpic0": {
+        "image": {
+            "useDynamicData": "{acf_home_card_1_image}",
+            "size": "large"
+        }
+    },
+    "vghed1": {
+        "text": "{acf_home_card_2_title}"
+    },
+    "vgdes1": {
+        "text": "{acf_home_card_2_copy}"
+    },
+    "vgcrd1": {
+        "link": {
+            "type": "meta",
+            "useDynamicData": "{acf_home_card_2_link}"
+        },
+        "_conditions": [
+            [
+                {
+                    "id": "hc2url",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_2_link}",
+                    "compare": "empty_not"
+                },
+                {
+                    "id": "hc2ttl",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_2_title}",
+                    "compare": "empty_not"
+                }
+            ]
+        ]
+    },
+    "vgpic1": {
+        "image": {
+            "useDynamicData": "{acf_home_card_2_image}",
+            "size": "large"
+        }
+    },
+    "vghed2": {
+        "text": "{acf_home_card_3_title}"
+    },
+    "vgdes2": {
+        "text": "{acf_home_card_3_copy}"
+    },
+    "vgcrd2": {
+        "link": {
+            "type": "meta",
+            "useDynamicData": "{acf_home_card_3_link}"
+        },
+        "_conditions": [
+            [
+                {
+                    "id": "hc3url",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_3_link}",
+                    "compare": "empty_not"
+                },
+                {
+                    "id": "hc3ttl",
+                    "key": "dynamic_data",
+                    "dynamic_data": "{acf_home_card_3_title}",
+                    "compare": "empty_not"
+                }
+            ]
+        ]
+    },
+    "vgpic2": {
+        "image": {
+            "useDynamicData": "{acf_home_card_3_image}",
+            "size": "large"
+        }
+    }
+}

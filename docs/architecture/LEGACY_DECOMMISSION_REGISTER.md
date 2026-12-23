@@ -158,6 +158,14 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 | Planned phase | Merchandising design and implementation, then value and consumer migration. |
 | Evidence / notes | Read-only Novamira inspection confirms current values are post IDs 542, 534, and 531 for Nuwe Jy, Geloof, and Self. The other five fields are empty. These ACF fields are Post Object relationships, not editorial flags. The article helper also exposes featured-field dynamic tags. The Task 3C snapshot says topic-based merchandising has not started. VGN-84 (2026-12-08): the source-controlled helper `site-code/fluent-snippets/2-vg-article-dynamic-tags.php` resolves the pillar from canonical `content_topic` (topic archive term, valid Primary Topic, or one unambiguous root). It falls back to the first `content_category` term only when the canonical assignment is known to be empty. This source has not been applied to the runtime; the runtime helper remains category-driven until a separately authorised update through `site-code/bin/update-featured-content-snippet.php`. Read-only inspection on 2026-12-08 found `featured_self` = 531 in `pending` status, so it is currently ineligible. The removal gate is unchanged: the `content_category` fallback and the remaining priority levels stay open. |
 
+**Separate homepage placement (23 December 2026).** Draft 1926 still references
+`home_featured_destination` in Bricks elements `hm0021` and `hm0022`.
+Group 1928 targets that draft alone. The field has no saved selection.
+Keep the draft and group separate from Featured Content Manager and the
+[front-page controls](../../site-code/homepage/README.md). Before retiring
+either, resolve the draft homepage work in PR #92, confirm there are no
+remaining consumers or new values, and obtain scoped removal approval.
+
 ### 8. Inactive content-category sidebar promo group
 
 | Field | Record |
