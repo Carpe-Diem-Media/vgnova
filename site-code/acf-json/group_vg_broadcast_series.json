@@ -1,0 +1,102 @@
+{
+    "key": "group_vg_broadcast_series",
+    "title": "Broadcast: Series Details",
+    "fields": [
+        {
+            "key": "field_vg_series_channel",
+            "label": "Series: Channel",
+            "name": "series_channel",
+            "type": "radio",
+            "required": 1,
+            "choices": {
+                "live": "Live",
+                "podsendings": "Podsendings"
+            },
+            "return_format": "value",
+            "default_value": "",
+            "allow_null": 0,
+            "layout": "vertical"
+        },
+        {
+            "key": "field_vg_series_artwork",
+            "label": "Series: Artwork",
+            "name": "series_artwork",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_vg_series_presenters",
+            "label": "Series: Presenters",
+            "name": "series_presenters",
+            "type": "relationship",
+            "required": 0,
+            "post_type": [
+                "person"
+            ],
+            "post_status": [
+                "publish",
+                "draft",
+                "private"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": 0,
+            "max": 0,
+            "bidirectional": 0,
+            "taxonomy": [],
+            "elements": [],
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_series_spotify_url",
+            "label": "Series: Spotify URL",
+            "name": "series_spotify_url",
+            "type": "url",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_vg_series_apple_podcasts_url",
+            "label": "Series: Apple Podcasts URL",
+            "name": "series_apple_podcasts_url",
+            "type": "url",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_vg_series_youtube_url",
+            "label": "Series: YouTube URL",
+            "name": "series_youtube_url",
+            "type": "url",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "broadcast_series"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "modified": 1798034458
+}

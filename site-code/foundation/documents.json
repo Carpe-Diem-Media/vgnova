@@ -67,8 +67,7 @@
           ],
           "archiveTerms": [
             "content_topic::349"
-          ],
-          "archiveTermsIncludeChildren": false
+          ]
         }
       ]
     }
@@ -123,5 +122,36 @@
     "elements": "../competitions/campaign.json",
     "templateType": "",
     "settings": ""
+  },
+  "2899": {
+    "elements": "podcasts.json",
+    "templateType": "content",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "ids",
+          "ids": [
+            2920
+          ]
+        }
+      ]
+    }
+  },
+  "2541": {
+    "elements": "topic.json",
+    "templateType": "archive",
+    "settings": {
+      "templateConditions": [
+        {
+          "main": "archiveType",
+          "archiveType": [
+            "term"
+          ],
+          "archiveTerms": [
+            "content_topic::all"
+          ]
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,441 @@
+[
+  {
+    "id": "vdpsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vdpcon"
+    ],
+    "settings": {
+      "_cssId": "podsendings",
+      "_cssClasses": "c-vgarchive vg-audio",
+      "_cssCustom": "#podsendings .vge-shelf{gap:var(--space-l)}\n#podsendings .c-vgarchive__intro{gap:var(--space-s);width:100%}\n#podsendings .vg-audio__list{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}\n#podsendings .vg-audio__list:not(:has(.vge-item)),#podsendings:has(.vge-item) .vg-audio__empty{display:none}\n#podsendings .vge-item{min-width:0;container:vg-episode / inline-size}\n#podsendings .vge-image,#podsendings .vge-image img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n#podsendings a.vge-link{display:flex;flex-direction:column;align-items:stretch;color:var(--text-dark);text-decoration:none;gap:var(--space-m)}\n#podsendings .vge-body{gap:var(--space-xs);min-width:0}\n#podsendings .vge-name{font:400 var(--h3)/1.15 var(--vg-display);text-wrap:balance}\n#podsendings .vge-link:hover .vge-name,#podsendings .vge-link:focus-visible .vge-name{text-decoration:underline;text-underline-offset:.18em}\n#podsendings .vge-meta,#podsendings .vg-audio__action{font-weight:600;color:var(--primary-dark);font-size:var(--text-s)}\n#podsendings .vg-audio__action{margin-top:var(--space-xs);text-decoration:underline;text-underline-offset:.22em}\n@container vg-episode (min-width:32rem){#podsendings a.vge-link:has(img){display:grid;grid-template-columns:42% 1fr;align-items:center}#podsendings .vge-image,#podsendings .vge-image img{aspect-ratio:1}}\n@media(max-width:767px){#podsendings .vg-audio__list{grid-template-columns:minmax(0,1fr);row-gap:var(--space-l)}}"
+    },
+    "label": "podcasts"
+  },
+  {
+    "id": "vdpcon",
+    "name": "container",
+    "parent": "vdpsec",
+    "children": [
+      "vdpint",
+      "vdpfil",
+      "vdpgrd",
+      "vgppag",
+      "vdpnon"
+    ],
+    "settings": {
+      "_cssClasses": "vge-shelf"
+    },
+    "label": "shelf"
+  },
+  {
+    "id": "vdpint",
+    "name": "block",
+    "parent": "vdpcon",
+    "settings": {
+      "_cssClasses": "c-vgarchive__intro"
+    },
+    "children": [
+      "vdpbak",
+      "vdphdr"
+    ],
+    "label": "Inleiding"
+  },
+  {
+    "id": "vdpbak",
+    "name": "text-link",
+    "parent": "vdpint",
+    "settings": {
+      "text": "Voelgoed Live",
+      "link": {
+        "type": "external",
+        "url": "/voelgoed-live/"
+      },
+      "_cssClasses": "c-vgx__link"
+    },
+    "children": [],
+    "label": "Voelgoed Live"
+  },
+  {
+    "id": "vdphdr",
+    "name": "heading",
+    "parent": "vdpint",
+    "children": [],
+    "settings": {
+      "text": "Podsendings",
+      "tag": "h1",
+      "_cssClasses": "c-vgarchive__title"
+    },
+    "label": "title"
+  },
+  {
+    "id": "vdpfil",
+    "name": "filter-select",
+    "parent": "vdpcon",
+    "children": [],
+    "settings": {
+      "filterQueryId": "vd4row",
+      "filterNiceName": "tema",
+      "filterAction": "filter",
+      "filterSource": "taxonomy",
+      "filterTaxonomy": "content_topic",
+      "filterHideEmpty": true,
+      "placeholder": "Alle onderwerpe",
+      "_attributes": [
+        {
+          "id": "vbtatt",
+          "name": "aria-label",
+          "value": "Onderwerp"
+        }
+      ],
+      "_cssClasses": "vge-select"
+    },
+    "label": "select"
+  },
+  {
+    "id": "vdpgrd",
+    "name": "block",
+    "parent": "vdpcon",
+    "children": [
+      "vd4row"
+    ],
+    "settings": {
+      "_cssClasses": "vg-audio__list"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "vd4row",
+    "name": "block",
+    "parent": "vdpgrd",
+    "children": [
+      "vd4lnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 8,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "tax_query_advanced": [
+          {
+            "id": "vgchan",
+            "taxonomy": "broadcast_channel",
+            "field": "slug",
+            "terms": "podsendings",
+            "operator": "IN"
+          }
+        ]
+      },
+      "_cssClasses": "vge-item"
+    },
+    "label": "item"
+  },
+  {
+    "id": "vd4lnk",
+    "name": "block",
+    "parent": "vd4row",
+    "children": [
+      "vd4pic",
+      "vd4bdy"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "vge-link"
+    },
+    "label": "link"
+  },
+  {
+    "id": "vd4pic",
+    "name": "image",
+    "parent": "vd4lnk",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "medium_large"
+      },
+      "tag": "figure",
+      "loading": "lazy",
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vd4has",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "vge-image"
+    },
+    "label": "image"
+  },
+  {
+    "id": "vd4bdy",
+    "name": "block",
+    "parent": "vd4lnk",
+    "children": [
+      "vd4sea",
+      "vd4num",
+      "vd4ttl",
+      "vd4act"
+    ],
+    "settings": {
+      "_cssClasses": "vge-body"
+    },
+    "label": "body"
+  },
+  {
+    "id": "vd4sea",
+    "name": "text-basic",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "text": "{post_terms_broadcast_season:plain}",
+      "_conditions": [
+        [
+          {
+            "id": "vd4ssc",
+            "key": "dynamic_data",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd4num",
+    "name": "text-basic",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "text": "Episode {acf_broadcast_episode_number}",
+      "_conditions": [
+        [
+          {
+            "id": "vd4epc",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_broadcast_episode_number}",
+            "compare": "empty_not",
+            "value": ""
+          }
+        ]
+      ],
+      "_cssClasses": "vge-meta"
+    },
+    "label": "meta"
+  },
+  {
+    "id": "vd4ttl",
+    "name": "heading",
+    "parent": "vd4bdy",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "{post_title}",
+      "_cssClasses": "vge-name"
+    },
+    "label": "name"
+  },
+  {
+    "id": "vd4act",
+    "name": "text-basic",
+    "parent": "vd4bdy",
+    "settings": {
+      "text": "Na die episode",
+      "_cssClasses": "vg-audio__action"
+    },
+    "children": []
+  },
+  {
+    "id": "vgppag",
+    "name": "pagination",
+    "parent": "vdpcon",
+    "settings": {
+      "queryId": "vd4row",
+      "prevText": "Vorige",
+      "nextText": "Volgende",
+      "_cssClasses": "vge-pages"
+    },
+    "children": [],
+    "label": "Bladsye"
+  },
+  {
+    "id": "vdpnon",
+    "name": "text-basic",
+    "parent": "vdpcon",
+    "settings": {
+      "text": "Geen podsendings is tans beskikbaar nie.",
+      "_cssClasses": "vg-audio__empty"
+    },
+    "children": []
+  },
+  {
+    "id": "psvsec",
+    "name": "section",
+    "parent": 0,
+    "settings": {
+      "_cssGlobalClasses": [
+        "zqcacy"
+      ],
+      "_cssClasses": "vge-directory"
+    },
+    "children": [
+      "psvcon"
+    ]
+  },
+  {
+    "id": "psvcon",
+    "name": "container",
+    "parent": "psvsec",
+    "settings": {
+      "_cssGlobalClasses": [
+        "hmlqvn"
+      ],
+      "_cssClasses": "vg-programmes"
+    },
+    "children": [
+      "psvhdg",
+      "psvlop"
+    ]
+  },
+  {
+    "id": "psvhdg",
+    "name": "heading",
+    "parent": "psvcon",
+    "settings": {
+      "text": "Reekse",
+      "tag": "h2",
+      "_cssGlobalClasses": [
+        "kdpmqi"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "psvlop",
+    "name": "div",
+    "parent": "psvcon",
+    "settings": {
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": "broadcast_series",
+        "hide_empty": true,
+        "disable_query_merge": true,
+        "show_empty": false,
+        "number": 0,
+        "meta_query": [
+          {
+            "id": "vgschn",
+            "key": "series_channel",
+            "compare": "=",
+            "value": "podsendings"
+          }
+        ]
+      },
+      "_display": "grid",
+      "_gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+      "_gridGap": "var(--grid-gap)",
+      "_cssClasses": "vg-programmes__series"
+    },
+    "children": [
+      "ptscar"
+    ]
+  },
+  {
+    "id": "ptscar",
+    "name": "block",
+    "parent": "psvlop",
+    "settings": {
+      "_display": "flex",
+      "_direction": "column",
+      "_cssGlobalClasses": [
+        "61ft5k"
+      ]
+    },
+    "children": [
+      "ptsbod"
+    ]
+  },
+  {
+    "id": "ptsbod",
+    "name": "div",
+    "parent": "ptscar",
+    "settings": {
+      "_cssGlobalClasses": [
+        "qlc4xh",
+        "vg74uw"
+      ],
+      "_display": "flex",
+      "_direction": "column"
+    },
+    "children": [
+      "ptsdsc",
+      "ptslnk"
+    ]
+  },
+  {
+    "id": "ptsdsc",
+    "name": "text-basic",
+    "parent": "ptsbod",
+    "settings": {
+      "text": "{term_description}",
+      "tag": "p",
+      "_cssGlobalClasses": [
+        "i9hnaj"
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "ptslnk",
+    "name": "text-link",
+    "parent": "ptsbod",
+    "settings": {
+      "text": "{term_name}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      },
+      "_cssClasses": "vg-programmes__link"
+    },
+    "children": []
+  },
+  {
+    "id": "vgpcta",
+    "name": "template",
+    "parent": 0,
+    "settings": {
+      "template": "2894"
+    },
+    "children": [],
+    "label": "cta"
+  }
+]

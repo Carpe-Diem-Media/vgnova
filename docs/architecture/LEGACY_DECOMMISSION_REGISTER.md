@@ -330,7 +330,7 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 | Current state | `CURRENT CANONICAL`. ACF CPT key `uitsending` has 5 published episodes, archive enabled, and rewrite base `voelgoed-live`. |
 | Target state | Keep `uitsending` as the durable internal entity and database identifier unless a future task finds a material technical reason to change it. |
 | Lifecycle status | `KEEP` |
-| Why it exists | It represents Voelgoed Live episodes as a domain entity. |
+| Why it exists | It represents Voelgoed Live and Podsendings episodes in one editor. |
 | Why it is legacy or why it is KEEP | It is the current registered entity and is intentionally independent of its public brand. Do not rename it to match the current brand. |
 | Replacement | None. Keep the internal identifier. |
 | Dependencies / consumers | Episode posts; ACF group `Broadcast: Episode Details`; Primary Topic role; broadcast series and type taxonomies; hosts, guests, related content; Bricks templates and queries. |
@@ -372,46 +372,25 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 
 | Field | Record |
 |---|---|
-| Current state | `TEMPORARY TRANSITIONAL`. Two active ACF taxonomy pairs are attached to `uitsending`. `broadcast_series` has 3 terms, including `20-Twintig` with 5 assignments. `uitsending_series` has 3 terms and 0 assignments. `broadcast_type` has 9 terms, including Video with 3 assignments and Audio with 2. `uitsending_type` has 4 terms, including Podcast with 2 and Recording with 3. |
-| Target state | Converge on one approved programme/series and type model after a dedicated architecture decision. Keep all current assignments until that model is ready. |
-| Lifecycle status | `DEFER` |
-| Why it exists | The taxonomies classify episode series and formats or types. |
-| Why it is legacy or why it is KEEP | Duplicate taxonomy generations remain active. Current terms and rewrite settings differ. Numeric term names also remain: `341` in `broadcast_series`, and `342` and `343` in `broadcast_type`. Their current assignment count is zero. |
-| Replacement | One canonical programme/series model and one approved type/format model. Exact CPT, taxonomy, term cleanup, and routes are not designed here. |
-| Dependencies / consumers | `uitsending` relationships; current taxonomy archives; rewrite bases; Bricks templates and query loops; `hf_cat_uitsending` folders; links and SEO; Podcast terms and programme pages. |
-| Removal gate | Decide which terms represent current content. Migrate all term assignments. Check taxonomy archive routes, Bricks queries, folder mappings, episode fields, and SEO links. Remove duplicate structures only after every consumer passes verification. |
-| Planned phase | Dedicated broadcast architecture, followed by term and consumer migration. |
-| Evidence / notes | Current rewrite bases are `voelgoed-live/reeks`, `voelgoed-live/legacy-reeks`, `broadcast-type`, and `voelgoed-live/formaat`. The runtime label and term inventory differ across the duplicate pairs. |
+| Current state | `CURRENT CANONICAL`. LocalWP now uses ACF `broadcast_series`, `broadcast_type` (Audio and Video), `broadcast_channel` and optional `broadcast_season`. The owner approved retiring the staging duplicates on 23 December 2026. The seven legacy terms and registrations 462 and 463, nine redundant series and format terms, twelve empty mirrored HappyFiles folders and old per-episode season metadata were removed. The separate site-wide content classification migration remains outside this decision. |
+| Lifecycle status | `VERIFIED` |
+| Evidence / notes | 2026-12-23 LocalWP under PE-007. See [VGN-87 editor and fixture inventory](../../site-code/foundation/README.md#episode-editing) and [read-only acceptance checks](../../site-code/runtime-tests/vgn87-unified-editor-acceptance.py). |
 
 ### 23. `20-Twintig` programme records
 
 | Field | Record |
 |---|---|
-| Current state | `TEMPORARY TRANSITIONAL`. The `broadcast_series` term `20-Twintig` has 5 episode assignments. A separate published page titled `20-Twintig` exists at `/20-twintig/`. `uitsending_series` has an unassigned `Twintig-Twintig` term. |
-| Target state | Decide how the programme page and episode series relate, and how they fit beneath the Voelgoed Live public root. |
-| Lifecycle status | `DEFER` |
-| Why it exists | The programme has a public landing page and a set of episode records. |
-| Why it is legacy or why it is KEEP | The runtime currently represents it in both a page and a series taxonomy, with duplicate spelling and no approved relationship contract. |
-| Replacement | One approved programme/series relationship and public presentation, defined in the broadcast architecture phase. |
-| Dependencies / consumers | Page ID 1096; `broadcast_series`; `uitsending_series`; five assigned `uitsending` episodes; Bricks page and episode templates; public links and SEO. |
-| Removal gate | Preserve the current landing page and episode links. Confirm the canonical programme record and path, migrate relationships, and verify all old links before removing a page, term, or route. |
-| Planned phase | Dedicated programme and series architecture. |
-| Evidence / notes | Page 1096 is published at `/20-twintig/` with no parent. This record does not approve an inner URL scheme under `/voelgoed-live/`. |
+| Current state | `CURRENT CANONICAL`. Term 341 is the Twintig20 series. The header, series directory and related links use `/voelgoed-live/reeks/twintig20/`. Page 1096 and unused hero component `b08c8f` were removed. Both `/20-twintig/` and `/voelgoed-live/reeks/20-twintig/` return 301 to the series. All existing episode posts remain. |
+| Lifecycle status | `VERIFIED` |
+| Evidence / notes | 2026-12-23 LocalWP under PE-007. See [VGN-87 editor and fixture inventory](../../site-code/foundation/README.md#episode-editing) and [read-only acceptance checks](../../site-code/runtime-tests/vgn87-unified-editor-acceptance.py). |
 
 ### 24. Podcast content represented by `uitsending`
 
 | Field | Record |
 |---|---|
-| Current state | `TEMPORARY TRANSITIONAL`. There is no `podcast` or `podcast_episode` CPT. The current `uitsending_type` taxonomy contains a Podcast term with 2 episode assignments. |
-| Target state | Move podcast content to a separate podcast entity and series architecture after design approval. Keep Voelgoed Live as its own public brand and entity model. |
-| Lifecycle status | `DEFER` |
-| Why it exists | Audio podcast items currently share the Voelgoed Live episode structure. |
-| Why it is legacy or why it is KEEP | Podcast and Voelgoed Live represent different public content systems, but current runtime data places some podcast episodes in `uitsending`. |
-| Replacement | Future podcast entity and series model. Do not create or migrate it in this task. |
-| Dependencies / consumers | `uitsending` records; `uitsending_type`; audio URLs and player behavior; show notes; hosts and guests; topic links; podcast feeds; Bricks templates; `/podsending/` links and SEO. |
-| Removal gate | Design podcast identity, series, episode data, feeds, and URLs. Migrate all podcast records and consumers, then verify feed output, media, links, and SEO before removing podcast assignments from `uitsending`. |
-| Planned phase | Dedicated podcast architecture and migration. |
-| Evidence / notes | Current `uitsending_type` reports Podcast with 2 term assignments. No separate podcast post type appears in the runtime registry. |
+| Current state | `CURRENT CANONICAL`. The owner chose one `uitsending` editor for both channels. This supersedes the proposed separate podcast entity. Episodes 605 and 609 moved to the podcast channel and their own series. The front end uses the channel relationship instead of legacy Podcast and Recording terms. The five published examples and three drafts retain their IDs. Podcast playback, rights and distribution remain VGN-66 obligations. |
+| Lifecycle status | `VERIFIED` |
+| Evidence / notes | 2026-12-23 LocalWP under PE-007. See [VGN-87 editor and fixture inventory](../../site-code/foundation/README.md#episode-editing) and [read-only acceptance checks](../../site-code/runtime-tests/vgn87-unified-editor-acceptance.py). |
 
 ### 25. Editorial index `/content/`
 
@@ -477,16 +456,9 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 
 | Field | Record |
 |---|---|
-| Current state | `FUTURE / NOT YET IMPLEMENTED`. There is no podcast CPT or published page with this path. |
-| Target state | Consider the route as part of a separate podcast entity and feed architecture. |
-| Lifecycle status | `DEFER` |
-| Why it exists | It is the documented public destination for podcast discovery. |
-| Why it is legacy or why it is KEEP | It is a future route proposal, not a current route or legacy archive. |
-| Replacement | None currently. A podcast architecture task must define the entity, series, episodes, feeds, and public URLs together. |
-| Dependencies / consumers | Podcast records now represented in `uitsending`; podcast feeds and players; navigation; media; Bricks templates; SEO. |
-| Removal gate | No current route removal. Before implementation, verify the future model and check for existing inbound links or legacy domain redirects. |
-| Planned phase | Podcast architecture and URL planning. |
-| Evidence / notes | Runtime has no podcast post type or published page with slug `podsending`. |
+| Current state | `CURRENT CANONICAL`. The singular proposal was never the current hub. LocalWP Page 2920 uses `/podsendings/` and Bricks 2899. Podcast series have `/podsendings/{series}/` links and native WordPress term feeds. The old staging format paths `/voelgoed-live/formaat/podcast/` and `/voelgoed-live/formaat/recording/` were retired without redirects. Use `/podsendings/` and `/voelgoed-live/` for discovery. |
+| Lifecycle status | `VERIFIED` |
+| Evidence / notes | 2026-12-23 LocalWP under PE-007. See [VGN-87 editor and fixture inventory](../../site-code/foundation/README.md#episode-editing) and [read-only acceptance checks](../../site-code/runtime-tests/vgn87-unified-editor-acceptance.py). |
 
 ### 30. People route `/mense/`
 
@@ -569,11 +541,11 @@ Counts below include each numbered entry once.
 
 | Lifecycle status | Count |
 |---|---:|
-| `KEEP` | 6 |
+| `KEEP` | 8 |
 | `ADAPT` | 8 |
 | `MIGRATE` | 1 |
-| `DEFER` | 16 |
+| `DEFER` | 10 |
 | `READY_TO_REMOVE` | 0 |
 | `REMOVED` | 1 |
-| `VERIFIED` | 1 |
+| `VERIFIED` | 5 |
 | `RETIRED` | 1 |
