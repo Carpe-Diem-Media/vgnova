@@ -165,17 +165,21 @@ function vg_masteriyo_course_product_hide_from_main_queries($query) {
         return;
     }
 
-    // The product object is not available for a typed singular check yet.
-    // Let template_redirect resolve individual products after the query.
-    if ($query->is_singular()) {
-        return;
-    }
-
     $post_type = $query->get('post_type');
     $is_product_context = $query->is_post_type_archive('product') || $query->is_tax(array('product_cat', 'product_tag', 'product_visibility')) || 'product' === $post_type || (is_array($post_type) && in_array('product', $post_type, true));
 
     if (!$is_product_context) {
         return;
+    }
+
+    // Before the main query runs there is no post for a typed singular check.
+    // Only bypass our exclusion when the named product can actually redirect.
+    if ($query->is_singular() && 'product' === $post_type && $query->get('name')) {
+        $product = get_page_by_path($query->get('name'), OBJECT, array('product'));
+        $course_id = $product ? vg_masteriyo_course_product_get_course_id($product->ID) : 0;
+        if ($course_id && 'publish' === get_post_status($course_id) && get_permalink($course_id)) {
+            return;
+        }
     }
 
     $query->set('post__not_in', vg_masteriyo_course_product_exclude_ids($query->get('post__not_in')));

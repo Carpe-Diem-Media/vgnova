@@ -1,6 +1,8 @@
 <?php
 // Exercise the adapter without loading WordPress or creating a cart.
 define('ABSPATH', __DIR__);
+define('OBJECT', 'OBJECT');
+function get_page_by_path($slug, $output, $types) { return $slug === 'lesson' ? (object)['ID'=>101] : null; }
 function add_action(...$args) {}
 function add_filter(...$args) {}
 function is_admin() { return false; }
@@ -18,14 +20,14 @@ function wc_get_cart_url() { return '/cart/'; }
 function wp_safe_redirect($url, $status) { throw new RuntimeException($url, $status); }
 
 class WP_Query {
-    public array $vars = ['post_type'=>'product', 'post__not_in'=>[99]];
+    public array $vars = ['post_type'=>'product', 'post__not_in'=>[99], 'name'=>'lesson'];
     function __construct(private bool $single) {}
     function is_main_query() { return true; }
     // At pre_get_posts there is no post object for a typed singular check.
     function is_singular($type = '') { return $this->single && $type === ''; }
     function is_post_type_archive($type) { return !$this->single; }
     function is_tax($types) { return false; }
-    function get($key) { return $this->vars[$key]; }
+    function get($key) { return $this->vars[$key] ?? null; }
     function set($key, $value) { $this->vars[$key] = $value; }
 }
 
@@ -33,6 +35,7 @@ require dirname(__DIR__) . '/vg-masteriyo-course-products.php';
 function check_route($ok, $message) {
     if (!$ok) throw new LogicException($message);
 }
+$status = 'publish';
 $single = new WP_Query(true);
 vg_masteriyo_course_product_hide_from_main_queries($single);
 check_route($single->get('post__not_in') === [99], 'Product single was filtered out');
@@ -52,6 +55,9 @@ foreach ([['',301,'/course/201/'], ['101',303,'/cart/']] as [$add, $code, $url])
     }
 }
 $status = 'draft';
+$draft = new WP_Query(true);
+vg_masteriyo_course_product_hide_from_main_queries($draft);
+check_route($draft->get('post__not_in') === [99,101], 'Draft course product became public');
 vg_masteriyo_course_product_redirect_single();
 $status = 'publish';
 $id = 102;
