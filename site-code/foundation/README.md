@@ -46,8 +46,15 @@ artifact excludes ACF, snippets, templates, shared components and editorial data
 2. Under PE-007 preserve the full ACF generation. Dry-run only the episode,
    programme and competition groups. Check the existing database definitions
    before syncing any approved difference. Follow each domain guide for
-   provider checks. Snippet metadata starts in draft. Local IDs 12, 13 and
-   14 map to programme, readers-choice and competition respectively. Do not
+   provider checks. Snippet metadata starts in draft. Local IDs 12, 13, 14 and 16
+   map to programme, readers-choice, competition and broadcast respectively.
+   Before enabling 16, restore the ACF episode, series and season groups and
+   their taxonomies. Verify channel terms Voelgoed Live (`live`) and Podsendings
+   (`podsendings`) and formats Audio (`audio`) and Video (`video`). Install the
+   [broadcast body](../fluent-snippets/vg-broadcast.php) using its
+   [draft metadata](../fluent-snippets/vg-broadcast.meta.json) in FluentSnippets.
+   After authorized activation, refresh rewrite rules and verify navigation
+   and publication safeguards with the VGN-87 acceptance script. Do not
    enable the fictional Mailpit ballot outside its authorized local test.
 3. Use the approved Bricks frontend operation for the target, preserving
    conditions and page status. Template 124 retains its separate exact-plan
@@ -63,6 +70,10 @@ Under **Uitsendings**, open **Series** and add a series. Choose its home channel
 For seasonal shows, open **Seasons** and create a term with a distinct name such as `Twintig20 S2`. Select its series and enter the season number. Start episode numbering at 1 each season. Continuous series can leave the season blank.
 
 Create one episode. Choose a series, its optional season, one or both channels and the available formats. Assign shared Topics and ordered Mense credits. Use the same record for a broadcast with an audio edition. Select an independent origin for an original podcast or link a distinct source for an adaptation. Keep the permalink when moving through scheduled, live, replay and archived states. The podcast directory lists published episodes selected for Podsendings. VGN-66 owns player, distribution and access verification.
+
+Include the series home channel. For a podcast, include Audio and a podcast origin. For a shared broadcast with an audio edition, select both channels. Leave origin blank for a broadcast without a podcast. Save new or corrected drafts before publishing in the block editor. Quick Edit and scheduled publication check the saved classifications.
+
+Move assigned episodes before deleting a season or changing its series. Move episodes and seasons before deleting a series. Channels and formats are fixed because their names and slugs drive navigation and listings.
 
 ### Local staging record, 23 December 2026
 

@@ -5,6 +5,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import urllib.parse
 from html.parser import HTMLParser
 
 BASE = 'http://localhost:10039'
@@ -44,6 +45,70 @@ foreach (['season' => [446,448,''], 'podcast_source' => [2618,2620]] as $name =>
         $out['validation'][$name][] = acf_validate_value($value, acf_get_field($key), "acf[$key]");
     }
 }
+// Exercise the same full submission path as ACF without saving a post.
+$base = [
+    'field_vg_broadcast_state'=>'archived', 'field_vg_broadcast_start_at'=>'',
+    'field_vg_broadcast_end_at'=>'', 'field_vg_broadcast_replay_url'=>'',
+    'field_vg_broadcast_live_url'=>'', 'field_vg_broadcast_live_provider'=>'',
+    'field_vg_broadcast_series'=>341, 'field_vg_broadcast_season'=>446,
+    'field_vg_broadcast_channel'=>[440], 'field_vg_broadcast_type'=>[342],
+    'field_vg_broadcast_episode_number'=>1, 'field_vg_broadcast_hosts'=>[],
+    'field_vg_broadcast_guests'=>[], 'field_vg_broadcast_related_content'=>[],
+    'field_vg_broadcast_podcast_origin'=>'',
+];
+$cases = [
+    'live'=>[],
+    'independent'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>448, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'independent'],
+    'same_episode'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_type'=>[342,343], 'field_vg_broadcast_podcast_origin'=>'same_episode'],
+    'derived'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>449, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'derived', 'field_vg_broadcast_podcast_source'=>2618],
+    'missing_origin'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_type'=>[342,343]],
+    'missing_home_channel'=>['field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'independent'],
+    'origin_without_podcast'=>['field_vg_broadcast_podcast_origin'=>'independent'],
+    'podcast_without_audio'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_podcast_origin'=>'same_episode'],
+    'wrong_season'=>['field_vg_broadcast_season'=>448],
+];
+foreach ($cases as $name => $changes) {
+    $_POST = ['post_ID'=>2620, 'post_type'=>'uitsending', 'acf'=>array_replace($base, $changes)];
+    acf_reset_validation_errors();
+    $out['submission'][$name] = acf_validate_save_post(false);
+}
+unset($_POST['acf']);
+// Replace one fixture's season only in memory. No post or term is changed.
+$wrong_season = static function ($terms, $object_ids, $taxonomies, $args) {
+    if (in_array(2618, (array) $object_ids) && in_array('broadcast_season', (array) $taxonomies) && ($args['fields'] ?? '') === 'ids') return [446];
+    return $terms;
+};
+add_filter('get_object_terms', $wrong_season, 10, 4);
+foreach (['publish','future'] as $status) {
+    $post = get_post(2618);
+    $post_data = ['post_type'=>'uitsending', 'post_status'=>$status, 'post_title'=>$post->post_title, 'post_name'=>$post->post_name];
+    $post_input = ['ID'=>2618, 'post_type'=>'uitsending', 'post_status'=>$status];
+    $filtered = apply_filters('wp_insert_post_data', $post_data, $post_input, $post_input, true);
+    $out['saved_guard'][$status] = $filtered['post_status'];
+}
+$out['saved_guard']['scheduled_publish'] = apply_filters('voelgoed/platform_core/future_post_can_publish', true, 2618, get_post(2618));
+remove_filter('get_object_terms', $wrong_season, 10);
+$out['valid_draft'] = apply_filters('wp_insert_post_data', $post_data, $post_input, $post_input, true)['post_status'];
+// Only exercise the guard hooks. Never call the term mutation APIs.
+class BroadcastGuardRefusal extends RuntimeException {}
+add_filter('wp_die_handler', static fn() => static function ($message, $title, $args) {
+    throw new BroadcastGuardRefusal($message, $args['response']);
+}, PHP_INT_MAX);
+foreach ([440,441,342,341,448,442] as $term_id) {
+    $term = get_term($term_id);
+    $out['delete_guard'][$term_id] = false;
+    try {
+        do_action('pre_delete_term', $term_id, $term->taxonomy);
+    } catch (BroadcastGuardRefusal $error) {
+        $out['delete_guard'][$term_id] = $error->getCode() === 409;
+    }
+}
+$out['rename_guard'] = false;
+try {
+    apply_filters('wp_update_term_data', ['name'=>'Renamed', 'slug'=>'renamed'], 441, 'broadcast_channel', []);
+} catch (BroadcastGuardRefusal $error) {
+    $out['rename_guard'] = $error->getCode() === 409;
+}
 $out['components'] = wp_json_encode(get_option('bricks_components'), JSON_UNESCAPED_SLASHES);
 foreach ([614,1090,1127,2899,612,77,1096,2541,1859] as $id) {
     $post = get_post($id);
@@ -51,6 +116,34 @@ foreach ([614,1090,1127,2899,612,77,1096,2541,1859] as $id) {
 }
 echo wp_json_encode($out);
 '''
+
+class SeriesPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_main = False
+        self.events = []
+        self.heading = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'main':
+            self.in_main = True
+        if self.in_main and tag == 'a' and 'c-vgx__link' in attrs.get('class', '').split():
+            self.events.append(('link', attrs.get('href', '').rstrip('/')))
+        if self.in_main and tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            self.heading = ''
+
+    def handle_data(self, data):
+        if self.heading is not None:
+            self.heading += data
+
+    def handle_endtag(self, tag):
+        if self.heading is not None and tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            self.events.append(('heading', self.heading.strip()))
+            self.heading = None
+        if tag == 'main':
+            self.in_main = False
+
 
 class Links(HTMLParser):
     def __init__(self):
@@ -74,6 +167,18 @@ def main():
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         print('ERROR: unable to inspect WordPress: ' + str(exc), file=sys.stderr)
         return 2
+    for name in ('live', 'independent', 'same_episode', 'derived'):
+        check(data['submission'][name] is True, name + ' full ACF submission is accepted')
+    for name in ('missing_origin', 'missing_home_channel', 'origin_without_podcast', 'podcast_without_audio', 'wrong_season'):
+        check(data['submission'][name] is False, name + ' full ACF submission is rejected')
+    for status in ('publish', 'future'):
+        check(data['saved_guard'][status] != status, 'invalid saved episode cannot enter ' + status)
+    check(data['saved_guard']['scheduled_publish'] is False, 'invalid scheduled episode cannot publish on cron')
+    check(data['valid_draft'] == 'future', 'corrected draft can be scheduled')
+    for term in (440,441,342,341,448):
+        check(data['delete_guard'][str(term)], f'fixed or assigned term {term} is protected')
+    check(not data['delete_guard']['442'], 'unused series is still manageable')
+    check(data['rename_guard'], 'channel rename is blocked')
     check(data['validation']['season'] == [True, False, True], 'matching or absent season accepted, unrelated season rejected')
     check(data['validation']['podcast_source'] == [True, False], 'derived episode accepts original and rejects itself')
     check('uitsending_type' not in data['components'] and 'b08c8f' not in data['components'], 'legacy component bindings retired')
@@ -133,9 +238,26 @@ def main():
         check(episodes[str(episode)]['url'].rstrip('/') in page(path), path + ' lists its episode')
         with urllib.request.urlopen(BASE + path + 'feed/', timeout=15) as response:
             check(b'<rss' in response.read(), path + ' native term feed resolves')
+    for path, destination in [('/voelgoed-live/reeks/twintig20/', '/voelgoed-live'), ('/podsendings/praatpod/', '/podsendings')]:
+        try:
+            with urllib.request.urlopen(BASE + path, timeout=15) as response:
+                parser = SeriesPage()
+                parser.feed(response.read().decode('utf-8', errors='replace'))
+            links = [i for i, event in enumerate(parser.events) if event == ('link', BASE + destination) or event == ('link', destination)]
+            headings = [i for i, event in enumerate(parser.events) if event == ('heading', 'Vorige episodes')]
+            check(bool(links) and bool(headings) and links[0] < headings[0], path + ' has its channel back link in main before episode history')
+        except (OSError, urllib.error.HTTPError) as exc:
+            check(False, path + ' back link could not be checked: ' + str(exc))
     for path in ('/20-twintig/', '/voelgoed-live/reeks/20-twintig/'):
         with urllib.request.urlopen(BASE + path, timeout=15) as response:
             check(response.url == BASE + '/voelgoed-live/reeks/twintig20/', path + ' resolves to Twintig20')
+    with urllib.request.urlopen(BASE + '/20-twintig/?utm_source=acceptance&seisoen=446', timeout=15) as response:
+        redirect = urllib.parse.urlsplit(response.url)
+        query = urllib.parse.parse_qs(redirect.query)
+        check(redirect.path == '/voelgoed-live/reeks/twintig20/' and query.get('utm_source') == ['acceptance'] and query.get('seisoen') == ['446'], 'legacy redirect preserves utm_source and seisoen')
+    with urllib.request.urlopen(BASE + '/voelgoed-live/reeks/praatpod/?utm_source=check&seisoen=praatpod-s1', timeout=15) as response:
+        redirect = urllib.parse.urlsplit(response.url)
+        check(redirect.path == '/podsendings/praatpod/' and urllib.parse.parse_qs(redirect.query) == {'utm_source':['check'], 'seisoen':['praatpod-s1']}, 'podcast series redirect preserves campaign and filter')
     topic = page('/onderwerp/self/')
     check(all(episodes[str(i)]['url'].rstrip('/') in topic for i in (602,605,609)), 'shared Topic includes both channels')
     series_links = page('/voelgoed-live/reeks/twintig20/')

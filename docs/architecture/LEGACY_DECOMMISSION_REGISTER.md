@@ -456,7 +456,7 @@ Do not remove an item before its removal gate passes. If a task finds a new bloc
 
 | Field | Record |
 |---|---|
-| Current state | `CURRENT CANONICAL`. The singular proposal was never the current hub. LocalWP Page 2920 uses `/podsendings/` and Bricks 2899. Podcast series have `/podsendings/{series}/` links and native WordPress term feeds. The previous format archive has been retired. |
+| Current state | `CURRENT CANONICAL`. The singular proposal was never the current hub. LocalWP Page 2920 uses `/podsendings/` and Bricks 2899. Podcast series have `/podsendings/{series}/` links and native WordPress term feeds. The old staging format paths `/voelgoed-live/formaat/podcast/` and `/voelgoed-live/formaat/recording/` were retired without redirects. Use `/podsendings/` and `/voelgoed-live/` for discovery. |
 | Lifecycle status | `VERIFIED` |
 | Evidence / notes | 2026-12-23 LocalWP under PE-007. See [VGN-87 editor and fixture inventory](../../site-code/foundation/README.md#episode-editing) and [read-only acceptance checks](../../site-code/runtime-tests/vgn87-unified-editor-acceptance.py). |
 
