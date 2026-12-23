@@ -72,6 +72,9 @@ function vg_broadcast_error(int $id, ?array $fields = null): string
     if (!in_array('audio', $formats, true) || !in_array($origin, ['independent', 'same_episode', 'derived'], true)) {
         return 'Choose Audio and a podcast origin for Podsendings.';
     }
+    if ($origin === 'same_episode' && !in_array('live', $channels, true)) {
+        return 'Select both channels for the audio edition of a live broadcast.';
+    }
     if ($origin === 'derived') {
         $source = (int) ($fields === null ? get_field('broadcast_podcast_source', $id, false)
             : ($fields['field_vg_broadcast_podcast_source'] ?? 0));

@@ -61,6 +61,7 @@ $cases = [
     'independent'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>448, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'independent'],
     'same_episode'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_type'=>[342,343], 'field_vg_broadcast_podcast_origin'=>'same_episode'],
     'derived'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>449, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'derived', 'field_vg_broadcast_podcast_source'=>2618],
+    'shared_without_live'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>448, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'same_episode'],
     'missing_origin'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_type'=>[342,343]],
     'missing_home_channel'=>['field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'independent'],
     'origin_without_podcast'=>['field_vg_broadcast_podcast_origin'=>'independent'],
@@ -169,7 +170,7 @@ def main():
         return 2
     for name in ('live', 'independent', 'same_episode', 'derived'):
         check(data['submission'][name] is True, name + ' full ACF submission is accepted')
-    for name in ('missing_origin', 'missing_home_channel', 'origin_without_podcast', 'podcast_without_audio', 'wrong_season'):
+    for name in ('shared_without_live', 'missing_origin', 'missing_home_channel', 'origin_without_podcast', 'podcast_without_audio', 'wrong_season'):
         check(data['submission'][name] is False, name + ' full ACF submission is rejected')
     for status in ('publish', 'future'):
         check(data['saved_guard'][status] != status, 'invalid saved episode cannot enter ' + status)
