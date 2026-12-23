@@ -11,6 +11,18 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/campaign-components/editor-storage.test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/campaign-form-isolation.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vgn86-campaign-form-isolation.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/fluent-snippets/vg-readers-choice.php",
             "classification": "explicit_exemption",
             "reason": "Normal public ballot confirmation is an application write, not an administrative deployment.",
