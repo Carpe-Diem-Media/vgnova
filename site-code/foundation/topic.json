@@ -1,0 +1,483 @@
+[
+  {
+    "id": "811729",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "091d6a",
+      "vgtf01",
+      "vgtn01",
+      "82570a",
+      "vgarpg",
+      "vgmore"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgarchive c-vgtopic"
+    },
+    "label": "Frames Article Section Bravo"
+  },
+  {
+    "id": "091d6a",
+    "name": "container",
+    "parent": "811729",
+    "children": [
+      "7c1188",
+      "vgdesc"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgarchive__intro"
+    },
+    "label": "c-vgarchive__intro"
+  },
+  {
+    "id": "7c1188",
+    "name": "heading",
+    "parent": "091d6a",
+    "children": [],
+    "settings": {
+      "tag": "h1",
+      "text": "{archive_title}",
+      "_cssClasses": "c-vgarchive__title"
+    },
+    "label": "{archive_title}"
+  },
+  {
+    "id": "vgdesc",
+    "name": "text-basic",
+    "parent": "091d6a",
+    "children": [],
+    "settings": {
+      "text": "{archive_description}"
+    }
+  },
+  {
+    "id": "vgtf01",
+    "name": "container",
+    "parent": "811729",
+    "children": [
+      "vgtf02"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgtopic-featured",
+      "_cssCustom": "#brxe-vgtf01:not(:has(.c-featured-card)){display:none}#brxe-vgtf01 .brxe-template{width:100%}"
+    },
+    "label": "Uitgeligte inhoud"
+  },
+  {
+    "id": "vgtf02",
+    "name": "template",
+    "parent": "vgtf01",
+    "settings": {
+      "template": "2892"
+    },
+    "children": [],
+    "label": "feature"
+  },
+  {
+    "id": "vgtn01",
+    "name": "container",
+    "parent": "811729",
+    "children": [
+      "vgtn02",
+      "vgtn03"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgtopic-nav"
+    },
+    "label": "Onderwerpe"
+  },
+  {
+    "id": "vgtn02",
+    "name": "heading",
+    "parent": "vgtn01",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Verken onderwerpe",
+      "_cssClasses": "c-vgtopic-nav__title"
+    }
+  },
+  {
+    "id": "vgtn03",
+    "name": "block",
+    "parent": "vgtn01",
+    "children": [
+      "vgtn04"
+    ],
+    "settings": {
+      "tag": "ul",
+      "_cssClasses": "c-vgtopic-nav__list"
+    }
+  },
+  {
+    "id": "vgtn04",
+    "name": "block",
+    "parent": "vgtn03",
+    "children": [
+      "vgtn05"
+    ],
+    "settings": {
+      "tag": "li",
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": "content_topic",
+        "parent": "{term_id}",
+        "show_empty": true,
+        "number": 0,
+        "orderby": "name",
+        "order": "ASC",
+        "disable_query_merge": true
+      },
+      "_cssClasses": "c-vgtopic-nav__item"
+    }
+  },
+  {
+    "id": "vgtn05",
+    "name": "text-link",
+    "parent": "vgtn04",
+    "children": [],
+    "settings": {
+      "text": "{term_name}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{term_url}"
+      },
+      "_cssClasses": "c-vgtopic-nav__link"
+    }
+  },
+  {
+    "id": "82570a",
+    "name": "container",
+    "parent": "811729",
+    "children": [
+      "d911a1"
+    ],
+    "settings": {
+      "tag": "ul",
+      "_cssClasses": "c-vgarchive__grid"
+    },
+    "label": "Article Grid Bravo"
+  },
+  {
+    "id": "d911a1",
+    "name": "block",
+    "parent": "82570a",
+    "children": [
+      "93d711"
+    ],
+    "settings": {
+      "tag": "li",
+      "hasLoop": true,
+      "_cssClasses": "c-vgarchive__card",
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "posts_per_page": 9,
+        "is_archive_main_query": true,
+        "tax_query_advanced": [
+          {
+            "id": "vgexcl",
+            "taxonomy": "commercial_context",
+            "field": "term_id",
+            "terms": "422,423,424",
+            "operator": "NOT IN"
+          },
+          {
+            "id": "vglexc",
+            "taxonomy": "content_category",
+            "field": "term_id",
+            "terms": "46",
+            "include_children": true,
+            "operator": "NOT IN"
+          }
+        ]
+      }
+    },
+    "label": "Article Card Bravo"
+  },
+  {
+    "id": "93d711",
+    "name": "block",
+    "parent": "d911a1",
+    "children": [
+      "34f5b7",
+      "2e1b3f",
+      "16faf1"
+    ],
+    "settings": {
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "c-vgarchive__link"
+    },
+    "label": "c-vgarchive__link"
+  },
+  {
+    "id": "34f5b7",
+    "name": "image",
+    "parent": "93d711",
+    "children": [],
+    "settings": {
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "large"
+      },
+      "tag": "figure",
+      "caption": "none",
+      "loading": "lazy",
+      "_conditions": [
+        [
+          {
+            "id": "hcond3",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "_cssClasses": "c-vgarchive__photo"
+    },
+    "label": "c-vgarchive__photo"
+  },
+  {
+    "id": "2e1b3f",
+    "name": "heading",
+    "parent": "93d711",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "{post_title}",
+      "_cssClasses": "c-vgarchive__name"
+    },
+    "label": "{post_title}"
+  },
+  {
+    "id": "16faf1",
+    "name": "text-basic",
+    "parent": "93d711",
+    "children": [],
+    "settings": {
+      "text": "{post_excerpt:20}",
+      "_cssClasses": "c-vgarchive__summary"
+    },
+    "label": "{post_excerpt:20}"
+  },
+  {
+    "id": "vgarpg",
+    "name": "pagination",
+    "parent": "811729",
+    "children": [],
+    "settings": {
+      "queryId": "d911a1",
+      "_cssClasses": "c-vgarchive__pages",
+      "prevText": "Vorige",
+      "nextText": "Volgende"
+    },
+    "label": "c-vgarchive__pages"
+  },
+  {
+    "id": "vgmore",
+    "name": "container",
+    "parent": "811729",
+    "children": [
+      "vgnone",
+      "vgread",
+      "hm0011"
+    ],
+    "settings": {
+      "_cssClasses": "c-vgtopic__more"
+    }
+  },
+  {
+    "id": "vgnone",
+    "parent": "vgmore",
+    "children": [],
+    "name": "text-basic",
+    "settings": {
+      "text": "Daar is nog geen artikels oor dié onderwerp nie. Verken intussen ’n ander onderwerp.",
+      "_cssClasses": "c-vgtopic__empty"
+    }
+  },
+  {
+    "id": "vgread",
+    "name": "text-link",
+    "parent": "vgmore",
+    "children": [],
+    "settings": {
+      "text": "Lees al ons artikels",
+      "link": {
+        "type": "external",
+        "url": "http://localhost:10039/artikels/"
+      }
+    }
+  },
+  {
+    "id": "hm0011",
+    "name": "block",
+    "parent": "vgmore",
+    "children": [
+      "hm0012"
+    ],
+    "settings": {
+      "tag": "ul",
+      "_cssClasses": "c-vgtopics__list"
+    },
+    "label": "c-vgtopics__list"
+  },
+  {
+    "id": "hm0012",
+    "name": "block",
+    "parent": "hm0011",
+    "children": [
+      "hm0013"
+    ],
+    "settings": {
+      "tag": "li",
+      "hasLoop": true,
+      "query": {
+        "objectType": "term",
+        "taxonomy": [
+          "content_topic"
+        ],
+        "parent": "0",
+        "show_empty": true,
+        "number": 7,
+        "include": [
+          349,
+          363,
+          370,
+          377,
+          388,
+          396,
+          404
+        ],
+        "orderby": "include",
+        "order": "ASC",
+        "disable_query_merge": true
+      },
+      "_cssClasses": "c-vgtopics__item"
+    },
+    "label": "c-vgtopics__item"
+  },
+  {
+    "id": "hm0013",
+    "name": "text-link",
+    "parent": "hm0012",
+    "children": [],
+    "settings": {
+      "text": "{term_name}",
+      "link": {
+        "type": "external",
+        "url": "{term_url}"
+      },
+      "_cssClasses": "c-vgtopics__link"
+    },
+    "label": "{term_name}"
+  },
+  {
+    "id": "vgtmed",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgtcon"
+    ],
+    "settings": {
+      "_cssClasses": "vge-episodes",
+      "_cssCustom": "#brxe-vgtmed:not(:has(.vge-topic-episode)){display:none}"
+    }
+  },
+  {
+    "id": "vgtcon",
+    "name": "container",
+    "parent": "vgtmed",
+    "children": [
+      "vgthdg",
+      "vgtrow"
+    ],
+    "settings": {
+      "_rowGap": "var(--space-s)"
+    }
+  },
+  {
+    "id": "vgthdg",
+    "name": "heading",
+    "parent": "vgtcon",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Kyk en luister"
+    }
+  },
+  {
+    "id": "vgtrow",
+    "name": "block",
+    "parent": "vgtcon",
+    "children": [
+      "vgtlnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "_cssClasses": "vge-topic-episode",
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 6,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "tax_query_advanced": [
+          {
+            "id": "vgttax",
+            "taxonomy": "content_topic",
+            "field": "term_id",
+            "terms": "{term_id}",
+            "operator": "IN",
+            "include_children": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vgtlnk",
+    "name": "text-link",
+    "parent": "vgtrow",
+    "children": [],
+    "settings": {
+      "text": "{post_title}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "c-vgx__link"
+    }
+  }
+]

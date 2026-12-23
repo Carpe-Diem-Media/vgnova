@@ -164,26 +164,96 @@
             "save_options": 0
         },
         {
-            "key": "field_vg_broadcast_season_number",
-            "label": "Broadcast: Season number",
-            "name": "broadcast_season_number",
-            "aria-label": "",
-            "type": "number",
-            "instructions": "Use the season number within the selected Broadcast Series. Start a new season only when the editorial team decides. Leave blank for unseasoned material.",
-            "required": 0,
-            "conditional_logic": false,
+            "key": "field_vg_broadcast_series",
+            "label": "Broadcast: Series",
+            "name": "broadcast_series",
+            "type": "taxonomy",
+            "instructions": "Choose the programme for this episode.",
+            "required": 1,
+            "conditional_logic": 0,
             "wrapper": {
                 "width": "",
                 "class": "",
                 "id": ""
             },
-            "min": 1,
-            "step": 1,
-            "default_value": "",
-            "max": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "taxonomy": "broadcast_series",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "select",
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_broadcast_season",
+            "label": "Broadcast: Season",
+            "name": "broadcast_season",
+            "type": "taxonomy",
+            "instructions": "Choose a season belonging to the selected series, or leave blank for unseasoned material.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "broadcast_season",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "select",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_broadcast_channel",
+            "label": "Broadcast: Channels",
+            "name": "broadcast_channel",
+            "type": "taxonomy",
+            "instructions": "Choose Live, Podsendings, or both.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "broadcast_channel",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_broadcast_type",
+            "label": "Broadcast: Formats",
+            "name": "broadcast_type",
+            "type": "taxonomy",
+            "instructions": "Choose Audio, Video, or both.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "broadcast_type",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_vg_broadcast_episode_number",
@@ -394,5 +464,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1797030093
+    "modified": 1798034458
 }

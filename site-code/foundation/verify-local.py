@@ -8,9 +8,13 @@ HERE = Path(__file__).resolve().parent
 CONTENT = Path.home() / "Local Sites/voelgoed-novamira/app/public/wp-content"
 
 
+failures = []
+
+
 def check(condition, message):
     if not condition:
-        raise SystemExit(message)
+        failures.append(message)
+    return bool(condition)
 
 
 documents = json.loads((HERE / "documents.json").read_text())
@@ -39,19 +43,24 @@ for key, spec in documents.items():
                 svg["path"] = "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
     check(elements == json.loads((HERE / spec["elements"]).read_text()), f"Bricks {key} content differs")
     check((settings, kind) == (spec["settings"], spec["templateType"]), f"Bricks {key} settings differ")
-print(f"PASS {len(rows)} Bricks documents")
+if not failures:
+    print(f"PASS {len(rows)} Bricks documents")
 
 source = HERE.parent / "acf-json"
 active = CONTENT / "themes/bricks-child/acf-json"
 files = {p.name for p in source.glob("*.json")}
-check(files and files == {p.name for p in active.glob("*.json")}, "ACF inventory differs")
+acf_ok = check(files and files == {p.name for p in active.glob("*.json")}, "ACF inventory differs")
 for name in files:
-    check(filecmp.cmp(source / name, active / name, shallow=False), f"ACF {name} differs")
-print(f"PASS {len(files)} ACF definitions")
+    acf_ok &= check((active / name).is_file() and filecmp.cmp(source / name, active / name, shallow=False), f"ACF {name} differs")
+if acf_ok:
+    print(f"PASS {len(files)} ACF definitions")
 
-for number, name in [(12, "programme"), (13, "readers-choice"), (14, "competition")]:
+for number, name in [(16, "broadcast"), (12, "programme"), (13, "readers-choice"), (14, "competition")]:
     path, = (CONTENT / "fluent-snippet-storage").glob(f"{number}-*.php")
     body = path.read_text().split("<Internal Doc End> ?>\n", 1)[1]
     expected = (HERE.parent / "fluent-snippets" / f"vg-{name}.php").read_text()
-    check(body.rstrip("\n") == expected.rstrip("\n"), f"Snippet {number} differs")
-print("PASS programme, local ballot and competition snippet bodies")
+    if check(body.rstrip("\n") == expected.rstrip("\n"), f"Snippet {number} differs"):
+        print(f"PASS snippet {number} ({name})")
+
+if failures:
+    raise SystemExit("\n".join(failures))

@@ -17,7 +17,7 @@
       "vbcont"
     ],
     "settings": {
-      "_cssCustom": "/* Hallmark · brand: Voelgoed · genre: editorial · shape: index-first · theme: Voelgoed ACSS · job: listen · v2.0.0 */\nbody .vge-spot,body .vge-podcasts,body .vge-episodes{padding:var(--section-space-s) var(--gutter);background:var(--white);color:var(--text-dark)}\nbody .vge-spot:not(:has(.vge-pick)),body .vge-podcasts:not(:has(.vge-item)),body .vge-people:not(:has(.vge-credit)),body .vge-related:not(:has(.vge-link)),.vge-feature .vge-pick~.vge-pick{display:none}\n.vge-feature .vge-pick{padding:var(--space-m);background:var(--primary-ultra-light);gap:var(--space-s)}\n.vge-feature .vge-label,.vge-body .vge-meta,.vge-intro .vge-meta,.vge-intro .vge-state{font-weight:600;font-size:var(--text-s);line-height:1.5;color:var(--primary-dark)}\n.vge-feature .vge-label{font-size:var(--text-m)}\n.vge-shelf.brxe-container{gap:var(--space-m)}\n.vge-shelf .vge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}\n.vge-grid .vge-item{min-width:0}\nbody a.vge-link{display:flex;flex-direction:column;gap:var(--space-s);color:var(--text-dark);text-decoration:none}\n.vge-link .vge-image,.vge-link .vge-image img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n.vge-link .vge-body{gap:var(--space-xs);min-width:0}\n.vge-link .vge-name,.vge-shelf .vge-title{font:400 var(--h3)/1.16 var(--vg-display);overflow-wrap:anywhere}\n.vge-feature .vge-pick a.vge-link{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-l)}\n.vge-feature .vge-name,.vge-shelf .vge-title{font-size:var(--h2)}\n.vge-link:hover .vge-name,.vge-link:focus-visible .vge-name{text-decoration:underline;text-underline-offset:.16em}\n.vge-shelf .vge-filters{display:flex;flex-direction:row;align-items:center;gap:var(--space-s);flex-wrap:wrap}\n.vge-filters select.vge-select,.vge-filters button.vge-reset{width:auto;min-height:2.875rem;border:1px solid var(--base-dark);background-color:var(--white);color:var(--text-dark);padding-inline:var(--space-s) var(--space-xl)}\n.vge-filters button.vge-reset{padding-inline:var(--space-s);background:var(--primary-dark);color:var(--white)}\nbody .c-vgshow__intro .vge-intro{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--space-s)}\n.vge-intro :is(h1,p),.vge-intro .vge-topic{margin:0}\n.vge-intro h1,.vge-intro h1+p{width:100%}\n.vge-intro :is(a,.vge-back){color:var(--primary-dark);text-decoration:underline;text-underline-offset:.2em}\n.vge-intro .vge-state{font-weight:600}\nbody :is(.vge-spot,.vge-shelf,.vge-intro,.vge-related,.vge-people) :is(a,button,select):focus-visible{outline:3px solid var(--black);outline-offset:3px}\n.vge-filters button:active,.vge-link:active{opacity:.8}\n.vge-filters :disabled{background:var(--base-light);color:var(--base-dark);cursor:not-allowed}\n@media(max-width:990px){.vge-shelf .vge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:680px){.vge-shelf .vge-grid,.vge-feature .vge-pick a.vge-link{grid-template-columns:1fr;gap:var(--space-m)}.vge-filters select.vge-select{width:100%}.vge-intro h1{overflow-wrap:anywhere}}\n@media(prefers-reduced-motion:reduce){.vge-spot *,.vge-shelf *,.vge-intro *{transition:none}}\nbody main .vge-directory.brxe-section{padding:var(--space-m) var(--gutter)}\nbody main .vge-directory .bp-lx-container{width:min(100%,var(--content-width))}\nbody.single-uitsending main .brxe-section:is(.c-vgshow__intro,.c-vgshow__media,.vge-people,.vge-related){padding-inline:var(--gutter);padding-block:var(--space-m)}\nbody.single-uitsending main .brxe-section :is(.vge-intro,.brxe-container){width:min(100%,var(--content-width));gap:var(--space-s)}\nbody.single-uitsending main .brxe-section .vge-intro{align-items:baseline}\nbody.single-uitsending main .brxe-section .vge-intro h1{margin-block:var(--space-xs);max-width:26ch;overflow-wrap:anywhere}\nbody.single-uitsending main .vge-people .brxe-container{align-items:start;padding-block:var(--space-m);border-top:1px solid var(--base-light)}\nbody.single-uitsending main .vge-credit{width:100%;max-width:26rem}\nbody.single-uitsending main .vge-related .brxe-container{align-items:stretch}\n.vge-shelf .vge-grid:not(:has(.vge-item)){display:block}\n.vge-feature .vge-pick:has(.vge-body:only-child) .vge-link{grid-template-columns:1fr}\nbody .vge-episodes .vge-pages ul.page-numbers{flex-wrap:wrap}\n@media(max-width:680px){body.single-uitsending main .brxe-section .vge-intro{gap:var(--space-xs)}.vge-people .vge-credit,.vge-related .brxe-div{min-width:0;max-width:100%}}\n.vge-shelf .vge-filters:not(:has(option[value]:not([value=\"\"]))),.vge-filters select.vge-select:has(option[value=\"\"]:only-child){display:none}\n",
+      "_cssCustom": "/* Hallmark · brand: Voelgoed · genre: editorial · shape: index-first · theme: Voelgoed ACSS · job: listen · v2.0.0 */\nbody .vge-spot,body .vge-podcasts,body .vge-episodes{padding:var(--section-space-s) var(--gutter);background:var(--white);color:var(--text-dark)}\nbody .vge-spot:not(:has(.vge-pick)),body .vge-podcasts:not(:has(.vge-item)),body .vge-people:not(:has(.vge-credit)),body .vge-related:not(:has(.vge-link)),.vge-feature .vge-pick~.vge-pick{display:none}\n.vge-feature .vge-pick{padding:var(--space-m);background:var(--primary-ultra-light);gap:var(--space-s)}\n.vge-feature .vge-label,.vge-body .vge-meta,.vge-intro .vge-meta,.vge-intro .vge-state{font-weight:600;font-size:var(--text-s);line-height:1.5;color:var(--primary-dark)}\n.vge-feature .vge-label{font-size:var(--text-m)}\n.vge-shelf.brxe-container{gap:var(--space-m)}\n.vge-shelf .vge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}\n.vge-grid .vge-item{min-width:0}\nbody a.vge-link{display:flex;flex-direction:column;gap:var(--space-s);color:var(--text-dark);text-decoration:none}\n.vge-link .vge-image,.vge-link .vge-image img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n.vge-link .vge-body{gap:var(--space-xs);min-width:0}\n.vge-link .vge-name,.vge-shelf .vge-title{font:400 var(--h3)/1.16 var(--vg-display);overflow-wrap:anywhere}\n.vge-feature .vge-pick a.vge-link{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-l)}\n.vge-feature .vge-name,.vge-shelf .vge-title{font-size:var(--h2)}\n.vge-link:hover .vge-name,.vge-link:focus-visible .vge-name{text-decoration:underline;text-underline-offset:.16em}\n.vge-shelf .vge-filters{display:flex;flex-direction:row;align-items:center;gap:var(--space-s);flex-wrap:wrap}\n.vge-filters select.vge-select,.vge-filters button.vge-reset{width:auto;min-height:2.875rem;border:var(--border-size) solid var(--base-dark);background-color:var(--white);color:var(--text-dark);padding-inline:var(--space-s) var(--space-xl)}\n.vge-filters button.vge-reset{padding-inline:var(--space-s);background:var(--primary-dark);color:var(--white)}\nbody .c-vgshow__intro .vge-intro{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--space-s)}\n.vge-intro :is(h1,p),.vge-intro .vge-topic{margin:0}\n.vge-intro h1,.vge-intro h1+p{width:100%}\n.vge-intro :is(a,.vge-back){color:var(--primary-dark);text-decoration:underline;text-underline-offset:.2em}\n.vge-intro .vge-state{font-weight:600}\nbody :is(.vge-spot,.vge-shelf,.vge-intro,.vge-related,.vge-people) :is(a,button,select):focus-visible{outline:max(3px,var(--focus-width)) solid var(--black);outline-offset:max(3px,var(--focus-offset))}\n.vge-filters button:active,.vge-link:active{opacity:.8}\n.vge-filters :disabled{background:var(--base-light);color:var(--base-dark);cursor:not-allowed}\n@media(max-width:990px){.vge-shelf .vge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:680px){.vge-shelf .vge-grid,.vge-feature .vge-pick a.vge-link{grid-template-columns:1fr;gap:var(--space-m)}.vge-filters select.vge-select{width:100%}.vge-intro h1{overflow-wrap:anywhere}}\n@media(prefers-reduced-motion:reduce){.vge-spot *,.vge-shelf *,.vge-intro *{transition:none}}\nbody main .vge-directory.brxe-section{padding:var(--space-m) var(--gutter)}\nbody main .vge-directory .bp-lx-container{width:min(100%,var(--content-width))}\nbody.single-uitsending main .brxe-section:is(.c-vgshow__intro,.c-vgshow__media,.vge-people,.vge-related){padding-inline:var(--gutter);padding-block:var(--space-m)}\nbody.single-uitsending main .brxe-section :is(.vge-intro,.brxe-container){width:min(100%,var(--content-width));gap:var(--space-s)}\nbody.single-uitsending main .brxe-section .vge-intro{align-items:baseline}\nbody.single-uitsending main .brxe-section .vge-intro h1{margin-block:var(--space-xs);max-width:26ch;overflow-wrap:anywhere}\nbody.single-uitsending main .vge-people .brxe-container{align-items:start;padding-block:var(--space-m);border-top:var(--border-size) solid var(--base-light)}\nbody.single-uitsending main .vge-credit{width:100%;max-width:26rem}\nbody.single-uitsending main .vge-related .brxe-container{align-items:stretch}\n.vge-shelf .vge-grid:not(:has(.vge-item)){display:block}\n.vge-feature .vge-pick:has(.vge-body:only-child) .vge-link{grid-template-columns:1fr}\nbody .vge-episodes .vge-pages ul.page-numbers{flex-wrap:wrap}\n@media(max-width:680px){body.single-uitsending main .brxe-section .vge-intro{gap:var(--space-xs)}.vge-people .vge-credit,.vge-related .brxe-div{min-width:0;max-width:100%}}\n.vge-shelf .vge-filters:not(:has(option[value]:not([value=\"\"]))),.vge-filters select.vge-select:has(option[value=\"\"]:only-child){display:none}\n\nbody main .vge-spot:not(:has(.vge-pick)){display:flex;padding-block:0}\nbody main .vge-spot{padding-block:var(--space-m)}\n.vge-feature .vge-next{color:var(--text-dark);font-size:var(--text-m);border-inline-start:solid .2em var(--primary-dark);padding-inline-start:var(--space-s);margin-block:var(--space-s)}\n.vge-feature:has(.vge-pick) .vge-next{display:none}\nbody main .vge-directory.brxe-section{padding-block:var(--space-m)}\nbody main .vge-directory .vg-programmes{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:var(--space-xs) var(--space-m);padding-block:var(--space-s);border-block:var(--border-size) solid var(--base-light)}\nbody main .vg-programmes h2{font:400 var(--h3)/1.2 var(--vg-display);margin:0}\nbody main .vg-programmes :is(.vg-programmes__series,.vg-programmes__series div,.vg-programmes__extra){display:contents}\nbody main .vg-programmes .vg-programmes__series :is(h3,p){display:none}\nbody main .vg-programmes a.vg-programmes__link{display:inline-flex;width:auto;align-items:center;min-height:2.75rem;font-size:var(--text-m);font-weight:600;line-height:1.3;color:var(--primary-dark);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}\nbody main .vg-programmes .vg-programmes__link:hover{text-decoration-thickness:2px}\nbody main :is(.vge-episodes,.c-vgfeed).brxe-section{display:flex;gap:var(--space-m);padding-block:var(--space-l)}\nbody main .vge-shelf .vge-filters:not(:has(select)){display:none}\nbody main :is(.vge-episodes,.c-vgfeed) .vge-pages{margin-top:var(--space-m);width:100%}\nbody main .vge-pages ul.page-numbers{gap:var(--space-xs);justify-content:center;flex-wrap:wrap}\nbody main .vge-pages :is(a,span).page-numbers{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;color:var(--primary-dark);padding:var(--space-xs);border:var(--border-size) solid var(--base-light);border-radius:var(--radius)}\nbody main .vge-pages .page-numbers:is(.current,:hover){background:var(--primary-dark);color:var(--white)}\n@media(max-width:767px){body main .vge-directory .vg-programmes{align-items:start;flex-direction:column;gap:0}body main .vg-programmes h2{margin-bottom:var(--space-xs)}}\n\nbody main:has(.vge-spot) .fr-blog-hero-echo{padding:var(--space-l) var(--gutter) var(--space-s)}\nbody main:has(.vge-spot) .fr-blog-hero-echo .fr-blog-hero-echo__inner{display:block;width:min(100%,var(--content-width));max-width:var(--content-width);margin-inline:auto}\nbody main:has(.vge-spot) .fr-blog-hero-echo__content-wrapper{width:100%;max-width:none}\nbody main:has(.vge-spot) .fr-blog-hero-echo__heading{overflow-wrap:anywhere}\nbody main:has(.vge-spot) .fr-blog-hero-echo__heading-group{width:100%;max-width:none}\n.vge-feature:has(.vge-live) .vge-schedule,.vge-feature:not(:has(.vge-coming)) .vge-schedule{display:none}\nbody main .vge-feature .vge-schedule{margin-top:var(--space-s)}\nbody main .vge-directory .vg-programmes .vg-programmes__series .vg-programmes__link{position:relative}\nbody main .vge-pages .page-numbers:focus-visible{outline:solid medium var(--text-dark);outline-offset:.2em}\n\nbody main .vge-episodes .vge-shelf{padding-inline:0}\nbody main .vge-episodes .vge-shelf>a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.22em;color:var(--primary-dark)}\n\nbody main :is(.c-vgfeed__item,.vge-episodes .vge-item):focus-visible{outline:medium solid var(--primary-dark);outline-offset:var(--space-xs)}\nbody main .vge-pages .current::before{content:\"Bladsy\";margin-inline-end:.3em}\nbody main .vge-pages .current{gap:0}\nbody main .vge-pages a:focus-visible,body main .c-vgfeed__link:focus-visible{outline:solid medium var(--text-dark);outline-offset:.2em}\nbody main .c-vgfeed__body{min-width:0}\nbody main .c-vgfeed__body .vge-meta{font-size:var(--text-s);color:var(--primary-dark);line-height:1.35;font-weight:700}\nbody main .c-vgfeed .c-vgfeed__grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}\n@media(max-width:767px){\n body main .vge-directory.brxe-section{padding-block:var(--space-xs)}\n body main .vge-directory .vg-programmes{flex-direction:row;flex-wrap:wrap;gap:0 var(--space-s);padding-block:var(--space-xs)}\n body main .vg-programmes h2{width:100%}\n body main :is(.vge-episodes,.c-vgfeed).brxe-section{padding-block:var(--space-m)}\n body main .c-vgfeed .c-vgfeed__head{gap:0 var(--space-xs);align-items:center}\n body main .c-vgfeed .c-vgfeed__head h2{font-size:var(--h2)}\n body main .c-vgfeed .c-vgfeed__inner{gap:var(--space-s)}\n body main .c-vgfeed .c-vgfeed__grid{grid-template-columns:minmax(0,1fr)}\n body main :is(.c-vgfeed__item a.c-vgfeed__link,.vge-episodes .vge-item a.vge-link):has(img){display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:var(--space-s)}\n body main :is(.c-vgfeed__item,.vge-episodes .vge-item) :is(figure,figure img){width:100%;aspect-ratio:1.1;object-fit:cover}\n body main :is(.c-vgfeed__item,.vge-episodes .vge-item) :is(.c-vgfeed__title,.vge-name){font-size:var(--h4);line-height:1.18}\n body main :is(.c-vgfeed__body,.vge-episodes .vge-body){row-gap:.3em}\n}\n\nbody main .vge-feature .vge-empty-series,body main .vg-programmes a[aria-current=\"page\"]{display:none}\nbody main .vge-episodes .vge-shelf{width:min(100%,var(--content-width))}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-feature .vge-next:not(.vge-empty-series),body main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-shelf>:not(a){display:none}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-feature .vge-empty-series{display:block}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-episodes.brxe-section{padding-block:var(--space-s)}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-episodes .vge-shelf>a{background:var(--primary-dark);color:var(--white);font-weight:600;padding:var(--space-xs) var(--space-m);border-radius:var(--radius);text-decoration:none;align-self:flex-start;width:auto}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-episodes .vge-shelf>a:hover{background:var(--base-ultra-dark)}\nbody main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) #brxe-vgacts .brxe-container a.bricks-button:not(:hover){background:transparent;color:var(--primary-dark);border:solid thin var(--primary-dark)}\n@media(max-width:767px){body main:has(.vge-episodes):not(:has(.vge-pick,.vge-episodes .vge-item,.vge-filters option[value]:not([value=\"\"]),.vge-episodes .page-numbers)) .vge-directory .vg-programmes{flex-direction:column;align-items:start}}\n",
       "_cssClasses": "vge-spot"
     },
     "label": "spot"
@@ -29,7 +29,10 @@
     "children": [
       "vb0row",
       "vb1row",
-      "vb2row"
+      "vbschd",
+      "vb2row",
+      "vbnote",
+      "vbzero"
     ],
     "settings": {
       "_cssClasses": "vge-feature"
@@ -84,7 +87,7 @@
           }
         ]
       },
-      "_cssClasses": "vge-pick"
+      "_cssClasses": "vge-pick vge-live"
     },
     "label": "pick"
   },
@@ -166,13 +169,13 @@
     "parent": "vb0bdy",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vb0ssc",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }
@@ -210,7 +213,7 @@
     "parent": "vb0bdy",
     "children": [],
     "settings": {
-      "tag": "h3",
+      "tag": "h2",
       "text": "{post_title}",
       "_cssClasses": "vge-name"
     },
@@ -293,7 +296,7 @@
           }
         ]
       },
-      "_cssClasses": "vge-pick"
+      "_cssClasses": "vge-pick vge-coming"
     },
     "label": "pick"
   },
@@ -304,7 +307,7 @@
     "children": [],
     "settings": {
       "tag": "h2",
-      "text": "Volgende uitsending",
+      "text": "Op die program",
       "_cssClasses": "vge-label"
     },
     "label": "label"
@@ -375,13 +378,13 @@
     "parent": "vb1bdy",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vb1ssc",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }
@@ -419,7 +422,7 @@
     "parent": "vb1bdy",
     "children": [],
     "settings": {
-      "tag": "h3",
+      "tag": "h2",
       "text": "{post_title}",
       "_cssClasses": "vge-name"
     },
@@ -446,6 +449,19 @@
       "_cssClasses": "vge-date"
     },
     "label": "date"
+  },
+  {
+    "id": "vbschd",
+    "name": "pagination",
+    "parent": "vbcont",
+    "settings": {
+      "queryId": "vb1row",
+      "prevText": "Vorige",
+      "nextText": "Volgende",
+      "_cssClasses": "vge-pages vge-schedule"
+    },
+    "children": [],
+    "label": "Bladsye"
   },
   {
     "id": "vb2row",
@@ -577,13 +593,13 @@
     "parent": "vb2bdy",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vb2ssc",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }
@@ -621,7 +637,7 @@
     "parent": "vb2bdy",
     "children": [],
     "settings": {
-      "tag": "h3",
+      "tag": "h2",
       "text": "{post_title}",
       "_cssClasses": "vge-name"
     },
@@ -650,6 +666,28 @@
     "label": "date"
   },
   {
+    "id": "vbnote",
+    "name": "text-basic",
+    "parent": "vbcont",
+    "settings": {
+      "text": "Daar is nog geen datum vir die volgende episode nie.",
+      "_cssClasses": "vge-next"
+    },
+    "children": [],
+    "label": "Geen aangekondigde datum"
+  },
+  {
+    "id": "vbzero",
+    "name": "text-basic",
+    "parent": "vbcont",
+    "settings": {
+      "text": "Daar is nog geen episodes in dié reeks nie.",
+      "_cssClasses": "vge-next vge-empty-series"
+    },
+    "children": [],
+    "label": "Geen datum of vorige uitsendings"
+  },
+  {
     "id": "sresec",
     "name": "section",
     "parent": 0,
@@ -671,6 +709,8 @@
       "_cssClasses": "vge-shelf"
     },
     "children": [
+      "vbback",
+      "vbpodh",
       "srehdg",
       "vbsbar",
       "vbsgrd",
@@ -678,15 +718,68 @@
     ]
   },
   {
+    "id": "vbback",
+    "name": "text-link",
+    "parent": "srecon",
+    "settings": {
+      "text": "Voelgoed Live",
+      "link": {
+        "type": "external",
+        "url": "/voelgoed-live/"
+      },
+      "_cssClasses": "c-vgx__link",
+      "_conditions": [
+        [
+          {
+            "id": "bclive",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_series_channel}",
+            "compare": "==",
+            "value": "live"
+          }
+        ]
+      ]
+    },
+    "children": [],
+    "label": "Alle uitsendings"
+  },
+  {
+    "id": "vbpodh",
+    "name": "text-link",
+    "parent": "srecon",
+    "settings": {
+      "text": "Podsendings",
+      "link": {
+        "type": "external",
+        "url": "/podsendings/"
+      },
+      "_cssClasses": "c-vgx__link",
+      "_conditions": [
+        [
+          {
+            "id": "bcpods",
+            "key": "dynamic_data",
+            "dynamic_data": "{acf_series_channel}",
+            "compare": "==",
+            "value": "podsendings"
+          }
+        ]
+      ]
+    },
+    "children": [],
+    "label": "Podsendings"
+  },
+  {
     "id": "srehdg",
     "name": "heading",
     "parent": "srecon",
     "settings": {
-      "text": "Uitsendings",
+      "text": "Vorige episodes",
       "tag": "h2",
       "_cssGlobalClasses": [
         "kdpmqi"
-      ]
+      ],
+      "_cssClasses": "vge-history-title"
     },
     "children": []
   },
@@ -713,9 +806,7 @@
       "filterQueryId": "srelo1",
       "filterNiceName": "seisoen",
       "filterAction": "filter",
-      "filterSource": "customField",
-      "customFieldKey": "broadcast_season_number",
-      "fieldCompareType": "NUMERIC",
+      "filterSource": "taxonomy",
       "placeholder": "Alle seisoene",
       "_attributes": [
         {
@@ -724,7 +815,9 @@
           "value": "Seisoen"
         }
       ],
-      "_cssClasses": "vge-select"
+      "_cssClasses": "vge-select",
+      "filterTaxonomy": "broadcast_season",
+      "filterHideEmpty": true
     },
     "label": "select"
   },
@@ -792,7 +885,7 @@
           "publish"
         ],
         "has_password": false,
-        "posts_per_page": 12,
+        "posts_per_page": 3,
         "orderby": [
           "date",
           "ID"
@@ -801,16 +894,15 @@
           "DESC",
           "DESC"
         ],
-        "tax_query_advanced": [
+        "no_results_text": "Daar is nog geen vorige episodes nie.",
+        "meta_query": [
           {
-            "id": "vgsrat",
-            "taxonomy": "broadcast_series",
-            "field": "term_id",
-            "terms": "{term_id}",
-            "operator": "IN"
+            "id": "vgarst",
+            "key": "broadcast_state",
+            "compare": "IN",
+            "value": "replay,archived"
           }
-        ],
-        "no_results_text": "Geen episodes vir hierdie keuse nie."
+        ]
       },
       "_cssClasses": "vge-item"
     },
@@ -868,6 +960,8 @@
     "name": "block",
     "parent": "vbxlnk",
     "children": [
+      "vbfmta",
+      "vbfmtv",
       "vbxsea",
       "vbxnum",
       "vbxttl"
@@ -878,18 +972,64 @@
     "label": "body"
   },
   {
+    "id": "vbfmta",
+    "name": "text-basic",
+    "parent": "vbxbdy",
+    "settings": {
+      "text": "Oudio",
+      "tag": "span",
+      "_cssClasses": "vge-meta",
+      "_conditions": [
+        [
+          {
+            "id": "vbtaga",
+            "key": "dynamic_data",
+            "dynamic_data": "{post_terms_broadcast_type:plain}",
+            "compare": "contains",
+            "value": "Audio"
+          }
+        ]
+      ]
+    },
+    "children": [],
+    "label": "Formaat · Oudio"
+  },
+  {
+    "id": "vbfmtv",
+    "name": "text-basic",
+    "parent": "vbxbdy",
+    "settings": {
+      "text": "Video",
+      "tag": "span",
+      "_cssClasses": "vge-meta",
+      "_conditions": [
+        [
+          {
+            "id": "vbtagv",
+            "key": "dynamic_data",
+            "dynamic_data": "{post_terms_broadcast_type:plain}",
+            "compare": "contains",
+            "value": "Video"
+          }
+        ]
+      ]
+    },
+    "children": [],
+    "label": "Formaat · Video"
+  },
+  {
     "id": "vbxsea",
     "name": "text-basic",
     "parent": "vbxbdy",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vbxssc",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }
@@ -940,10 +1080,21 @@
     "children": [],
     "settings": {
       "queryId": "srelo1",
-      "ajax": true,
       "prevText": "Vorige",
       "nextText": "Volgende",
-      "_cssClasses": "vge-pages"
+      "_cssClasses": "vge-pages",
+      "justifyContent": "center",
+      "ajax": true,
+      "_interactions": [
+        {
+          "id": "vbland",
+          "trigger": "click",
+          "action": "scrollTo",
+          "target": "custom",
+          "targetSelector": "main .vge-history-title",
+          "scrollToOffset": "20"
+        }
+      ]
     },
     "label": "pages"
   },
@@ -968,11 +1119,13 @@
     "settings": {
       "_cssGlobalClasses": [
         "hmlqvn"
-      ]
+      ],
+      "_cssClasses": "vg-programmes"
     },
     "children": [
       "srlhdg",
-      "srllop"
+      "srllop",
+      "vbpods"
     ]
   },
   {
@@ -980,7 +1133,7 @@
     "name": "heading",
     "parent": "srlcon",
     "settings": {
-      "text": "Reekse",
+      "text": "Ander reekse",
       "tag": "h2",
       "_cssGlobalClasses": [
         "kdpmqi"
@@ -997,11 +1150,15 @@
       "query": {
         "objectType": "term",
         "taxonomy": "broadcast_series",
-        "hide_empty": true
+        "hide_empty": true,
+        "disable_query_merge": true,
+        "show_empty": false,
+        "number": 0
       },
       "_display": "grid",
       "_gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
-      "_gridGap": "var(--grid-gap)"
+      "_gridGap": "var(--grid-gap)",
+      "_cssClasses": "vg-programmes__series"
     },
     "children": [
       "srcard"
@@ -1018,20 +1175,9 @@
       ]
     },
     "children": [
-      "srcttl",
       "srcdsc",
       "srclnk"
     ]
-  },
-  {
-    "id": "srcttl",
-    "name": "heading",
-    "parent": "srcard",
-    "settings": {
-      "text": "{term_name}",
-      "tag": "h3"
-    },
-    "children": []
   },
   {
     "id": "srcdsc",
@@ -1048,12 +1194,38 @@
     "name": "text-link",
     "parent": "srcard",
     "settings": {
-      "text": "Kyk na reeks",
+      "text": "{term_name}",
       "link": {
         "type": "external",
         "url": "{term_url}"
-      }
+      },
+      "_cssClasses": "vg-programmes__link"
     },
     "children": []
+  },
+  {
+    "id": "vbpods",
+    "name": "text-link",
+    "parent": "srlcon",
+    "settings": {
+      "text": "Podsendings",
+      "link": {
+        "type": "external",
+        "url": "/podsendings/"
+      },
+      "_cssClasses": "vg-programmes__link"
+    },
+    "children": [],
+    "label": "Podsendings"
+  },
+  {
+    "id": "vblees",
+    "name": "template",
+    "parent": 0,
+    "settings": {
+      "template": "2894"
+    },
+    "children": [],
+    "label": "cta"
   }
 ]
