@@ -81,6 +81,21 @@
                 return $native(...func_get_args());
             }
 
+            // Bricks 2.5 binds AJAX on DOMContentLoaded. Leave marked submits to Woo
+            // so its form validation, native notices and focus handling stay together.
+            static $queued = false;
+            if (!$queued) {
+                $queued = wp_add_inline_script('bricks-woocommerce', <<<'JS'
+                    (() => {
+                        if (typeof bricksWooAjaxAddToCartFn === 'undefined') return;
+                        const settings = bricksWooAjaxAddToCartFn._settings;
+                        if (typeof settings?.selector === 'string') {
+                            settings.selector = `:is(${settings.selector}):not(form:has(input[data-vgn86-native]) button)`;
+                        }
+                    })();
+                    JS, 'after');
+            }
+
             $active = static function () use ($block, $id) {
                 global $product;
                 return WP_Block_Supports::$block_to_render === $block->parsed_block
@@ -88,7 +103,7 @@
             };
             $marker = static function () use ($active, $page, $slot, $id) {
                 if ($active()) {
-                    echo '<input type="hidden" name="vgn86_panel" value="' . esc_attr("$page:$slot:$id") . '">';
+                    echo '<input type="hidden" data-vgn86-native name="vgn86_panel" value="' . esc_attr("$page:$slot:$id") . '">';
                 }
             };
             $other = $slot === 'a' ? 'b' : 'a';

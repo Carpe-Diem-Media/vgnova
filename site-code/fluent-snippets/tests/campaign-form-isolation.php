@@ -20,6 +20,11 @@ function apply_filters($name, $value, ...$args) {
     }
     return $value;
 }
+$scripts = [];
+function wp_add_inline_script($handle, $code, $position) {
+    $GLOBALS['scripts'][] = [$handle, $code, $position];
+    return true;
+}
 function is_admin() { return false; }
 function wp_doing_ajax() { return false; }
 function is_feed() { return false; }
@@ -86,6 +91,10 @@ function renderForm($entry, $content = '') {
     WP_Block_Supports::$block_to_render = $form;
     return $callback($form['attrs'], $content, (object)['context'=>['postId'=>$entry['attrs']['productId']], 'parsed_block'=>$form]);
 }
+$page = 73;
+renderForm($pair[0]);
+$page = 71;
+check(!$scripts, 'unrelated page changed Bricks');
 $_SERVER['REQUEST_METHOD']='POST';
 foreach ([[101,'a',4,4,3],[101,'a',5,5,3],[202,'b',6,2,6],[202,'b',7,2,7]] as [$parent,$slot,$qty,$left,$right]) {
     $_POST=['vgn86_panel'=>"71:$slot:$parent",'add-to-cart'=>(string)$parent,'quantity'=>(string)$qty];
@@ -94,10 +103,12 @@ foreach ([[101,'a',4,4,3],[101,'a',5,5,3],[202,'b',6,2,6],[202,'b',7,2,7]] as [$
     foreach ([$left,$right] as $key=>$expected) {
         $html=renderForm($pair[$key]);
         check(str_ends_with($html,"qty=$expected"), "POST $qty leaked into slot $key: $html");
-        check(substr_count($html,'name="vgn86_panel"')===1 && str_contains($html,$key?'71:b:202':'71:a:101'), 'form identity');
+        check(str_contains($html, 'data-vgn86-native') && substr_count($html,'name="vgn86_panel"')===1 && str_contains($html,$key?'71:b:202':'71:a:101'), 'form identity');
     }
     check($original===$_POST,'POST changed');
 }
+check(count($scripts) === 1 && $scripts[0][0] === 'bricks-woocommerce'
+    && $scripts[0][2] === 'after', 'expected one campaign adjustment after Bricks');
 $valid=$_POST;
 foreach ([['vgn86_panel'=>null],['vgn86_panel'=>'72:b:202'],['vgn86_panel'=>'71:a:202'],['product_id'=>'101'],['add-to-cart'=>'101'],['vgn86_panel'=>[]]] as $bad) {
     $_POST=$bad+$valid;

@@ -16,7 +16,8 @@ const run = (exe, args) => {
     return proc.stdout;
 };
 
-const {pages, template} = JSON.parse(run(process.execPath, [here('prepare.mjs'), 811, 812, 101, 202, 303, 101]));
+const {pages, template, snippet} = JSON.parse(run(process.execPath, [here('prepare.mjs'), 811, 812, 101, 202, 303, 101]));
+const nativeSubmit = snippet.match(/<<<'JS'\n([\s\S]*?)\n +JS, 'after'/)[1];
 const sourceCss = readFileSync(here('campaign.css'), 'utf8');
 assert.equal(template.content.find(x => x.id === 'vgcamp').settings._cssCustom, sourceCss);
 const css = sourceCss.replaceAll('%root%', '.qualification-campaign');
@@ -32,7 +33,7 @@ function sample(page) {
             '<h2>Voorbeeldproduk ' + (++title) + ' met ’n langer Afrikaanse naam</h2>')
         .replace(/<!-- wp:woocommerce\/product-price \/-->/g, '<p>R100</p>')
         .replace(/<!-- wp:woocommerce\/add-to-cart-form [^\n]+?\/-->/g,
-            '<div class="c-purchase-panel__form"><form class="cart"><div class="quantity">' +
+            '<div class="c-purchase-panel__form"><form class="cart"><input type="hidden" data-vgn86-native><div class="quantity">' +
             '<button class="wc-block-components-quantity-selector__button">−</button><input type="number" value="1">' +
             '<button class="wc-block-components-quantity-selector__button wc-block-components-quantity-selector__button--plus">+</button>' +
             '<span class="action plus">+</span></div><button type="button" class="single_add_to_cart_button">Voeg by mandjie</button></form></div>');
@@ -52,7 +53,12 @@ const fixture = '<!doctype html><meta charset="utf-8"><meta name="viewport" cont
     'h1,h2{font-size:1.1rem}figure{background:#ddd}' + css + '</style><main>' +
     frames.map(f => '<section data-case="' + f.name + '" class="qualification-campaign" style="width:' +
         (f.frame ? f.frame + 'px' : '100%') + '"><div class="c-campaign__content">' + sample(f.page) + '</div></section>').join('') +
-    '</main><pre id="receipts"></pre><script>' +
+    '</main><aside hidden><form><button class="single_add_to_cart_button"></button></form><a class="brx_ajax_add_to_cart"></a></aside>' +
+    '<pre id="receipts"></pre><script>' +
+    'const bricksWooAjaxAddToCartFn={_settings:{selector:".single_add_to_cart_button, .brx_ajax_add_to_cart"}};' +
+    nativeSubmit +
+    'const ajax=[...document.querySelectorAll(bricksWooAjaxAddToCartFn._settings.selector)];' +
+    'if(ajax.length!==2 || ajax.some(el=>!el.closest("aside")))throw Error("campaign AJAX scope");' +
     'const rows=[];for(const spec of ' + escapeScript(frames.map(({name,single,wrapped})=>({name,single,wrapped}))) + '){' +
     'const root=document.querySelector("[data-case="+spec.name+"]");const set=root.querySelector(".c-purchase-panels");' +
     // WordPress adds a group inner container when the active theme lacks layout support.
