@@ -2,7 +2,7 @@
 
 > **Project:** Voelgoed Platform Consolidation  
 > **Agent Scope:** AI assistants and automated tooling working within this codebase  
-> **Last Updated:** November 2026
+> **Last Updated:** December 2026
 
 ---
 
@@ -1009,8 +1009,16 @@ $bio = get_field('medewerker_kort_bio', get_the_ID());
 - Build reusable elements as **Template Parts**
 - Use `data-*` attributes for JavaScript hooks — never target ACSS or BEM classes with JS
 
+### Mandatory Automatic.css (ACSS) rule
+
+Every new or changed visitor-facing layout, page, template, section and reusable component must use the site's active ACSS design system. This includes imported Frames layouts, navigation, empty states, forms and project styling around plugin output.
+
+- Use ACSS for colours, typography, spacing, gutters, content widths, grid gaps, borders, radii, shadows and focus styles. Check the installed version and generated stylesheet before using a variable or utility. Never reference a disabled or missing import.
+- Reuse ACSS defaults and existing Bricks theme styles, components and global classes. Prefer active ACSS utilities for standard patterns. Use native Bricks controls with ACSS variables for local choices. Inherited styling counts when it governs the rendered element. Do not add unused classes or repeat defaults to satisfy a scan.
+- Keep shared values in ACSS. Express design variations relative to its scale. Do not hardcode a replacement palette, spacing scale or type scale in page CSS. Use custom CSS only for behaviour or layout that the native controls cannot express. Preserve necessary structural dimensions, accessible target sizes and provider-owned internals. Record the reason for any design exception.
+- Before handoff, check saved references and rendered output at desktop and mobile widths. Test a relevant ACSS variable in browser memory, restore it and confirm the intended consumer responds. Check contrast, keyboard focus, overflow and affected interactive states. Report inaccessible states and unresolved references explicitly.
+
 ### CSS
-- **ACSS utilities first** (`p-m`, `bg-base`, `text-dark`, etc.)
 - **BEM naming** for custom classes: `.card`, `.card__title`, `.card--featured`
 - **`data-attributes`** for state-driven styles: `[data-card-type="event"]`
 - Never use `!important` unless overriding a third-party plugin with no other option

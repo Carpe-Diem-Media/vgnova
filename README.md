@@ -40,7 +40,7 @@ Voelgoed is an Afrikaans women's wellness platform being rebuilt as **one Bricks
 
 - **ACF Pro** registers all custom CPTs, taxonomies, and field groups
 - **FluentSnippets** for custom PHP/JS/CSS — published snippets on staging include product cards, taxonomy helpers, maintenance, and **`9-acf-product-copy.php`** (medewerker auto-fill on products)
-- **Bricks + ACSS** for front-end; prefer native/plugin UI over code
+- **Bricks + Automatic.css** are mandatory for all visitor-facing layouts, pages, sections and components. Follow the [ACSS implementation and verification rule](AGENTS.md#mandatory-automaticcss-acss-rule).
 
 ---
 
