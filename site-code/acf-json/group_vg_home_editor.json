@@ -1,0 +1,194 @@
+{
+    "key": "group_vg_home_editor",
+    "title": "Tuisblad · Inleiding en Ontdek meer",
+    "fields": [
+        {
+            "key": "field_vg_home_tab_intro",
+            "label": "Inleiding",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_vg_home_intro_title",
+            "name": "home_intro_title",
+            "label": "Tuisblad: Hoofopskrif",
+            "type": "text",
+            "instructions": "Hou die opskrif kort. Gebruik gewone teks.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_intro_copy",
+            "name": "home_intro_copy",
+            "label": "Tuisblad: Inleiding",
+            "type": "textarea",
+            "instructions": "Skryf een of twee kort sinne sonder HTML.",
+            "required": 1,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_vg_home_intro_image",
+            "name": "home_intro_image",
+            "label": "Tuisblad: Foto",
+            "type": "image",
+            "instructions": "Kies ’n foto uit die mediabiblioteek. Die uitleg sny die foto vanuit die middel.",
+            "required": 1,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_vg_home_tab_card_1",
+            "label": "Ontdek meer · 1",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_vg_home_card_1_title",
+            "name": "home_card_1_title",
+            "label": "Kaart 1: Opskrif",
+            "type": "text",
+            "instructions": "Gebruik die naam van die bestemming.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_1_copy",
+            "name": "home_card_1_copy",
+            "label": "Kaart 1: Beskrywing",
+            "type": "text",
+            "instructions": "Beskryf in een kort sin wat die leser daar sal vind.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_1_link",
+            "name": "home_card_1_link",
+            "label": "Kaart 1: Bestemming",
+            "type": "link",
+            "instructions": "Kies die bestemming. Die kaart gebruik net die URL en maak in dieselfde oortjie oop. Vir ’n interne skakel kan jy die pad invoer, bv. /voelgoed-live/.",
+            "required": 1,
+            "return_format": "url"
+        },
+        {
+            "key": "field_vg_home_card_1_image",
+            "name": "home_card_1_image",
+            "label": "Kaart 1: Foto",
+            "type": "image",
+            "instructions": "Kies ’n foto uit die mediabiblioteek. Die uitleg sny die foto vanuit die middel.",
+            "required": 1,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_vg_home_tab_card_2",
+            "label": "Ontdek meer · 2",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_vg_home_card_2_title",
+            "name": "home_card_2_title",
+            "label": "Kaart 2: Opskrif",
+            "type": "text",
+            "instructions": "Gebruik die naam van die bestemming.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_2_copy",
+            "name": "home_card_2_copy",
+            "label": "Kaart 2: Beskrywing",
+            "type": "text",
+            "instructions": "Beskryf in een kort sin wat die leser daar sal vind.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_2_link",
+            "name": "home_card_2_link",
+            "label": "Kaart 2: Bestemming",
+            "type": "link",
+            "instructions": "Kies die bestemming. Die kaart gebruik net die URL en maak in dieselfde oortjie oop. Vir ’n interne skakel kan jy die pad invoer, bv. /voelgoed-live/.",
+            "required": 1,
+            "return_format": "url"
+        },
+        {
+            "key": "field_vg_home_card_2_image",
+            "name": "home_card_2_image",
+            "label": "Kaart 2: Foto",
+            "type": "image",
+            "instructions": "Kies ’n foto uit die mediabiblioteek. Die uitleg sny die foto vanuit die middel.",
+            "required": 1,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_vg_home_tab_card_3",
+            "label": "Ontdek meer · 3",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_vg_home_card_3_title",
+            "name": "home_card_3_title",
+            "label": "Kaart 3: Opskrif",
+            "type": "text",
+            "instructions": "Gebruik die naam van die bestemming.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_3_copy",
+            "name": "home_card_3_copy",
+            "label": "Kaart 3: Beskrywing",
+            "type": "text",
+            "instructions": "Beskryf in een kort sin wat die leser daar sal vind.",
+            "required": 1
+        },
+        {
+            "key": "field_vg_home_card_3_link",
+            "name": "home_card_3_link",
+            "label": "Kaart 3: Bestemming",
+            "type": "link",
+            "instructions": "Kies die bestemming. Die kaart gebruik net die URL en maak in dieselfde oortjie oop. Vir ’n interne skakel kan jy die pad invoer, bv. /voelgoed-live/.",
+            "required": 1,
+            "return_format": "url"
+        },
+        {
+            "key": "field_vg_home_card_3_image",
+            "name": "home_card_3_image",
+            "label": "Kaart 3: Foto",
+            "type": "image",
+            "instructions": "Kies ’n foto uit die mediabiblioteek. Die uitleg sny die foto vanuit die middel.",
+            "required": 1,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": -10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Vir die Voelgoed-tuisblad. Artikels, geleenthede en kursusse verskyn outomaties. Die nuusbrief se instellings is onder Newsletter & CTAs.",
+    "show_in_rest": false,
+    "modified": 1798049024
+}
