@@ -3,6 +3,14 @@
     "scope": "Every tracked PHP file. Runtime entry points, reusable libraries, normal application writers, and test support are classified separately.",
     "entries": [
         {
+            "path": "site-code/mu-plugins/vg-masteriyo-course-products.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/mu-plugins/tests/course-routes.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/campaign-components/editor-storage.test.php",
             "classification": "test_only"
         },
