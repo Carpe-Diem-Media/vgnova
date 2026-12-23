@@ -77,7 +77,7 @@ Permalinks are split between **WordPress settings**, **ACF CPT rewrite rules**, 
 | **Products** (`product`) | `/winkel/{slug}/` | `/produkte/` | WooCommerce `product_base` = `/winkel`; shop page slug = `produkte` |
 | **Events** (`tc_events`) | `/events/{slug}/` | `/events/` | Tickera events CPT |
 | **Medewerkers** (`medewerker`) | `/medewerkers/{slug}/` | `/medewerkers/` | ACF CPT — public people/contributors |
-| **Voelgoed Live** (`uitsending`) | `/voelgoed-live/{slug}/` | `/voelgoed-live/` | ACF CPT; internal key stays `uitsending` |
+| **Voelgoed Live and Podsendings** (`uitsending`) | `/voelgoed-live/{slug}/` | `/voelgoed-live/` | ACF CPT; internal key stays `uitsending` |
 | **Competitions** (`kompetisie`) | `/kompetisie/{slug}/` | `/kompetisie/` | Hierarchical CPT |
 | **Partners** (`vennoot`) | `/content/vennoot/{slug}/` | None | `with_front: true` on CPT—URLs sit under the `/content/` prefix today |
 | **Content category** (taxonomy) | — | `/content_category/{slug}/` | e.g. `/content_category/nuwe-jy/` |
@@ -109,9 +109,9 @@ Permalinks are split between **WordPress settings**, **ACF CPT rewrite rules**, 
 
 - **Single episode URLs** use the ACF CPT rewrite slug **`voelgoed-live`**: e.g. `/voelgoed-live/rustige-oggend-asemhaling-gebed/`.
 - The internal CPT key remains **`uitsending`** so existing posts, ACF locations, and Bricks conditions stay stable.
-- Series are stored in taxonomy **`uitsending_series`**, labeled **Voelgoed Live Reekse**, with public URLs under `/voelgoed-live/reeks/{series}/`.
-- Formats are stored in taxonomy **`uitsending_type`**, labeled **Voelgoed Live Formate**, with public URLs under `/voelgoed-live/formaat/{format}/`.
-- Canonical series: `Twintig-Twintig` (`twintig-twintig`), `#MentorMaandag` (`mentor-maandag`), `#WebinaarWoensdag` (`webinaar-woensdag`).
+- Use **Uitsendings** for both channels. One episode may appear on both `/voelgoed-live/` and `/podsendings/`.
+- Twintig20, #MentorMaandag and #WebinaarWoensdag use `/voelgoed-live/reeks/{series}/`. Podcast series use `/podsendings/{series}/`.
+- See [episode editing](site-code/foundation/README.md#episode-editing) for series setup, optional seasons, Topics and credits.
 
 ---
 
@@ -158,12 +158,12 @@ flowchart TB
 
 ## Custom post types (ACF)
 
-Registered in **ACF → Post Types** (all `source: db`).
+Registered in **ACF → Post Types**. The Uitsendings definition is in ACF Local JSON.
 
 | Slug | Admin label | Public archive | Rewrite slug | Taxonomies (selected) |
 |------|-------------|----------------|--------------|------------------------|
 | `medewerker` | Medewerkers | Yes → `/medewerkers/` | `medewerkers` | `medewerker_rol`, `medewerker_groep` |
-| `uitsending` | Voelgoed Live | Yes → `/voelgoed-live/` | `voelgoed-live` | `content_category`, `uitsending_series`, `uitsending_type` |
+| `uitsending` | Uitsendings | Yes → `/voelgoed-live/` | `voelgoed-live` | `content_topic`, `content_category`, `broadcast_series`, `broadcast_type`, `broadcast_channel`, `broadcast_season` |
 | `kompetisie` | Kompetisies | Yes → `/kompetisie/` | `kompetisie` | `content_category`, `kompetisie_type` |
 | `kompetisie_entry` | Kompetisie Inskrywings | No | `inskrywing` | (via parent field) |
 | `team_member` | Our Team | No | default | `content_category`, `team_department` |
@@ -194,11 +194,13 @@ Registered in **ACF → Post Types** (all `source: db`).
 | `vennoot_kategorie` | Vennoot Kategorieë | Yes | `vennoot`, **`post`**, **`page`** |
 | `event_category` | (Tickera / site) | — | Events (8 terms) |
 | `kompetisie_type` | Kompetisie Type | — | `kompetisie`, `kompetisie_entry` |
-| `uitsending_series` | Voelgoed Live Reekse | — | `uitsending` |
-| `uitsending_type` | Voelgoed Live Formate | — | `uitsending` |
+| `broadcast_series` | Series | — | `uitsending` |
+| `broadcast_type` | Formats | — | `uitsending` |
+| `broadcast_channel` | Channels | — | `uitsending` |
+| `broadcast_season` | Seasons | — | `uitsending` |
 | `team_department` | Department | — | `team_member` |
 
-**Rewrite:** `content_category` → `/content_category/{term}/` (`with_front: false`). Voelgoed Live series use `/voelgoed-live/reeks/{term}/`; Voelgoed Live formats use `/voelgoed-live/formaat/{term}/`.
+**Rewrite:** `content_category` → `/content_category/{term}/` (`with_front: false`). Live series use `/voelgoed-live/reeks/{term}/`. Podcast series use `/podsendings/{term}/`. Formats use `/broadcast-type/{term}/`.
 
 ### Medewerkerrolle (`medewerker_rol`)
 

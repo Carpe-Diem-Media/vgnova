@@ -1,0 +1,60 @@
+{
+    "key": "group_vg_broadcast_season",
+    "title": "Broadcast: Season Details",
+    "fields": [
+        {
+            "key": "field_vg_season_series",
+            "label": "Season: Series",
+            "name": "season_series",
+            "type": "taxonomy",
+            "instructions": "Choose the series to which this season belongs.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "broadcast_series",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "select",
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_season_number",
+            "label": "Season: Number",
+            "name": "season_number",
+            "type": "number",
+            "instructions": "Use a positive season number. Give the term a unique name including its series, for example Twintig20 S1.",
+            "required": 1,
+            "conditional_logic": 0,
+            "min": 1,
+            "step": 1,
+            "default_value": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "broadcast_season"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "modified": 1798034458
+}

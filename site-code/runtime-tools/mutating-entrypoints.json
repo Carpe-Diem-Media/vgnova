@@ -3,6 +3,10 @@
     "scope": "Every tracked PHP file. Runtime entry points, reusable libraries, normal application writers, and test support are classified separately.",
     "entries": [
         {
+            "path": "site-code/fluent-snippets/vg-broadcast.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/fluent-snippets/vg-readers-choice.php",
             "classification": "explicit_exemption",
             "reason": "Normal public ballot confirmation is an application write, not an administrative deployment.",

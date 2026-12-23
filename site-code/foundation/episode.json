@@ -26,6 +26,7 @@
     },
     "children": [
       "vcback",
+      "vcpods",
       "sgdser",
       "vcseas",
       "sgdepn",
@@ -53,9 +54,46 @@
         "type": "external",
         "url": "/voelgoed-live/"
       },
-      "_cssClasses": "vge-back"
+      "_cssClasses": "vge-back",
+      "_conditions": [
+        [
+          {
+            "id": "vclive",
+            "key": "dynamic_data",
+            "dynamic_data": "{post_terms_broadcast_channel:plain}",
+            "compare": "contains",
+            "value": "Voelgoed Live"
+          }
+        ]
+      ]
     },
     "label": "back"
+  },
+  {
+    "id": "vcpods",
+    "name": "text-link",
+    "parent": "sgdcon",
+    "children": [],
+    "settings": {
+      "text": "Podsendings",
+      "link": {
+        "type": "external",
+        "url": "/podsendings/"
+      },
+      "_cssClasses": "vge-back",
+      "_conditions": [
+        [
+          {
+            "id": "vcpaud",
+            "key": "dynamic_data",
+            "dynamic_data": "{post_terms_broadcast_channel:plain}",
+            "compare": "contains",
+            "value": "Podsendings"
+          }
+        ]
+      ]
+    },
+    "label": "Podsendings"
   },
   {
     "id": "sgdser",
@@ -73,13 +111,13 @@
     "parent": "sgdcon",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vcseac",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }
@@ -975,13 +1013,13 @@
     "parent": "vcrbdy",
     "children": [],
     "settings": {
-      "text": "Seisoen {acf_broadcast_season_number}",
+      "text": "{post_terms_broadcast_season:plain}",
       "_conditions": [
         [
           {
             "id": "vcrssc",
             "key": "dynamic_data",
-            "dynamic_data": "{acf_broadcast_season_number}",
+            "dynamic_data": "{post_terms_broadcast_season:plain}",
             "compare": "empty_not",
             "value": ""
           }

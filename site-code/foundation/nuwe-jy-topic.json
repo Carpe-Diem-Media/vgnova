@@ -14,7 +14,8 @@
       "nwj001",
       "vg84f1",
       "a00102",
-      "a0010e"
+      "a0010e",
+      "vgtmed"
     ]
   },
   {
@@ -132,7 +133,8 @@
       ],
       "_padding": {
         "top": "var(--space-xs)"
-      }
+      },
+      "_cssCustom": "#brxe-vg84f1:not(:has(.c-featured-card)){display:none}#brxe-vg84f1 .brxe-template{width:100%}"
     },
     "children": [
       "vg84f2"
@@ -153,12 +155,13 @@
   },
   {
     "id": "vg84f3",
-    "name": "div",
+    "name": "template",
     "parent": "vg84f2",
-    "cid": "b56af6",
+    "settings": {
+      "template": "2892"
+    },
     "children": [],
-    "settings": [],
-    "label": "Featured Content Block"
+    "label": "feature"
   },
   {
     "id": "a00102",
@@ -377,7 +380,8 @@
     },
     "children": [
       "a00110",
-      "a00113"
+      "a00113",
+      "vgnwpg"
     ]
   },
   {
@@ -441,18 +445,34 @@
         "post_type": [
           "post"
         ],
-        "post_status": "publish",
+        "post_status": [
+          "publish"
+        ],
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
         "posts_per_page": 6,
-        "orderby": "date",
-        "order": "DESC",
-        "disable_query_merge": true,
+        "is_archive_main_query": true,
         "tax_query_advanced": [
           {
-            "id": "a00117",
-            "taxonomy": "content_topic",
+            "id": "vgexcl",
+            "taxonomy": "commercial_context",
             "field": "term_id",
-            "terms": "{term_id}",
-            "include_children": true
+            "terms": "422,423,424",
+            "operator": "NOT IN"
+          },
+          {
+            "id": "vglexc",
+            "taxonomy": "content_category",
+            "field": "term_id",
+            "terms": "46",
+            "include_children": true,
+            "operator": "NOT IN"
           }
         ],
         "no_results_text": "<p>Daar is tans geen gepubliseerde artikels oor hierdie onderwerpe nie. Kies ’n onderwerp hier bo om verder te verken.</p>"
@@ -487,5 +507,108 @@
       "tag": "p"
     },
     "children": []
+  },
+  {
+    "id": "vgnwpg",
+    "name": "pagination",
+    "parent": "a0010f",
+    "settings": {
+      "queryId": "a00114",
+      "prevText": "Vorige",
+      "nextText": "Volgende",
+      "_cssClasses": "c-vgarchive__pages"
+    },
+    "children": [],
+    "label": "Bladsye"
+  },
+  {
+    "id": "vgtmed",
+    "name": "section",
+    "parent": "a00100",
+    "children": [
+      "vgtcon"
+    ],
+    "settings": {
+      "_cssClasses": "vge-episodes",
+      "_cssCustom": "#brxe-vgtmed:not(:has(.vge-topic-episode)){display:none}"
+    }
+  },
+  {
+    "id": "vgtcon",
+    "name": "container",
+    "parent": "vgtmed",
+    "children": [
+      "vgthdg",
+      "vgtrow"
+    ],
+    "settings": {
+      "_rowGap": "var(--space-s)"
+    }
+  },
+  {
+    "id": "vgthdg",
+    "name": "heading",
+    "parent": "vgtcon",
+    "children": [],
+    "settings": {
+      "tag": "h2",
+      "text": "Kyk en luister"
+    }
+  },
+  {
+    "id": "vgtrow",
+    "name": "block",
+    "parent": "vgtcon",
+    "children": [
+      "vgtlnk"
+    ],
+    "settings": {
+      "hasLoop": true,
+      "_cssClasses": "vge-topic-episode",
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "uitsending"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "posts_per_page": 6,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "disable_query_merge": true,
+        "tax_query_advanced": [
+          {
+            "id": "vgttax",
+            "taxonomy": "content_topic",
+            "field": "term_id",
+            "terms": "{term_id}",
+            "operator": "IN",
+            "include_children": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vgtlnk",
+    "name": "text-link",
+    "parent": "vgtrow",
+    "children": [],
+    "settings": {
+      "text": "{post_title}",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      },
+      "_cssClasses": "c-vgx__link"
+    }
   }
 ]
