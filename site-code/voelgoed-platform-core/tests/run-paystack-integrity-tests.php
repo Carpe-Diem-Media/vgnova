@@ -105,7 +105,20 @@ final class WC_Order
     }
 }
 
-function wc_get_order($id) { return $id === 123 ? $GLOBALS['order'] : false; }
+final class WC_Order_Refund {}
+final class WC_Order_Item_Product
+{
+    public function __construct(private int $orderId) {}
+    public function get_id(): int { return 0; }
+    public function get_order_id(): int { return $this->orderId; }
+}
+function wc_get_order($id) {
+    return match ($id) {
+        123 => $GLOBALS['order'],
+        124 => new WC_Order_Refund(),
+        default => false,
+    };
+}
 function issue(string $ref): array
 {
     global $order;
@@ -208,3 +221,16 @@ unlink($path);
 echo "Paystack binding, recovery and concurrent claim checks passed.\n";
 
 require __DIR__ . '/paystack-gateway-fixture.php';
+
+// Woo saves refund lines through the same product-item hook as new order lines.
+Attempt::register();
+$order = new WC_Order();
+issue('123_333');
+apply_filters('woocommerce_before_order_item_object_save', new WC_Order_Item_Product(124));
+try {
+    apply_filters('woocommerce_before_order_item_object_save', new WC_Order_Item_Product(123));
+    throw new RuntimeException('Issued order accepted a new line');
+} catch (EndOfRequest $end) {
+    check($end->getMessage() === 'blocked', 'Issued order line protection');
+}
+echo "Refund lines accepted and issued order lines protected.\n";

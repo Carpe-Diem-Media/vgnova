@@ -101,6 +101,10 @@ final class PaystackAttempt
                 return;
             }
             $stored = wc_get_order($id);
+            // Refund lines belong to a separate Woo refund object with no payment attempt.
+            if ($stored instanceof \WC_Order_Refund) {
+                return;
+            }
             if (!$stored || ($stored->get_payment_method('edit') !== 'paystack' && !$stored->meta_exists(self::META))) {
                 return;
             }
