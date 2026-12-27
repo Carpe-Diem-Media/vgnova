@@ -939,6 +939,18 @@
         {
             "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
             "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-category-filters.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-public-search.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-public-search.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [

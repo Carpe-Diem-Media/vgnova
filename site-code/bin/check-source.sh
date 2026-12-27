@@ -30,6 +30,9 @@ node site-code/campaign-components/prepare.test.mjs
 node site-code/fluent-snippets/tests/checkout-labels.test.js
 php site-code/fluent-snippets/tests/featured-content-tests.php
 php site-code/fluent-snippets/tests/featured-updater-tests.php
+php site-code/fluent-snippets/tests/local-public-search.php
+node site-code/fluent-snippets/tests/category-filters.test.js
+python3 -B site-code/discovery/test_search.py
 php site-code/programmes/test.php
 php site-code/programmes/ballot-test.php
 php site-code/competitions/test.php
