@@ -873,6 +873,10 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/tests/portable-plan-rows.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/run-dashboard-tests.php",
             "classification": "test_only"
         },

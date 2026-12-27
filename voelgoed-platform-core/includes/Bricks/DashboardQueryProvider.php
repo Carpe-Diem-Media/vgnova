@@ -111,6 +111,8 @@ final class DashboardQueryProvider
         add_filter('bricks/vg_dashboard_cards/query_vars', [$this, 'filter_custom_query_vars'], 10, 4);
         add_filter('bricks/query/cache_key', [$this, 'filter_cache_key'], 10, 2);
         add_filter('bricks/query/run', [$this, 'run_query'], 10, 2);
+        add_filter('bricks/query/prepare_query_vars_from_settings', [$this, 'prepare_plan_rows'], 10, 2);
+        add_filter('bricks/element/render', [$this, 'render_plan_element'], 10, 2);
         self::$hooks_registered = true;
         self::$hooks_owner = $this;
     }
@@ -336,6 +338,83 @@ final class DashboardQueryProvider
         return $this->filter_cache_key($cache_key, $query);
     }
 
+    /** Project the existing dashboard cards into the two saved array loops. */
+    public function prepare_plan_rows($settings, $element_id)
+    {
+        $view = match ($element_id) {
+            'vmbrow' => DashboardContext::MEMBERSHIP,
+            'vsbrow' => DashboardContext::SUBSCRIPTIONS,
+            default => '',
+        };
+        if ($view === '' || ! is_array($settings) || ! isset($settings['query']['arrayEditor']) || $this->local_plan_prototype()) {
+            return $settings;
+        }
+
+        $settings['query']['arrayItems'] = [];
+        if (! $this->is_plan_page($view) || ! defined('DONOTCACHEPAGE') || ! DONOTCACHEPAGE) {
+            return $settings;
+        }
+        $card = $this->card_for_view($view);
+        if (empty($card['visible']) || ($card['availability'] ?? '') !== 'available') {
+            return $settings;
+        }
+        foreach ($card['items'] as $item) {
+            if ($view === DashboardContext::MEMBERSHIP) {
+                $dates = [];
+                if ($item['start_date'] !== '') $dates[] = 'Vanaf ' . $item['start_date'];
+                if ($item['expiry_date'] !== '') $dates[] = 'Einddatum: ' . $item['expiry_date'];
+                $settings['query']['arrayItems'][] = [
+                    'title' => esc_html($item['level_name']),
+                    'status' => esc_html($item['status_label']),
+                    'dates' => esc_html(implode(' · ', $dates)),
+                ];
+                continue;
+            }
+            $next = $item['next_payment_date'];
+            $scheduled = $item['status'] === 'active' && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $next)
+                && $next >= wp_date('Y-m-d');
+            $settings['query']['arrayItems'][] = [
+                'title' => esc_html($item['product_name'] ?: 'Subskripsie'),
+                'status' => esc_html('#' . $item['subscription_id'] . ' · ' . $item['status_label']),
+                'dates' => $scheduled ? 'Volgende betaling: ' . $next : '',
+                'manage' => $item['actions']['manage']['url'] ?? '',
+            ];
+        }
+        return $settings;
+    }
+
+    public function render_plan_element($render, $element)
+    {
+        if (is_object($element) && ($element->id ?? '') === 'vgs105' && ! $this->local_plan_prototype()
+            && $this->is_plan_page(DashboardContext::MEMBERSHIP) && ! function_exists('pmpro_url')) {
+            return false;
+        }
+        return $render;
+    }
+
+    private function local_plan_prototype(): bool
+    {
+        return function_exists('home_url') && home_url() === 'http://localhost:10039';
+    }
+
+    private function is_plan_page(string $view): bool
+    {
+        if (! function_exists('is_admin') || is_admin() || ! function_exists('get_page_by_path')
+            || ! function_exists('get_queried_object_id')) {
+            return false;
+        }
+        $path = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+        if (! is_string($path) || rtrim($path, '/') !== '/my-voelgoed/' . $view
+            || ! DashboardContext::current()->is_view($view)) {
+            return false;
+        }
+        $parent = get_page_by_path('my-voelgoed', OBJECT, 'page');
+        $page = get_page_by_path('my-voelgoed/' . $view, OBJECT, 'page');
+        return is_object($parent) && is_object($page)
+            && (int) ($page->post_parent ?? 0) === (int) ($parent->ID ?? 0)
+            && (int) ($page->ID ?? 0) > 0 && (int) get_queried_object_id() === (int) $page->ID;
+    }
+
     private function query_type(array $query): string
     {
         $type = $query['vg_query_type']
@@ -431,6 +510,8 @@ final class DashboardQueryProvider
             && has_filter('bricks/posts/query_vars', [$instance, 'filter_query_vars']) !== false
             && has_filter('bricks/vg_dashboard_cards/query_vars', [$instance, 'filter_custom_query_vars']) !== false
             && has_filter('bricks/query/cache_key', [$instance, 'filter_cache_key']) !== false
-            && has_filter('bricks/query/run', [$instance, 'run_query']) !== false;
+            && has_filter('bricks/query/run', [$instance, 'run_query']) !== false
+            && has_filter('bricks/query/prepare_query_vars_from_settings', [$instance, 'prepare_plan_rows']) !== false
+            && has_filter('bricks/element/render', [$instance, 'render_plan_element']) !== false;
     }
 }

@@ -96,6 +96,8 @@ done
 
 section "Dashboard tests"
 php tests/run-dashboard-tests.php
+php tests/portable-plan-rows.php
+TEST_NO_PRIVATE=1 php tests/portable-plan-rows.php
 
 section "Result"
 echo "All dashboard checks passed."
