@@ -1,5 +1,7 @@
 # VGN-80 checkout account requirement
 
+> Historical decision and implementation record: the guest-ticket allowance below is superseded by the [VGN-60 checkout account amendment](../architecture/business-discovery/VGN60_CHECKOUT_ACCOUNT_AMENDMENT.md). Do not use the historical ticket-only rule as the current checkout policy. The record below remains unchanged for traceability.
+
 C-03 allows guest checkout for physical goods and native ticket-only products. It requires an account for courses and ordinary WooCommerce downloadable products. A compatible basket inherits the requirement from any applicable item. WooCommerce still decides whether signup is available and whether an authenticated customer already satisfies the requirement.
 
 ## Native capability review

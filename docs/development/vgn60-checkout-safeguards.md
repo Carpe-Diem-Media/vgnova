@@ -1,5 +1,13 @@
 # VGN-60 checkout safeguards
 
+## Checkout account workflow
+
+The [VGN-60 account amendment](../architecture/business-discovery/VGN60_CHECKOUT_ACCOUNT_AMENDMENT.md) governs purchaser accounts and supersedes the historical VGN-80 guest-ticket allowance. Physical-only checkout may remain guest. Tickets, digital products, courses, memberships and subscriptions require an account, including in compatible mixed baskets. Ticket classification must cover shipping and nonvirtual Tickera products. Every checkout requires a valid billing email. Native inline signup or existing login may satisfy the account requirement. An email address alone must not link an order or identity to an account.
+
+Keep valid emailed ticket links usable without login, allow attendees without accounts, and restrict the dashboard to its signed-in owner. Preserve stricter provider rules, basket compatibility and `ProductReaderFormat`. Do not classify all virtual products as digital or all nonvirtual products as physical-only.
+
+For a separately authorized verification, cover physical-only guest checkout, each account-required offering, shipping/nonvirtual tickets, compatible mixed baskets, inline signup and existing login, and invalid or missing billing email. Check provider restrictions, ticket-link access, attendee access, dashboard ownership and the prohibition on email-only linking. Record observed outcomes separately from this target policy. The runtime boundaries below still apply.
+
 ## NATIVE CAPABILITY REVIEW
 
 WooCommerce owns checkout validation, gateway selection and paid status (BIZ
