@@ -13,8 +13,11 @@ Open **Member Perks** and edit one perk. Set the approved dates, title, programm
 | Existing target | Supported choice | What to check |
 | --- | --- | --- |
 | Woo product, including downloads | Free, percentage, fixed discount or fixed member price with Auto apply | Select the product and use the authorised value. The cart validates the actual saving. Woo retains download permissions and fulfilment. |
-| Masteriyo course | One free course with Claim and enrol and Keep after claim | Use the claim button. Check course availability and existing access. Course discounts are unsupported here. |
+| Masteriyo course | One free course with Claim and enrol and Keep after claim | Use the claim button. Check course availability and existing access. Use the linked Woo product for a paid course discount. |
+| Paid course with a reciprocal Woo product | Choose **Product**, select the existing linked Woo course product, choose the approved percentage or fixed discount and **Auto apply** | Verify the course points back to the same purchasable product. Leave the course relationship empty on this perk. The Woo cart applies the saving. Enrolment and lesson access remain separate. |
 | Tickera ticket | One ticket with a verified Woo link, or the linked Woo product with ticket claims enabled | Use Add to cart and the approved free or discount terms. Check the bridge, product mapping and checkout support. The portal cannot issue a ticket. |
+
+The isolated course-product check used a fictional current sale price of 80. The installed pricing logic returned 64 for 20 percent off and 65 for 15 off. A fixed member price of 80 produced no offer. A stock hold hid the product. These are test values only. No checkout or grant was exercised.
 
 Clear obsolete targets when changing type. Publish or update once. The existing save process updates targeting. Check the provider notices on the same screen. Disabled features must stay off until separately approved. A product link does not prove a final price. The existing discount-basis selector does not establish a different calculation basis. Verify the approved cart result before release.
 
