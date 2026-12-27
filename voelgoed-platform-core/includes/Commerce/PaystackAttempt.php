@@ -244,6 +244,13 @@ final class PaystackAttempt
         if (array_key_exists('course_lines', $record)) {
             self::validateCourseLines($record['snapshot'], $record['course_lines']);
         }
+        if (array_key_exists('course_receipt', $record)) {
+            $receipt = $record['course_receipt'];
+            self::require(is_array($receipt) && array_keys($receipt) === ['reference', 'claim', 'state']
+                && is_string($receipt['reference']) && $receipt['reference'] !== ''
+                && is_string($receipt['claim']) && preg_match('/^[0-9a-f]{32}$/D', $receipt['claim']) === 1
+                && in_array($receipt['state'], ['claimed', 'accepted'], true));
+        }
         return $record;
     }
 
@@ -277,6 +284,36 @@ final class PaystackAttempt
         self::require(OrderController::lock_order($order->get_id(), 0));
         $order->read_meta_data(true);
         self::require(self::read($order) === $record);
+    }
+
+    /** Claiming is durable and deliberately has no automatic retry or sender. */
+    public static function claimCourseReceipt(int $id, int $beneficiaryId, string $reference): string
+    {
+        require_once __DIR__ . '/CoursePaidEvidence.php';
+        $order = self::locked($id);
+        $evidence = CoursePaidEvidence::qualify($id, $beneficiaryId, $reference);
+        $record = self::read($order);
+        self::require(!array_key_exists('course_receipt', $record)
+            && count($record['snapshot']['lines']) === count($evidence['course_lines'])
+            && !array_diff_key($record['snapshot']['lines'], $evidence['course_lines']));
+        $claim = bin2hex(random_bytes(16));
+        $record['course_receipt'] = ['reference' => $reference, 'claim' => $claim, 'state' => 'claimed'];
+        self::write($order, $record);
+        return $claim;
+    }
+
+    /** Acceptance records a transport handoff, not delivery. */
+    public static function acceptCourseReceipt(int $id, int $beneficiaryId, string $reference, string $claim): void
+    {
+        require_once __DIR__ . '/CoursePaidEvidence.php';
+        $order = self::locked($id);
+        $evidence = CoursePaidEvidence::qualify($id, $beneficiaryId, $reference);
+        $record = self::read($order);
+        self::require(count($record['snapshot']['lines']) === count($evidence['course_lines'])
+            && !array_diff_key($record['snapshot']['lines'], $evidence['course_lines'])
+            && ($record['course_receipt'] ?? null) === ['reference' => $reference, 'claim' => $claim, 'state' => 'claimed']);
+        $record['course_receipt']['state'] = 'accepted';
+        self::write($order, $record);
     }
 
     /** Called before the vendor can overwrite its current reference. */
