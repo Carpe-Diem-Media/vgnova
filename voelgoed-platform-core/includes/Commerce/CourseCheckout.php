@@ -171,6 +171,16 @@ final class CourseCheckout
         return $context;
     }
 
+    /** Only this request's authenticated submission can hold a pre-issuance receipt. */
+    public static function pendingReceiptEvidence(int $orderId): array
+    {
+        $pending = self::$active ?? self::$candidate;
+        if ($pending === null || $pending['snapshot']['order'] !== $orderId || $pending['previous'] !== []) {
+            return [];
+        }
+        return ['snapshot' => $pending['snapshot'], 'course_lines' => $pending['course_lines']];
+    }
+
     public static function endIssuance(): void
     {
         self::$active = null;
