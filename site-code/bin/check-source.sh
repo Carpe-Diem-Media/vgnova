@@ -32,6 +32,7 @@ php site-code/fluent-snippets/tests/featured-content-tests.php
 php site-code/fluent-snippets/tests/featured-updater-tests.php
 php site-code/programmes/test.php
 php site-code/programmes/ballot-test.php
+python3 -B site-code/dashboard/test_member_portal.py
 php site-code/competitions/test.php
 php site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-cleanup-tests.php
