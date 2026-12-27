@@ -27,6 +27,7 @@ php site-code/mu-plugins/tests/course-routes.php
 php site-code/fluent-snippets/tests/run-source-tests.php
 php site-code/fluent-snippets/tests/local-account-plans.php
 python3 -B site-code/dashboard/test_membership.py
+python3 -B site-code/dashboard/test_hub_return.py
 php site-code/fluent-snippets/tests/campaign-form-isolation.php
 node site-code/campaign-components/prepare.test.mjs
 node site-code/fluent-snippets/tests/checkout-labels.test.js
