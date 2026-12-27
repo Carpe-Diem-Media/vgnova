@@ -172,7 +172,7 @@ final class Plugin
         };
     }
 
-    /** Add course and native downloadable requirements to WooCommerce's checkout decision. */
+    /** Add ticket, course and native downloadable requirements to WooCommerce's checkout decision. */
     public static function require_checkout_account(bool $required): bool
     {
         if ($required || ! function_exists('WC')) {
@@ -192,22 +192,22 @@ final class Plugin
                 continue;
             }
 
-            if ($product->is_downloadable() || self::is_masteriyo_course_product($product)) {
+            if ($product->is_downloadable() || self::is_ticket_or_course($product)) {
                 return true;
             }
             $product_ids[] = $product->get_id();
 
             // Woo gives us the effective variation. Its parent can carry the course
-            // mapping, while Woo's downloadable capability belongs to the variation.
+            // mapping or ticket flag, while Woo's downloadable capability belongs to the variation.
             $parent_id = $product->get_parent_id();
             if ($parent_id > 0) {
                 $parent = wc_get_product($parent_id);
                 if ($parent instanceof \WC_Product) {
-                    if (self::is_masteriyo_course_product($parent)) {
+                    if (self::is_ticket_or_course($parent)) {
                         return true;
                     }
-                } elseif ($course_provider_registered) {
-                    // An unresolved parent can carry the course designation.
+                } else {
+                    // An unresolved parent can carry the ticket or course designation.
                     return true;
                 }
                 $product_ids[] = $parent_id;
@@ -238,8 +238,12 @@ final class Plugin
         return $wpdb->last_error !== '' || $courses !== [];
     }
 
-    private static function is_masteriyo_course_product(\WC_Product $product): bool
+    private static function is_ticket_or_course(\WC_Product $product): bool
     {
+        if ($product->get_meta('_tc_is_ticket') === 'yes') {
+            return true;
+        }
+
         if (in_array($product->get_type(), ['mto_course', 'mto_course_recurring'], true)) {
             return true;
         }
