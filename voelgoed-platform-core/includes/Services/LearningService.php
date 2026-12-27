@@ -285,13 +285,19 @@ final class LearningService implements DashboardServiceInterface
                 $next_lesson_url = $continue_url;
             }
         }
+        // Active enrollment does not guarantee access to lessons.
+        $can_start = $this->can_start_course($course_id, $user_id);
+        if (! $can_start) {
+            $next_lesson_url = '';
+        }
+
         $certificate_url = '';
         if ($percentage !== '' && (int) $percentage >= 100) {
             $certificate_url = $this->certificate_url($course_id, $user_id);
         }
 
         $actions = [];
-        $course_action = $this->action('open', 'Maak kursus oop', $url);
+        $course_action = $can_start ? $this->action('open', 'Maak kursus oop', $url) : null;
         if ($course_action !== null) {
             $actions['open'] = $course_action;
         }
@@ -330,6 +336,24 @@ final class LearningService implements DashboardServiceInterface
                 'actions'              => $actions,
             ],
         ];
+    }
+
+    private function can_start_course(int $course_id, int $user_id): bool
+    {
+        if ($this->provider !== null) {
+            $result = $this->provider_user_course_call(['can_start_course'], $course_id, $user_id);
+            return $result['found'] && $result['ok'] && $result['value'] === true;
+        }
+
+        if (! function_exists('masteriyo_can_start_course')) {
+            return false;
+        }
+
+        try {
+            return \masteriyo_can_start_course($course_id, $user_id) === true;
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /**

@@ -68,6 +68,7 @@ foreach (['tickets'=>['vtkrow',503], 'learning'=>['vglrow',504]] as $view=>[$row
     $recipe = json_decode(file_get_contents(dirname(__DIR__, 2).'/site-code/dashboard/'.$view.'.json'), true, 512, JSON_THROW_ON_ERROR);
     $settings = array_column($recipe['append'], 'settings', 'id')[$row];
     unset($settings['query']['objectType']);
+    if ($view === 'learning') $learningSettings = $settings;
     $read = fn() => $provider->prepare_plan_rows($settings, $row)['query']['arrayItems'];
     $uid = 7;
     $item = $read()[0];
@@ -85,5 +86,44 @@ foreach (['tickets'=>['vtkrow',503], 'learning'=>['vglrow',504]] as $view=>[$row
     $uid = 7; check($read()[0] === $item, 'owner restored');
     $page = 999; check($read() === [], 'wrong page');
 }
+// Exercise the saved learning loop with the release service, including a
+// still-active enrolment whose lesson permission has been withdrawn.
+require_once $base . 'Contracts/DashboardServiceInterface.php';
+foreach (['LearningService', 'MembershipService', 'SubscriptionService', 'CommerceService', 'TicketService', 'MemberAreaService'] as $class) {
+    require_once $base . "Services/$class.php";
+}
+$learner = new class {
+    public bool $allowed = true;
+    public function user_courses(int $user_id): array
+    {
+        return [[
+            'course_id' => 301, 'user_id' => $user_id, 'status' => 'active',
+            'course' => ['title' => 'Kursus', 'url' => '/course/'],
+        ]];
+    }
+    public function is_enrolled(int $course_id, int $user_id): bool { return true; }
+    public function can_start_course(int $course_id, int $user_id): bool { return $this->allowed; }
+    public function course_progress(int $course_id, int $user_id): array
+    {
+        return ['percentage' => 50, 'next_lesson_url' => '/lesson/'];
+    }
+};
+$service = new \Voelgoed\PlatformCore\Services\LearningService($learner);
+$page = 504;
+$uid = 7;
+$_SERVER['REQUEST_URI'] = '/my-voelgoed/learning/';
+$readLearning = static function () use ($service, $learningSettings) {
+    // Each request has its own registry and card cache.
+    $registry = new \Voelgoed\PlatformCore\Dashboard\DashboardRegistry(['learning' => $service]);
+    return (new DashboardQueryProvider($registry))->prepare_plan_rows($learningSettings, 'vglrow')['query']['arrayItems'];
+};
+check(($readLearning()[0]['url'] ?? '') === '/lesson/', 'permitted lesson');
+$learner->allowed = false;
+$denied = $readLearning();
+check(count($denied) === 1 && $denied[0]['progress'] === '50% voltooi', 'retain progress after denial');
+check($denied[0]['url'] === '' && $denied[0]['label'] === '', 'no lesson or open fallback after denial');
+$learner->allowed = true;
+check(($readLearning()[0]['url'] ?? '') === '/lesson/', 'permission restored');
+
 $host = 'http://localhost:10039'; check($provider->prepare_plan_rows($query, 'vsbrow') === $query, 'prototype unchanged');
 echo "PASS portable plan rows\n";
