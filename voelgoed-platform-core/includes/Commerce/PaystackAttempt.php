@@ -11,6 +11,8 @@ use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
 use DomainException;
 use WC_Order;
 
+require_once __DIR__ . '/CoursePurchaseProvenance.php';
+
 /** One immutable checkout snapshot, with an append-only sequence of issued references. */
 final class PaystackAttempt
 {
@@ -194,7 +196,7 @@ final class PaystackAttempt
         return (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0');
     }
 
-    private static function snapshot(WC_Order $order, string $merchant, string $domain): array
+    public static function snapshot(WC_Order $order, string $merchant, string $domain): array
     {
         self::require(!$order instanceof \WC_Subscription);
         $amount = self::cents((string) $order->get_total('edit'));
@@ -221,7 +223,7 @@ final class PaystackAttempt
         ];
     }
 
-    private static function read(WC_Order $order): array
+    public static function read(WC_Order $order): array
     {
         $rows = $order->get_meta(self::META, false, 'edit');
         if (!$rows) {
@@ -230,7 +232,23 @@ final class PaystackAttempt
         $record = reset($rows)->value;
         self::require(count($rows) === 1 && is_array($record['snapshot'] ?? null)
             && is_array($record['attempts'] ?? null) && $record['attempts'] !== []);
+        if (array_key_exists('course_lines', $record)) {
+            self::validateCourseLines($record['snapshot'], $record['course_lines']);
+        }
         return $record;
+    }
+
+    public static function validateCourseLines(array $snapshot, mixed $courseLines): void
+    {
+        self::require(is_array($courseLines) && $courseLines !== [] && is_array($snapshot['lines'] ?? null)
+            && is_int($snapshot['customer'] ?? null) && $snapshot['customer'] > 0);
+        foreach ($courseLines as $id => $value) {
+            self::require((is_int($id) || is_string($id)) && preg_match('/^[1-9][0-9]*$/D', (string) $id) === 1
+                && (string) (int) $id === (string) $id && isset($snapshot['lines'][$id]) && is_array($value));
+            $line = $snapshot['lines'][$id];
+            self::require(is_array($line) && is_int($line[0] ?? null) && is_int($line[1] ?? null));
+            CoursePurchaseProvenance::replay($value, $line[0], $line[1], $snapshot['customer']);
+        }
     }
 
     private static function write(WC_Order $order, array $record): void
@@ -269,12 +287,26 @@ final class PaystackAttempt
     }
 
     /** Verify the persisted vendor reference and outgoing payload before transport. */
-    public static function issue(WC_Order $order, string $merchant, string $domain, array $body): void
+    public static function issue(WC_Order $order, string $merchant, string $domain, array $body, ?array $context = null): void
     {
         self::require($order->has_status(['pending', 'failed']) && !$order->get_date_paid()
             && !$order->get_transaction_id() && $order->needs_payment());
         $snapshot = self::snapshot($order, $merchant, $domain);
-        $record = self::read($order) ?: ['snapshot' => $snapshot, 'attempts' => []];
+        $previous = self::read($order);
+        if ($context !== null) {
+            self::require(($context['snapshot'] ?? null) === $snapshot
+                && ($context['previous'] ?? null) === $previous);
+            self::validateCourseLines($snapshot, $context['course_lines'] ?? null);
+            if ($previous !== []) {
+                self::require(($previous['course_lines'] ?? null) === $context['course_lines']);
+            }
+        } else {
+            self::require(!array_key_exists('course_lines', $previous));
+        }
+        $record = $previous ?: ['snapshot' => $snapshot, 'attempts' => []];
+        if ($context !== null && $previous === []) {
+            $record['course_lines'] = $context['course_lines'];
+        }
         $ref = $order->get_meta('_paystack_txn_ref', true, 'edit');
         self::require(is_string($ref) && preg_match('/^' . $order->get_id() . '_[0-9]+$/D', $ref) === 1
             && !isset($record['attempts'][$ref]) && $record['snapshot'] === $snapshot

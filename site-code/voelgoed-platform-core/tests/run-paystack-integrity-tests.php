@@ -5,6 +5,7 @@ use Voelgoed\PlatformCore\Commerce\PaystackAttempt as Attempt;
 use Voelgoed\PlatformCore\Commerce\DuplicateConfirmation;
 
 require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Commerce/PaystackAttempt.php';
+require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php';
 require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Plugin.php';
 
 function check(bool $ok, string $reason): void
@@ -181,6 +182,97 @@ try {
 } catch (DuplicateConfirmation) {
 }
 rejected(fn() => Attempt::confirm('123_222', 'merchant', 'test', ['id' => 72] + $next));
+
+$order = new WC_Order();
+$order->customer = 78;
+issue('123_111');
+$record = $order->meta['_vgpc_paystack_v1'];
+$frozen = \Voelgoed\PlatformCore\Commerce\CoursePurchaseProvenance::capture(
+    ['product_id' => 42, 'variation_id' => 0, 'course_id' => 56, 'terms_revision' => 'rev-1', 'duration_seconds' => 3600],
+    42, 0, 78, '2026-12-04T12:00:00Z'
+);
+$record['course_lines'] = [51 => $frozen];
+$order->meta['_vgpc_paystack_v1'] = $record;
+check(Attempt::read($order) === $record, 'valid frozen course map');
+foreach ([[], [52 => $frozen], ['051' => $frozen], [51 => array_replace($frozen, ['beneficiary_user_id' => 79])], [51 => array_replace($frozen, ['product_id' => 99])]] as $invalid) {
+    $order->meta['_vgpc_paystack_v1']['course_lines'] = $invalid;
+    rejected(fn() => Attempt::read($order));
+}
+$order = new WC_Order();
+$order->customer = 78;
+$snapshot = Attempt::snapshot($order, 'merchant', 'test');
+$context = ['snapshot' => $snapshot, 'previous' => [], 'course_lines' => [51 => $frozen]];
+$order->update_meta_data('_paystack_txn_ref', '123_111');
+$body = ['reference' => '123_111', 'amount' => 5000, 'currency' => 'ZAR'];
+$order->customer = 79;
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body, $context));
+$order->customer = 78;
+$order->total = '51.00';
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body, $context));
+$order->total = '50.00';
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body, array_replace($context, ['course_lines' => [52 => $frozen]])));
+check(!isset($order->meta['_vgpc_paystack_v1']), 'conflicting candidates cannot create evidence');
+Attempt::issue($order, 'merchant', 'test', $body, $context);
+$record = Attempt::read($order);
+check($record['course_lines'] === [51 => $frozen], 'first issue persists frozen evidence');
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body));
+rejected(fn() => Attempt::confirm('123_111', 'merchant', 'test', ['id' => 71, 'reference' => '123_111', 'amount' => 5000, 'currency' => 'ZAR', 'domain' => 'test', 'status' => 'failed']));
+$previous = Attempt::read($order);
+$order->update_meta_data('_paystack_txn_ref', '123_222');
+$body['reference'] = '123_222';
+$retry = ['snapshot' => $snapshot, 'previous' => $previous, 'course_lines' => [51 => $frozen]];
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body, array_replace($retry, ['previous' => $record])));
+rejected(fn() => Attempt::issue($order, 'merchant', 'test', $body, array_replace($retry, ['course_lines' => [51 => array_replace($frozen, ['terms_revision' => 'rev-2'])]])));
+Attempt::issue($order, 'merchant', 'test', $body, $retry);
+check(Attempt::read($order)['course_lines'] === [51 => $frozen], 'retry preserves frozen evidence');
+$confirmation = ['id' => 71, 'reference' => '123_222', 'amount' => 5000, 'currency' => 'ZAR', 'domain' => 'test', 'status' => 'success'];
+rejected(fn() => Attempt::confirm('123_111', 'merchant', 'test', array_replace($confirmation, ['reference' => '123_111'])));
+check(Attempt::read($order)['course_lines'] === [51 => $frozen] && !$order->paid, 'stale confirmation preserves course evidence and effects');
+Attempt::confirm('123_222', 'merchant', 'test', $confirmation);
+rejected(fn() => Attempt::confirm('123_222', 'merchant', 'test', $confirmation));
+$order->status = 'processing';
+$order->transaction = '123_222';
+Attempt::paid(123, '123_222');
+try { Attempt::confirm('123_222', 'merchant', 'test', $confirmation); throw new RuntimeException('Duplicate advanced'); } catch (DuplicateConfirmation) {}
+check(Attempt::read($order)['course_lines'] === [51 => $frozen], 'duplicate confirmation preserves course evidence');
+
+// Independent first-issuance contenders cannot replace one another's evidence.
+$order = new WC_Order();
+$order->customer = 78;
+$snapshot = Attempt::snapshot($order, 'merchant', 'test');
+$path = tempnam(sys_get_temp_dir(), 'vgpc-course-race-');
+file_put_contents($path, serialize([]));
+$children = [];
+foreach ([1, 2] as $worker) {
+    [$parent, $child] = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
+    $pid = pcntl_fork();
+    check($pid >= 0, 'fork course contender');
+    if ($pid === 0) {
+        OrderLock::$file = fopen($path, 'r+');
+        fread($child, 1);
+        try {
+            $locked = Attempt::locked(123);
+            Attempt::canIssue($locked, 'merchant', 'test');
+            $ref = '123_' . (300 + $worker);
+            $locked->update_meta_data('_paystack_txn_ref', $ref);
+            $locked->save_meta_data();
+            $context = ['snapshot' => $snapshot, 'previous' => [], 'course_lines' => [51 => array_replace($frozen, ['terms_revision' => 'worker-' . $worker])]];
+            Attempt::issue($locked, 'merchant', 'test', ['reference' => $ref, 'amount' => 5000, 'currency' => 'ZAR'], $context);
+            file_put_contents($path . '.transport', $ref . "\n", FILE_APPEND | LOCK_EX);
+            exit(0);
+        } catch (DomainException) { exit(1); }
+    }
+    $children[$pid] = $parent;
+}
+foreach ($children as $socket) { fwrite($socket, 'x'); }
+$wins = 0;
+foreach ($children as $pid => $socket) { pcntl_waitpid($pid, $status); $wins += pcntl_wexitstatus($status) === 0 ? 1 : 0; fclose($socket); }
+$persisted = unserialize(file_get_contents($path), ['allowed_classes' => false]);
+check($wins === 1 && count($persisted['_vgpc_paystack_v1']['attempts']) === 1
+    && count(file($path . '.transport')) === 1
+    && $persisted['_paystack_txn_ref'] === array_key_last($persisted['_vgpc_paystack_v1']['attempts']), 'one course issuance wins contention');
+unlink($path . '.transport');
+unlink($path);
 
 // Two independent workers contend on one persisted attempt, with no WordPress or network.
 $order = new WC_Order();

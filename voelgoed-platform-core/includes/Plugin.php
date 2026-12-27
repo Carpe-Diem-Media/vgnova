@@ -68,6 +68,8 @@ final class Plugin
 
         require_once __DIR__ . '/Commerce/PaystackAttempt.php';
         Commerce\PaystackAttempt::register();
+        require_once __DIR__ . '/Commerce/CourseCheckout.php';
+        Commerce\CourseCheckout::register();
         add_filter('woocommerce_payment_gateways', [self::class, 'guard_paystack'], 100);
         add_action('woocommerce_blocks_payment_method_type_registration', [self::class, 'guard_paystack_block'], 100);
 
