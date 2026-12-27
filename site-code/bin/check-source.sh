@@ -6,6 +6,7 @@ cd "$repo_root"
 
 php site-code/voelgoed-platform-core/tests/run-commercial-context-tests.php
 php site-code/voelgoed-platform-core/tests/run-content-topic-tests.php
+python3 -B site-code/discovery/test_topic_links.py
 php site-code/voelgoed-platform-core/tests/run-content-topic-woo-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-bricks-tests.php
