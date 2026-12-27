@@ -41,6 +41,7 @@ php site-code/runtime-tests/tests/run-product-contribution-qa-cleanup-tests.php
 php site-code/runtime-tests/tests/run-product-contribution-qa-platform-core-integrity-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-core-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php
+php site-code/runtime-tests/tests/run-synthetic-request-containment-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-policy-tests.php
 php site-code/runtime-tests/tests/run-bricks-tree-writer-tests.php
 php site-code/runtime-tests/tests/run-vgn64-reader-tests.php
