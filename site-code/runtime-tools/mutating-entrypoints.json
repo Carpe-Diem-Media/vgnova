@@ -23,6 +23,14 @@
             "classification": "library"
         },
         {
+            "path": "site-code/fluent-snippets/vg-local-account-plans.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-account-plans.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/vg-readers-choice.php",
             "classification": "explicit_exemption",
             "reason": "Normal public ballot confirmation is an application write, not an administrative deployment.",
