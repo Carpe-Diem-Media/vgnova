@@ -905,6 +905,14 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseLessonAccess.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php",
             "classification": "library"
         },
