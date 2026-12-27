@@ -198,6 +198,18 @@ final class PaystackAttempt
 
     public static function snapshot(WC_Order $order, string $merchant, string $domain): array
     {
+        $snapshot = self::persistedSnapshot($order, $merchant, $domain);
+        if (class_exists('WC_Subscriptions_Product')) {
+            foreach ($snapshot['lines'] as [$productId, $variationId]) {
+                self::require(!\WC_Subscriptions_Product::is_subscription($variationId ?: $productId));
+            }
+        }
+        return $snapshot;
+    }
+
+    /** Compare a paid purchase without reclassifying products in today's catalogue. */
+    public static function persistedSnapshot(WC_Order $order, string $merchant, string $domain): array
+    {
         self::require(!$order instanceof \WC_Subscription);
         $amount = self::cents((string) $order->get_total('edit'));
         $currency = $order->get_currency('edit');
@@ -206,9 +218,6 @@ final class PaystackAttempt
         foreach ($order->get_items() as $item) {
             $id = $item->get_id();
             self::require($id > 0 && !isset($lines[$id]) && $item->get_product_id() > 0 && $item->get_quantity() > 0);
-            if (class_exists('WC_Subscriptions_Product')) {
-                self::require(!\WC_Subscriptions_Product::is_subscription($item->get_variation_id() ?: $item->get_product_id()));
-            }
             $lines[$id] = [
                 $item->get_product_id('edit'), $item->get_variation_id('edit'), $item->get_quantity('edit'),
                 (string) $item->get_total('edit'), (string) $item->get_total_tax('edit'),
