@@ -939,6 +939,14 @@
         {
             "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
             "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/3-shortcode-voelgoed-vennoot-block.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/vennoot-privacy.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [
