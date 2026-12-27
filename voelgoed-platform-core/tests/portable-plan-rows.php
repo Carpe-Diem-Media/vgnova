@@ -24,6 +24,20 @@ $registry = new class($level, $sub) {
     public function card($view, $context) {
         $id = $context->user_id();
         if ($id === 9) throw new Exception('provider unavailable');
+        if ($view === 'tickets' || $view === 'learning') {
+            $item = $view === 'tickets'
+                ? ['event_title'=>'A & B', 'group'=>'upcoming', 'event_date'=>'2027-01-01', 'status_label'=>'Betaal',
+                   'event_url'=>home_url().'/event/', 'actions'=>['order'=>['url'=>home_url().'/order/']]]
+                : ['title'=>'A & B', 'completion_label'=>'50%', 'actions'=>[]];
+            if ($id === 7) {
+                $item['actions'] += $view === 'tickets'
+                    ? ['download'=>['url'=>home_url().'/ticket/']]
+                    : ['open'=>['label'=>'Open','url'=>home_url().'/course/'],
+                       'next-lesson'=>['label'=>'Volgende','url'=>home_url().'/lesson/'],
+                       'certificate'=>['url'=>home_url().'/certificate/']];
+            }
+            return ['visible'=>true, 'availability'=>'available', 'items'=>[$item], 'content_state'=>'populated'];
+        }
         return ['visible'=>true,'availability'=>'available','items'=>$id === 7 ? [$view === 'membership' ? $this->level : $this->sub] : [],'label'=>'Plan','summary'=>'','actions'=>[],'content_state'=>'populated'];
     }
 };
@@ -48,5 +62,28 @@ check(($items[0]['manage'] ?? '') === $sub['actions']['manage']['url'], 'native 
 check(($items[0]['dates'] ?? '') === 'Volgende betaling: 2027-01-01', 'payment date');
 $_SERVER['REQUEST_URI'] = '/elsewhere/'; check($rows('vsbrow') === [], 'unrelated route');
 $_SERVER['REQUEST_URI'] = '/my-voelgoed/subscriptions/'; $page = 999; check($rows('vsbrow') === [], 'wrong page');
+foreach (['tickets'=>['vtkrow',503], 'learning'=>['vglrow',504]] as $view=>[$row,$page]) {
+    $pages['my-voelgoed/'.$view] = (object)['ID'=>$page,'post_parent'=>500];
+    $_SERVER['REQUEST_URI'] = '/my-voelgoed/'.$view.'/';
+    $recipe = json_decode(file_get_contents(dirname(__DIR__, 2).'/site-code/dashboard/'.$view.'.json'), true, 512, JSON_THROW_ON_ERROR);
+    $settings = array_column($recipe['append'], 'settings', 'id')[$row];
+    unset($settings['query']['objectType']);
+    $read = fn() => $provider->prepare_plan_rows($settings, $row)['query']['arrayItems'];
+    $uid = 7;
+    $item = $read()[0];
+    check($item['title'] === 'A &amp; B', 'escaped title');
+    if ($view === 'tickets') {
+        check($item['download'] === home_url().'/ticket/' && $item['order'] === home_url().'/order/' && $item['event'] === home_url().'/event/', 'native destinations');
+    } else {
+        check($item['url'] === home_url().'/lesson/' && $item['certificate'] === home_url().'/certificate/', 'lesson precedence');
+    }
+    $uid = 8;
+    $other = $read()[0];
+    check($view === 'tickets' ? $other['download'] === '' : ($other['url'] === '' && $other['certificate'] === ''), 'withheld actions');
+    $uid = 0; check($read() === [], 'guest');
+    $uid = 9; check($read() === [], 'provider unavailable');
+    $uid = 7; check($read()[0] === $item, 'owner restored');
+    $page = 999; check($read() === [], 'wrong page');
+}
 $host = 'http://localhost:10039'; check($provider->prepare_plan_rows($query, 'vsbrow') === $query, 'prototype unchanged');
 echo "PASS portable plan rows\n";

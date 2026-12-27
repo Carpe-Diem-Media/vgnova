@@ -338,12 +338,14 @@ final class DashboardQueryProvider
         return $this->filter_cache_key($cache_key, $query);
     }
 
-    /** Project the existing dashboard cards into the two saved array loops. */
+    /** Project the existing dashboard cards into the saved private array loops. */
     public function prepare_plan_rows($settings, $element_id)
     {
         $view = match ($element_id) {
             'vmbrow' => DashboardContext::MEMBERSHIP,
             'vsbrow' => DashboardContext::SUBSCRIPTIONS,
+            'vtkrow' => DashboardContext::TICKETS,
+            'vglrow' => DashboardContext::LEARNING,
             default => '',
         };
         if ($view === '' || ! is_array($settings) || ! isset($settings['query']['arrayEditor']) || $this->local_plan_prototype()) {
@@ -359,6 +361,36 @@ final class DashboardQueryProvider
             return $settings;
         }
         foreach ($card['items'] as $item) {
+            if ($view === DashboardContext::TICKETS) {
+                $position = count($settings['query']['arrayItems']) + 1;
+                $group = match ($item['group']) {
+                    'upcoming' => 'Komende geleentheid',
+                    'past' => 'Vorige geleentheid',
+                    default => 'Datum nie beskikbaar nie',
+                };
+                $settings['query']['arrayItems'][] = [
+                    'title' => esc_html($item['event_title']),
+                    'details' => esc_html(implode(' · ', array_filter(["Kaartjie $position", $group, $item['event_date']]))),
+                    'status' => esc_html($item['status_label']),
+                    'event' => $item['event_url'],
+                    'order' => $item['actions']['order']['url'] ?? '',
+                    // Tickera includes the QR code in the same PDF.
+                    'download' => $item['actions']['download']['url'] ?? '',
+                ];
+                continue;
+            }
+            if ($view === DashboardContext::LEARNING) {
+                $actions = $item['actions'];
+                $primary = $actions['next-lesson'] ?? $actions['open'] ?? null;
+                $settings['query']['arrayItems'][] = [
+                    'title' => esc_html($item['title']),
+                    'progress' => esc_html($item['completion_label']),
+                    'label' => esc_html($primary['label'] ?? ''),
+                    'url' => $primary['url'] ?? '',
+                    'certificate' => $actions['certificate']['url'] ?? '',
+                ];
+                continue;
+            }
             if ($view === DashboardContext::MEMBERSHIP) {
                 $dates = [];
                 if ($item['start_date'] !== '') $dates[] = 'Vanaf ' . $item['start_date'];
