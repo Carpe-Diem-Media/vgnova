@@ -5,6 +5,8 @@ namespace Voelgoed\PlatformCore\Commerce;
 
 use DomainException;
 
+require_once __DIR__ . '/CourseCheckout.php';
+
 /** Keep the vendor's Redirect, signed webhook, Verify request and Woo payment processing. */
 final class PaystackGateway extends \WC_Gateway_Paystack
 {
@@ -58,10 +60,13 @@ final class PaystackGateway extends \WC_Gateway_Paystack
             [$merchant, $domain] = $this->context();
             $order = PaystackAttempt::locked((int) $order_id);
             PaystackAttempt::canIssue($order, $merchant, $domain);
-            return $this->guard((int) $order_id, fn() => parent::process_redirect_payment_option($order_id));
-        } catch (DomainException) {
+            $candidate = CourseCheckout::startIssuance($order, $merchant, $domain);
+            return $this->guard((int) $order_id, fn() => parent::process_redirect_payment_option($order_id), $candidate);
+        } catch (DomainException|\InvalidArgumentException) {
             wc_add_notice(__('Payment requires review. Please contact the store before trying again.', 'voelgoed-platform-core'), 'error');
             return ['result' => 'failure'];
+        } finally {
+            CourseCheckout::endIssuance();
         }
     }
 
@@ -97,12 +102,12 @@ final class PaystackGateway extends \WC_Gateway_Paystack
     }
 
     /** Filters are scoped to this invocation and the vendor's two exact HTTP operations. */
-    private function guard(?int $issueOrder, callable $native): mixed
+    private function guard(?int $issueOrder, callable $native, ?array $candidate = null): mixed
     {
         [$merchant, $domain] = $this->context();
         $expected = null;
         $issued = null;
-        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, &$expected, &$issued) {
+        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, $candidate, &$expected, &$issued) {
             if (!str_starts_with($url, 'https://api.paystack.co/transaction/')) {
                 return $pre;
             }
@@ -112,7 +117,9 @@ final class PaystackGateway extends \WC_Gateway_Paystack
                 PaystackAttempt::require($url === self::INITIALIZE && $args['method'] === 'POST');
                 $body = json_decode($args['body'], true);
                 PaystackAttempt::require(is_array($body) && ($body['callback_url'] ?? null) === WC()->api_request_url('WC_Gateway_Paystack'));
-                PaystackAttempt::issue(PaystackAttempt::locked($issueOrder), $merchant, $domain, $body);
+                $order = PaystackAttempt::locked($issueOrder);
+                PaystackAttempt::require(CourseCheckout::authorize($order, $merchant, $domain, true) === $candidate);
+                PaystackAttempt::issue($order, $merchant, $domain, $body, $candidate);
                 $issued = $body['reference'];
             } else {
                 PaystackAttempt::require($args['method'] === 'GET' && str_starts_with($url, self::VERIFY)
