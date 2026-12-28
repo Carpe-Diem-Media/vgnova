@@ -11,6 +11,40 @@ use InvalidArgumentException;
 /** Inert value construction; no hooks, storage, payment verification or fulfilment. */
 final class CoursePurchaseProvenance
 {
+    /** Return null only when the exact item has no stored or filtered opt-in. */
+    public static function readOptionalOffering(int $productId, int $variationId): ?array
+    {
+        if ($productId <= 0 || $variationId < 0 || !function_exists('wc_get_product')) {
+            throw new DomainException('Invalid Woo product identity.');
+        }
+        $parent = wc_get_product($productId);
+        $item = $variationId > 0 ? wc_get_product($variationId) : $parent;
+        if (!$parent || !$item) {
+            // Woo permits payment of an ordinary order after catalogue deletion.
+            foreach (array_filter([$productId, $variationId]) as $id) {
+                if (self::storedValues($id, '_vgpc_course_terms_v1') !== []) {
+                    throw new DomainException('Missing product for a configured offering.');
+                }
+            }
+            return null;
+        }
+        if ($parent->get_id() !== $productId
+            || $item->get_id() !== ($variationId ?: $productId)
+            || ($variationId > 0 && ($item->get_type() !== 'variation' || $item->get_parent_id('edit') !== $productId))) {
+            throw new DomainException('Invalid Woo product identity.');
+        }
+        $key = '_vgpc_course_terms_v1';
+        $stored = self::storedValues($item->get_id(), $key);
+        $rows = $item->get_meta($key, false, 'edit');
+        if ($stored === [] && $rows === []) {
+            if ($variationId > 0 && (self::storedValues($productId, $key) !== [] || $parent->get_meta($key, false, 'edit') !== [])) {
+                throw new DomainException('Variation is missing its own course terms.');
+            }
+            return null;
+        }
+        return self::readOffering($productId, $variationId);
+    }
+
     /** Read versioned opt-in terms on the exact Woo item and Masteriyo's reciprocal parent mapping. */
     public static function readOffering(int $productId, int $variationId): array
     {
