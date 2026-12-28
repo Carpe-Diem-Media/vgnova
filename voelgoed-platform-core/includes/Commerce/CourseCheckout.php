@@ -21,7 +21,6 @@ final class CourseCheckout
     public static function register(): void
     {
         add_action('woocommerce_after_checkout_validation', [self::class, 'classicStart'], PHP_INT_MAX, 2);
-        add_action('woocommerce_created_customer', [self::class, 'inlineCustomer']);
         add_action('woocommerce_resume_order', [self::class, 'resumeGuard'], PHP_INT_MAX);
         add_action('woocommerce_checkout_order_processed', [self::class, 'classicProcessed'], PHP_INT_MAX, 3);
         add_action('woocommerce_store_api_checkout_update_customer_from_request', [self::class, 'blocksStart'], PHP_INT_MAX, 2);
@@ -66,9 +65,17 @@ final class CourseCheckout
         }
         try {
             self::checkSession();
-            self::$initialUser = get_current_user_id();
+            self::capturePurchaser();
         } catch (DomainException $e) {
             $errors->add('vgpc_course_checkout', self::MESSAGE);
+        }
+    }
+
+    private static function capturePurchaser(): void
+    {
+        self::$initialUser = get_current_user_id();
+        if (self::$initialUser === 0) {
+            add_action('woocommerce_created_customer', [self::class, 'inlineCustomer']);
         }
     }
 
@@ -117,7 +124,7 @@ final class CourseCheckout
         try {
             self::checkSession();
             self::$blockSubmit = true;
-            self::$initialUser = get_current_user_id();
+            self::capturePurchaser();
         } catch (DomainException $e) {
             throw new RouteException('vgpc_course_checkout', self::MESSAGE, 409);
         }
