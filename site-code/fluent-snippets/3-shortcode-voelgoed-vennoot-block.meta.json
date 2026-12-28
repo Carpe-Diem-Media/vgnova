@@ -1,0 +1,14 @@
+{
+  "file_name": "3-shortcode-voelgoed-vennoot-block.php",
+  "title": "[Shortcode] Voelgoed Vennoot Block",
+  "description": "Preserve legacy partner selection and suppress withdrawn identities before rendering any partner details.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {"status": "no", "run_if": "assertive", "items": [[]]},
+  "tags": "voelgoed,vennoot,shortcode",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}
