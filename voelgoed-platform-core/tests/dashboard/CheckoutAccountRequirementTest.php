@@ -112,11 +112,11 @@ final class CheckoutAccountRequirementTest
         $this->with_filter(function (callable $required) use ($physical, $ticket, $course, $download, $membership): void {
             foreach ([
                 'physical' => [false, false, [$physical]],
-                'ticket' => [false, false, [$ticket]],
+                'ticket' => [false, true, [$ticket]],
                 'course' => [false, true, [$course]],
                 'downloadable' => [false, true, [$download]],
                 'native membership' => [true, true, [$membership]],
-                'physical plus ticket' => [false, false, [$physical, $ticket]],
+                'physical plus ticket' => [false, true, [$physical, $ticket]],
                 'physical plus course' => [false, true, [$physical, $course]],
                 'ticket plus downloadable' => [false, true, [$ticket, $download]],
                 'independent native download on a ticket product' => [
@@ -141,11 +141,13 @@ final class CheckoutAccountRequirementTest
                 401 => new WC_Product(401, downloadable: true),
                 402 => new WC_Product(402),
                 403 => new WC_Product(403, meta: ['_masteriyo_course_id' => '201']),
+                404 => new WC_Product(404, meta: ['_tc_is_ticket' => 'yes']),
             ];
 
             foreach ([
                 'effective downloadable variation' => [true, new WC_Product(301, 'variation', true, 999)],
                 'non-downloadable variation of downloadable parent' => [false, new WC_Product(302, 'variation', false, 401)],
+                'ticket parent on nonvirtual variation' => [true, new WC_Product(305, 'variation', false, 404)],
                 'course parent via reverse mapping' => [true, new WC_Product(303, 'variation', false, 402)],
                 'course parent via forward mapping' => [true, new WC_Product(304, 'variation', false, 403)],
                 'simple product via reverse mapping' => [true, new WC_Product(402)],
@@ -175,6 +177,9 @@ final class CheckoutAccountRequirementTest
 
             $this->cart([new WC_Product(107)]);
             assert_same(false, $required(false), 'Optional Masteriyo absent');
+            $this->cart([new WC_Product(301, 'variation', false, 999)]);
+            assert_same(true, $required(false), 'Unresolved parent may carry a ticket designation');
+            $this->cart([new WC_Product(107)]);
 
             $GLOBALS['vgpc_checkout_course_provider'] = true;
             $GLOBALS['wpdb']->last_error = 'Earlier unrelated database error';
