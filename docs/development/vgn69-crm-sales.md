@@ -91,8 +91,11 @@ conditions as the only permission check.
   **Renewal Subscription Expired** with PMPro **Membership Enrolled**,
   **Membership Level Canceled** and **Membership Level Expired**. Separate
   billing intent from current access. Pending cancellation can retain paid
-  access. Recheck PMPro at actual expiry. On-hold can remove access and
-  failed-payment grace remains undecided. Never use a renewal order as a
+  access. Recheck PMPro at actual expiry. Follow the [VGN-61 renewal decision](vgn61-membership-policy.md#decisions)
+  for a failed renewal. Suspend only that subscription’s access on hold,
+  with no extra window. Restore it after confirmed payment. This later
+  decision clarifies the earlier M-04B grace wording. Hold recovery messages
+  until the provider state and independent grants have been checked. Never use a renewal order as a
   first-sale welcome.
 - Leave **Allow this event to restart the automation for the same contact**
   off. With an existing participation row this also skips a genuine second
