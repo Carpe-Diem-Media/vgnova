@@ -939,6 +939,84 @@
         {
             "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
             "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseCheckout.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-installed-bundle.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-fulfilment-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-installed-webhook.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-release-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseRefundLock.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptRelease.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFulfilment.php",
+            "classification": "explicit_exemption",
+            "reason": "Woo order events and WordPress cron are application-domain writers under PE-007.",
+            "reviewed_scope": "Queue a protected paid order from its payment event or Woo order action. The anonymous worker invokes first-course activation and receipt release under the order and refund locks. No administrative script or deployment."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFirstActivation.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseLessonAccess.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-lesson-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-first-activation-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePaidEvidence.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-paid-evidence-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseEnrollmentGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-enrollment-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-guard-tests.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [
