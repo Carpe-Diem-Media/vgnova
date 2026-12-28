@@ -44,7 +44,7 @@ Neither a successful form submission nor a mail handoff proves permission or del
    cannot be represented and verified, keep the audience for analysis only.
    Pending, unsubscribed, suppressed and transactional-only contacts stay out.
    Preserve necessary service notices under the owning provider's rules.
-5. For current membership use the [Perks programme guide](https://github.com/Carpe-Diem-Media/voelgoed-member-perks/blob/0b9186bfc1918eaa75583b2072098f89454cd979/docs/development/vgn61-programme-lifecycle.md#operator-workflow-for-separate-programme-audiences)
+5. For current membership use the [Perks programme guide](https://github.com/Carpe-Diem-Media/voelgoed-member-perks/blob/a6e99d34c319c2aa0db9f8505d25f6e5105f48d7/docs/development/vgn61-programme-lifecycle.md#operator-workflow-for-separate-programme-audiences)
    only after its projection and fields are qualified. Use separate positive
    **Custom fields** filters for `vgmp_vriendinneklub_membership` and
    `vgmp_voelgoednetwerk_membership`. A dual member can match both. Missing
