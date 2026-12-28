@@ -60,6 +60,8 @@ final class WC_Order
     public string $transaction = '';
     public string $method = 'paystack';
     public string $total = '50.00';
+    public string $cartHash = 'original-cart';
+    public function has_cart_hash($hash) { return $this->cartHash !== '' && hash_equals($this->cartHash, $hash); }
     public int $customer = 0;
     public int $paid = 0;
     public int $stock = 10;

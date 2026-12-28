@@ -130,6 +130,8 @@ function WC() { static $wc; return $wc ??= new class {
     public function get($key) { return $this->data[$key] ?? null; }
     public $cart;
     public function __construct() { $this->session = $this->cart = $this; }
+    public string $cartHash = 'original-cart';
+    public function get_cart_hash() { return $this->cartHash; }
     public function empty_cart() {}
     public function mailer() { return $this; }
     public function get_emails() { return ['WC_Email_Customer_Processing_Order' => new WC_Email()]; }
@@ -225,6 +227,7 @@ foreach (['order_awaiting_payment', 'store_api_draft_order'] as $pointer) {
     WC()->session->set($pointer, null);
 }
 try { do_action('woocommerce_resume_order', 123); throw new RuntimeException('Frozen resume allowed'); } catch (DomainException) {}
+$frozenOrder = $order;
 unset($expect_course, $fixture_course);
 Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, null);
 class FixtureRouteException extends Exception { public function __construct(public string $errorCode, string $message, int $status) { parent::__construct($message, $status); } }
@@ -249,6 +252,9 @@ foreach (['GET', 'PATCH'] as $method) {
     do_action('woocommerce_store_api_checkout_order_processed', $order);
     check($gateway->process_payment(123)['result'] === 'failure' && !$order->meta, 'Draft request cannot mint evidence');
 }
+class FixtureCartCheckout { public function get_response() {} }
+class_alias(FixtureCartCheckout::class, 'Automattic\\WooCommerce\\StoreApi\\Routes\\V1\\Checkout');
+$cartHandler = ['callback'=>[new FixtureCartCheckout(), 'get_response']];
 $request = new FixtureRequest('POST', '/wc/store/v1/CHECKOUT');
 $fixture_user = 0;
 do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $request);
@@ -257,11 +263,15 @@ $fixture_user = 78;
 do_action('woocommerce_store_api_checkout_order_processed', $order);
 check(Voelgoed\PlatformCore\Commerce\CourseCheckout::authorize($order, 'merchant', 'test') !== null, 'Blocks inline signup binds the saved learner');
 Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, $request);
+apply_filters('rest_dispatch_request', null, $request, '', $cartHandler);
+WC()->session->set('store_api_draft_order', 123);
 do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $request);
 do_action('woocommerce_store_api_checkout_order_processed', $order);
 $expect_course = true;
 $initError = ['status' => false, 'type' => 'validation_error', 'code' => 'invalid_email'];
 check($gateway->process_payment(123)['result'] === 'failure', 'Blocks rejection');
+check(apply_filters('woocommerce_order_needs_payment', true, $order), 'New gateway reference is not draft reuse');
+WC()->session->set('store_api_draft_order', null);
 unset($initError);
 Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, $request);
 if (isset($argv[1])) {
@@ -319,11 +329,42 @@ $pre = ['code' => 200];
 check($gateway->process_payment(123)['result'] === 'failure', 'Interrupted initialization fails');
 check(isset($order->meta['_paystack_txn_ref']) && !isset($order->meta['_vgpc_paystack_v1']), 'Interrupted native reference is retained without invented evidence');
 check(Voelgoed\PlatformCore\Commerce\CourseCheckout::orderActions(['pay' => ['url' => '/native-pay']], $order) === [], 'Interrupted native reference hides Pay');
-WC()->session->set('store_api_draft_order', 123);
-class FixtureCartCheckout { public function get_response() {} }
-class_alias(FixtureCartCheckout::class, 'Automattic\\WooCommerce\\StoreApi\\Routes\\V1\\Checkout');
-$cartHandler = ['callback'=>[new FixtureCartCheckout(), 'get_response']];
 $fixture_course = false;
+// Both checkout flows can inherit a pointer from the other flow.
+$legacyOrder = $order;
+$state = static fn($o) => [$o->meta, $o->persistedMeta, $o->status, $o->line->id, $o->line->quantity];
+foreach (['frozen' => $frozenOrder, 'interrupted' => $legacyOrder] as $kind => $order) {
+    $before = $state($order);
+    foreach (['order_awaiting_payment', 'store_api_draft_order'] as $pointer) {
+        WC()->session->set($pointer, 123);
+        foreach (['changed-physical-cart' => false, 'original-cart' => true] as $hash => $same) {
+            WC()->cart->cartHash = $hash;
+            $blocked = new class {
+                public bool $blocked = false;
+                public function has_errors() { return false; }
+                public function add(...$args) { $this->blocked = true; }
+            };
+            do_action('woocommerce_after_checkout_validation', [], $blocked);
+            check($blocked->blocked === $same, "Classic $kind $pointer $hash");
+            foreach (['GET', 'POST'] as $method) {
+                $draft = new FixtureRequest($method, '/wc/store/v1/checkout');
+                apply_filters('rest_dispatch_request', null, $draft, '', $cartHandler);
+                $refused = false;
+                try {
+                    do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $draft);
+                    check(apply_filters('woocommerce_order_needs_payment', true, $order), 'Preserve native payment decision');
+                } catch (FixtureRouteException $e) {
+                    $refused = $e->getCode() === 409 && $e->errorCode === 'vgpc_course_checkout';
+                }
+                check($refused === ($same && ($method === 'POST' || $pointer === 'store_api_draft_order')), "Blocks $method $kind $pointer $hash");
+                apply_filters('rest_request_after_callbacks', null, $cartHandler, $draft);
+            }
+        }
+        WC()->session->set($pointer, null);
+    }
+    check($state($order) === $before, "Preserve $kind order");
+}
+WC()->session->set('store_api_draft_order', 123);
 $variant = new FixtureRequest('POST', '/wc/store/v1/CheckOut/123');
 check(apply_filters('rest_dispatch_request', null, $variant, '', $handler) instanceof WP_Error, 'native reference remains protected without an opt-in');
 foreach (['GET','PUT','PATCH'] as $method) {
