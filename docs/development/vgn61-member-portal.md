@@ -4,7 +4,16 @@
 
 ## Publish premium content
 
-Edit the original WordPress post or page. Choose its authorised membership levels in PMPro and publish normally. Existing PMPro restrictions on assigned categories or tags also apply. Check the original permalink as a member and a nonmember. The six newest eligible items appear under **Nuut vir jou**. A public item, a draft, a password, an unrelated restriction or a final PMPro denial keeps the item out. Removing a restriction may make the original public. Check inherited term restrictions before changing visibility. Broadcasts keep their existing publication rules.
+1. Open **Posts → Add New** or **Posts → All Posts → Edit** for the original article. For a page, start in **Pages**. Use the **Require Membership** panel in the classic editor. Keep new content in draft while you prepare it.
+2. Check every approved PMPro level. For example, if all Vriendinneklub tiers qualify, select **Brons**, **Silwer** and **Goud** for that programme. Selecting Brons alone does not grant access to members who hold only Silwer or Goud. The minimum level on a Member Perks offer does not set editorial permissions.
+3. Check the article’s assigned categories and tags under **Posts → Categories** and **Posts → Tags**. Open each term’s **Edit** screen and inspect **Require Membership**. A match on the article **or** any restricted term grants access. A classic editor asterisk marks a category grant. Changing the term can affect every article assigned to it.
+4. Save the draft, reopen it and confirm the checked levels. Use **Preview** to check the content. After approved publication, test the original permalink and **Nuut vir jou** with eligible and excluded viewers, including higher tiers, the other programme and a signed-out visitor. Editor preview alone cannot confirm member access. The portal lists the six newest eligible originals. It skips public, draft and password-protected items and respects PMPro denials.
+
+**Change the audience.** Check the new levels, uncheck those that no longer qualify and choose **Update**. Reopen the article and repeat the audience checks. A broader term grant can still admit a level you removed.
+
+**Clear direct restrictions.** Choose **None** or uncheck every level, then **Update**. A restricted category or tag can keep the article in the portal. Without any remaining restriction, a published article can become public and disappear from the premium list.
+
+**Withdraw the article.** To take it offline, change its status to **Draft** and save. Check that the article has left the portal and that members can no longer open its original permalink. Broadcasts keep their existing publication rules.
 
 ## Publish a benefit
 
