@@ -5,6 +5,7 @@ repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root"
 
 php site-code/voelgoed-platform-core/tests/run-commercial-context-tests.php
+php site-code/fluent-snippets/tests/vennoot-privacy.php
 php site-code/voelgoed-platform-core/tests/run-content-topic-tests.php
 php site-code/voelgoed-platform-core/tests/run-content-topic-woo-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-tests.php
