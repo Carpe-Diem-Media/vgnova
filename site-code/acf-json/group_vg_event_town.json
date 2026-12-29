@@ -1,0 +1,44 @@
+{
+    "key": "group_vg_event_town",
+    "title": "Event: Ligging",
+    "fields": [
+        {
+            "key": "field_vg_event_town",
+            "name": "event_calendar_town",
+            "label": "Event: Dorp of stad",
+            "type": "taxonomy",
+            "instructions": "Soek en kies die dorp of stad vir die kalender. Laat leeg vir slegs aanlyn. Vul die volledige adres vir kaartjies by Tickera se Event location in.",
+            "required": 0,
+            "taxonomy": "event_town",
+            "field_type": "select",
+            "allow_null": 1,
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "tc_events"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1798270145
+}

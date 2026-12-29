@@ -24,6 +24,14 @@ The owner approved the page hierarchy and local-only fictional tests for [VGN-88
 5. On an edition, link the LMS course and approved application page. The application form, private story, before/after photographs, shortlisting and Teams interviews stay outside the public authoring record. No form intake or applicant processing is enabled. Editors choose only approved public participant stories after selection. Use the existing Article workflow for each story, public images and optional video. A public story is distinct from a private application and a Person profile.
 6. Leave voting dates blank to disable Readers’ Choice. Both dates are inclusive. A reader selects a published story, confirms a verification link in their inbox and explicitly confirms the choice. One email can vote once per edition. The default hides totals from visitors. Editors can view private totals. Enable **Wys stemtellings** for public counts. Withdrawing a story removes it from voting and display without deleting previous votes.
 
+### Mentorklas authoring
+
+Create one draft Mentorklas child Page under Programme. In **Program · Inhoud en skakels**, use **Program: Verwante inhoud** to select published articles, courses, events and broadcasts. Arrange the selections in the intended display order, save and preview. The display filters out items the viewer cannot see and retains the order of those remaining. Native Page Order controls the order of child Pages, not these selections.
+
+Vriendinneklub and Voelgoednetwerk remain separate programmes sharing this one collection. Show it once for an eligible dual member. **Program: Deelname** may describe it as **By lidmaatskap ingesluit**, but that choice grants no access. Eligible tiers and exceptions remain unresolved under F-73. Check the collection and each resource's direct URL against their own provider access rules. Keep the Page in draft; do not grant privileges or publish it through this workflow.
+
+To remove an item from Mentorklas, remove its selection and save the Page. This does not withdraw the shared source or remove access or learning progress. A provider-wide withdrawal is a separate action. When withdrawing a programme hierarchy, withdraw child Pages before their parent.
+
 ### Local voting boundary
 
 Only fictional addresses ending in .test are accepted. The local WordPress host sends verification directly to its own Mailpit SMTP listener on loopback port 10036. Open http://localhost:10035/ for the test inbox. Verification links expire after an hour. They carry no raw email and must not be copied into logs or evidence. No CRM messages or external SMTP delivery.

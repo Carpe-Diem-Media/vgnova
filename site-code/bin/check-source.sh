@@ -7,6 +7,7 @@ cd "$repo_root"
 php site-code/voelgoed-platform-core/tests/run-commercial-context-tests.php
 php site-code/fluent-snippets/tests/vennoot-privacy.php
 php site-code/voelgoed-platform-core/tests/run-content-topic-tests.php
+python3 -B site-code/discovery/test_topic_links.py
 php site-code/voelgoed-platform-core/tests/run-content-topic-woo-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-tests.php
 php site-code/voelgoed-platform-core/tests/run-event-participation-bricks-tests.php
@@ -35,6 +36,8 @@ php site-code/fluent-snippets/tests/campaign-form-isolation.php
 node site-code/campaign-components/prepare.test.mjs
 node site-code/fluent-snippets/tests/checkout-labels.test.js
 php site-code/fluent-snippets/tests/featured-content-tests.php
+php site-code/fluent-snippets/tests/featured-eligibility.php
+node site-code/featured/preview.mjs check
 php site-code/fluent-snippets/tests/featured-updater-tests.php
 php site-code/fluent-snippets/tests/local-public-search.php
 node site-code/fluent-snippets/tests/category-filters.test.js
@@ -42,6 +45,8 @@ python3 -B site-code/discovery/test_search.py
 php site-code/programmes/test.php
 php site-code/programmes/ballot-test.php
 php site-code/competitions/test.php
+php site-code/fluent-snippets/tests/local-calendar.php
+python3 site-code/discovery/test_calendar.py
 php site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-cleanup-tests.php
 php site-code/runtime-tests/tests/run-event-participation-qa-setup-tests.php
@@ -50,6 +55,7 @@ php site-code/runtime-tests/tests/run-product-contribution-qa-cleanup-tests.php
 php site-code/runtime-tests/tests/run-product-contribution-qa-platform-core-integrity-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-core-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php
+php site-code/runtime-tests/tests/run-synthetic-request-containment-tests.php
 php site-code/runtime-tests/tests/run-runtime-mutation-policy-tests.php
 php site-code/runtime-tests/tests/run-bricks-tree-writer-tests.php
 php site-code/runtime-tests/tests/run-vgn64-reader-tests.php

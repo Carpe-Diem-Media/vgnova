@@ -1,0 +1,6 @@
+/* Woo switches to full-width cards here but keeps its desktop column gutter. */
+@media (max-width: 480px) {
+    .wp-block-woocommerce-cart .wp-block-woocommerce-cart-cross-sells-block .cross-sells-product {
+        padding-right: 0;
+    }
+}

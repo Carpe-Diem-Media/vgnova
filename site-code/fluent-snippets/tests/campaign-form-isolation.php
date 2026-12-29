@@ -96,6 +96,13 @@ renderForm($pair[0]);
 $page = 71;
 check(!$scripts, 'unrelated page changed Bricks');
 $_SERVER['REQUEST_METHOD']='POST';
+$blocks = [['blockName'=>'core/columns', 'attrs'=>[], 'innerBlocks'=>[
+    ['blockName'=>'core/column', 'attrs'=>[], 'innerBlocks'=>[$pair[0]]],
+    ['blockName'=>'core/column', 'attrs'=>[], 'innerBlocks'=>[$pair[1]]],
+]]];
+$_POST=['vgn86_panel'=>'71:a:101','add-to-cart'=>'101','quantity'=>'4'];
+check(str_ends_with(renderForm($pair[1]), 'qty=3'), 'columns discarded sibling quantity isolation');
+$blocks=$pair;
 foreach ([[101,'a',4,4,3],[101,'a',5,5,3],[202,'b',6,2,6],[202,'b',7,2,7]] as [$parent,$slot,$qty,$left,$right]) {
     $_POST=['vgn86_panel'=>"71:$slot:$parent",'add-to-cart'=>(string)$parent,'quantity'=>(string)$qty];
     if ($slot==='b') $_POST += ['product_id'=>'202','variation_id'=>'204','attribute_kleur'=>'red'];

@@ -1,0 +1,46 @@
+{
+    "key": "taxonomy_event_town",
+    "title": "Event Towns",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "event_town",
+    "object_type": [
+        "tc_events"
+    ],
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Dorpe en stede",
+        "singular_name": "Dorp of stad",
+        "menu_name": "Dorpe en stede",
+        "search_items": "Soek dorpe en stede",
+        "all_items": "Alle dorpe en stede",
+        "edit_item": "Wysig dorp of stad",
+        "update_item": "Werk dorp of stad by",
+        "add_new_item": "Voeg dorp of stad by",
+        "new_item_name": "Nuwe dorp of stad",
+        "not_found": "Geen dorpe of stede gevind nie"
+    },
+    "description": "Geografiese filter vir die kalender. Hou die volledige adres in Tickera.",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": false,
+    "publicly_queryable": false,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": false,
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": true,
+    "meta_box": "disabled",
+    "rewrite": {
+        "permalink_rewrite": "no_permalink"
+    },
+    "query_var": "none",
+    "modified": 1798269966
+}

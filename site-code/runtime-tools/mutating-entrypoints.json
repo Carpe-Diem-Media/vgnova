@@ -7,6 +7,10 @@
             "classification": "library"
         },
         {
+            "path": "site-code/mu-plugins/vg-masteriyo-course-products/unavailable.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/mu-plugins/tests/course-routes.php",
             "classification": "test_only"
         },
@@ -54,6 +58,10 @@
         },
         {
             "path": "site-code/fluent-snippets/vg-competition.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-calendar.php",
             "classification": "library"
         },
         {
@@ -141,7 +149,19 @@
             "classification": "library"
         },
         {
+            "path": "site-code/fluent-snippets/vg-featured-eligibility.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/featured-eligibility.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/tests/featured-content-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-calendar.php",
             "classification": "test_only"
         },
         {
@@ -340,6 +360,14 @@
         },
         {
             "path": "site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/synthetic-request-containment.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/run-synthetic-request-containment-tests.php",
             "classification": "test_only"
         },
         {

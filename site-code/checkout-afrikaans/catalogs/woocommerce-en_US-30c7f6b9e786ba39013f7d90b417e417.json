@@ -8,6 +8,9 @@
                 "lang": "af",
                 "plural-forms": "nplurals=2; plural=(n != 1);"
             },
+            "Link to %s": [
+                "Skakel na %s"
+            ],
             "Add coupons": [
                 "Voeg koepons by"
             ],
