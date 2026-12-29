@@ -183,11 +183,12 @@ add_action('template_redirect', static function () {
     }
 }, 5);
 
-// The Store API builds cart cross-sells separately, on a no-store response.
+// Woo also builds cart cross-sells inside batch subrequests. WordPress keeps
+// the outer route in query_vars while dispatching the nested cart handler.
 // Do not change public product schemas, related products or order links.
 add_filter('woocommerce_cart_crosssell_ids', static function ($ids) {
     global $wp;
-    if (wp_is_serving_rest_request() && preg_match('~^/wc/store/v1/cart(?:/|$)~', $wp->query_vars['rest_route'] ?? '')) {
+    if (wp_is_serving_rest_request() && preg_match('~^/wc/store/v1/(?:cart(?:/|$)|batch/?$)~', $wp->query_vars['rest_route'] ?? '')) {
         return vg_pitch_products($ids);
     }
     return $ids;

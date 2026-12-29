@@ -210,6 +210,8 @@ $hooks = $base;
 $rest = true;
 $wp = (object) ['query_vars' => ['rest_route' => '/wc/store/v1/cart']];
 check(run_hook('woocommerce_cart_crosssell_ids', $ids) === [10,14], 'cart API');
+$wp->query_vars['rest_route'] = '/wc/store/v1/batch';
+check(run_hook('woocommerce_cart_crosssell_ids', $ids) === [10,14], 'cart response inside Store API batch');
 $wp->query_vars['rest_route'] = '/wc/store/v1/products';
 check(run_hook('woocommerce_cart_crosssell_ids', $ids) === $ids, 'public API unchanged');
 echo count($passed) . " featured eligibility checks passed\n";

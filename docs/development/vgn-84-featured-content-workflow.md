@@ -42,9 +42,11 @@ the actual Bricks placements, and check signed-in HTML bypasses every shared
 page and fragment cache in both viewer orders. The snippet requests private
 no-store HTML before rendering for signed-in viewers. If headers are already
 sent or caching is forced, it skips those HTML filters. Public product REST
-responses stay unchanged. The cart API filter covers direct Woo Store v1 cart
-routes with native no-store headers. Batch requests, alternate renderers and
-client-side refreshes require separate qualification. Recheck late changes to
+responses stay unchanged. The cart cross-sell filter covers direct Woo Store v1
+cart routes and the same getter when WordPress dispatches a cart action inside
+a Woo Store v1 batch. Verify the outer batch response's cache headers separately.
+The saved Cart Product Collection renders on the server. Check client refresh
+after cart edits before relying on that placement. Recheck late changes to
 stock and cached public cards at checkout. No serving or purge policy is changed
 by this draft.
 
