@@ -1,0 +1,395 @@
+{
+  "990": {
+    "container": "vgmh02",
+    "before": [
+      "vgmh03",
+      "vgmh04",
+      "vgmh05",
+      "vgrm00"
+    ],
+    "remove": [
+      "vgmh05",
+      "vgmh06"
+    ],
+    "after": [
+      "vgmh03",
+      "vgmh04",
+      "vgmh07",
+      "vgmh09",
+      "vgmh10",
+      "vgmh12",
+      "vgmh13",
+      "vgrm00"
+    ],
+    "insert": [
+      {
+        "id": "vgmh07",
+        "name": "block",
+        "parent": "vgmh02",
+        "children": [
+          "vgmh08"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_portal_navigation"
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgmh08",
+        "name": "text-link",
+        "parent": "vgmh07",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgmh09",
+        "name": "heading",
+        "parent": "vgmh02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Nuut vir jou",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgmh10",
+        "name": "block",
+        "parent": "vgmh02",
+        "children": [
+          "vgmh11"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_premium_content",
+            "no_results_text": "Daar is tans geen nuwe inhoud vir jou nie."
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgmh11",
+        "name": "text-link",
+        "parent": "vgmh10",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgmh12",
+        "name": "heading",
+        "parent": "vgmh02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Beskikbare voordele",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgmh13",
+        "name": "shortcode",
+        "parent": "vgmh02",
+        "children": [],
+        "settings": {
+          "shortcode": "[vgmp_member_hub programme=\"all\" available_only=\"true\" show_header=\"false\" limit=\"50\"]"
+        }
+      }
+    ]
+  },
+  "991": {
+    "container": "vgvk02",
+    "before": [
+      "vgvk03",
+      "vgvk04",
+      "vgvk05",
+      "vgrv00"
+    ],
+    "remove": [
+      "vgvk05",
+      "vgvk06"
+    ],
+    "after": [
+      "vgvk03",
+      "vgvk04",
+      "vgvk07",
+      "vgvk09",
+      "vgvk10",
+      "vgvk12",
+      "vgvk13",
+      "vgrv00"
+    ],
+    "insert": [
+      {
+        "id": "vgvk07",
+        "name": "block",
+        "parent": "vgvk02",
+        "children": [
+          "vgvk08"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_portal_navigation"
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgvk08",
+        "name": "text-link",
+        "parent": "vgvk07",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgvk09",
+        "name": "heading",
+        "parent": "vgvk02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Nuut vir jou",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgvk10",
+        "name": "block",
+        "parent": "vgvk02",
+        "children": [
+          "vgvk11"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_premium_content",
+            "no_results_text": "Daar is tans geen nuwe inhoud vir jou nie."
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgvk11",
+        "name": "text-link",
+        "parent": "vgvk10",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgvk12",
+        "name": "heading",
+        "parent": "vgvk02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Beskikbare voordele",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgvk13",
+        "name": "shortcode",
+        "parent": "vgvk02",
+        "children": [],
+        "settings": {
+          "shortcode": "[vgmp_member_hub programme=\"auto\" available_only=\"true\" show_header=\"false\" limit=\"50\"]"
+        }
+      }
+    ]
+  },
+  "992": {
+    "container": "vgnw02",
+    "before": [
+      "vgnw03",
+      "vgnw04",
+      "vgnw05",
+      "vgrn00"
+    ],
+    "remove": [
+      "vgnw05",
+      "vgnw06"
+    ],
+    "after": [
+      "vgnw03",
+      "vgnw04",
+      "vgnw07",
+      "vgnw09",
+      "vgnw10",
+      "vgnw12",
+      "vgnw13",
+      "vgrn00"
+    ],
+    "insert": [
+      {
+        "id": "vgnw07",
+        "name": "block",
+        "parent": "vgnw02",
+        "children": [
+          "vgnw08"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_portal_navigation"
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgnw08",
+        "name": "text-link",
+        "parent": "vgnw07",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgnw09",
+        "name": "heading",
+        "parent": "vgnw02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Nuut vir jou",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgnw10",
+        "name": "block",
+        "parent": "vgnw02",
+        "children": [
+          "vgnw11"
+        ],
+        "settings": {
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "vgmp_empty"
+            ],
+            "vg_query_type": "vgmp_premium_content",
+            "no_results_text": "Daar is tans geen nuwe inhoud vir jou nie."
+          },
+          "_margin": {
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgnw11",
+        "name": "text-link",
+        "parent": "vgnw10",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          }
+        }
+      },
+      {
+        "id": "vgnw12",
+        "name": "heading",
+        "parent": "vgnw02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Beskikbare voordele",
+          "_margin": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-s)"
+          }
+        }
+      },
+      {
+        "id": "vgnw13",
+        "name": "shortcode",
+        "parent": "vgnw02",
+        "children": [],
+        "settings": {
+          "shortcode": "[vgmp_member_hub programme=\"auto\" available_only=\"true\" show_header=\"false\" limit=\"50\"]"
+        }
+      }
+    ]
+  }
+}

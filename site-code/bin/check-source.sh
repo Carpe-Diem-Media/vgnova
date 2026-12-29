@@ -32,6 +32,9 @@ php site-code/event-participation/tests/run-event-participation-foundation-tests
 php site-code/editorial-dimensions/tests/run-editorial-dimensions-tests.php
 php site-code/mu-plugins/tests/course-routes.php
 php site-code/fluent-snippets/tests/run-source-tests.php
+php site-code/fluent-snippets/tests/local-account-plans.php
+python3 -B site-code/dashboard/test_membership.py
+python3 -B site-code/dashboard/test_hub_return.py
 php site-code/fluent-snippets/tests/campaign-form-isolation.php
 node site-code/campaign-components/prepare.test.mjs
 node site-code/fluent-snippets/tests/checkout-labels.test.js
@@ -44,6 +47,7 @@ node site-code/fluent-snippets/tests/category-filters.test.js
 python3 -B site-code/discovery/test_search.py
 php site-code/programmes/test.php
 php site-code/programmes/ballot-test.php
+python3 -B site-code/dashboard/test_member_portal.py
 php site-code/competitions/test.php
 php site-code/fluent-snippets/tests/local-calendar.php
 python3 site-code/discovery/test_calendar.py
