@@ -1,0 +1,15 @@
+{
+  "purpose": "Add one return link to each existing Member Perks hub without replacing its content.",
+  "application": {
+    "scope": "Offline recipe only; applying it requires separate runtime authorization.",
+    "preflight": "Back up each current serialized Bricks page and verify that it is published, its container and loop IDs match this recipe, the loop has the stated vg_query_type and vgmp_programme settings, and neither the proposed ID nor an existing return to page 1156 occurs. Stop on any mismatch; inspect current content instead of overwriting editor changes.",
+    "method": "For each page insert the new element ID once immediately after the loop ID in the current container's children, preserving every other child and its order. Append the element once to the current element array. Do not replace a captured child list or alter existing nodes, settings, privacy controls or search index.",
+    "verification": "Confirm one visible Afrikaans return link per page for a signed-in user, no link for a guest, destination 1156, unchanged loop and privacy controls, keyboard focus and narrow layout. Do not claim a benefit or alter programme eligibility.",
+    "rollback": "Restore only the matching reviewed page from its verified backup after checking the current state; preserve later editor changes."
+  },
+  "pages": [
+    {"page": 990, "container": "vgmh02", "after": "vgmh05", "vg_query_type": "vgmp_current_user_perks", "vgmp_programme": "all", "element": {"id": "vgrm00", "name": "text-link", "parent": "vgmh02", "children": [], "settings": {"text": "Terug na my lidmaatskap", "link": {"type": "internal", "postId": "1156"}, "_conditions": [[{"id": "vgrc00", "key": "user_logged_in", "compare": "==", "value": "1"}]]}}},
+    {"page": 991, "container": "vgvk02", "after": "vgvk05", "vg_query_type": "vgmp_current_user_perks", "vgmp_programme": "auto", "element": {"id": "vgrv00", "name": "text-link", "parent": "vgvk02", "children": [], "settings": {"text": "Terug na my lidmaatskap", "link": {"type": "internal", "postId": "1156"}, "_conditions": [[{"id": "vgrc01", "key": "user_logged_in", "compare": "==", "value": "1"}]]}}},
+    {"page": 992, "container": "vgnw02", "after": "vgnw05", "vg_query_type": "vgmp_current_user_perks", "vgmp_programme": "auto", "element": {"id": "vgrn00", "name": "text-link", "parent": "vgnw02", "children": [], "settings": {"text": "Terug na my lidmaatskap", "link": {"type": "internal", "postId": "1156"}, "_conditions": [[{"id": "vgrc02", "key": "user_logged_in", "compare": "==", "value": "1"}]]}}}
+  ]
+}

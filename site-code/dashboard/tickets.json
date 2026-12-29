@@ -1,0 +1,179 @@
+{
+  "page": 1159,
+  "beforeSha256": "c7a7d51d0f6fdc286405304476651063f4e300b93ec5df7ac46d4355a16f37d3",
+  "children": {
+    "vgs402": [
+      "vgs403",
+      "vgs404",
+      "vtkrow",
+      "vgs405"
+    ]
+  },
+  "settings": {
+    "vgs404": {
+      "text": "{vg_dashboard_ticket_summary}"
+    }
+  },
+  "append": [
+    {
+      "id": "vtkrow",
+      "name": "block",
+      "parent": "vgs402",
+      "children": [
+        "vtkttl",
+        "vtkdet",
+        "vtksta",
+        "vtkeve",
+        "vtkord",
+        "vtkdow"
+      ],
+      "settings": {
+        "hasLoop": true,
+        "query": {
+          "objectType": "array",
+          "arrayEditor": "[]"
+        },
+        "tag": "article",
+        "_cssClasses": "vg-tickets",
+        "_rowGap": "var(--space-xs)",
+        "_padding": {
+          "top": "var(--space-m)",
+          "right": "var(--space-m)",
+          "bottom": "var(--space-m)",
+          "left": "var(--space-m)"
+        },
+        "_cssCustom": ".vg-dashboard-view--tickets .vg-tickets { background: var(--base-ultra-light); color: var(--base-ultra-dark); overflow-wrap: anywhere; }\n.vg-dashboard-view--tickets .vg-tickets :is(h3, .vg-tickets__link) { color: inherit; }\n.vg-dashboard-view--tickets .vg-tickets .vg-tickets__link { text-decoration: underline; text-underline-offset: 0.2em; }\n.vg-dashboard-view--tickets .vg-tickets .vg-tickets__link:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--focus-offset); }"
+      }
+    },
+    {
+      "id": "vtkttl",
+      "name": "heading",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "tag": "h3",
+        "text": "{query_array @key:'title'}"
+      }
+    },
+    {
+      "id": "vtkdet",
+      "name": "text-basic",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'details'}",
+        "_conditions": [
+          [
+            {
+              "id": "cdetai",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'details'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vtksta",
+      "name": "text-basic",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'status'}",
+        "_conditions": [
+          [
+            {
+              "id": "cstatu",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'status'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vtkeve",
+      "name": "text-link",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "text": "Sien geleentheid",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'event'}",
+          "ariaLabel": "Sien geleentheid – {query_array @key:'title'} – {query_array @key:'details'}"
+        },
+        "_conditions": [
+          [
+            {
+              "id": "cevent",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'event'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ],
+        "_cssClasses": "vg-tickets__link"
+      }
+    },
+    {
+      "id": "vtkord",
+      "name": "text-link",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "text": "Sien bestelling",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'order'}",
+          "ariaLabel": "Sien bestelling – {query_array @key:'title'} – {query_array @key:'details'}"
+        },
+        "_conditions": [
+          [
+            {
+              "id": "corder",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'order'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ],
+        "_cssClasses": "vg-tickets__link"
+      }
+    },
+    {
+      "id": "vtkdow",
+      "name": "text-link",
+      "parent": "vtkrow",
+      "children": [],
+      "settings": {
+        "text": "Laai kaartjie met QR-kode af",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'download'}",
+          "ariaLabel": "Laai kaartjie met QR-kode af – {query_array @key:'title'} – {query_array @key:'details'}"
+        },
+        "_conditions": [
+          [
+            {
+              "id": "cdownl",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'download'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ],
+        "_cssClasses": "vg-tickets__link"
+      }
+    }
+  ]
+}
