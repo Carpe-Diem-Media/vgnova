@@ -1,0 +1,24 @@
+{
+  "id": "vgtway",
+  "name": "breadcrumbs",
+  "parent": "091d6a",
+  "children": [],
+  "settings": {
+    "homeLabel": "Tuis",
+    "_conditions": [[{
+      "id": "vgtpar",
+      "key": "dynamic_data",
+      "dynamic_data": "{term_parent:plain}",
+      "compare": "empty_not",
+      "value": ""
+    }]],
+    "itemTypography": {
+      "color": {"raw": "var(--base-ultra-dark)"},
+      "text-decoration": "underline"
+    },
+    "currentItemTypography": {"text-decoration": "none"},
+    "_background": {"color": {"raw": "var(--base-ultra-light)"}},
+    "_padding": {"top": "var(--space-xs)", "bottom": "var(--space-xs)", "left": "var(--space-s)", "right": "var(--space-s)"}
+  },
+  "label": "Onderwerppad"
+}

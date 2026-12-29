@@ -7,11 +7,19 @@
             "classification": "library"
         },
         {
+            "path": "site-code/mu-plugins/vg-masteriyo-course-products/unavailable.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/mu-plugins/tests/course-routes.php",
             "classification": "test_only"
         },
         {
             "path": "site-code/campaign-components/editor-storage.test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/crm/tests/native-sales.php",
             "classification": "test_only"
         },
         {
@@ -21,6 +29,14 @@
         {
             "path": "site-code/fluent-snippets/vgn86-campaign-form-isolation.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-account-plans.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-account-plans.php",
+            "classification": "test_only"
         },
         {
             "path": "site-code/fluent-snippets/vg-readers-choice.php",
@@ -50,6 +66,10 @@
         },
         {
             "path": "site-code/fluent-snippets/vg-competition.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-calendar.php",
             "classification": "library"
         },
         {
@@ -137,7 +157,19 @@
             "classification": "library"
         },
         {
+            "path": "site-code/fluent-snippets/vg-featured-eligibility.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/featured-eligibility.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/tests/featured-content-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-calendar.php",
             "classification": "test_only"
         },
         {
@@ -336,6 +368,14 @@
         },
         {
             "path": "site-code/runtime-tests/tests/run-runtime-mutation-session-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/synthetic-request-containment.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/run-synthetic-request-containment-tests.php",
             "classification": "test_only"
         },
         {
@@ -865,6 +905,10 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/tests/portable-plan-rows.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/run-dashboard-tests.php",
             "classification": "test_only"
         },
@@ -938,6 +982,104 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseCheckout.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-installed-bundle.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-fulfilment-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-installed-webhook.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-release-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseRefundLock.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptRelease.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFulfilment.php",
+            "classification": "explicit_exemption",
+            "reason": "Woo order events and WordPress cron are application-domain writers under PE-007.",
+            "reviewed_scope": "Queue a protected paid order from its payment event or Woo order action. The anonymous worker invokes first-course activation and receipt release under the order and refund locks. No administrative script or deployment."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFirstActivation.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseLessonAccess.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-lesson-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-first-activation-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePaidEvidence.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-paid-evidence-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseEnrollmentGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-enrollment-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/3-shortcode-voelgoed-vennoot-block.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/vennoot-privacy.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-category-filters.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-public-search.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-public-search.php",
             "classification": "test_only"
         }
     ],
