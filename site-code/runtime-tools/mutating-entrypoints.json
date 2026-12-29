@@ -3,6 +3,14 @@
     "scope": "Every tracked PHP file. Runtime entry points, reusable libraries, normal application writers, and test support are classified separately.",
     "entries": [
         {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseRefundAttribution.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-refund-attribution-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/mu-plugins/vg-masteriyo-course-products.php",
             "classification": "library"
         },

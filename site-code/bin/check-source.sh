@@ -14,6 +14,7 @@ php site-code/voelgoed-platform-core/tests/run-event-participation-bricks-tests.
 php site-code/voelgoed-platform-core/tests/run-event-role-seeder-tests.php
 php site-code/voelgoed-platform-core/tests/run-journey-intent-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.php
+php site-code/voelgoed-platform-core/tests/run-course-refund-attribution-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-paid-evidence-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-enrollment-guard-tests.php
