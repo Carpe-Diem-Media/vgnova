@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-local-public-search.php",
+  "title": "[Local] Public search forms",
+  "description": "Replace LocalWP snippet 11 in place. Bricks uses s instead of vg_q on /soek/ forms and its type filter replaces the loop types. Keep six public, password-free types. Bricks post ID alone cannot match contributors across ACF fields and Event and Product credits. Resolve them on the search loop and omit the local QA profile. Bricks date ordering misses exact titles and copied apostrophes. Promote exact titles only under default sorting.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "bricks,search",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

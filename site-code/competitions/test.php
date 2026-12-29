@@ -52,6 +52,14 @@ foreach (['2027-01-01 07:59:59' => 'upcoming', '2027-01-01 08:00:00' => 'open',
 }
 $fields[2]['competition_release'] = false;
 check(vg_competition_stage(2) === 'closed', 'Withdrawal leaves a closed edition');
+check(vg_competition_labels('{vg_comp_result}', $posts[2]) === '' && $query('v89cmp') === [2],
+    'Withdrawn announcement is hidden while the edition remains discoverable');
+$fields[1]['campaign_offers'] = [];
+$posts[2]->post_status = 'draft';
+check($query('v89cmp') === [0] && $query('v89off') === [0],
+    'Withdrawn edition and its inherited offer disappear from the campaign');
+$posts[2]->post_status = 'publish';
+$fields[1]['campaign_offers'] = [3, 4];
 check(vg_competition_stage(5) === 'draft', 'Draft never released');
 check($query('v89cmp') === [2], 'Closed edition remains discoverable, draft excluded');
 check(vg_competition_labels('{vg_comp_stock}', $posts[3]) === 'Beskikbaar', 'In-stock purchasable VIP is available');

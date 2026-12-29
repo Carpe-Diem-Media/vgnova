@@ -1,0 +1,130 @@
+{
+  "page": 1160,
+  "beforeSha256": "87f4379f37ad8f0a70c9e7fadc307192ef46d2ee0c3cdf3ce8081a043dbf3954",
+  "children": {
+    "vgs502": [
+      "vgs503",
+      "vgs504",
+      "vglrow",
+      "vgs505"
+    ]
+  },
+  "settings": {
+    "vgs504": {
+      "text": "{vg_dashboard_learning_summary}"
+    }
+  },
+  "append": [
+    {
+      "id": "vglrow",
+      "name": "block",
+      "parent": "vgs502",
+      "children": [
+        "vglttl",
+        "vglprg",
+        "vglact",
+        "vglcer"
+      ],
+      "settings": {
+        "hasLoop": true,
+        "query": {
+          "objectType": "array",
+          "arrayEditor": "[]"
+        },
+        "tag": "article",
+        "_cssClasses": "vg-learning",
+        "_rowGap": "var(--space-xs)",
+        "_padding": {
+          "top": "var(--space-m)",
+          "right": "var(--space-m)",
+          "bottom": "var(--space-m)",
+          "left": "var(--space-m)"
+        },
+        "_cssCustom": ".vg-dashboard-view--learning .vg-learning { background: var(--base-ultra-light); color: var(--base-ultra-dark); overflow-wrap: anywhere; }\n.vg-dashboard-view--learning .vg-learning :is(h3, .vg-learning__link) { color: inherit; }\n.vg-dashboard-view--learning .vg-learning .vg-learning__link { text-decoration: underline; text-underline-offset: 0.2em; }\n.vg-dashboard-view--learning .vg-learning .vg-learning__link:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--focus-offset); }"
+      }
+    },
+    {
+      "id": "vglttl",
+      "name": "heading",
+      "parent": "vglrow",
+      "children": [],
+      "settings": {
+        "tag": "h3",
+        "text": "{query_array @key:'title'}"
+      }
+    },
+    {
+      "id": "vglprg",
+      "name": "text-basic",
+      "parent": "vglrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'progress'}",
+        "_conditions": [
+          [
+            {
+              "id": "vprogr",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'progress'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vglact",
+      "name": "text-link",
+      "parent": "vglrow",
+      "children": [],
+      "settings": {
+        "text": "{query_array @key:'label'}",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'url'}",
+          "ariaLabel": "{query_array @key:'label'} – {query_array @key:'title'}"
+        },
+        "_conditions": [
+          [
+            {
+              "id": "vurl",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'url'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ],
+        "_cssClasses": "vg-learning__link"
+      }
+    },
+    {
+      "id": "vglcer",
+      "name": "text-link",
+      "parent": "vglrow",
+      "children": [],
+      "settings": {
+        "text": "Laai sertifikaat af",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'certificate'}",
+          "ariaLabel": "Laai sertifikaat af – {query_array @key:'title'}"
+        },
+        "_conditions": [
+          [
+            {
+              "id": "vcerti",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'certificate'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ],
+        "_cssClasses": "vg-learning__link"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Voelgoed Masteriyo Course Products
  * Description: Keeps Masteriyo-linked WooCommerce products out of public catalog loops and redirects product singles to the canonical course URL.
- * Version: 1.0.1
+ * Version: 1.0.2
  */
 
 defined('ABSPATH') || exit;
@@ -211,3 +211,35 @@ function vg_masteriyo_course_product_hide_from_shortcode_queries($query_args) {
     return $query_args;
 }
 add_filter('woocommerce_shortcode_products_query', 'vg_masteriyo_course_product_hide_from_shortcode_queries');
+
+// Masteriyo builds an add-to-cart URL even for out-of-stock Woo products.
+// Replace only the purchase presentation, never the course access decision.
+function vg_masteriyo_course_product_button_template($template, $name, $args) {
+    if ('enroll-button.php' !== $name || empty($args['course']) || !function_exists('wc_get_product')) {
+        return $template;
+    }
+
+    $course = $args['course'];
+    if (!in_array($course->get_access_mode(), array('one_time', 'recurring'), true)
+        || 'free' === $course->get_price_type() || (float) $course->get_price() <= 0 || !$course->is_purchasable()) {
+        return $template;
+    }
+
+    $course_id = $course->get_id();
+    $product_id = absint(get_post_meta($course_id, '_wc_product_id', true));
+    $product = $product_id ? wc_get_product($product_id) : false;
+    if (!$product || !$product->is_type(array('mto_course', 'mto_course_recurring'))
+        || 'publish' !== $product->get_status() || (int) $product->get_meta('_masteriyo_course_id') !== $course_id
+        || $product->is_in_stock()) {
+        return $template;
+    }
+
+    // Match the native button branches. An inactive enrolment can still have a row.
+    if (masteriyo_can_start_course($course) || masteriyo_course_order_awaiting_payment($course_id)
+        || (!empty($args['progress']) && 'completed' === $args['progress']->get_status())) {
+        return $template;
+    }
+
+    return __DIR__ . '/vg-masteriyo-course-products/unavailable.php';
+}
+add_filter('masteriyo_get_template', 'vg_masteriyo_course_product_button_template', 20, 3);

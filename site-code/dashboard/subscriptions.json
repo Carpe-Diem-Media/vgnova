@@ -1,0 +1,149 @@
+{
+  "page": 1157,
+  "beforeSha256": "1719fdc0a67699268626f6c1e1e2a21a17c13c58732a4a978089e03999d61ea3",
+  "children": {
+    "vgs202": [
+      "vgs203",
+      "vgs204",
+      "vsbrow",
+      "vgs205",
+      "vsbnav"
+    ]
+  },
+  "settings": {
+    "vgs204": {
+      "text": "Hier sien jy jou betalingsreëlings. Jou lidmaatskap wys watter voordele jy kan gebruik. {vg_dashboard_subscription_summary}"
+    },
+    "vgs205": {
+      "link": {
+        "type": "external",
+        "url": "{woo_url:subscriptions}",
+        "ariaLabel": "Bestuur subskripsies"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vsball",
+            "key": "dynamic_data",
+            "dynamic_data": "{woo_url:subscriptions}",
+            "compare": "contains",
+            "value": "://"
+          }
+        ]
+      ]
+    }
+  },
+  "append": [
+    {
+      "id": "vsbrow",
+      "name": "block",
+      "parent": "vgs202",
+      "children": [
+        "vsbttl",
+        "vsbsta",
+        "vsbdat",
+        "vsbact"
+      ],
+      "settings": {
+        "hasLoop": true,
+        "query": {
+          "objectType": "array",
+          "arrayEditor": "[]"
+        },
+        "tag": "article",
+        "_cssClasses": "vg-subscriptions",
+        "_rowGap": "var(--space-xs)",
+        "_padding": {
+          "top": "var(--space-m)",
+          "right": "var(--space-m)",
+          "bottom": "var(--space-m)",
+          "left": "var(--space-m)"
+        },
+        "_cssCustom": ".vg-dashboard-view--subscriptions .vg-subscriptions { background: var(--base-ultra-light); color: var(--base-ultra-dark); overflow-wrap: anywhere; }\n.vg-dashboard-view--subscriptions .vg-subscriptions :is(h3, .vg-subscriptions__link) { color: inherit; }\n.vg-dashboard-view--subscriptions .vg-subscriptions .vg-subscriptions__link { text-decoration: underline; text-underline-offset: 0.2em; }\n.vg-dashboard-view--subscriptions .vg-subscriptions .vg-subscriptions__link:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--focus-offset); }"
+      }
+    },
+    {
+      "id": "vsbttl",
+      "name": "heading",
+      "parent": "vsbrow",
+      "children": [],
+      "settings": {
+        "tag": "h3",
+        "text": "{query_array @key:'title'}"
+      }
+    },
+    {
+      "id": "vsbsta",
+      "name": "text-basic",
+      "parent": "vsbrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'status'}"
+      }
+    },
+    {
+      "id": "vsbdat",
+      "name": "text-basic",
+      "parent": "vsbrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'dates'}",
+        "_conditions": [
+          [
+            {
+              "id": "vsbdte",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'dates'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vsbact",
+      "name": "text-link",
+      "parent": "vsbrow",
+      "children": [],
+      "settings": {
+        "text": "Sien subskripsie",
+        "link": {
+          "type": "external",
+          "url": "{query_array @key:'manage'}",
+          "ariaLabel": "Sien subskripsie – {query_array @key:'title'} – {query_array @key:'status'}"
+        },
+        "_cssClasses": "vg-subscriptions__link",
+        "_conditions": [
+          [
+            {
+              "id": "vsblnk",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'manage'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vsbnav",
+      "name": "button",
+      "parent": "vgs202",
+      "children": [],
+      "settings": {
+        "text": "My lidmaatskap",
+        "link": {
+          "type": "internal",
+          "postId": "1156"
+        },
+        "_cssGlobalClasses": [
+          "acss_import_btn--primary"
+        ]
+      }
+    }
+  ]
+}
