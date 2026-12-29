@@ -38,8 +38,13 @@ or customer record needs an edit for these placements.
 4. Apply the matching Cart frontend catalog delta for the image link
    (`Link to %s`). Verify the Afrikaans text and product name in the accessibility
    tree. Leave Checkout, shipping, payment, stock and entitlement settings alone.
-   To roll back, remove the inserted element and restore the previous block and
-   catalog from the verified copies.
+5. In FluentSnippets, scope [the mobile adjustment](../fluent-snippets/vg-cart-cross-sells.css)
+   to the Cart frontend after Woo styles. Woo 11.3.1 sets cards to 100% width
+   at 480px but retains its 5% desktop column padding. The products child has
+   no control for this padding. The adjustment removes only that extra gutter.
+
+To roll back, disable the mobile adjustment, remove the inserted element and
+restore the previous block and catalog from the verified copies.
 
 ## Release checks
 
