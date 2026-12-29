@@ -1,0 +1,14 @@
+{
+  "file_name": "2-vg-article-dynamic-tags.php",
+  "title": "[Bricks] Article — featured content dynamic tags",
+  "description": "Bricks dynamic tags and body classes for article single template (lede, featured content sidebar).",
+  "type": "PHP",
+  "status": "published",
+  "run_at": "all",
+  "condition": {"status": "no", "run_if": "assertive", "items": [[]]},
+  "tags": "bricks,acf,vg-article",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

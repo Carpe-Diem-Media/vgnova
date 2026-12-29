@@ -1,0 +1,356 @@
+{
+  "page": 2599,
+  "settings": {
+    "vsbarx": {
+      "_attributes": [
+        {"id": "vgbar1", "name": "data-vg-search-bar", "value": "1"}
+      ]
+    },
+    "vsordr": {
+      "placeholder": "Presiese titel eerste, dan nuutste",
+      "sortOptions": [
+        {
+          "id": "vssrt3",
+          "optionSource": "date",
+          "optionOrder": "DESC",
+          "optionLabel": "Nuutste eerste"
+        },
+        {
+          "id": "vssrt0",
+          "optionSource": "date",
+          "optionOrder": "ASC",
+          "optionLabel": "Oudste eerste"
+        },
+        {
+          "id": "vssrt1",
+          "optionSource": "title",
+          "optionOrder": "ASC",
+          "optionLabel": "Titel A tot Z"
+        },
+        {
+          "id": "vssrt2",
+          "optionSource": "title",
+          "optionOrder": "DESC",
+          "optionLabel": "Titel Z tot A"
+        }
+      ]
+    },
+    "vsloop": {
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "post",
+          "tc_events",
+          "mto-course",
+          "uitsending",
+          "person",
+          "product"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "posts_per_page": 6,
+        "orderby": [
+          "date",
+          "ID"
+        ],
+        "order": [
+          "DESC",
+          "DESC"
+        ],
+        "has_password": false,
+        "no_results_text": "Probeer ’n korter soekwoord of kies Herstel alles. Jy kan ook die onderwerpe hieronder verken.",
+        "tax_query_advanced": [
+          {
+            "id": "vstx00",
+            "taxonomy": "product_visibility",
+            "field": "slug",
+            "terms": "exclude-from-search,exclude-from-catalog,outofstock",
+            "operator": "NOT IN"
+          },
+          {
+            "id": "vstx01",
+            "taxonomy": "course_visibility",
+            "field": "slug",
+            "terms": "exclude-from-search,exclude-from-catalog,outofstock",
+            "operator": "NOT IN"
+          },
+          {
+            "id": "vstx02",
+            "taxonomy": "product_type",
+            "field": "slug",
+            "terms": "mto_course,mto_course_recurring",
+            "operator": "NOT IN"
+          },
+          {
+            "id": "vstx03",
+            "taxonomy": "content_category",
+            "field": "term_id",
+            "terms": "46",
+            "operator": "NOT IN",
+            "include_children": true
+          }
+        ],
+        "meta_query": [
+          {
+            "key": "_masteriyo_course_id",
+            "compare": "NOT EXISTS"
+          }
+        ]
+      }
+    },
+    "vskind": {
+      "customLabelMapping": [
+        {
+          "id": "vsmpp0",
+          "optionMetaValue": "post",
+          "optionLabel": "Artikels"
+        },
+        {
+          "id": "vsmpp1",
+          "optionMetaValue": "tc_events",
+          "optionLabel": "Geleenthede"
+        },
+        {
+          "id": "vsmpp2",
+          "optionMetaValue": "mto-course",
+          "optionLabel": "Kursusse"
+        },
+        {
+          "id": "vsmpp3",
+          "optionMetaValue": "uitsending",
+          "optionLabel": "Voelgoed Live"
+        },
+        {
+          "id": "vsmpp4",
+          "optionMetaValue": "person",
+          "optionLabel": "Mense"
+        },
+        {
+          "id": "vsmpp5",
+          "optionMetaValue": "product",
+          "optionLabel": "Produkte"
+        }
+      ]
+    },
+    "vstpcs": {
+      "filterHierarchical": true
+    }
+  },
+  "children": {
+    "vsbody": [
+      "vsmet0",
+      "vsmet1",
+      "vsmet2",
+      "vsmet3",
+      "vsmet4",
+      "vsmet5",
+      "vsname",
+      "vsdate"
+    ],
+    "vslist": [
+      "vswrap",
+      "vstnav",
+      "vsfoot"
+    ],
+    "vsresu": ["vsinfo", "vsactv", "vsgrid", "vspage"],
+    "vsctrl": [
+      "vsflhd",
+      "vstype",
+      "vstopc",
+      "vspgrp"
+    ]
+  },
+  "append": [
+    {
+      "id": "vsactv",
+      "name": "filter-active-filters",
+      "parent": "vsresu",
+      "children": [],
+      "label": "Aktiewe filters",
+      "settings": {
+        "filterQueryId": "vsloop",
+        "excludeIds": "vsordr",
+        "_attributes": [
+          {"id": "vsact1", "name": "aria-label", "value": "Aktiewe filters"},
+          {"id": "vsact2", "name": "data-vg-active", "value": "1"}
+        ],
+        "_cssClasses": "vg-search__active",
+        "_cssCustom": ".vg-search__active {display:flex; flex-wrap:wrap; gap:var(--space-xs); padding:0; margin:0; list-style:none} .vg-search__active:empty {display:none} .vg-search__active li {max-width:100%; min-width:0} .vg-search__active button.bricks-button {display:inline-flex; gap:var(--space-xs); align-items:center; min-height:44px; max-width:100%; white-space:normal; text-align:start; overflow-wrap:anywhere; padding:var(--space-xs) var(--space-s); color:var(--base-ultra-dark); background:var(--base-ultra-light); border:var(--border-width) solid currentColor; border-radius:var(--radius-m)} .vg-search__active button::after {content:'×'; flex:none; font-size:1.25em} .vg-search__active button:hover {text-decoration:underline} .vg-search__active button:focus-visible {outline:var(--focus-width) solid currentColor; outline-offset:var(--focus-offset)}"
+      }
+    },
+    {
+      "id": "vsmet4",
+      "name": "text-basic",
+      "parent": "vsbody",
+      "children": [],
+      "settings": {
+        "text": "Persoon",
+        "_conditions": [
+          [
+            {
+              "id": "vstyp4",
+              "key": "dynamic_data",
+              "dynamic_data": "{post_type}",
+              "compare": "==",
+              "value": "person"
+            }
+          ]
+        ],
+        "_cssClasses": "vg-search__meta"
+      },
+      "label": "Persoon"
+    },
+    {
+      "id": "vsmet5",
+      "name": "text-basic",
+      "parent": "vsbody",
+      "children": [],
+      "settings": {
+        "text": "Produk",
+        "_conditions": [
+          [
+            {
+              "id": "vstyp5",
+              "key": "dynamic_data",
+              "dynamic_data": "{post_type}",
+              "compare": "==",
+              "value": "product"
+            }
+          ]
+        ],
+        "_cssClasses": "vg-search__meta"
+      },
+      "label": "Produk"
+    },
+    {
+      "id": "vstnav",
+      "name": "container",
+      "parent": "vslist",
+      "children": [
+        "vsthdg",
+        "vstrow"
+      ],
+      "settings": {
+        "_cssClasses": "vg-search__more"
+      },
+      "label": "Onderwerpe"
+    },
+    {
+      "id": "vsthdg",
+      "name": "heading",
+      "parent": "vstnav",
+      "children": [],
+      "settings": {
+        "tag": "h2",
+        "text": "Verken onderwerpe",
+        "_cssClasses": "vg-search__other"
+      },
+      "label": "Verken onderwerpe"
+    },
+    {
+      "id": "vstrow",
+      "name": "div",
+      "parent": "vstnav",
+      "children": [
+        "vstlnk"
+      ],
+      "settings": {
+        "hasLoop": true,
+        "query": {
+          "objectType": "term",
+          "taxonomy": [
+            "content_topic"
+          ],
+          "parent": "0",
+          "show_empty": true,
+          "disable_query_merge": true,
+          "include": [
+            349,
+            363,
+            370,
+            377,
+            388,
+            396,
+            404
+          ],
+          "orderby": "include",
+          "order": "ASC"
+        }
+      }
+    },
+    {
+      "id": "vstlnk",
+      "name": "text-link",
+      "parent": "vstrow",
+      "children": [],
+      "settings": {
+        "text": "{term_name}",
+        "link": {
+          "type": "external",
+          "url": "{term_url}"
+        },
+        "_attributes": [
+          {"id": "vgsub1", "name": "data-vg-search-topic", "value": "1"}
+        ],
+        "_cssClasses": "vg-search__otherlink"
+      },
+      "label": "Onderwerp"
+    },
+    {
+      "id": "vspgrp",
+      "name": "block",
+      "parent": "vsctrl",
+      "children": [
+        "vsplbl",
+        "vspick"
+      ],
+      "settings": {
+        "_cssClasses": "vg-search__field"
+      },
+      "label": "Mense"
+    },
+    {
+      "id": "vsplbl",
+      "name": "text-basic",
+      "parent": "vspgrp",
+      "children": [],
+      "settings": {
+        "text": "Betrokke persoon",
+        "tag": "span",
+        "_cssClasses": "vg-search__label"
+      },
+      "label": "Mense"
+    },
+    {
+      "id": "vspick",
+      "name": "filter-select",
+      "parent": "vspgrp",
+      "children": [],
+      "settings": {
+        "filterQueryId": "vsloop",
+        "filterNiceName": "vg_persoon",
+        "_attributes": [
+          {
+            "id": "vsparl",
+            "name": "aria-label",
+            "value": "Betrokke persoon"
+          }
+        ],
+        "filterAction": "filter",
+        "filterSource": "wpField",
+        "sourceFieldType": "post",
+        "wpPostField": "post_id",
+        "placeholder": "Alle mense",
+        "filterHideCount": true,
+        "_cssClasses": "vg-search__select"
+      },
+      "label": "Mense"
+    }
+  ],
+  "removeSettings": {
+    "vstpcs": [
+      "filterTermTopLevel"
+    ]
+  }
+}

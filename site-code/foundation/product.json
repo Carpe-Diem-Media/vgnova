@@ -1,0 +1,1051 @@
+[
+  {
+    "id": "939456",
+    "name": "div",
+    "parent": 0,
+    "children": [
+      "a6755e",
+      "728812"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsatccngt"
+      ],
+      "tag": "article",
+      "_cssCustom": "#brxe-939456 .fr-woo-product-bravo__gallery-wrapper, #brxe-939456 .fr-woo-product-bravo__product-details-wrapper { min-width: 0; }\n#brxe-939456:has(.variations_form input.variation_id[value]:not([value=\"\"]):not([value=\"0\"])):has(.single_variation:not([style*=\"display: none\"]) .woocommerce-variation-price .price) .fr-woo-product-bravo__price { display: none; }\n#brxe-939456 .variations_form:not(:has(input.variation_id[value]:not([value=\"\"]):not([value=\"0\"]))) .woocommerce-variation-price { display: none; }"
+    },
+    "label": "Woo Product Bravo (CSS)"
+  },
+  {
+    "id": "39992b",
+    "name": "text-basic",
+    "parent": 0,
+    "children": [],
+    "settings": {
+      "text": "{do_action:woocommerce_after_single_product}"
+    },
+    "label": "Template Hook"
+  },
+  {
+    "id": "a6755e",
+    "name": "text-basic",
+    "parent": "939456",
+    "children": [],
+    "settings": {
+      "text": "{do_action:woocommerce_before_single_product}"
+    },
+    "label": "Template Hook"
+  },
+  {
+    "id": "728812",
+    "name": "container",
+    "parent": "939456",
+    "children": [
+      "de8c8f",
+      "ee8b53"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsagtswdx"
+      ]
+    },
+    "label": "Grid"
+  },
+  {
+    "id": "d9ec90",
+    "name": "div",
+    "parent": "ee8b53",
+    "children": [
+      "672989",
+      "8155b8",
+      "38bec3",
+      "be747e"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsadiapdj"
+      ],
+      "_rowGap": "var(--space-s)"
+    },
+    "label": "Sticky"
+  },
+  {
+    "id": "ee35db",
+    "name": "product-add-to-cart",
+    "parent": "38bec3",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsarwffxs"
+      ],
+      "icon": {
+        "library": "themify",
+        "icon": "ti-shopping-cart"
+      },
+      "addingButtonIcon": {
+        "library": "themify",
+        "icon": "ti-reload"
+      },
+      "addedButtonIcon": {
+        "library": "themify",
+        "icon": "ti-check-box"
+      },
+      "_attributes": [
+        {
+          "id": "dqnack",
+          "value": "{woo_product_stock:value}",
+          "name": "data-stock"
+        }
+      ],
+      "buttonText": "Voeg by mandjie",
+      "variableText": "Voeg by mandjie",
+      "addingButtonText": "Voeg by",
+      "addedButtonText": "Bygevoeg"
+    },
+    "themeStyles": []
+  },
+  {
+    "id": "6ba902",
+    "name": "text-basic",
+    "parent": "38bec3",
+    "children": [],
+    "settings": {
+      "text": "{do_action:woocommerce_after_single_product_summary}"
+    },
+    "label": "Template Hook"
+  },
+  {
+    "id": "672989",
+    "name": "woocommerce-breadcrumbs",
+    "parent": "d9ec90",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsaqjqs0x"
+      ],
+      "separatorText": "/",
+      "homeLabel": "Winkel",
+      "separatorType": "text",
+      "homeURL": "{site_url}/produkte/",
+      "separatorMargin": {
+        "left": "var(--space-xs)",
+        "right": "var(--space-xs)"
+      }
+    },
+    "themeStyles": []
+  },
+  {
+    "id": "de8c8f",
+    "name": "div",
+    "parent": "728812",
+    "children": [
+      "a750e3",
+      "b9d06c"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsamvhuhb"
+      ],
+      "query": []
+    },
+    "label": "Gallery Wrapper"
+  },
+  {
+    "id": "a750e3",
+    "name": "text-basic",
+    "parent": "de8c8f",
+    "children": [],
+    "settings": {
+      "text": "{do_action:woocommerce_before_single_product_summary}"
+    },
+    "label": "Template Hook"
+  },
+  {
+    "id": "b9d06c",
+    "name": "div",
+    "parent": "de8c8f",
+    "children": [
+      "v86g01"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsabxxusg"
+      ],
+      "_widthMin": "0px"
+    },
+    "label": "Image Wrapper"
+  },
+  {
+    "id": "8155b8",
+    "name": "div",
+    "parent": "d9ec90",
+    "children": [
+      "30b5f7",
+      "6a138e",
+      "ccc5c3",
+      "4070c1"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsatbyzfs"
+      ]
+    },
+    "label": "Header"
+  },
+  {
+    "id": "30b5f7",
+    "name": "heading",
+    "parent": "8155b8",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsamlovyy"
+      ],
+      "tag": "h1",
+      "text": "{post_title}"
+    }
+  },
+  {
+    "id": "6a138e",
+    "name": "text-basic",
+    "parent": "8155b8",
+    "children": [],
+    "settings": {
+      "tag": "span",
+      "_cssGlobalClasses": [
+        "aCCsazpcqfv"
+      ],
+      "text": "{woo_product_on_sale}",
+      "_conditions": [
+        [
+          {
+            "id": "oqbysy",
+            "key": "dynamic_data",
+            "dynamic_data": "{woo_product_on_sale}",
+            "compare": "!="
+          },
+          {
+            "id": "irghae",
+            "key": "dynamic_data"
+          }
+        ]
+      ]
+    },
+    "label": "Product on Sale"
+  },
+  {
+    "id": "ccc5c3",
+    "name": "div",
+    "parent": "8155b8",
+    "children": [
+      "834f86",
+      "5def28",
+      "9359f4",
+      "fa46a0",
+      "0ff5b0",
+      "cd88ab",
+      "03493b",
+      "885262"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsahcydby"
+      ],
+      "tag": "custom",
+      "_attributes": [
+        {
+          "id": "bcpeoi",
+          "name": "data-rating",
+          "value": "{woo_product_rating:value}"
+        },
+        {
+          "id": "vmnwan",
+          "name": "aria-label",
+          "value": "Gradering: {woo_product_rating:value} uit 5 sterre"
+        },
+        {
+          "id": "ctemhe",
+          "name": "role",
+          "value": "img"
+        }
+      ],
+      "customTag": "span"
+    },
+    "label": "Product Rating Alpha (CSS)"
+  },
+  {
+    "id": "834f86",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "_attributes": [
+        {
+          "id": "puzzqd",
+          "name": "aria-hidden",
+          "value": "true"
+        }
+      ],
+      "_cssGlobalClasses": [
+        "aCCsalwaybn",
+        "aCCsatshuyw"
+      ],
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      }
+    },
+    "label": "Half (Don't Delete)",
+    "themeStyles": []
+  },
+  {
+    "id": "5def28",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      },
+      "_cssGlobalClasses": [
+        "aCCsalwaybn"
+      ],
+      "_attributes": [
+        {
+          "id": "lmhlqg",
+          "name": "aria-hidden",
+          "value": "true"
+        }
+      ]
+    },
+    "label": "1",
+    "themeStyles": []
+  },
+  {
+    "id": "9359f4",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      },
+      "_cssGlobalClasses": [
+        "aCCsalwaybn"
+      ],
+      "_attributes": [
+        {
+          "id": "willma",
+          "name": "aria-hidden",
+          "value": "true"
+        }
+      ]
+    },
+    "themeStyles": [],
+    "label": "2"
+  },
+  {
+    "id": "fa46a0",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      },
+      "_cssGlobalClasses": [
+        "aCCsalwaybn"
+      ],
+      "_attributes": [
+        {
+          "id": "ewtdhf",
+          "name": "aria-hidden",
+          "value": "true"
+        }
+      ]
+    },
+    "label": "3",
+    "themeStyles": []
+  },
+  {
+    "id": "0ff5b0",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      },
+      "_cssGlobalClasses": [
+        "aCCsalwaybn"
+      ],
+      "_attributes": [
+        {
+          "id": "norfky",
+          "name": "aria-hidden",
+          "value": "true"
+        }
+      ]
+    },
+    "label": "4",
+    "themeStyles": []
+  },
+  {
+    "id": "cd88ab",
+    "name": "icon",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "icon": {
+        "library": "svg",
+        "svg": {
+          "url": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "full": "http://localhost:10039/wp-content/themes/bricks/assets/images/placeholder-svg.svg",
+          "isPlaceholder": true,
+          "path": "{WP_CONTENT_DIR}/themes/bricks/assets/images/placeholder-svg.svg"
+        }
+      },
+      "_cssGlobalClasses": [
+        "aCCsalwaybn"
+      ],
+      "_attributes": [
+        {
+          "id": "xmpjot",
+          "value": "true",
+          "name": "aria-hidden"
+        }
+      ]
+    },
+    "label": "5",
+    "themeStyles": []
+  },
+  {
+    "id": "03493b",
+    "name": "text-basic",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsaocmxcb"
+      ],
+      "text": "Nog nie beoordeel nie",
+      "tag": "span",
+      "customTag": "span",
+      "_conditions": [
+        [
+          {
+            "id": "lnygkl",
+            "key": "dynamic_data",
+            "dynamic_data": "{woo_product_rating:value}",
+            "compare": "==",
+            "value": "0"
+          }
+        ]
+      ]
+    },
+    "label": "No rating text"
+  },
+  {
+    "id": "885262",
+    "name": "text-basic",
+    "parent": "ccc5c3",
+    "children": [],
+    "settings": {
+      "text": "({post_comments_count})",
+      "_cssGlobalClasses": [
+        "aCCsawlirwx"
+      ],
+      "tag": "span"
+    },
+    "label": "Number of Reviews"
+  },
+  {
+    "id": "38bec3",
+    "name": "div",
+    "parent": "d9ec90",
+    "children": [
+      "d9e8d5",
+      "ee35db",
+      "6ba902",
+      "d3c637"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsapdhvem"
+      ]
+    },
+    "label": "Body"
+  },
+  {
+    "id": "d3c637",
+    "name": "product-stock",
+    "parent": "38bec3",
+    "children": [],
+    "settings": {
+      "alwaysShowStockStatus": true,
+      "_conditions": [
+        [
+          {
+            "id": "vgnstv",
+            "key": "woo_product_type",
+            "compare": "!=",
+            "value": "variable"
+          },
+          {
+            "id": "vgnsws",
+            "key": "dynamic_data",
+            "compare": "!=",
+            "value": "variable-subscription",
+            "dynamic_data": "{woo_product_type:value}"
+          }
+        ]
+      ],
+      "outOfStockText": "Uit voorraad"
+    },
+    "label": "Product stock"
+  },
+  {
+    "id": "4070c1",
+    "name": "product-short-description",
+    "parent": "8155b8",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsaiqlnhr"
+      ]
+    },
+    "themeStyles": []
+  },
+  {
+    "id": "d9e8d5",
+    "name": "product-price",
+    "parent": "38bec3",
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsaijlsvv"
+      ]
+    }
+  },
+  {
+    "id": "ee8b53",
+    "name": "div",
+    "parent": "728812",
+    "children": [
+      "d9ec90"
+    ],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsagxntxi"
+      ]
+    },
+    "label": "Product Details"
+  },
+  {
+    "id": "be747e",
+    "name": "text-basic",
+    "parent": "d9ec90",
+    "children": [],
+    "settings": {
+      "text": "{do_action:woocommerce_single_product_summary}"
+    },
+    "label": "Template Hook"
+  },
+  {
+    "id": "a9a357",
+    "name": "div",
+    "parent": "v86bos",
+    "children": [
+      "v86tab"
+    ],
+    "settings": {
+      "_cssClasses": "vg-product-information__tabs",
+      "_width": "100%",
+      "_widthMax": "var(--content-width)",
+      "_widthMin": "0px"
+    },
+    "label": "Product information tabs"
+  },
+  {
+    "id": "v86bos",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "a9a357",
+      "vgpr00",
+      "v86evw"
+    ],
+    "label": "Product information",
+    "settings": {
+      "_cssClasses": "vg-product-information",
+      "_width": "100%",
+      "_alignItems": "center",
+      "_padding": {
+        "top": "var(--section-space-m)",
+        "bottom": "var(--section-space-m)",
+        "left": "var(--gutter)",
+        "right": "var(--gutter)"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "v8bst1",
+            "key": "inner_content",
+            "compare": "empty_not",
+            "value": "v86tab"
+          }
+        ],
+        [
+          {
+            "id": "v8bst2",
+            "key": "inner_content",
+            "compare": "empty_not",
+            "value": "vgpr03"
+          }
+        ],
+        [
+          {
+            "id": "v8bst3",
+            "key": "inner_content",
+            "compare": "empty_not",
+            "value": "vgpr13"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "vgpr00",
+    "name": "section",
+    "parent": "v86bos",
+    "settings": {
+      "_cssClasses": "vg-product-medewerkers vg-product-people-section",
+      "_padding": {
+        "top": "var(--section-space-m)",
+        "bottom": "var(--section-space-m)"
+      }
+    },
+    "children": [
+      "vgpr01"
+    ]
+  },
+  {
+    "id": "vgpr01",
+    "name": "container",
+    "parent": "vgpr00",
+    "settings": {
+      "_width": "var(--width-vp-max)"
+    },
+    "children": [
+      "vgpr02",
+      "vgpr03"
+    ]
+  },
+  {
+    "id": "vgpr02",
+    "name": "heading",
+    "parent": "vgpr01",
+    "settings": {
+      "tag": "h2",
+      "text": "Medewerkers",
+      "_margin": {
+        "bottom": "var(--space-m)"
+      }
+    }
+  },
+  {
+    "id": "vgpr03",
+    "name": "block",
+    "parent": "vgpr01",
+    "settings": {
+      "hasLoop": true,
+      "_display": "grid",
+      "_gridTemplateColumns": "repeat(auto-fill, minmax(260px, 1fr))",
+      "_gridGap": "var(--grid-gap)",
+      "_cssClasses": "vg-product-people-query"
+    },
+    "children": [
+      "vgpr04"
+    ]
+  },
+  {
+    "id": "vgpr04",
+    "name": "div",
+    "parent": "vgpr03",
+    "settings": [],
+    "cid": "dc8611"
+  },
+  {
+    "id": "v86evw",
+    "name": "div",
+    "parent": "v86bos",
+    "children": [
+      "vgpr10"
+    ],
+    "label": "Source event visibility",
+    "settings": {
+      "_width": "100%",
+      "_conditions": [
+        [
+          {
+            "id": "v8bsev",
+            "key": "inner_content",
+            "compare": "empty_not",
+            "value": "vgpr13"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "vgpr10",
+    "name": "section",
+    "parent": "v86evw",
+    "settings": {
+      "_cssClasses": "vg-product-source-event",
+      "_padding": {
+        "top": "var(--section-space-m)",
+        "bottom": "var(--section-space-m)"
+      }
+    },
+    "children": [
+      "vgpr11"
+    ]
+  },
+  {
+    "id": "vgpr11",
+    "name": "container",
+    "parent": "vgpr10",
+    "settings": {
+      "_width": "var(--width-vp-max)"
+    },
+    "children": [
+      "vgpr12",
+      "vgpr13"
+    ]
+  },
+  {
+    "id": "vgpr12",
+    "name": "heading",
+    "parent": "vgpr11",
+    "settings": {
+      "tag": "h2",
+      "text": "Bron-gebeurtenis",
+      "_margin": {
+        "bottom": "var(--space-m)"
+      }
+    }
+  },
+  {
+    "id": "vgpr13",
+    "name": "block",
+    "parent": "vgpr11",
+    "settings": {
+      "hasLoop": true,
+      "_cssClasses": "vg-product-source-event-query"
+    },
+    "children": [
+      "vgpr14"
+    ]
+  },
+  {
+    "id": "vgpr14",
+    "name": "div",
+    "parent": "vgpr13",
+    "settings": [],
+    "cid": "f60f14"
+  },
+  {
+    "id": "81683c",
+    "name": "fr-notes",
+    "parent": 0,
+    "children": [],
+    "settings": {
+      "_cssGlobalClasses": [
+        "aCCsaieofwl"
+      ],
+      "notesContent": "<h3>Template Hooks</h3><p>Don't remove the Template Hooks Elements in the Structure<br /><a href=\"https://academy.bricksbuilder.io/article/woocommerce-template-hooks/\">https://academy.bricksbuilder.io/article/woocommerce-template-hooks/</a></p><h3>Customization</h3><p>If you want to customize the styling, please first take a look at the CSS tab of the section. There are some hidden variables there that should help you easily adjust certain things.</p><h3>Image ID no longer exist</h3><p>Please ignore this warning. Everything is rendered correctly on the frontend. It's just not loaded correctly in the template itself.</p><h3>Element \"fr-accordion\" doesn't exist</h3><p>Please make sure that you have enabled the Frames component \"Accordion\" in the ACSS Dashboard -&gt; Frames -&gt; Components -&gt; Accordion.</p>"
+    }
+  },
+  {
+    "id": "v86tab",
+    "name": "tabs-nested",
+    "parent": "a9a357",
+    "children": [
+      "v86mnu",
+      "v86cnt"
+    ],
+    "settings": {
+      "openTab": "0",
+      "accordionLayoutAtBreakpoint": "desktop",
+      "_conditions": [
+        [
+          {
+            "id": "vgtany",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "any"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86mnu",
+    "name": "block",
+    "parent": "v86tab",
+    "children": [
+      "v86m01",
+      "v86m02",
+      "v86m03"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-menu"
+      },
+      "_direction": "row"
+    }
+  },
+  {
+    "id": "v86cnt",
+    "name": "block",
+    "parent": "v86tab",
+    "children": [
+      "v86p01",
+      "v86p02",
+      "v86p03"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-content"
+      }
+    }
+  },
+  {
+    "id": "v86m01",
+    "name": "div",
+    "parent": "v86mnu",
+    "children": [
+      "v86t01"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-title"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtm01",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "description"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86t01",
+    "name": "text-basic",
+    "parent": "v86m01",
+    "children": [],
+    "settings": {
+      "text": "Beskrywing"
+    }
+  },
+  {
+    "id": "v86p01",
+    "name": "block",
+    "parent": "v86cnt",
+    "children": [
+      "v86c01"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-pane"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtp01",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "description"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86c01",
+    "name": "product-content",
+    "parent": "v86p01",
+    "children": [],
+    "settings": []
+  },
+  {
+    "id": "v86m02",
+    "name": "div",
+    "parent": "v86mnu",
+    "children": [
+      "v86t02"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-title"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtm02",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "additional_information"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86t02",
+    "name": "text-basic",
+    "parent": "v86m02",
+    "children": [],
+    "settings": {
+      "text": "Produkbesonderhede"
+    }
+  },
+  {
+    "id": "v86p02",
+    "name": "block",
+    "parent": "v86cnt",
+    "children": [
+      "v86c02"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-pane"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtp02",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "additional_information"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86c02",
+    "name": "product-additional-information",
+    "parent": "v86p02",
+    "children": [],
+    "settings": []
+  },
+  {
+    "id": "v86m03",
+    "name": "div",
+    "parent": "v86mnu",
+    "children": [
+      "v86t03"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-title"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtm03",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "reviews"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86t03",
+    "name": "text-basic",
+    "parent": "v86m03",
+    "children": [],
+    "settings": {
+      "text": "Resensies"
+    }
+  },
+  {
+    "id": "v86p03",
+    "name": "block",
+    "parent": "v86cnt",
+    "children": [
+      "v86c03"
+    ],
+    "settings": {
+      "_hidden": {
+        "_cssClasses": "tab-pane"
+      },
+      "_conditions": [
+        [
+          {
+            "id": "vtp03",
+            "key": "vg_woo_product_tab",
+            "compare": "==",
+            "value": "reviews"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "v86c03",
+    "name": "product-reviews",
+    "parent": "v86p03",
+    "children": [],
+    "settings": []
+  },
+  {
+    "id": "v86g01",
+    "name": "product-gallery",
+    "parent": "b9d06c",
+    "children": [],
+    "settings": {
+      "thumbnailPosition": "left",
+      "itemWidth": "80px",
+      "itemWidth:mobile_landscape": "56px",
+      "gap": "var(--space-s)"
+    }
+  }
+]

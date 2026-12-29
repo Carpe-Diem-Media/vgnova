@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-readers-choice.php",
+  "title": "[Local] Leserskeuse vir programme",
+  "description": "Fluent Forms lacks edition-scoped email confirmation with atomic deduplication. Local Mailpit and fictional .test addresses only. No external delivery.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "acf,bricks,programme",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

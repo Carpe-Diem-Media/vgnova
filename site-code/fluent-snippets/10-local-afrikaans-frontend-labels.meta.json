@@ -1,0 +1,16 @@
+{
+    "description": "Local frontend labels; installed language packs are unavailable.",
+    "type": "PHP",
+    "status": "published",
+    "tags": "",
+    "created_at": "2026-12-11 22:25:39",
+    "updated_at": "2026-12-11 22:33:57",
+    "run_at": "all",
+    "priority": 10,
+    "group": "",
+    "condition": "\"\\\"\\\\\\\"\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"[]\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"\\\\\\\"\\\"\"",
+    "load_as_file": "no",
+    "load_in_block_editor": "no",
+    "file_name": "10-local-afrikaans-frontend-labels.php",
+    "title": "[Local] Afrikaans frontend labels"
+}

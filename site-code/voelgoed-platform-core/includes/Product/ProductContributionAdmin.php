@@ -81,6 +81,13 @@ final class ProductContributionAdmin
 
         if (($post->post_type ?? null) !== ProductContributionRepository::POST_TYPE) {
             $can_publish = apply_filters('voelgoed/platform_core/future_post_can_publish', true, $post_id, $post);
+            if (is_wp_error($can_publish)) {
+                error_log(sprintf('Scheduled publication for post %d [%s]: %s', $post_id, $can_publish->get_error_code(), $can_publish->get_error_message()));
+                if ($can_publish->get_error_code() === 'vg_commercial_future_retry') {
+                    $this->retry_commercial_future_publication($post_id, $post);
+                }
+                return;
+            }
             if ($can_publish !== true) {
                 return;
             }
@@ -529,6 +536,49 @@ final class ProductContributionAdmin
         $this->replace_future_publication_event($post_id, $time);
     }
 
+    /** Retry within ten minutes of the saved publication time using the original cron event identity. */
+    private function retry_commercial_future_publication(int $post_id, object $observed): void
+    {
+        clean_post_cache($post_id);
+        $fresh = get_post($post_id);
+        if (!is_object($fresh)) {
+            global $wpdb;
+            if ((string) ($wpdb->last_error ?? '') === '') {
+                return;
+            }
+            $fresh = $observed;
+        }
+        if (($fresh->post_status ?? '') !== 'future' || $fresh->post_type !== $observed->post_type) {
+            return;
+        }
+
+        $due = strtotime((string) ($fresh->post_date_gmt ?? '') . ' GMT');
+        $retry = time() + 60;
+        if ($due === false || $retry > $due + 600) {
+            error_log(sprintf('Scheduled publication retry window expired for post %d. Check the saved facts and reschedule.', $post_id));
+            return;
+        }
+        if (wp_next_scheduled('publish_future_post', [$post_id]) !== false) {
+            return; // Keep the native reschedule or another worker's retry.
+        }
+        $timestamp = max($due, $retry);
+        $result = wp_schedule_single_event($timestamp, 'publish_future_post', [$post_id]);
+        if ($result === true) {
+            // A status save can race the retry when the dispatcher could not take the lock.
+            clean_post_cache($post_id);
+            $current = get_post($post_id);
+            global $wpdb;
+            if ((string) ($wpdb->last_error ?? '') === '' && ($current->post_status ?? '') !== 'future') {
+                $removed = wp_unschedule_event($timestamp, 'publish_future_post', [$post_id]);
+                if ($removed !== true && wp_next_scheduled('publish_future_post', [$post_id]) === $timestamp) {
+                    $this->log_future_schedule_failure('withdrawn commercial retry cleanup', $post_id, $removed);
+                }
+            }
+        } elseif (wp_next_scheduled('publish_future_post', [$post_id]) === false) {
+            $this->log_future_schedule_failure('commercial retry schedule', $post_id, $result);
+        }
+    }
+
     private function retry_future_publication_later(int $post_id): void
     {
         $this->replace_future_publication_event($post_id, time() + 60);
@@ -570,7 +620,7 @@ final class ProductContributionAdmin
             ? $result->get_error_message()
             : 'WordPress returned false.';
         error_log(sprintf(
-            'Product Contribution scheduled publication %s failed for post %d: %s',
+            'Platform Core scheduled publication %s failed for post %d: %s',
             $operation,
             $post_id,
             $detail

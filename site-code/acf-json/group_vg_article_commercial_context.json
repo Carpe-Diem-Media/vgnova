@@ -1,0 +1,71 @@
+{
+    "key": "group_vg_article_commercial_context",
+    "title": "Artikel: Kommersiële konteks",
+    "fields": [
+        {
+            "key": "field_vg_commercial_context",
+            "label": "Kommersiële konteks",
+            "name": "commercial_context",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Kies die toepaslike kommersiële konteks. Laat ongeklassifiseerde historiese artikels onveranderd.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "commercial_context",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "field_type": "radio",
+            "multiple": 0,
+            "allow_null": 1,
+            "default_value": [],
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_vg_article_vennoot",
+            "label": "Vennoot",
+            "name": "article_vennoot",
+            "type": "post_object",
+            "instructions": "Kies die vennoot vir ’n kwalifiserende Leefstyl-artikel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "post_type": [
+                "vennoot"
+            ],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1796054828
+}

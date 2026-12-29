@@ -115,6 +115,7 @@ final class VgpcLearningProviderFixture
         private mixed $courses,
         private array $progress = [],
         private array $certificates = [],
+        private array $startable = [],
     ) {
     }
 
@@ -135,6 +136,11 @@ final class VgpcLearningProviderFixture
         ++$this->enrolment_checks;
 
         return $user_id === 42 && $course_id !== 999;
+    }
+
+    public function can_start_course(int $course_id, int $user_id): bool
+    {
+        return $user_id === 42 && ($this->startable[$course_id] ?? true);
     }
 
     public function course_progress(int $course_id, int $user_id): mixed
@@ -217,6 +223,9 @@ final class VgpcNativeMasteriyoUserCourseQueryFixture
 
     /** @var array<int, mixed> */
     public static array $courses = [];
+    public static array $active_ids = [410];
+    public static bool $can_start = true;
+    public static array $start_arguments = [];
 
     /** @param array<string, mixed> $query_args */
     public function __construct(array $query_args = [])
@@ -236,6 +245,21 @@ if (! function_exists('vgpc_register_native_masteriyo_fixtures')) {
     {
         if (! class_exists('Masteriyo\\Query\\UserCourseQuery')) {
             class_alias(VgpcNativeMasteriyoUserCourseQueryFixture::class, 'Masteriyo\\Query\\UserCourseQuery');
+        }
+
+        if (! function_exists('masteriyo_get_user_active_enrolled_course_ids')) {
+            function masteriyo_get_user_active_enrolled_course_ids(int $user): array
+            {
+                return $user === 42 ? VgpcNativeMasteriyoUserCourseQueryFixture::$active_ids : [];
+            }
+        }
+
+        if (! function_exists('masteriyo_can_start_course')) {
+            function masteriyo_can_start_course($course, $user): bool
+            {
+                VgpcNativeMasteriyoUserCourseQueryFixture::$start_arguments = [$course, $user];
+                return VgpcNativeMasteriyoUserCourseQueryFixture::$can_start;
+            }
         }
 
         if (! function_exists('masteriyo_is_user_enrolled_in_course')) {
@@ -536,6 +560,94 @@ final class LearningServiceTest
         assert_same('410', $card['items'][0]['course_id']);
     }
 
+    public function test_native_denial_hides_learning_actions_and_retains_public_course(): void
+    {
+        vgpc_register_native_masteriyo_fixtures();
+        $course = new VgpcLearningCourseFixture(410, 'Kursus', '/course/');
+        VgpcNativeMasteriyoUserCourseQueryFixture::$active_ids = [410];
+        VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+            new VgpcLearningUserCourseFixture(410, 42, 'active', $course),
+            new VgpcLearningUserCourseFixture(410, 99, 'active', $course),
+        ];
+        $service = new LearningService();
+        VgpcNativeMasteriyoUserCourseQueryFixture::$can_start = false;
+        $card = $service->card(42);
+        assert_same(1, count($card['items']));
+        $item = $card['items'][0];
+        assert_same([410, 42], VgpcNativeMasteriyoUserCourseQueryFixture::$start_arguments);
+        assert_same('/course/', $item['course_url']);
+        assert_same('', $item['next_lesson_url']);
+        assert_false(isset($item['actions']['open']));
+        assert_false(isset($item['actions']['next-lesson']));
+        VgpcNativeMasteriyoUserCourseQueryFixture::$can_start = true;
+        assert_true(isset($service->card(42)['items'][0]['actions']['open']));
+    }
+
+    public function test_second_authenticated_account_has_its_own_permission(): void
+    {
+        $course = new VgpcLearningCourseFixture(301, 'Kursus', '/course/');
+        $provider = new class($course) {
+            public function __construct(private object $course) {}
+            public function user_courses(int $user_id): array
+            {
+                return [new VgpcLearningUserCourseFixture(301, $user_id, 'active', $this->course)];
+            }
+            public function is_enrolled(int $course_id, int $user_id): bool { return true; }
+            public function can_start_course(int $course_id, int $user_id): bool { return $user_id === 42; }
+            public function course_progress(int $course_id, int $user_id): array
+            {
+                return ['percentage' => 50, 'next_lesson_url' => '/lesson/'];
+            }
+        };
+        $service = new LearningService($provider);
+        try {
+            vgpc_set_current_user_id(42);
+            assert_true(isset($service->card(42)['items'][0]['actions']['next-lesson']));
+            vgpc_set_current_user_id(99);
+            $item = $service->card(99)['items'][0];
+            assert_same(50, $item['completion_percentage']);
+            assert_same('', $item['next_lesson_url']);
+            assert_false(isset($item['actions']['next-lesson']));
+            assert_false(isset($item['actions']['open']));
+        } finally {
+            vgpc_set_current_user_id(42);
+        }
+    }
+
+    public function test_denied_completed_course_keeps_independent_certificate(): void
+    {
+        $course = new VgpcLearningCourseFixture(301, 'Kursus', '/course/');
+        $provider = new VgpcLearningProviderFixture(
+            [new VgpcLearningUserCourseFixture(301, 42, 'active', $course)],
+            [301 => new VgpcLearningProgressFixture(['completed' => 1, 'total' => 1, 'next_lesson_url' => '/lesson/'])],
+            [301 => '/certificate/'],
+            [301 => false]
+        );
+        $item = (new LearningService($provider))->card(42)['items'][0];
+        assert_same(100, $item['completion_percentage']);
+        assert_same('/certificate/', $item['actions']['certificate']['url']);
+        assert_false(isset($item['actions']['open']));
+        assert_false(isset($item['actions']['next-lesson']));
+        assert_same('', $item['next_lesson_url']);
+    }
+
+    public function test_native_access_is_rechecked_after_withdrawal_and_restoration(): void
+    {
+        vgpc_register_native_masteriyo_fixtures();
+        $course = new VgpcLearningCourseFixture(410, 'Kursus', '/kursus/voorbeeld/');
+        $service = new LearningService();
+        foreach (['active', 'inactive', 'active'] as $state) {
+            VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+                new VgpcLearningUserCourseFixture(410, 42, $state, $course),
+                new VgpcLearningUserCourseFixture(410, 99, 'active', $course),
+            ];
+            VgpcNativeMasteriyoUserCourseQueryFixture::$active_ids = $state === 'active' ? [410] : [];
+            $card = $service->card(42);
+            assert_same($state === 'active' ? ['410'] : [], array_column($card['items'], 'course_id'));
+            assert_same($state === 'active' ? '1 kursus' : 'Geen kursusse met toegang nie.', $card['summary']);
+        }
+    }
+
     public function test_provider_user_first_course_methods_keep_user_and_course_order(): void
     {
         $course = new VgpcLearningCourseFixture(412, 'Gebruiker eerste', '/kursus/gebruiker-eerste/');
@@ -548,4 +660,56 @@ final class LearningServiceTest
         assert_same([42, 412], $provider->progress_arguments);
         assert_same(50, $card['items'][0]['completion_percentage']);
     }
+
+    public function test_native_certificate_requires_enabled_completed_course_and_template(): void
+    {
+        vgpc_register_native_masteriyo_fixtures();
+        if (! function_exists('masteriyo_get_course_progress_by_user_and_course')) {
+            function masteriyo_get_course_progress_by_user_and_course($user, $course)
+            {
+                return new VgpcLearningProgressFixture(['total' => ['completed' => LearningServiceTest::$done, 'total' => 200]]);
+            }
+            function masteriyo_is_certificate_enabled_for_course($course): bool
+            {
+                return LearningServiceTest::$enabled;
+            }
+            function masteriyo_get_course_certificate_id($course): int
+            {
+                return LearningServiceTest::$template;
+            }
+            function masteriyo_user_has_completed_course($course, $user): bool
+            {
+                return $course === 410 && $user === 42 && LearningServiceTest::$completed;
+            }
+            function masteriyo_generate_certificate_download_url($course): string
+            {
+                return '/certificate/' . $course;
+            }
+        }
+
+        $course = new VgpcLearningContinuingCourseFixture(410, 'Kursus', '/course/', '/resume/');
+        VgpcNativeMasteriyoUserCourseQueryFixture::$courses = [
+            new VgpcLearningUserCourseFixture(410, 42, 'enrolled', $course),
+        ];
+        $service = new LearningService(null, static fn() => '3.5.2');
+        $item = $service->card(42)['items'][0];
+        assert_same(99, $item['completion_percentage']);
+        assert_same('/resume/', $item['next_lesson_url']);
+        assert_same('', $item['certificate_url']);
+
+        self::$done = 200;
+        foreach ([
+            [true, 17, false, ''],
+            [false, 17, true, ''],
+            [true, 0, true, ''],
+            [true, 17, true, '/certificate/410'],
+        ] as [self::$enabled, self::$template, self::$completed, $expected]) {
+            assert_same($expected, $service->card(42)['items'][0]['certificate_url']);
+        }
+    }
+
+    public static int $done = 199;
+    public static bool $enabled = true;
+    public static int $template = 17;
+    public static bool $completed = false;
 }

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "vgcone",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vgcamp"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-hero",
+      "_cssCustom": "/* Hallmark · brand: Voelgoed · genre: editorial · shape: index-first · theme: Voelgoed ACSS · job: explore · v2.0.0 */\nbody .vkc-hero,body .vkc-list,body .vkc-detail{padding:var(--section-space-s) var(--gutter);color:var(--text-dark)}\nbody .vkc-hero{background:var(--primary-ultra-light)}\n.vkc-hero .vkc-lead{display:grid;align-items:center;gap:var(--space-l);grid-template-columns:minmax(0,1fr)}\n.vkc-lead .vkc-copy,.vkc-list .vkc-wrap,.vkc-detail .vkc-wrap{align-items:start;gap:var(--space-m)}\nbody :is(.vkc-hero,.vkc-list,.vkc-detail) :is(h1,h2,h3){font-family:var(--vg-display);font-weight:400;text-wrap:balance;line-height:1.12;overflow-wrap:anywhere}\nbody .vkc-hero h1{font-size:var(--h1);max-width:21ch}\n.vkc-hero .vkc-intro{font-size:var(--text-l);line-height:1.55;max-width:60ch}\n.vkc-list .vkc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:var(--grid-gap)}\n.vkc-list .vkc-card{min-width:0;max-width:100%}\nbody .vkc-card a.vkc-link{color:var(--text-dark);text-decoration:none;display:flex;flex-direction:column;gap:var(--space-xs)}\n.vkc-link:is(:hover,:focus-visible) :is(h2,h3){text-decoration:underline;text-underline-offset:.16em}\n.vkc-photo.brxe-image,.vkc-photo img,.vkc-photo.brxe-image img,figure.vkc-photo{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0}\n.vkc-hero .vkc-photo,.vkc-hero .vkc-photo img{aspect-ratio:5/3}\n.vkc-hero a.vkc-nav,.vkc-hero .vkc-topics a,.vkc-list a.vkc-nav{color:var(--primary-dark);text-decoration:underline;text-underline-offset:.18em}\n.vkc-card .vkc-state,.vkc-lead .vkc-state,.vkc-detail .vkc-result{font-size:var(--text-m);font-weight:600;color:var(--primary-dark)}\n.vkc-card .vkc-price{font-size:var(--text-l);color:var(--text-dark)}\n.vkc-detail .vkc-wrap{max-width:min(100%,70ch);line-height:1.65}\n.vkc-detail .vkc-rules{white-space:pre-line}\n.vkc-list:not(:has(.vkc-card,.vkc-empty,.bricks-posts-nothing-found,.vkc-nav)),.vkc-result:empty{display:none}\n@media(min-width:992px){.vkc-hero .vkc-lead:has(>.vkc-photo){grid-template-columns:1fr 1fr}}\n.vkc-hero .vkc-nav:active,.vkc-card a.vkc-link:active,.vkc-list .vkc-nav:active{color:var(--primary-dark);text-decoration:underline}\nbody .vkc-duo{padding:var(--section-space-s) var(--gutter);background:var(--white)}\n.vkc-duo .vkc-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr));gap:var(--grid-gap)}\n.vkc-pair .vkc-list{padding:0;min-width:0}\n.vkc-duo:not(:has(.vkc-card)){display:none}\n.vkc-hero a.vkc-cta{padding:0 var(--space-m);display:inline-flex;align-items:center;min-height:48px;background:var(--primary-dark);color:var(--white);text-decoration:none}\n.vkc-hero a.vkc-cta:is(:hover,:active,:focus-visible){background:var(--base-dark);color:var(--white);text-decoration:underline}\n@media(min-width:768px){.vkc-detail+.vkc-list .vkc-card:only-child .vkc-link:has(.vkc-photo){display:grid;grid-template-columns:1fr 1fr;column-gap:var(--grid-gap);align-items:center}.vkc-detail+.vkc-list .vkc-card:only-child .vkc-photo{grid-row:1/4}}\n"
+    },
+    "label": "hero"
+  },
+  {
+    "id": "vgcamp",
+    "name": "container",
+    "parent": "vgcone",
+    "children": [
+      "vcpcpy",
+      "vgcoim"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-lead"
+    },
+    "label": "lead"
+  },
+  {
+    "id": "vcpcpy",
+    "name": "block",
+    "parent": "vgcamp",
+    "children": [
+      "vgcobk",
+      "vgcoti",
+      "vcstat",
+      "vcdate",
+      "vcprit",
+      "vctopi"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-copy"
+    },
+    "label": "copy"
+  },
+  {
+    "id": "vgcobk",
+    "name": "text-link",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-nav",
+      "text": "Alle kompetisies",
+      "link": {
+        "type": "external",
+        "url": "/kompetisie/"
+      }
+    },
+    "label": "nav"
+  },
+  {
+    "id": "vgcoti",
+    "name": "heading",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-heading",
+      "text": "{post_title}",
+      "tag": "h1"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vcstat",
+    "name": "text-basic",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-state",
+      "text": "{vg_comp_stage}"
+    },
+    "label": "state"
+  },
+  {
+    "id": "vcdate",
+    "name": "text-basic",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-dates",
+      "text": "Van {acf_competition_start:format:d/m/Y H:i} tot {acf_competition_end:format:d/m/Y H:i}"
+    },
+    "label": "dates"
+  },
+  {
+    "id": "vcprit",
+    "name": "text-basic",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-intro",
+      "text": "{acf_competition_prize}"
+    },
+    "label": "intro"
+  },
+  {
+    "id": "vctopi",
+    "name": "text-basic",
+    "parent": "vcpcpy",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-topics",
+      "text": "{post_terms_content_topic}"
+    },
+    "label": "topics"
+  },
+  {
+    "id": "vgcoim",
+    "name": "image",
+    "parent": "vgcamp",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-photo",
+      "tag": "figure",
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "large"
+      },
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vgcoim",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ]
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vcdsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vcdcon"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-detail"
+    },
+    "label": "detail"
+  },
+  {
+    "id": "vcdcon",
+    "name": "container",
+    "parent": "vcdsec",
+    "children": [
+      "vcdres",
+      "vgcobd",
+      "vcdrul",
+      "vcdver",
+      "vcdrtx"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vcdres",
+    "name": "text-basic",
+    "parent": "vcdcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-result",
+      "text": "{vg_comp_result}"
+    },
+    "label": "result"
+  },
+  {
+    "id": "vgcobd",
+    "name": "post-content",
+    "parent": "vcdcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "c-vgcomp__body"
+    },
+    "label": "c-vgcomp__body"
+  },
+  {
+    "id": "vcdrul",
+    "name": "heading",
+    "parent": "vcdcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-heading",
+      "text": "Kompetisiereëls",
+      "tag": "h2"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vcdver",
+    "name": "text-basic",
+    "parent": "vcdcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-version",
+      "text": "Weergawe {acf_competition_version}"
+    },
+    "label": "version"
+  },
+  {
+    "id": "vcdrtx",
+    "name": "text-basic",
+    "parent": "vcdcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-rules",
+      "text": "{acf_competition_rules}"
+    },
+    "label": "rules"
+  },
+  {
+    "id": "vprsec",
+    "name": "section",
+    "parent": 0,
+    "children": [
+      "vprcon"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-list"
+    },
+    "label": "list"
+  },
+  {
+    "id": "vprcon",
+    "name": "container",
+    "parent": "vprsec",
+    "children": [
+      "vprhdg",
+      "vprgrd"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-wrap"
+    },
+    "label": "wrap"
+  },
+  {
+    "id": "vprhdg",
+    "name": "heading",
+    "parent": "vprcon",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-heading",
+      "text": "Verwante aanbiedinge",
+      "tag": "h2"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vprgrd",
+    "name": "block",
+    "parent": "vprcon",
+    "children": [
+      "v89pro"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-grid"
+    },
+    "label": "grid"
+  },
+  {
+    "id": "v89pro",
+    "name": "block",
+    "parent": "vprgrd",
+    "children": [
+      "vprlnk"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-card",
+      "hasLoop": true,
+      "query": {
+        "objectType": "post",
+        "post_status": [
+          "publish"
+        ],
+        "has_password": false,
+        "post_type": [
+          "product"
+        ],
+        "disable_query_merge": true,
+        "post__in": [
+          0
+        ],
+        "posts_per_page": -1
+      }
+    },
+    "label": "card"
+  },
+  {
+    "id": "vprlnk",
+    "name": "block",
+    "parent": "v89pro",
+    "children": [
+      "vprpic",
+      "vprsta",
+      "vprttl",
+      "vprprc"
+    ],
+    "settings": {
+      "_cssClasses": "vkc-link",
+      "tag": "a",
+      "link": {
+        "type": "meta",
+        "useDynamicData": "{post_url}"
+      }
+    },
+    "label": "link"
+  },
+  {
+    "id": "vprpic",
+    "name": "image",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-photo",
+      "tag": "figure",
+      "image": {
+        "useDynamicData": "{featured_image}",
+        "size": "large"
+      },
+      "caption": "none",
+      "_conditions": [
+        [
+          {
+            "id": "vprpic",
+            "key": "featured_image",
+            "compare": "==",
+            "value": "1"
+          }
+        ]
+      ]
+    },
+    "label": "photo"
+  },
+  {
+    "id": "vprsta",
+    "name": "text-basic",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-state",
+      "text": "{vg_comp_stock}"
+    },
+    "label": "state"
+  },
+  {
+    "id": "vprttl",
+    "name": "heading",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-heading",
+      "text": "{post_title}",
+      "tag": "h3"
+    },
+    "label": "heading"
+  },
+  {
+    "id": "vprprc",
+    "name": "text-basic",
+    "parent": "vprlnk",
+    "children": [],
+    "settings": {
+      "_cssClasses": "vkc-price",
+      "text": "{woo_product_price}"
+    },
+    "label": "price"
+  }
+]

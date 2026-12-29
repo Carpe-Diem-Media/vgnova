@@ -215,7 +215,7 @@ $tests = [
                 }
 
                 $field_name = (string) ($field['name'] ?? '');
-                $field_taxonomy = (string) ($field['taxonomy'] ?? '');
+                $field_taxonomy = is_string($field['taxonomy'] ?? null) ? $field['taxonomy'] : '';
 
                 if (in_array($field_name, $editorial_field_names, true) || str_starts_with($field_taxonomy, 'editorial_')) {
                     $has_editorial_field = true;
@@ -356,6 +356,71 @@ $tests = [
         throw new RuntimeException('A missing taxonomy should have stopped seeding.');
     },
 ];
+
+define('ABSPATH', __DIR__);
+require_once dirname(__DIR__, 2) . '/voelgoed-platform-core/includes/Taxonomy/CommercialContext.php';
+require_once dirname(__DIR__) . '/seed-commercial-context-terms.php';
+
+$tests['commercial vocabulary exact, repeatable and isolated'] = static function (): void {
+    editorial_dimensions_test_reset();
+    $GLOBALS['vg_editorial_dimensions_test_taxonomies']['commercial_context'] = true;
+    editorial_dimensions_test_add_term('Artikel', 'article');
+    $labels = ['editorial' => 'Redaksioneel', 'promosie' => 'Promosie', 'leefstyl' => 'Leefstyl', 'eie-promosie' => 'Eie promosie'];
+    $slugs = array_keys($labels);
+    editorial_dimensions_test_assert_same(['created' => $slugs, 'existing' => []], vg_seed_commercial_context_terms(), 'Initial seed creates exactly four terms.');
+    editorial_dimensions_test_assert_same(['created' => [], 'existing' => $slugs], vg_seed_commercial_context_terms(), 'Repeat seed changes nothing.');
+    $terms = get_terms(['taxonomy' => 'commercial_context']);
+    editorial_dimensions_test_assert_same($labels, array_column($terms, 'name', 'slug'), 'The slugs and labels must match exactly.');
+    editorial_dimensions_test_assert_same(['article'], array_column(get_terms(['taxonomy' => 'editorial_format']), 'slug'), 'Editorial taxonomy remains unchanged.');
+    editorial_dimensions_test_assert_same(0, $GLOBALS['vg_editorial_dimensions_test_set_object_terms_calls'], 'No Article assignments.');
+};
+
+$tests['commercial seed detects mismatched and unexpected terms without writing'] = static function (): void {
+    foreach ([['Wrong label', 'leefstyl'], ['Leefstyl', 'another-leefstyl'], ['Extra', 'extra']] as [$label, $slug]) {
+        editorial_dimensions_test_reset();
+        $GLOBALS['vg_editorial_dimensions_test_taxonomies']['commercial_context'] = true;
+        editorial_dimensions_test_add_term($label, $slug, 'commercial_context');
+        try {
+            vg_seed_commercial_context_terms();
+        } catch (RuntimeException $error) {
+            editorial_dimensions_test_assert_true(str_contains($error->getMessage(), $slug), 'Diagnosis identifies the conflicting slug.');
+            editorial_dimensions_test_assert_same([], $GLOBALS['vg_editorial_dimensions_test_insert_calls'], 'A conflict stops before writes.');
+            editorial_dimensions_test_assert_same([$slug], array_column(get_terms(['taxonomy' => 'commercial_context']), 'slug'), 'Conflicting term is preserved.');
+            continue;
+        }
+        throw new RuntimeException('Expected a commercial seed conflict.');
+    }
+};
+
+$tests['commercial Local JSON matches the native ownership contract'] = static function (): void {
+    $root = dirname(__DIR__, 2) . '/acf-json/';
+    $read = static fn (string $key): array => json_decode(file_get_contents($root . $key . '.json'), true, flags: JSON_THROW_ON_ERROR);
+    $taxonomy = $read('taxonomy_commercial_context');
+    $group = $read('group_vg_article_commercial_context');
+    [$radio, $partner] = $group['fields'];
+    editorial_dimensions_test_assert_same([
+        'taxonomy_commercial_context', 'commercial_context', ['post'], false, false, false, false,
+        'no_permalink', 'none', 'disabled', false,
+    ], [
+        $taxonomy['key'], $taxonomy['taxonomy'], $taxonomy['object_type'], $taxonomy['hierarchical'],
+        $taxonomy['public'], $taxonomy['publicly_queryable'], $taxonomy['show_in_rest'],
+        $taxonomy['rewrite']['permalink_rewrite'], $taxonomy['query_var'], $taxonomy['meta_box'],
+        $taxonomy['default_term']['default_term_enabled'],
+    ], 'Flat post-only taxonomy, no routes, no default, no duplicate editor control.');
+    editorial_dimensions_test_assert_same([[['param' => 'post_type', 'operator' => '==', 'value' => 'post']]], $group['location'], 'Fields are confined to standard posts.');
+    editorial_dimensions_test_assert_same([
+        'field_vg_commercial_context', 'commercial_context', 'taxonomy', 'commercial_context', 'radio', 0, 1, 1, 0, [], [],
+    ], [
+        $radio['key'], $radio['name'], $radio['type'], $radio['taxonomy'], $radio['field_type'], $radio['multiple'],
+        $radio['save_terms'], $radio['load_terms'], $radio['add_term'], $radio['default_value'], $radio['bidirectional_target'],
+    ], 'The radio stores the native relationship and does not assign automatically.');
+    editorial_dimensions_test_assert_same([
+        'field_vg_article_vennoot', 'article_vennoot', 'post_object', ['vennoot'], 'id', 0, 0, [],
+    ], [
+        $partner['key'], $partner['name'], $partner['type'], $partner['post_type'], $partner['return_format'],
+        $partner['multiple'], $partner['bidirectional'], $partner['bidirectional_target'],
+    ], 'One explicit ID-valued attribution without reverse storage.');
+};
 
 $passed = 0;
 foreach ($tests as $name => $test) {
