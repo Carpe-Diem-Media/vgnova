@@ -14,7 +14,7 @@ The template contains 69 native Bricks elements. Its seven sections follow the o
 4. Media displays the event gallery and optional video. It hides when both fields are empty.
 5. Booking CTA links to the pricing section.
 6. Info uses the WordPress event body, optional programme and optional image. Existing Event Participation query markers and the existing participant card preserve canonical current-event people access.
-7. Pricing lists published WooCommerce products linked through Tickera's existing `_event_name` relationship. Native Woo price widgets show current and sale prices. Each card links to its product page for the native buying flow. Events without linked products show a confirmation message.
+7. Pricing lists published WooCommerce products that match both `_event_name={post_id}` and `_tc_is_ticket=yes`. Native Woo price widgets show current and sale prices. Each card links to its product page for the native buying flow. Events without matching tickets show a confirmation message.
 
 In **Events**, edit the existing Tickera date/time and venue, WordPress title/excerpt/body and featured image. The new **Event: Landing page** ACF group adds five optional fields:
 
@@ -28,12 +28,20 @@ No event field values were changed for this task. No testimonials, events, produ
 
 ## Source and ownership
 
-- `site-code/bricks/event-landing/template.json` contains the saved native tree and template settings. When creating a replacement copy, submit its title, type, status, elements and settings to `bricks/create-template`; do not overwrite 774.
+- `site-code/bricks/event-landing/template.json` contains the revised draft tree and template settings. When creating a replacement copy, submit its title, type, status, elements and settings to `bricks/create-template`; do not overwrite 774.
 - `event-landing.css` is applied through the new template root's Bricks Custom CSS control. It consumes existing ACSS tokens and does not create or alter shared classes, variables or theme styles. The document overflow rule is inside `@scope (html:has(.c-event-landing))`; removing the template restores the original root behavior. Bricks preserves this standard CSS rule in its generated stylesheet.
 - `frames-provenance.json` records the five remote Frames structures used. They were read through the configured Frames source, adapted into native elements, and stripped of sample claims, avatars, prices and notes. The fact cards and booking band are native Bricks compositions.
 - `site-code/acf-json/group_vg_event_landing.json` is the source definition for runtime ACF group 1913. Its creation used native `acf_import_field_group` through the Bricks MCP, with ACF JSON writing disabled for that one request. This preserved the immutable runtime source worktree and symlink. It does not advance the pinned ACF generation; future source activation still follows the existing project contract.
 
 Every persistent runtime call ran synchronously through the Bricks MCP as the actual PE-007 coordinator child. The host lock and both MariaDB advisory locks remained held until each request completed. No dummy wait process or external uncoordinated MCP mutation was used. The registered Local socket was supplied explicitly; no credential values were copied or logged.
+
+## Source review before merge
+
+The archived render and digest below cover the original draft. The revised source adds a second native Bricks meta clause to pricing loop `5db98d`. WordPress combines the two clauses with AND. A linked product without the ticket flag must stay out of the list. The stored draft was not updated. Before assignment, save and reopen the revised draft and preview an event with both a ticket and an ordinary linked product.
+
+Bricks 2.5.1 provides the testimonial loop. Its ACF provider registers top-level relationship fields under `acf_` plus the field name. The native provider registered `acf_event_landing_testimonials` from the exported group in an offline check. The native query parser also resolved the event ID and retained the ticket flag. Synthetic comparisons excluded a different event and linked products with a missing or negative flag.
+
+Run `node site-code/bricks/event-landing/queries.test.mjs` to check both query definitions.
 
 ## Verification on 2026-11-11
 
@@ -85,7 +93,7 @@ Acceptance criteria **8/8 PASS**:
 3. Seven native, editable sections follow the approved order and recorded remote Frames provenance.
 4. Event title, excerpt, image, date, venue and time resolve in event context.
 5. Optional social proof, gallery and programme fields render with request-only values and hide when empty.
-6. Pricing is scoped to linked products and uses native prices and product-page booking destinations, with an empty state.
+6. Pricing is scoped to linked tickets and uses native prices and product-page booking destinations, with an empty state.
 7. Responsive, focus, contrast, reduced-motion, anchor and Hallmark checks pass with recorded structural waivers and warnings.
 8. Portable source, editor instructions, rollback and verification evidence are prepared for an unmerged external-review PR.
 

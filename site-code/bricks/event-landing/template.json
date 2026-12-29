@@ -1016,6 +1016,12 @@
               "key": "_event_name",
               "compare": "=",
               "value": "{post_id}"
+            },
+            {
+              "id": "a93c52",
+              "key": "_tc_is_ticket",
+              "compare": "=",
+              "value": "yes"
             }
           ],
           "orderby": [
