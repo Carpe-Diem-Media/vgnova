@@ -79,6 +79,21 @@ $denied = 4;
 check($query([], [], 'vgpapp')['post__in'] === [0], 'Application shelf excludes child of denied ancestor');
 $denied = 0;
 check($query(['x' => 1], [], 'other') === ['x' => 1], 'Other Bricks loops unchanged');
+$topics = $hooks['bricks/terms/query_vars'];
+check($topics([], [], 'vgptop')['include'] === [0], 'Empty topics restrict the term query');
+$fields['programme_topics'] = [23, 21];
+check($topics([], [], 'vgptop')['include'] === [23, 21], 'Selected topics restrict the term query');
+check($topics(['include' => [17]], [], 'other')['include'] === [17], 'Other term loops unchanged');
+$pages[15] = new WP_Post(15, 0);
+$pages[16] = new WP_Post(16, 0);
+$pages[17] = new WP_Post(17, 0);
+foreach ([15, 16, 17] as $id) { $pages[$id]->post_type = 'post'; }
+$fields['programme_resources'] = [17, 15, 16];
+$denied = 15;
+$ordered = $query([], [], 'vgprlp');
+check($ordered['post__in'] === [17, 16] && $ordered['orderby'] === 'post__in',
+    'Resource shelf preserves selection order after access filtering');
+$denied = 0;
 $tree = json_decode(file_get_contents(__DIR__ . '/programme.json'), true, flags: JSON_THROW_ON_ERROR);
 $elements = array_column($tree, null, 'id');
 check(count($tree) === count($elements), 'Unique Bricks element IDs');

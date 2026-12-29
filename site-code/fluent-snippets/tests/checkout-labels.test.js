@@ -21,6 +21,8 @@ for (const page of ['cart', 'checkout']) {
     if (page === 'checkout') {
         assert.deepEqual(entries['Select a %s'], ['Kies ’n %s']);
         assert.deepEqual(entries['+ Add %s'], ['+ Voeg %s by']);
+        assert.equal(entries['Please enter a valid %s'][0].replace('%s', 'e-posadres'),
+            'Vul asseblief ’n geldige e-posadres in');
     }
 }
 

@@ -27,6 +27,8 @@ Use the native `vgmp_current_user_perks` query with hub display enabled and the 
 
 Mentorklas is one premium collection for Vriendinne and Netwerk. Render it once for a dual member. Keep the collection and each target protected by their own provider checks, including direct URLs. Do not create a separate purchasable course or grant every tier access by default. Minimum levels and monthly selections remain unassigned. The collection path in the inventory is a VGN-88 lookup convention, not a published URL decision.
 
+See the [Mentorklas authoring workflow](../../site-code/programmes/README.md#mentorklas-authoring) for selecting, ordering and removing resources.
+
 ## Learning lifecycle
 
 - Keep a single Masteriyo catalogue. Check catalogue exclusion and password and membership restrictions before surfacing a course. Listing is separate from enrolment. Free enrolment, paid fulfilment, gifts and perk claims each require their own verified beneficiary and source. Never infer a gift recipient from a billing address.

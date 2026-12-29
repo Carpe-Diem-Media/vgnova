@@ -1,0 +1,134 @@
+{
+    "1733": {
+        "before_sha256": "5345a05ce1b76021d73e039b22824c7f18d306df435879a94922881fa6e84a6f",
+        "after_sha256": "a521cbce6c73e752c66e0ab31b68e1f9751b4cf06af9c2172930ae92aa5229f7",
+        "append": [
+            {
+                "id": "vgdl01",
+                "name": "section",
+                "parent": 0,
+                "children": [
+                    "vgdl02"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated",
+                    "_conditions": [
+                        [
+                            {
+                                "id": "vgrtc1",
+                                "key": "dynamic_data",
+                                "dynamic_data": "{post_terms_content_topic:plain}",
+                                "compare": "empty_not",
+                                "value": ""
+                            }
+                        ]
+                    ],
+                    "_cssGlobalClasses": [
+                        "acss_import_section--s"
+                    ]
+                },
+                "label": "Verwante onderwerpe"
+            },
+            {
+                "id": "vgdl02",
+                "name": "container",
+                "parent": "vgdl01",
+                "children": [
+                    "vgdl03",
+                    "vgdl04"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated__inner"
+                }
+            },
+            {
+                "id": "vgdl03",
+                "name": "heading",
+                "parent": "vgdl02",
+                "children": [],
+                "settings": {
+                    "tag": "h2",
+                    "text": "Lees meer oor hierdie onderwerpe",
+                    "_cssClasses": "c-vgrelated__title"
+                }
+            },
+            {
+                "id": "vgdl04",
+                "name": "text-basic",
+                "parent": "vgdl02",
+                "children": [],
+                "settings": {
+                    "tag": "p",
+                    "text": "{post_terms_content_topic}",
+                    "_cssClasses": "c-vgrelated__topics"
+                }
+            }
+        ]
+    },
+    "124": {
+        "before_sha256": "95a1b1263a7ace08c664ef4b210f4b51fadb5aa9ecc7f6390d7ef3c7cc822089",
+        "after_sha256": "229f336acb4e546e26cb8d7685fc61084b8d3884cd3b23f27e52c93ffafed97d",
+        "append": [
+            {
+                "id": "vgdl01",
+                "name": "section",
+                "parent": 0,
+                "children": [
+                    "vgdl02"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated",
+                    "_conditions": [
+                        [
+                            {
+                                "id": "vgrtc1",
+                                "key": "dynamic_data",
+                                "dynamic_data": "{post_terms_content_topic:plain}",
+                                "compare": "empty_not",
+                                "value": ""
+                            }
+                        ]
+                    ],
+                    "_cssGlobalClasses": [
+                        "acss_import_section--s"
+                    ]
+                },
+                "label": "Verwante onderwerpe"
+            },
+            {
+                "id": "vgdl02",
+                "name": "container",
+                "parent": "vgdl01",
+                "children": [
+                    "vgdl03",
+                    "vgdl04"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated__inner"
+                }
+            },
+            {
+                "id": "vgdl03",
+                "name": "heading",
+                "parent": "vgdl02",
+                "children": [],
+                "settings": {
+                    "tag": "h2",
+                    "text": "Lees meer oor hierdie onderwerpe",
+                    "_cssClasses": "c-vgrelated__title"
+                }
+            },
+            {
+                "id": "vgdl04",
+                "name": "text-basic",
+                "parent": "vgdl02",
+                "children": [],
+                "settings": {
+                    "tag": "p",
+                    "text": "{post_terms_content_topic}",
+                    "_cssClasses": "c-vgrelated__topics"
+                }
+            }
+        ]
+    }
+}

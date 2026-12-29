@@ -10,7 +10,7 @@ The existing local host guard, WordPress, WooCommerce, Bricks, Masteriyo, PMPro,
 | --- | --- |
 | Cart 72 before | `946c3b5c5b21d686a3467090b21e847b84e93243130bb40aa1fe826447f2bbc8` |
 | Cart 72 accepted | `2db9d79797578e954ee3984530039864ddcfc26553be0a43b797eb753b113c94` |
-| Cart catalog | `68041bf24d1f2e240914729320d79891b4a26d68de8b8ef3f9f99805469574a3` |
+| Cart catalog at Slice 04 | `68041bf24d1f2e240914729320d79891b4a26d68de8b8ef3f9f99805469574a3` |
 | Checkout catalog before 04B | `cd4aae3e006011b5a812e8ffb8290956eacbef2b3a1293e658e59731a34295db` |
 | Free shipping instance 1 | Only the title changed from “Free shipping” to “Gratis aflewering” wherever that rate appears |
 
@@ -34,3 +34,5 @@ Run `node site-code/fluent-snippets/tests/checkout-labels.test.js` or `./site-co
 After separate review and runtime authorization, acquire PE-007 coordination and containment, confirm target, current hashes, metadata, active identity, script order and recoverable backups. Stop on drift. Update only the existing full filename through an approved FluentSnippets path. The repository updater targets a different snippet. Never select by numeric prefix, copy a generated wrapper, edit the index directly or add a second snippet. Replace only the matching Checkout catalog with the reviewed file. Leave Cart 72, shipping, Cart catalog and Checkout 73 content in place.
 
 Check desktop and mobile guest and account-required checkout, field values, validation, province selection, attendee labels and announcements under containment. For 04B rollback restore the import commit's body through the same approved path and its Checkout catalog after checking current hashes. For a separately authorized Slice 04 reversal use the prior Cart markup through WordPress, restore only the saved instance title if other settings agree and remove only matching imported catalogs. Recheck both baskets and release coordination.
+
+The [VGN-65 placement draft](../featured/README.md) adds the Cart image link translation to the source catalog. The Slice 04 checksum above records the original file. The new placement and catalog need separate application approval.

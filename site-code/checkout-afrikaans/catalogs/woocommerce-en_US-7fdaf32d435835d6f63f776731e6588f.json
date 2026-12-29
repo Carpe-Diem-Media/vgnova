@@ -74,6 +74,9 @@
             "Select a %s": [
                 "Kies ’n %s"
             ],
+            "Please enter a valid %s": [
+                "Vul asseblief ’n geldige %s in"
+            ],
             "+ Add %s": [
                 "+ Voeg %s by"
             ],
