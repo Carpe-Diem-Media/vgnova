@@ -23,12 +23,17 @@ $admin_file = dirname(__DIR__) . '/includes/Event/EventParticipationAdmin.php';
 if (is_file($admin_file)) {
     require_once $admin_file;
 }
+$event_editor_file = dirname(__DIR__) . '/includes/Event/EventEditorRelatedRecordsAdmin.php';
+if (is_file($event_editor_file)) {
+    require_once $event_editor_file;
+}
 
 require_once __DIR__ . '/EventParticipationRepositoryTest.php';
 require_once __DIR__ . '/EventParticipationSchemaTest.php';
 require_once __DIR__ . '/EventRoleSeederTest.php';
 require_once __DIR__ . '/EventParticipationServiceTest.php';
 require_once __DIR__ . '/EventParticipationAdminTest.php';
+require_once __DIR__ . '/EventEditorRelatedRecordsAdminTest.php';
 
 $test_suites = [
     new EventParticipationRepositoryTest(),
@@ -36,6 +41,7 @@ $test_suites = [
     new EventRoleSeederTest(),
     new EventParticipationServiceTest(),
     new EventParticipationAdminTest(),
+    new EventEditorRelatedRecordsAdminTest(),
 ];
 $passed = 0;
 $failed = 0;

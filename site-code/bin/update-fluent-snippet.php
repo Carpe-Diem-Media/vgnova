@@ -5,7 +5,7 @@ const VG_FS001_TARGET = 'vgnova-local-10039';
 const VG_FS001_WP_ROOT = '/home/jcschoeman96/Local Sites/voelgoed-novamira/app/public';
 const VG_FS001_HOME_URL = 'http://localhost:10039/';
 const VG_FS001_SITE_URL = 'http://localhost:10039/';
-const VG_FS001_PLUGIN_VERSION = '10.56';
+const VG_FS001_PLUGIN_VERSION = '10.58';
 const VG_FS001_FILE_NAME = '10-vg-bricks-medewerker-queries.php';
 const VG_FS001_PRE_CODE_SHA256 = '7134a1de4a5e8447314b1c3843a60349b8622beaad5de940c4d8c66cb019ae4e';
 const VG_FS001_SOURCE_SHA256 = '8ae19709e1a6979f1d58b4fa30165c77fa677d10139d1f4d2afc3e8c84ceebac';
@@ -64,7 +64,7 @@ function vg_fs001_stable_metadata(array $metadata, ?string $fileName = null): ar
 /** @param array<string,mixed> $metadata @return array{load_as_file:bool,load_in_block_editor:bool} */
 function vg_fs001_effective_load_settings(array $metadata): array
 {
-    // FluentSnippets 10.56 parseBlock() defaults both omitted fields to ''. CodeRunner
+    // FluentSnippets 10.58 parseBlock() defaults both omitted fields to ''. CodeRunner
     // enables them only for 'yes', so an omitted key and an explicit empty value are
     // equivalent disabled settings for these two approved empty-valued fields. Keep
     // the operators aligned with CodeRunner.php:151 and :180 respectively.

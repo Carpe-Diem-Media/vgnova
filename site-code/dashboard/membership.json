@@ -1,0 +1,212 @@
+{
+  "page": 1156,
+  "beforeSha256": "f3358e5d5c76ffb2ddf88d8a32a4c0184d21c8e12ae91ac6bf0e87221f803cda",
+  "children": {
+    "vgs102": [
+      "vgs103",
+      "vgs104",
+      "vmbrow",
+      "vpgvri",
+      "vpgnet",
+      "vpgcom",
+      "vmbhub",
+      "vgs105",
+      "vmbnav"
+    ]
+  },
+  "settings": {
+    "vgs104": {
+      "text": "Jou lidmaatskap bepaal watter inhoud en voordele jy kan gebruik. {vg_dashboard_membership_summary}"
+    },
+    "vgs105": {
+      "link": {
+        "type": "internal",
+        "postId": "60",
+        "ariaLabel": "Bestuur lidmaatskap"
+      }
+    }
+  },
+  "append": [
+    {
+      "id": "vmbrow",
+      "name": "block",
+      "parent": "vgs102",
+      "children": [
+        "vmbttl",
+        "vmbsta",
+        "vmbdat"
+      ],
+      "settings": {
+        "hasLoop": true,
+        "query": {
+          "objectType": "array",
+          "arrayEditor": "[]"
+        },
+        "tag": "article",
+        "_cssClasses": "vg-membership",
+        "_rowGap": "var(--space-xs)",
+        "_padding": {
+          "top": "var(--space-m)",
+          "right": "var(--space-m)",
+          "bottom": "var(--space-m)",
+          "left": "var(--space-m)"
+        },
+        "_cssCustom": ".vg-dashboard-view--membership .vg-membership { background: var(--base-ultra-light); color: var(--base-ultra-dark); overflow-wrap: anywhere; }\n.vg-dashboard-view--membership .vg-membership :is(h3, .vg-membership__link) { color: inherit; }\n.vg-dashboard-view--membership .vg-membership .vg-membership__link { text-decoration: underline; text-underline-offset: 0.2em; }\n.vg-dashboard-view--membership .vg-membership .vg-membership__link:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--focus-offset); }"
+      }
+    },
+    {
+      "id": "vmbttl",
+      "name": "heading",
+      "parent": "vmbrow",
+      "children": [],
+      "settings": {
+        "tag": "h3",
+        "text": "{query_array @key:'title'}"
+      }
+    },
+    {
+      "id": "vmbsta",
+      "name": "text-basic",
+      "parent": "vmbrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'status'}"
+      }
+    },
+    {
+      "id": "vmbdat",
+      "name": "text-basic",
+      "parent": "vmbrow",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "{query_array @key:'dates'}",
+        "_conditions": [
+          [
+            {
+              "id": "vmbdte",
+              "key": "dynamic_data",
+              "dynamic_data": "{query_array @key:'dates'}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vmbhub",
+      "name": "button",
+      "parent": "vgs102",
+      "children": [],
+      "settings": {
+        "text": "My lidvoordele",
+        "link": {
+          "type": "external",
+          "url": "{vg_dashboard_member_area_url}"
+        },
+        "_cssGlobalClasses": [
+          "acss_import_btn--primary"
+        ],
+        "_conditions": [
+          [
+            {
+              "id": "vmbvis",
+              "key": "dynamic_data",
+              "dynamic_data": "{vg_dashboard_member_area_visible}",
+              "compare": "==",
+              "value": "1"
+            },
+            {
+              "id": "vmburl",
+              "key": "dynamic_data",
+              "dynamic_data": "{vg_dashboard_member_area_url}",
+              "compare": "!=",
+              "value": ""
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vmbnav",
+      "name": "button",
+      "parent": "vgs102",
+      "children": [],
+      "settings": {
+        "text": "My subskripsies",
+        "link": {
+          "type": "internal",
+          "postId": "1157"
+        },
+        "_cssGlobalClasses": [
+          "acss_import_btn--primary"
+        ]
+      }
+    },
+    {
+      "id": "vpgvri",
+      "name": "text-basic",
+      "parent": "vgs102",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "Jou program: Vriendinneklub",
+        "_conditions": [
+          [
+            {
+              "id": "cpgvri",
+              "key": "dynamic_data",
+              "dynamic_data": "{vg_dashboard_programme}",
+              "compare": "==",
+              "value": "vriendinneklub"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vpgnet",
+      "name": "text-basic",
+      "parent": "vgs102",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "Jou program: Voelgoednetwerk",
+        "_conditions": [
+          [
+            {
+              "id": "cpgnet",
+              "key": "dynamic_data",
+              "dynamic_data": "{vg_dashboard_programme}",
+              "compare": "==",
+              "value": "voelgoednetwerk"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vpgcom",
+      "name": "text-basic",
+      "parent": "vgs102",
+      "children": [],
+      "settings": {
+        "tag": "p",
+        "text": "Jou programme: Vriendinneklub en Voelgoednetwerk",
+        "_conditions": [
+          [
+            {
+              "id": "cpgcom",
+              "key": "dynamic_data",
+              "dynamic_data": "{vg_dashboard_programme}",
+              "compare": "==",
+              "value": "combined"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+    "1859": {
+        "before_sha256": "f6783bbf5243fc76fcc2d491796d382d12e06957dfcb4e62b695267d5f07f142",
+        "after_sha256": "9ed40dcfc2630ec3337543066bb8a9ce6893e5bcb872c2bdb68c1bdcc710cdcf",
+        "append": [
+            {
+                "id": "vgpe01",
+                "name": "section",
+                "parent": 0,
+                "children": [
+                    "vgpe02"
+                ],
+                "settings": {
+                    "_padding": {
+                        "top": "var(--section-space-s)",
+                        "bottom": "var(--section-space-s)"
+                    },
+                    "_conditions": [
+                        [
+                            {
+                                "id": "vgpect",
+                                "key": "dynamic_data",
+                                "dynamic_data": "{query_results_count:vgpe05}",
+                                "compare": ">",
+                                "value": "0"
+                            }
+                        ]
+                    ]
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe02",
+                "name": "container",
+                "parent": "vgpe01",
+                "children": [
+                    "vgpe03",
+                    "vgpe04"
+                ],
+                "settings": {
+                    "_rowGap": "var(--space-m)"
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe03",
+                "name": "heading",
+                "parent": "vgpe02",
+                "children": [],
+                "settings": {
+                    "tag": "h2",
+                    "text": "Mense wat hiermee verband hou"
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe04",
+                "name": "block",
+                "parent": "vgpe02",
+                "children": [
+                    "vgpe05"
+                ],
+                "settings": {
+                    "tag": "ul",
+                    "_display": "grid",
+                    "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+                    "_gridGap": "var(--grid-gap)",
+                    "_padding": {
+                        "top": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "right": "0"
+                    },
+                    "_margin": {
+                        "top": "0",
+                        "bottom": "0"
+                    },
+                    "_cssCustom": "#brxe-vgpe04 { list-style: none; }"
+                },
+                "label": "Mense wat hiermee verband hou lys"
+            },
+            {
+                "id": "vgpe05",
+                "name": "block",
+                "parent": "vgpe04",
+                "children": [
+                    "vgpe06"
+                ],
+                "settings": {
+                    "tag": "li",
+                    "hasLoop": true,
+                    "query": {
+                        "objectType": "post",
+                        "post_type": [
+                            "person"
+                        ],
+                        "post_status": [
+                            "publish"
+                        ],
+                        "has_password": false,
+                        "posts_per_page": 6,
+                        "orderby": [
+                            "title",
+                            "ID"
+                        ],
+                        "order": [
+                            "ASC",
+                            "ASC"
+                        ],
+                        "disable_query_merge": true,
+                        "tax_query_advanced": [
+                            {
+                                "id": "vgpetx",
+                                "taxonomy": "content_topic",
+                                "field": "term_id",
+                                "terms": "{term_id}",
+                                "operator": "IN",
+                                "include_children": true
+                            },
+                            {
+                                "id": "vgpelc",
+                                "taxonomy": "content_category",
+                                "field": "term_id",
+                                "terms": "46",
+                                "include_children": true,
+                                "operator": "NOT IN"
+                            }
+                        ]
+                    }
+                },
+                "label": "Mense wat hiermee verband hou navraag"
+            },
+            {
+                "id": "vgpe06",
+                "name": "text-link",
+                "parent": "vgpe05",
+                "children": [],
+                "settings": {
+                    "text": "{post_title}",
+                    "link": {
+                        "type": "meta",
+                        "useDynamicData": "{post_url}"
+                    },
+                    "_background": {
+                        "color": {
+                            "raw": "var(--base-ultra-light)"
+                        }
+                    },
+                    "_typography": {
+                        "color": {
+                            "raw": "var(--base-ultra-dark)"
+                        },
+                        "text-decoration": "underline",
+                        "font-weight": "600"
+                    },
+                    "_width": "100%",
+                    "_height": "100%",
+                    "_padding": {
+                        "top": "var(--space-m)",
+                        "bottom": "var(--space-m)",
+                        "left": "var(--space-m)",
+                        "right": "var(--space-m)"
+                    }
+                },
+                "label": "Mense wat hiermee verband hou skakel"
+            }
+        ]
+    },
+    "2541": {
+        "before_sha256": "5f8bf0d67d90268dc21945bdd777ab9cce576e7933986e9783f27856a1e3518e",
+        "after_sha256": "84ab94133c30a782a9ef9adfe93d48f1da8dad8acc1a6ea2c13f855d1673617a",
+        "append": [
+            {
+                "id": "vgpe01",
+                "name": "section",
+                "parent": 0,
+                "children": [
+                    "vgpe02"
+                ],
+                "settings": {
+                    "_padding": {
+                        "top": "var(--section-space-s)",
+                        "bottom": "var(--section-space-s)"
+                    },
+                    "_conditions": [
+                        [
+                            {
+                                "id": "vgpect",
+                                "key": "dynamic_data",
+                                "dynamic_data": "{query_results_count:vgpe05}",
+                                "compare": ">",
+                                "value": "0"
+                            }
+                        ]
+                    ]
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe02",
+                "name": "container",
+                "parent": "vgpe01",
+                "children": [
+                    "vgpe03",
+                    "vgpe04"
+                ],
+                "settings": {
+                    "_rowGap": "var(--space-m)"
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe03",
+                "name": "heading",
+                "parent": "vgpe02",
+                "children": [],
+                "settings": {
+                    "tag": "h2",
+                    "text": "Mense wat hiermee verband hou"
+                },
+                "label": "Mense wat hiermee verband hou"
+            },
+            {
+                "id": "vgpe04",
+                "name": "block",
+                "parent": "vgpe02",
+                "children": [
+                    "vgpe05"
+                ],
+                "settings": {
+                    "tag": "ul",
+                    "_display": "grid",
+                    "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+                    "_gridGap": "var(--grid-gap)",
+                    "_padding": {
+                        "top": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "right": "0"
+                    },
+                    "_margin": {
+                        "top": "0",
+                        "bottom": "0"
+                    },
+                    "_cssCustom": "#brxe-vgpe04 { list-style: none; }"
+                },
+                "label": "Mense wat hiermee verband hou lys"
+            },
+            {
+                "id": "vgpe05",
+                "name": "block",
+                "parent": "vgpe04",
+                "children": [
+                    "vgpe06"
+                ],
+                "settings": {
+                    "tag": "li",
+                    "hasLoop": true,
+                    "query": {
+                        "objectType": "post",
+                        "post_type": [
+                            "person"
+                        ],
+                        "post_status": [
+                            "publish"
+                        ],
+                        "has_password": false,
+                        "posts_per_page": 6,
+                        "orderby": [
+                            "title",
+                            "ID"
+                        ],
+                        "order": [
+                            "ASC",
+                            "ASC"
+                        ],
+                        "disable_query_merge": true,
+                        "tax_query_advanced": [
+                            {
+                                "id": "vgpetx",
+                                "taxonomy": "content_topic",
+                                "field": "term_id",
+                                "terms": "{term_id}",
+                                "operator": "IN",
+                                "include_children": true
+                            },
+                            {
+                                "id": "vgpelc",
+                                "taxonomy": "content_category",
+                                "field": "term_id",
+                                "terms": "46",
+                                "include_children": true,
+                                "operator": "NOT IN"
+                            }
+                        ]
+                    }
+                },
+                "label": "Mense wat hiermee verband hou navraag"
+            },
+            {
+                "id": "vgpe06",
+                "name": "text-link",
+                "parent": "vgpe05",
+                "children": [],
+                "settings": {
+                    "text": "{post_title}",
+                    "link": {
+                        "type": "meta",
+                        "useDynamicData": "{post_url}"
+                    },
+                    "_background": {
+                        "color": {
+                            "raw": "var(--base-ultra-light)"
+                        }
+                    },
+                    "_typography": {
+                        "color": {
+                            "raw": "var(--base-ultra-dark)"
+                        },
+                        "text-decoration": "underline",
+                        "font-weight": "600"
+                    },
+                    "_width": "100%",
+                    "_height": "100%",
+                    "_padding": {
+                        "top": "var(--space-m)",
+                        "bottom": "var(--space-m)",
+                        "left": "var(--space-m)",
+                        "right": "var(--space-m)"
+                    }
+                },
+                "label": "Mense wat hiermee verband hou skakel"
+            }
+        ]
+    },
+    "1734": {
+        "before_sha256": "abbf070cc1e201556a5e63c6cb5dd0ad9a42d3efa9be3e74aa1adff484356ea4",
+        "after_sha256": "d9bc5cdafaed6b23aae639d977a74f0e7ffa80d5c70f133283bf55a9bd540dc6",
+        "append": [
+            {
+                "id": "vgpr01",
+                "name": "section",
+                "parent": 0,
+                "children": [
+                    "vgpr02"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated",
+                    "_conditions": [
+                        [
+                            {
+                                "id": "vgprct",
+                                "key": "dynamic_data",
+                                "dynamic_data": "{post_terms_content_topic:plain}",
+                                "compare": "empty_not",
+                                "value": ""
+                            }
+                        ]
+                    ],
+                    "_cssGlobalClasses": [
+                        "acss_import_section--s"
+                    ]
+                },
+                "label": "Verwante onderwerpe"
+            },
+            {
+                "id": "vgpr02",
+                "name": "container",
+                "parent": "vgpr01",
+                "children": [
+                    "vgpr03",
+                    "vgpr04"
+                ],
+                "settings": {
+                    "_cssClasses": "c-vgrelated__inner"
+                }
+            },
+            {
+                "id": "vgpr03",
+                "name": "heading",
+                "parent": "vgpr02",
+                "children": [],
+                "settings": {
+                    "tag": "h2",
+                    "text": "Verken verwante onderwerpe",
+                    "_cssClasses": "c-vgrelated__title"
+                }
+            },
+            {
+                "id": "vgpr04",
+                "name": "text-basic",
+                "parent": "vgpr02",
+                "children": [],
+                "settings": {
+                    "tag": "p",
+                    "text": "{post_terms_content_topic}",
+                    "_cssClasses": "c-vgrelated__topics"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-broadcast.php",
+  "title": "[ACF] Uitsendings",
+  "description": "ACF form validation misses Quick Edit and scheduled publication. Guard episode relationships and assigned terms, and route podcast series under their own hub.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "acf,bricks",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

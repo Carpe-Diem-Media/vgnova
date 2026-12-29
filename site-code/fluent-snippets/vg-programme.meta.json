@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-programme.php",
+  "title": "[Bricks] Programme en uitgawes",
+  "description": "Bricks does not check programme ancestors or filter withdrawn episode relationships. Check viewer and catalogue access before rendering cards, resolve edition dates and validate FluentCRM template references.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "acf,bricks,programme",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

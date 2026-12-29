@@ -1,0 +1,20 @@
+{
+  "file_name": "vgn86-campaign-form-isolation.php",
+  "title": "[WooCommerce] VGN-86 campaign quantity isolation",
+  "description": "Native simple and variable templates reuse POST quantity across forms even after rejection. Restore only the marked sibling display seed.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "woocommerce,bricks",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

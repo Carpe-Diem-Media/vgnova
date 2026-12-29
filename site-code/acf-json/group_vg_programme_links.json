@@ -1,0 +1,212 @@
+{
+    "key": "group_vg_programme_links",
+    "title": "Program · Inhoud en skakels",
+    "fields": [
+        {
+            "key": "field_vg_programme_summary",
+            "name": "programme_summary",
+            "label": "Program: Kort beskrywing",
+            "type": "textarea",
+            "instructions": "Net vir openbare inligting. Moenie lesinhoud of persoonlike besonderhede hier plaas nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "rows": 3,
+            "maxlength": 300,
+            "new_lines": ""
+        },
+        {
+            "key": "field_vg_programme_topics",
+            "name": "programme_topics",
+            "label": "Program: Onderwerpe",
+            "type": "taxonomy",
+            "instructions": "Kies bestaande onderwerpe.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "taxonomy": "content_topic",
+            "field_type": "multi_select",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 1
+        },
+        {
+            "key": "field_vg_programme_people",
+            "name": "programme_people",
+            "label": "Program: Aanbieders",
+            "type": "relationship",
+            "instructions": "Kies bestaande profiele in Mense.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "person"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "filters": [
+                "search",
+                "post_type"
+            ],
+            "return_format": "id",
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_programme_resources",
+            "name": "programme_resources",
+            "label": "Program: Verwante inhoud",
+            "type": "relationship",
+            "instructions": "Kies bestaande artikels, kursusse, geleenthede of uitsendings.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "post",
+                "mto-course",
+                "tc_events",
+                "uitsending"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "filters": [
+                "search",
+                "post_type"
+            ],
+            "return_format": "id",
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_programme_offers",
+            "name": "programme_offers",
+            "label": "Program: Aanbiedinge",
+            "type": "relationship",
+            "instructions": "Kies produkte in WooCommerce. Pryse en betaling bly in die winkel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "filters": [
+                "search",
+                "post_type"
+            ],
+            "return_format": "id",
+            "bidirectional": 0
+        },
+        {
+            "key": "field_vg_programme_communications",
+            "name": "programme_communications",
+            "label": "Program: E-possjablone",
+            "type": "select",
+            "instructions": "Interne verwysings na FluentCRM. Geen e-pos word gestuur nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "choices": {},
+            "multiple": 1,
+            "ui": 1,
+            "allow_null": 1,
+            "return_format": "value"
+        },
+        {
+            "key": "field_vg_programme_access",
+            "name": "programme_access",
+            "label": "Program: Deelname",
+            "type": "select",
+            "instructions": "Hierdie keuse beskryf deelname. Dit verleen geen toegang nie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "choices": {
+                "free": "Gratis",
+                "paid": "Betaald",
+                "membership": "By lidmaatskap ingesluit"
+            },
+            "return_format": "value",
+            "allow_null": 1,
+            "ui": 1,
+            "multiple": 0
+        },
+        {
+            "key": "field_vg_programme_pace",
+            "name": "programme_pace",
+            "label": "Program: Tempo",
+            "type": "select",
+            "instructions": "Die kursus of ander inhoudsverskaffer beheer vrystelling.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "id": "",
+                "class": ""
+            },
+            "choices": {
+                "scheduled": "Volgens ’n rooster",
+                "self": "Teen jou eie pas"
+            },
+            "return_format": "value",
+            "allow_null": 1,
+            "ui": 1,
+            "multiple": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "vg_programme"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Only for pages in the programme directory. The page hierarchy determines the editorial role.",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797031703
+}

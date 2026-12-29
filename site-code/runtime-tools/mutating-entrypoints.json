@@ -3,19 +3,90 @@
     "scope": "Every tracked PHP file. Runtime entry points, reusable libraries, normal application writers, and test support are classified separately.",
     "entries": [
         {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseRefundAttribution.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-refund-attribution-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/mu-plugins/vg-masteriyo-course-products.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/mu-plugins/vg-masteriyo-course-products/unavailable.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/mu-plugins/tests/course-routes.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/campaign-components/editor-storage.test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/crm/tests/native-sales.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/campaign-form-isolation.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vgn86-campaign-form-isolation.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-account-plans.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-account-plans.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-readers-choice.php",
+            "classification": "explicit_exemption",
+            "reason": "Normal public ballot confirmation is an application write, not an administrative deployment.",
+            "reviewed_scope": "One unique non-autoloaded option per verified local test address and edition. No external mail."
+        },
+        {
+            "path": "site-code/programmes/ballot-test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-broadcast.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-programme.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/programmes/test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/competitions/test.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-competition.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-calendar.php",
+            "classification": "library"
+        },
+        {
             "path": "site-code/bin/check-person-publication-source.php",
             "classification": "library"
         },
         {
             "path": "site-code/bin/check-runtime-mutation-policy.php",
             "classification": "library"
-        },
-        {
-            "path": "site-code/bin/update-fluent-snippet.php",
-            "classification": "mutating",
-            "session_guard_required": true,
-            "guard_function": "vg_runtime_mutation_assert_session",
-            "purpose": "maintenance"
         },
         {
             "path": "site-code/bin/tests/fixtures/ignored/ignored-publication.php",
@@ -30,8 +101,37 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/bin/update-featured-content-snippet.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "maintenance"
+        },
+        {
+            "path": "site-code/bin/update-fluent-snippet.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "maintenance"
+        },
+        {
             "path": "site-code/bin/vgnova-runtime-mutate.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/editorial-dimensions/seed-closed-taxonomy.php",
+            "classification": "library",
+            "mutation_callers": [
+                "site-code/editorial-dimensions/seed-commercial-context-terms.php",
+                "site-code/editorial-dimensions/seed-editorial-format-terms.php"
+            ]
+        },
+        {
+            "path": "site-code/editorial-dimensions/seed-commercial-context-terms.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "seed"
         },
         {
             "path": "site-code/editorial-dimensions/seed-editorial-format-terms.php",
@@ -49,8 +149,40 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/fluent-snippets/10-local-afrikaans-frontend-labels.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/checkout-labels-fixture.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/10-vg-bricks-medewerker-queries.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/2-vg-article-dynamic-tags.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-featured-eligibility.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/featured-eligibility.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/featured-content-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-calendar.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/featured-updater-tests.php",
+            "classification": "test_only"
         },
         {
             "path": "site-code/fluent-snippets/tests/run-source-tests.php",
@@ -136,11 +268,11 @@
             "purpose": "runtime-qa"
         },
         {
-            "path": "site-code/runtime-tests/fixtures/runtime-mutation-parent-death.php",
+            "path": "site-code/runtime-tests/fixtures/fcm-descriptor-coordinator.php",
             "classification": "test_only"
         },
         {
-            "path": "site-code/runtime-tests/fixtures/fcm-descriptor-coordinator.php",
+            "path": "site-code/runtime-tests/fixtures/runtime-mutation-parent-death.php",
             "classification": "test_only"
         },
         {
@@ -199,6 +331,18 @@
             "purpose": "maintenance"
         },
         {
+            "path": "site-code/runtime-tests/tests/run-bricks-tree-writer-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/run-vgn64-reader-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/run-vgn86-recovery-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/runtime-tests/tests/run-event-consumer-6c-qa-tests.php",
             "classification": "test_only"
         },
@@ -235,6 +379,26 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/runtime-tests/synthetic-request-containment.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/run-synthetic-request-containment-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tests/tests/vgn81-native-verification-source-probe.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/runtime-tools/bricks-tree-writer.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/runtime-tools/platform-core-deployment-health.php",
+            "classification": "read_only"
+        },
+        {
             "path": "site-code/runtime-tools/runtime-mutation-core.php",
             "classification": "library"
         },
@@ -247,10 +411,6 @@
             "classification": "library"
         },
         {
-            "path": "site-code/runtime-tools/platform-core-deployment-health.php",
-            "classification": "read_only"
-        },
-        {
             "path": "site-code/runtime-tools/runtime-mutation-exec.php",
             "classification": "library"
         },
@@ -259,8 +419,73 @@
             "classification": "library"
         },
         {
-            "path": "site-code/voelgoed-platform-core/includes/Runtime/RuntimeMutationSession.php",
+            "path": "site-code/runtime-tools/vgn61-membership-prices.php",
+            "classification": "read_only"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn61-membership-tiers.php",
+            "classification": "read_only"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn62-learning.php",
+            "classification": "read_only"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn64-reader.php",
+            "classification": "read_only"
+        },
+        {
+            "path": "site-code/runtime-tools/vgn86-recovery.php",
             "classification": "library"
+        },
+        {
+            "path": "site-code/runtime-tools/restore-vgn86-template124.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "maintenance"
+        },
+        {
+            "path": "site-code/runtime-tools/write-bricks-tree.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "maintenance"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventEditorRelatedRecordsAdmin.php",
+            "classification": "read_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationAdmin.php",
+            "classification": "explicit_exemption",
+            "reason": "Normal WordPress event editor callbacks remain outside administrative runtime coordination.",
+            "reviewed_scope": "ACF save and post update hooks that validate or synchronize Event Participation admin edits."
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationBricks.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationPairLock.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationRepository.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationService.php",
+            "classification": "explicit_exemption",
+            "reason": "EventParticipationService is an ordinary application domain writer.",
+            "reviewed_scope": "Runtime service calls that create or retire one Event Participation under its existing pair lock."
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Event/EventRoleSeeder.php",
+            "classification": "mutating",
+            "session_guard_required": true,
+            "guard_function": "vg_runtime_mutation_assert_session",
+            "purpose": "seed"
         },
         {
             "path": "site-code/voelgoed-platform-core/includes/JourneyIntent/JourneyIntentBricks.php",
@@ -293,37 +518,6 @@
         {
             "path": "site-code/voelgoed-platform-core/includes/Person/PersonRelatedContentFields.php",
             "classification": "library"
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationAdmin.php",
-            "classification": "explicit_exemption",
-            "reason": "Normal WordPress event editor callbacks remain outside administrative runtime coordination.",
-            "reviewed_scope": "ACF save and post update hooks that validate or synchronize Event Participation admin edits."
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationBricks.php",
-            "classification": "library"
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationPairLock.php",
-            "classification": "library"
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationRepository.php",
-            "classification": "library"
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventParticipationService.php",
-            "classification": "explicit_exemption",
-            "reason": "EventParticipationService is an ordinary application domain writer.",
-            "reviewed_scope": "Runtime service calls that create or retire one Event Participation under its existing pair lock."
-        },
-        {
-            "path": "site-code/voelgoed-platform-core/includes/Event/EventRoleSeeder.php",
-            "classification": "mutating",
-            "session_guard_required": true,
-            "guard_function": "vg_runtime_mutation_assert_session",
-            "purpose": "seed"
         },
         {
             "path": "site-code/voelgoed-platform-core/includes/Product/PersonProductsBricks.php",
@@ -362,6 +556,16 @@
             "classification": "library"
         },
         {
+            "path": "site-code/voelgoed-platform-core/includes/Product/ProductTabConditions.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Product/ProductReaderFormat.php",
+            "classification": "explicit_exemption",
+            "reason": "Ordinary WooCommerce product editor integration.",
+            "reviewed_scope": "Saves one ACF reader format on the variation validated by WooCommerce."
+        },
+        {
             "path": "site-code/voelgoed-platform-core/includes/Product/ProductRoleSeeder.php",
             "classification": "mutating",
             "session_guard_required": true,
@@ -374,6 +578,14 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/includes/Product/ProductSourceEventBricks.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Runtime/RuntimeMutationSession.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Taxonomy/CommercialContext.php",
             "classification": "library"
         },
         {
@@ -390,15 +602,15 @@
             "reviewed_scope": "ACF save hooks that write editor-selected content_topic relationships and Primary Topic metadata."
         },
         {
-            "path": "site-code/voelgoed-platform-core/includes/Taxonomy/ContentTopicWooCompatibility.php",
-            "classification": "library"
-        },
-        {
             "path": "site-code/voelgoed-platform-core/includes/Taxonomy/ContentTopicTaxonomy.php",
             "classification": "mutating",
             "session_guard_required": true,
             "guard_function": "vg_runtime_mutation_assert_session",
             "purpose": "seed"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/includes/Taxonomy/ContentTopicWooCompatibility.php",
+            "classification": "library"
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/ContentTopicMigrationTest.php",
@@ -410,6 +622,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/ContentTopicTaxonomyTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/EventEditorRelatedRecordsAdminTest.php",
             "classification": "test_only"
         },
         {
@@ -509,11 +725,15 @@
             "classification": "test_only"
         },
         {
-            "path": "site-code/voelgoed-platform-core/tests/run-content-topic-woo-tests.php",
+            "path": "site-code/voelgoed-platform-core/tests/run-commercial-context-tests.php",
             "classification": "test_only"
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/run-content-topic-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-content-topic-woo-tests.php",
             "classification": "test_only"
         },
         {
@@ -542,6 +762,14 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/run-product-people-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-product-reader-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-product-tab-conditions-tests.php",
             "classification": "test_only"
         },
         {
@@ -613,12 +841,36 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserAssignmentAdministration.php",
+            "classification": "explicit_exemption",
+            "reason": "Unwired application service for explicitly authorised organiser assignment administration.",
+            "reviewed_scope": "Native user metadata writes require named administrator, object scope, database/journal locks and durable intent; no runtime entrypoint or grant is registered."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserAuditJournal.php",
+            "classification": "explicit_exemption",
+            "reason": "Unwired application audit library uses only a preprovisioned private site journal.",
+            "reviewed_scope": "Structured appends under the exclusive file lock from coordinated assignment and report operations; no provisioning entrypoint."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Services/OrganiserReportAccess.php",
+            "classification": "library"
+        },
+        {
             "path": "voelgoed-platform-core/includes/Services/SubscriptionService.php",
             "classification": "library"
         },
         {
             "path": "voelgoed-platform-core/includes/Services/TicketService.php",
             "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Services/CourseGrantResolver.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/services/CourseGrantResolverTest.php",
+            "classification": "test_only"
         },
         {
             "path": "voelgoed-platform-core/tests/bootstrap.php",
@@ -633,7 +885,23 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/tests/dashboard/OrderTestIsolationTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/dashboard/CheckoutAccountRequirementTest.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/dashboard/DashboardRoutesTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/dashboard/GuestOrderBulkLinkGuardTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/dashboard/MasteriyoGuestOrderGuardTest.php",
             "classification": "test_only"
         },
         {
@@ -642,6 +910,10 @@
         },
         {
             "path": "voelgoed-platform-core/tests/performance/CachePolicyTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/portable-plan-rows.php",
             "classification": "test_only"
         },
         {
@@ -665,6 +937,14 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/tests/services/OrganiserAssignmentTest.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/tests/services/OrganiserReportAccessTest.php",
+            "classification": "test_only"
+        },
+        {
             "path": "voelgoed-platform-core/tests/services/SubscriptionServiceTest.php",
             "classification": "test_only"
         },
@@ -675,6 +955,140 @@
         {
             "path": "voelgoed-platform-core/voelgoed-platform-core.php",
             "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackAttempt.php",
+            "classification": "explicit_exemption",
+            "reason": "WooCommerce checkout and payment confirmation are ordinary application-domain requests.",
+            "reviewed_scope": "Write the protected Paystack attempt history only through Woo order CRUD under the native order lock. No administrative entry point."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackGateway.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackOrderStore.php",
+            "classification": "explicit_exemption",
+            "reason": "WooCommerce invokes the order store through its native order CRUD lifecycle. The store exposes no standalone administrative command.",
+            "reviewed_scope": "Preserve WooCommerce HPOS cleanup on permanent deletion of the supplied order only. Delete the synchronized post when sync is enabled or use WooCommerce's deferred deletion helper when disabled. Existing payment metadata guards remain in force."
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-gateway-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-paystack-native.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-paystack-integrity-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseCheckout.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-installed-bundle.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-fulfilment-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-installed-webhook.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-release-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseRefundLock.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptRelease.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFulfilment.php",
+            "classification": "explicit_exemption",
+            "reason": "Woo order events and WordPress cron are application-domain writers under PE-007.",
+            "reviewed_scope": "Queue a protected paid order from its payment event or Woo order action. The anonymous worker invokes first-course activation and receipt release under the order and refund locks. No administrative script or deployment."
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseFirstActivation.php",
+            "classification": "library"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseLessonAccess.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-lesson-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/course-first-activation-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CoursePaidEvidence.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-paid-evidence-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseEnrollmentGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-enrollment-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/CourseReceiptGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-course-receipt-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/3-shortcode-voelgoed-vennoot-block.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/vennoot-privacy.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-category-filters.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/vg-local-public-search.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/fluent-snippets/tests/local-public-search.php",
+            "classification": "test_only"
         }
     ],
     "external_mutators": [

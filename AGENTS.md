@@ -2,7 +2,7 @@
 
 > **Project:** Voelgoed Platform Consolidation  
 > **Agent Scope:** AI assistants and automated tooling working within this codebase  
-> **Last Updated:** November 2026
+> **Last Updated:** December 2026
 
 ---
 
@@ -18,6 +18,36 @@ This LocalWP site is for development and staging, not production. The owner desc
 
 The Git repository is canonical for source-controlled architecture and code. The local WordPress installation is derived runtime state and may also contain database-managed content and configuration. Inspect the runtime before describing live state; do not treat runtime-only edits as source-controlled architecture.
 
+## Mandatory product vision and foundation authorities
+
+**MANDATORY for every VG Nova agent, implementation session, planning task and independent review.**
+
+Before starting work, orient yourself against the current product vision, cumulative business requirements, existing foundation evidence and the active Plane work item. Do not develop isolated features without understanding how they support the consolidated Voelgoed platform.
+
+### Required entry points
+
+| Authority | Current merged reference | Purpose |
+|---|---|---|
+| Target product vision | [VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md](docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_TARGET_PRODUCT_VISION_v0.1.0.md)) | Owner end goals VISION-01–17, cross-domain journeys, proposed acceptance and dated current-state alignment. |
+| Business requirements | [VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.16.md](docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.16.md) ([GitHub](https://github.com/Carpe-Diem-Media/vgnova/blob/main/docs/architecture/business-discovery/VGNOVA_BUSINESS_GRILLING_REQUIREMENTS_REGISTER_v0.2.16.md)) | Cumulative owner-confirmed requirements, decision history, unresolved questions and verification obligations. |
+| Current-state reconciliation | [VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_RECONCILIATION_REGISTER_v0.1.10.md) | Existing component inventory, evidence, contradictions, gaps and requirement-level alignment. |
+| Execution roadmap | [VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md](docs/architecture/foundation-reconciliation/VGNOVA_FOUNDATION_EXECUTION_REGISTER_v0.1.0.md) | Development sequence, work-package boundaries, dependencies and acceptance gates. |
+| Technical evaluation | [00_MASTER_EVALUATION_v0.1.0.md](docs/evaluation/00_MASTER_EVALUATION_v0.1.0.md) | Historical technical baseline; consult the relevant domain reports and parent review corrections under `docs/evaluation/`. |
+| Live project tracking | [Plane VGN-56](https://app.plane.so/symphony-development/browse/VGN-56) and the applicable work item | Current operational state, decisions, blockers, dependencies and execution evidence. |
+
+### Mandatory agent workflow
+
+- Read the Target Product Vision at the start of each new task or session. Identify the relevant VISION and business requirement IDs, then read the applicable sections of the cumulative Business Requirements Register, including unresolved decisions and amendments. For cross-domain tasks, cover every affected domain.
+- Resolve the current applicable merged document versions from the repository before relying on these pinned entry points. Check for explicit successors, amendments and current Plane decisions; a newer filename or an open PR alone does not establish authority. Preserve historical versions and update these references in the same reviewed documentation change whenever a successor becomes the active authority.
+- Use the Foundation Reconciliation Register and relevant evaluation evidence to determine what is already built, configured, verified or missing. Refresh only material evidence within the current authorized scope; do not restart the comprehensive audit, business grilling or roadmap.
+- Use the Foundation Execution Register and live Plane dependencies to select the smallest justified next slice. In plans, PR descriptions, reviews and completion reports, identify the relevant requirements, vision IDs where applicable, Plane item, evidence baseline and acceptance obligations. If no vision ID directly applies, state the governing requirement or technical authority instead.
+- Prefer existing WordPress, Bricks, ACF and specialist plugin capabilities before additional maintained plugins or custom code. Distinguish KEEP, CONFIGURE, CORRECT, INTEGRATE, CREATE, VERIFY, DECIDE and DEFER. A missing test does not establish a missing implementation.
+- Treat source merged, runtime applied, behavior verified, business approved, migration ready and launch ready as distinct evidence states. Dated observations remain dated until refreshed. Never infer runtime success from a merged document or an installed plugin.
+- The Business Requirements Register governs owner-confirmed business scope; the Target Product Vision is its companion, not an independent or competing authority. Proposed technical designs and unresolved policies in either document do not authorize implementation. Detailed approved engineering contracts, explicit amendments, repository governance and task-specific authorization remain binding. Escalate material conflicts rather than silently choosing an authority or changing schema.
+- The current shared semantic taxonomy is `content_topic`; the owner's functional reference to `content_category` does not authorize a second semantic taxonomy, rename or legacy retirement. Preserve existing provider ownership and approved relationship direction.
+- Work on the existing registered LocalWP staging site only. Do not create another staging installation. Defer comprehensive security auditing and broad hardening to F-00 / VGN-71 before foundation acceptance, bulk migration and launch; maintain minimum scope-specific authorization, privacy, integrity, containment and rollback requirements throughout.
+- These documents do not grant permission to mutate runtime, implement unapproved policy, merge, deploy, migrate data or retire legacy components. Keep the independent Master Gate and exact-diff/CI review requirements intact.
+
 ## PHP platform contract
 
 VG Nova is a controlled custom platform.
@@ -30,7 +60,10 @@ Do not weaken production code, add compatibility branches, or preserve PHP
 8.0–8.4 support unless a separately approved concrete deployment requirement
 requires it.
 
-Use the Bricks MCP for Bricks Builder and frontend work on the local Voelgoed site. Its endpoint is `http://localhost:10039/wp-json/mcp/mcp-adapter-default-server`. Do not use the Novamira MCP endpoint for that work. Some abilities on the Bricks endpoint may retain a `novamira/` name prefix; invoke them through the Bricks MCP. Use Novamira MCP for other WordPress runtime tasks. Use WP-CLI or the local shell for read-only verification and as a fallback. Direct SQL writes are exceptional and require a documented reason and explicit task scope.
+- `Voelgoed-Local-Novamira-Development` is the MCP server for WordPress development and runtime work on the local site. Endpoint `http://localhost:10039/wp-json/mcp/novamira`.
+- `Voelgoed-Local-Bricks-Frontend` is the MCP server for frontend work only, including Bricks Builder inspection and changes. Endpoint `http://localhost:10039/wp-json/mcp/mcp-adapter-default-server`. Call frontend abilities through this server even when their names start with `novamira/`.
+
+Use WP-CLI or the local shell for read-only verification and as a fallback. Direct SQL writes are exceptional and require a documented reason and explicit task scope.
 
 Local runtime references:
 
@@ -39,8 +72,6 @@ Local runtime references:
 - SQL directory: `/home/jcschoeman96/Local Sites/voelgoed-novamira/app/sql/`
 
 ## Rules
-- For Bricks Builder and frontend inspection or changes, use the Bricks MCP at `/wp-json/mcp/mcp-adapter-default-server` on `localhost:10039`.
-- For other WordPress runtime inspection or changes, prefer Novamira MCP.
 - Inspect before editing: understand templates, components, globals, variables, and dynamic data first.
 - Treat this site as staging only; avoid destructive actions unless explicitly approved.
 - Prefer Bricks-native controls over custom PHP, JS, or CSS when possible.
@@ -101,6 +132,13 @@ Before proposing or implementing custom functionality, the agent MUST first inve
 
 Custom subsystems are the **last option**, not the first.
 
+If WordPress and the installed plugins cannot meet the requirement through
+configuration, evaluate suitable maintained plugins before adding custom code.
+Retain existing reviewed custom code when it reliably meets the requirements
+and is straightforward to maintain. Add custom integration only for a
+demonstrated capability gap, using the smallest change that preserves the
+required behavior.
+
 The required order is:
 
 ```text
@@ -113,6 +151,8 @@ ACF fields / Options / relationships
 Bricks dynamic data / Query Loop
       ↓
 Existing plugin APIs
+      ↓
+Evaluate suitable maintained plugins
       ↓
 Small integration adapter
       ↓
@@ -969,8 +1009,16 @@ $bio = get_field('medewerker_kort_bio', get_the_ID());
 - Build reusable elements as **Template Parts**
 - Use `data-*` attributes for JavaScript hooks — never target ACSS or BEM classes with JS
 
+### Mandatory Automatic.css (ACSS) rule
+
+Every new or changed visitor-facing layout, page, template, section and reusable component must use the site's active ACSS design system. This includes imported Frames layouts, navigation, empty states, forms and project styling around plugin output.
+
+- Use ACSS for colours, typography, spacing, gutters, content widths, grid gaps, borders, radii, shadows and focus styles. Check the installed version and generated stylesheet before using a variable or utility. Never reference a disabled or missing import.
+- Reuse ACSS defaults and existing Bricks theme styles, components and global classes. Prefer active ACSS utilities for standard patterns. Use native Bricks controls with ACSS variables for local choices. Inherited styling counts when it governs the rendered element. Do not add unused classes or repeat defaults to satisfy a scan.
+- Keep shared values in ACSS. Express design variations relative to its scale. Do not hardcode a replacement palette, spacing scale or type scale in page CSS. Use custom CSS only for behaviour or layout that the native controls cannot express. Preserve necessary structural dimensions, accessible target sizes and provider-owned internals. Record the reason for any design exception.
+- Before handoff, check saved references and rendered output at desktop and mobile widths. Test a relevant ACSS variable in browser memory, restore it and confirm the intended consumer responds. Check contrast, keyboard focus, overflow and affected interactive states. Report inaccessible states and unresolved references explicitly.
+
 ### CSS
-- **ACSS utilities first** (`p-m`, `bg-base`, `text-dark`, etc.)
 - **BEM naming** for custom classes: `.card`, `.card__title`, `.card--featured`
 - **`data-attributes`** for state-driven styles: `[data-card-type="event"]`
 - Never use `!important` unless overriding a third-party plugin with no other option

@@ -1,6 +1,6 @@
 --- a/voelgoed-platform-core.php
 +++ b/voelgoed-platform-core.php
-@@ -25,0 +26,28 @@
+@@ -25,0 +26,32 @@
 +    'includes/Runtime/RuntimeMutationSession.php',
 +    'includes/JourneyIntent/JourneyIntentCookie.php',
 +    'includes/JourneyIntent/JourneyIntentLock.php',
@@ -12,13 +12,16 @@
 +    'includes/Taxonomy/ContentTopicWooCompatibility.php',
 +    'includes/Taxonomy/ContentTopicMigration.php',
 +    'includes/Taxonomy/ContentTopicRoles.php',
++    'includes/Taxonomy/CommercialContext.php',
 +    'includes/Event/EventParticipationRepository.php',
 +    'includes/Event/EventParticipationPairLock.php',
 +    'includes/Event/EventParticipationService.php',
 +    'includes/Event/EventParticipationAdmin.php',
++    'includes/Event/EventEditorRelatedRecordsAdmin.php',
 +    'includes/Event/EventRoleSeeder.php',
 +    'includes/Event/EventParticipationBricks.php',
 +    'includes/Product/ProductRoleVocabulary.php',
++    'includes/Product/ProductReaderFormat.php',
 +    'includes/Product/ProductPeopleFields.php',
 +    'includes/Product/ProductContributionRepository.php',
 +    'includes/Product/ProductContributionPairLock.php',
@@ -28,37 +31,46 @@
 +    'includes/Product/ProductPeopleResolver.php',
 +    'includes/Product/ProductPeopleBricks.php',
 +    'includes/Product/ProductSourceEventBricks.php',
++    'includes/Product/ProductTabConditions.php',
 +    'includes/Product/PersonProductsBricks.php',
 --- a/includes/Plugin.php
 +++ b/includes/Plugin.php
-@@ -12,0 +13,15 @@
+@@ -12,0 +13,19 @@
 +use Voelgoed\PlatformCore\JourneyIntent\JourneyIntentBricks;
 +use Voelgoed\PlatformCore\Taxonomy\ContentTopicTaxonomy;
 +use Voelgoed\PlatformCore\Taxonomy\ContentTopicWooCompatibility;
 +use Voelgoed\PlatformCore\Taxonomy\ContentTopicMigration;
 +use Voelgoed\PlatformCore\Taxonomy\ContentTopicRoles;
++use Voelgoed\PlatformCore\Taxonomy\CommercialContext;
 +use Voelgoed\PlatformCore\Event\EventParticipationAdmin;
++use Voelgoed\PlatformCore\Event\EventEditorRelatedRecordsAdmin;
 +use Voelgoed\PlatformCore\Event\EventRoleSeeder;
 +use Voelgoed\PlatformCore\Event\EventParticipationBricks;
++use Voelgoed\PlatformCore\Product\ProductReaderFormat;
 +use Voelgoed\PlatformCore\Product\ProductPeopleFields;
 +use Voelgoed\PlatformCore\Product\ProductPeopleBricks;
 +use Voelgoed\PlatformCore\Product\ProductSourceEventBricks;
++use Voelgoed\PlatformCore\Product\ProductTabConditions;
 +use Voelgoed\PlatformCore\Product\ProductContributionAdmin;
 +use Voelgoed\PlatformCore\Product\ProductRoleSeeder;
 +use Voelgoed\PlatformCore\Product\PersonProductsBricks;
 +use Voelgoed\PlatformCore\Person\PersonRelatedContentFields;
-@@ -47,0 +62,15 @@
+@@ -47,0 +66,19 @@
 +        $this->register_component('journey_intent_bricks', JourneyIntentBricks::class);
 +        $this->register_component('content_topic_taxonomy', ContentTopicTaxonomy::class);
 +        $this->register_component('content_topic_woo_compatibility', ContentTopicWooCompatibility::class);
 +        $this->register_component('content_topic_migration', ContentTopicMigration::class);
 +        $this->register_component('content_topic_roles', ContentTopicRoles::class);
++        $this->register_component('commercial_context', CommercialContext::class);
 +        $this->register_component('event_participation_admin', EventParticipationAdmin::class);
++        $this->register_component('event_editor_related_records_admin', EventEditorRelatedRecordsAdmin::class);
 +        $this->register_component('event_role_seeder', EventRoleSeeder::class);
 +        $this->register_component('event_participation_bricks', EventParticipationBricks::class);
++        $this->register_component('product_reader_format', ProductReaderFormat::class);
 +        $this->register_component('product_people_fields', ProductPeopleFields::class);
 +        $this->register_component('product_people_bricks', ProductPeopleBricks::class);
 +        $this->register_component('product_source_event_bricks', ProductSourceEventBricks::class);
++        $this->register_component('product_tab_conditions', ProductTabConditions::class);
 +        $this->register_component('product_contribution_admin', ProductContributionAdmin::class);
 +        $this->register_component('product_role_seeder', ProductRoleSeeder::class);
 +        $this->register_component('person_products_bricks', PersonProductsBricks::class);
