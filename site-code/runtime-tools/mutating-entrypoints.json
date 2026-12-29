@@ -15,6 +15,10 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/crm/tests/native-sales.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/tests/campaign-form-isolation.php",
             "classification": "test_only"
         },
