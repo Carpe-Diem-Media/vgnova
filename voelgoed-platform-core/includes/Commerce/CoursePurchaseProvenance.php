@@ -30,7 +30,7 @@ final class CoursePurchaseProvenance
         }
         if ($parent->get_id() !== $productId
             || $item->get_id() !== ($variationId ?: $productId)
-            || ($variationId > 0 && ($item->get_type() !== 'variation' || $item->get_parent_id('edit') !== $productId))) {
+            || ($variationId > 0 && $item->get_parent_id('edit') !== $productId)) {
             throw new DomainException('Invalid Woo product identity.');
         }
         $key = '_vgpc_course_terms_v1';

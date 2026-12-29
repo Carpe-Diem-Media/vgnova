@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-local-account-plans.php",
+  "title": "[Local] My Voelgoed lidmaatskap en subskripsies",
+  "description": "Native account shortcodes include provider-specific tables and actions. Supply only current-user dashboard display fields and subscription detail links to the two protected Bricks loops.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "local,pmpro,subscriptions",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

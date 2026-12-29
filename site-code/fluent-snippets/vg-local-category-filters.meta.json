@@ -1,0 +1,20 @@
+{
+  "file_name": "vg-local-category-filters.php",
+  "title": "[Local] Two-level category filters",
+  "description": "Bricks and WordPress list the entire hierarchy in one select. Show primary choices first, then direct children, keeping the native filter value, counts and URLs. Bricks clears the entire branch on Soek and the calendar. Allow clearing just the narrower selection. The course and shop GET forms have no Bricks filter registry, so link to the same form action without the selected filter.",
+  "type": "PHP",
+  "status": "draft",
+  "run_at": "all",
+  "condition": {
+    "status": "no",
+    "run_if": "assertive",
+    "items": [
+      []
+    ]
+  },
+  "tags": "bricks,discovery",
+  "group": "Voelgoed",
+  "priority": 10,
+  "load_as_file": "",
+  "load_in_block_editor": ""
+}

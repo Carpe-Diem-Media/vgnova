@@ -1,0 +1,15 @@
+{
+  "id": "vgupsl",
+  "name": "product-upsells",
+  "parent": 0,
+  "children": [],
+  "settings": {
+    "type": "upsells",
+    "headingText": "Jy stel dalk ook hierin belang…",
+    "columns": 3,
+    "columns:mobile_landscape": 1,
+    "_width": "calc(100% - 2 * var(--gutter))",
+    "_widthMax": "var(--content-width)",
+    "_margin": { "left": "auto", "right": "auto" }
+  }
+}

@@ -23,6 +23,8 @@
                 $children = $item['innerBlocks'] ?? [];
                 switch ($item['blockName']) {
                     case 'core/group':
+                    case 'core/columns':
+                    case 'core/column':
                         if (!$walk($children, $parent)) {
                             return false;
                         }

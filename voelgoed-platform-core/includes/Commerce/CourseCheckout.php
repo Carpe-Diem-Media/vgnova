@@ -33,14 +33,21 @@ final class CourseCheckout
         add_filter('rest_request_after_callbacks', [self::class, 'restComplete'], PHP_INT_MAX, 3);
     }
 
-    private static function pendingOrder(int $id): bool
+    private static function pendingOrder(int $id, bool $matchCart = false): bool
     {
         if ($id <= 0) {
             return false;
         }
+        if ($matchCart) {
+            $order = wc_get_order($id);
+            if (!$order instanceof WC_Order || !$order->has_cart_hash(WC()->cart->get_cart_hash())) {
+                return false;
+            }
+        }
         PaystackAttempt::require(OrderController::lock_order($id, 0));
         $order = wc_get_order($id);
-        if (!$order instanceof WC_Order || !$order->has_status(['pending', 'failed'])) {
+        if (!$order instanceof WC_Order || !$order->has_status(['pending', 'failed'])
+            || ($matchCart && !$order->has_cart_hash(WC()->cart->get_cart_hash()))) {
             return false;
         }
         $order->read_meta_data(true);
@@ -52,7 +59,7 @@ final class CourseCheckout
     private static function checkSession(): void
     {
         foreach (['order_awaiting_payment', 'store_api_draft_order'] as $key) {
-            if (self::pendingOrder((int) (WC()->session?->get($key) ?? 0))) {
+            if (self::pendingOrder((int) (WC()->session?->get($key) ?? 0), true)) {
                 throw new DomainException(self::MESSAGE);
             }
         }
@@ -65,9 +72,26 @@ final class CourseCheckout
         }
         try {
             self::checkSession();
-            self::$initialUser = get_current_user_id();
+            self::capturePurchaser();
         } catch (DomainException $e) {
             $errors->add('vgpc_course_checkout', self::MESSAGE);
+        }
+    }
+
+    private static function capturePurchaser(): void
+    {
+        self::$initialUser = get_current_user_id();
+        if (self::$initialUser === 0) {
+            add_action('woocommerce_created_customer', [self::class, 'inlineCustomer']);
+        }
+    }
+
+    public static function inlineCustomer(int $customerId): void
+    {
+        // Woo creates the account after checkout starts. Capture still checks the
+        // authenticated user and the persisted order owner before issuance.
+        if (self::$initialUser === 0 && $customerId > 0) {
+            self::$initialUser = $customerId;
         }
     }
 
@@ -107,7 +131,7 @@ final class CourseCheckout
         try {
             self::checkSession();
             self::$blockSubmit = true;
-            self::$initialUser = get_current_user_id();
+            self::capturePurchaser();
         } catch (DomainException $e) {
             throw new RouteException('vgpc_course_checkout', self::MESSAGE, 409);
         }
@@ -118,6 +142,9 @@ final class CourseCheckout
         if (!self::$blockSubmit) {
             return;
         }
+        // Draft selection is complete. The gateway checks needs_payment() again
+        // after saving its new reference, before the protected attempt exists.
+        self::$readingDraft = false;
         try {
             self::captureSubmitted($order->get_id());
         } catch (\InvalidArgumentException|DomainException $e) {
@@ -169,6 +196,16 @@ final class CourseCheckout
             self::$candidate = null;
         }
         return $context;
+    }
+
+    /** Only this request's authenticated submission can hold a pre-issuance receipt. */
+    public static function pendingReceiptEvidence(int $orderId): array
+    {
+        $pending = self::$active ?? self::$candidate;
+        if ($pending === null || $pending['snapshot']['order'] !== $orderId || $pending['previous'] !== []) {
+            return [];
+        }
+        return ['snapshot' => $pending['snapshot'], 'course_lines' => $pending['course_lines']];
     }
 
     public static function endIssuance(): void
@@ -272,7 +309,7 @@ final class CourseCheckout
     {
         if (self::$readingDraft && $payable && $order->get_id() === (int) WC()->session?->get('store_api_draft_order')) {
             try {
-                if (self::pendingOrder($order->get_id())) {
+                if (self::pendingOrder($order->get_id(), true)) {
                     throw new DomainException(self::MESSAGE);
                 }
             } catch (DomainException|\InvalidArgumentException $e) {
@@ -290,7 +327,7 @@ final class CourseCheckout
         }
         if ($callback[0] instanceof \Automattic\WooCommerce\StoreApi\Routes\V1\Checkout
             && strcasecmp($request->get_route(), '/wc/store/v1/checkout') === 0) {
-            self::$readingDraft = in_array($request->get_method(), ['GET', 'HEAD', 'PUT', 'PATCH'], true);
+            self::$readingDraft = in_array($request->get_method(), ['GET', 'HEAD', 'PUT', 'PATCH', 'POST'], true);
             return $result;
         }
         if ($request->get_method() !== 'POST' || !preg_match('~^/wc/store/v1/checkout/[0-9]+$~iD', $request->get_route())
@@ -335,6 +372,9 @@ final class CourseCheckout
         }
         if ($lines === []) {
             return null;
+        }
+        if (defined('VGPC_PAID_COURSE_FULFILMENT') && VGPC_PAID_COURSE_FULFILMENT === true) {
+            CourseFulfilment::requireReady();
         }
         return ['snapshot' => PaystackAttempt::snapshot($order, $merchant, $domain),
             'previous' => $previous, 'course_lines' => $lines];

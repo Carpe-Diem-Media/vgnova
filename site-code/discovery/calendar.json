@@ -1,0 +1,214 @@
+{
+  "template": 2565,
+  "beforeSha256": "56aa67212656599f8b33b6bbe27e37111bbe31e3e1dc23172e2feafae2a6ba03",
+  "children": {
+    "evhead": [
+      "evtitl",
+      "evdesc",
+      "evtool",
+      "evactv",
+      "evstat"
+    ]
+  },
+  "parents": {
+    "evfilt": "evtool"
+  },
+  "settings": {
+    "evarrw": {
+      "text": "Meer oor die geleentheid",
+      "link": {
+        "type": "external",
+        "url": "{post_url}"
+      },
+      "_cssClasses": "c-vgcalendar__link",
+      "_attributes": [
+        {"id": "evname", "name": "aria-label", "value": "Meer oor die geleentheid: {post_title}"}
+      ]
+    },
+    "evdesc": {
+      "text": "Kies datums, die soort geleentheid en ’n dorp of stad. Datums en tye is in Suid-Afrikaanse tyd."
+    },
+    "evloop": {
+      "query": {
+        "objectType": "post",
+        "post_type": [
+          "tc_events"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "posts_per_page": "-1",
+        "meta_key": "event_date_time",
+        "orderby": [
+          "meta_value",
+          "ID"
+        ],
+        "order": [
+          "ASC",
+          "ASC"
+        ],
+        "meta_query": [
+          {
+            "id": "evdate",
+            "key": "event_date_time",
+            "value": "{current_wp_date:Y-m-d H:i}",
+            "compare": ">=",
+            "type": "DATETIME"
+          }
+        ],
+        "disable_query_merge": true,
+        "no_results_text": "Geen geleenthede pas by jou keuse nie. Verander die filters of kies Herstel alles.",
+        "has_password": false
+      }
+    }
+  },
+  "append": [
+    {
+      "id": "evstat",
+      "name": "query-results-summary",
+      "parent": "evhead",
+      "children": [],
+      "label": "Aantal geleenthede",
+      "settings": {
+        "queryId": "evloop",
+        "noResultsText": "0 geleenthede",
+        "oneResultText": "1 geleentheid",
+        "statsFormat": "%total% geleenthede",
+        "_attributes": [
+          {"id": "evsta1", "name": "role", "value": "status"}
+        ]
+      }
+    },
+    {
+      "id": "evactv",
+      "name": "filter-active-filters",
+      "parent": "evhead",
+      "children": [],
+      "label": "Aktiewe filters",
+      "settings": {
+        "filterQueryId": "evloop",
+        "excludeIds": "evsort",
+        "_cssClasses": "vg-catalogue__active",
+        "_attributes": [
+          {"id": "evact1", "name": "aria-label", "value": "Aktiewe filters"},
+          {"id": "evact2", "name": "data-vg-active", "value": "1"}
+        ]
+      }
+    },
+    {
+      "id": "evtool",
+      "parent": "evhead",
+      "children": [
+        "evfilt",
+        "evkind",
+        "evarea",
+        "evsort",
+        "evback"
+      ],
+      "name": "block",
+      "label": "Kalenderfilters",
+      "settings": {
+        "_cssCustom": "#brxe-evtool {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--space-s);padding:var(--space-m);background:var(--base-ultra-light);color:var(--base-ultra-dark)} #brxe-evtool :is(select,input,button) {min-width:0;width:100%;max-width:100%;padding:var(--space-xs);border:var(--border-width) solid currentColor;color:var(--base-ultra-dark);background:var(--white)} #brxe-evtool input::placeholder {color:inherit;opacity:1} #brxe-evtool button {background:var(--base-ultra-dark);color:var(--base-ultra-light)} #brxe-evtool :focus-visible {outline:var(--focus-width) solid var(--base-ultra-dark);outline-offset:var(--focus-offset)} #brxe-evtool select:not(:has(option:not([value=\"\"]))) {display:none} .c-vgcalendar__link { scroll-margin-block: var(--space-xs); }"
+      }
+    },
+    {
+      "id": "evkind",
+      "name": "filter-select",
+      "parent": "evtool",
+      "children": [],
+      "label": "Soort geleentheid",
+      "settings": {
+        "filterQueryId": "evloop",
+        "filterNiceName": "vg_soort",
+        "placeholder": "Alle soorte",
+        "_attributes": [
+          {
+            "id": "evkinda",
+            "name": "aria-label",
+            "value": "Soort geleentheid"
+          }
+        ],
+        "filterAction": "filter",
+        "filterSource": "taxonomy",
+        "filterTaxonomy": "event_category",
+        "filterHierarchical": true,
+        "filterIncludeChildrenCount": true
+      }
+    },
+    {
+      "id": "evarea",
+      "name": "filter-select",
+      "parent": "evtool",
+      "children": [],
+      "label": "Dorp of stad",
+      "settings": {
+        "filterQueryId": "evloop",
+        "filterNiceName": "vg_dorp",
+        "placeholder": "Alle dorpe en stede",
+        "_attributes": [
+          {
+            "id": "evareaa",
+            "name": "aria-label",
+            "value": "Dorp of stad"
+          }
+        ],
+        "filterAction": "filter",
+        "filterSource": "taxonomy",
+        "filterTaxonomy": "event_town",
+        "filterHideEmpty": true
+      }
+    },
+    {
+      "id": "evsort",
+      "name": "filter-select",
+      "parent": "evtool",
+      "children": [],
+      "label": "Sorteer volgens",
+      "settings": {
+        "filterQueryId": "evloop",
+        "filterNiceName": "vg_datumvolg",
+        "placeholder": "Eersvolgende eerste",
+        "_attributes": [
+          {
+            "id": "evsorta",
+            "name": "aria-label",
+            "value": "Sorteer volgens"
+          }
+        ],
+        "filterAction": "sort",
+        "sortOptions": [
+          {
+            "id": "evlate",
+            "optionSource": "meta_value",
+            "optionMetaKey": "event_date_time",
+            "optionOrder": "DESC",
+            "optionLabel": "Laatste datum eerste"
+          },
+          {
+            "id": "evaz01",
+            "optionSource": "title",
+            "optionOrder": "ASC",
+            "optionLabel": "Naam A tot Z"
+          },
+          {
+            "id": "evza01",
+            "optionSource": "title",
+            "optionOrder": "DESC",
+            "optionLabel": "Naam Z tot A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "evback",
+      "parent": "evtool",
+      "children": [],
+      "name": "filter-submit",
+      "settings": {
+        "filterQueryId": "evloop",
+        "filterButtonType": "reset",
+        "text": "Herstel alles"
+      }
+    }
+  ]
+}

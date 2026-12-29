@@ -58,6 +58,8 @@ if (isset($argv[1])) {
     $base = realpath($argv[1]);
     check($base && str_contains(file_get_contents($base . '/woo-paystack.php'), "define( 'WC_PAYSTACK_VERSION', '5.9.0' )"), 'Expected Woo Paystack 5.9.0');
     require $base . '/includes/class-wc-gateway-paystack.php';
+    require $base . '/includes/class-wc-paystack-webhook-signature.php';
+    require __DIR__ . '/paystack-installed-webhook.php';
     require $base . '/includes/class-wc-gateway-paystack-subscriptions.php';
 } else {
     // CI has no vendor installation. Model only the HTTP seam and the first irreversible call.
@@ -86,7 +88,18 @@ if (isset($argv[1])) {
             wc_get_order(123)->payment_complete(json_decode($response['body'])->data->reference);
             wp_safe_redirect('/receipt');
         }
-        public function process_webhooks() { $this->verifyFixture(); }
+        public function process_webhooks() {
+            $body = $GLOBALS['fixture_webhook_body'];
+            if (!hash_equals(hash_hmac('sha512', $body, $this->secret_key), $GLOBALS['fixture_webhook_signature'])) {
+                throw new EndOfRequest('invalid signature');
+            }
+            $event = json_decode($body, true);
+            if (($event['event'] ?? '') !== 'charge.success') {
+                throw new EndOfRequest('ignored event');
+            }
+            $_REQUEST['reference'] = $event['data']['reference'];
+            $this->verifyFixture();
+        }
     }
 }
 
@@ -104,10 +117,9 @@ function apply_filters($name, $value, ...$args) {
     }
     return $value;
 }
-function do_action($name, ...$args) { foreach ($GLOBALS['filters'][$name] ?? [] as $fn) { $fn(...$args); } }
 function wp_salt($key) { return 'offline'; }
 function wp_die(...$args) { throw new EndOfRequest('blocked'); }
-function status_header($code) { throw new EndOfRequest('duplicate'); }
+function status_header($code) { if (!empty($GLOBALS['nativeWebhook']) && $code === 200) return; throw new EndOfRequest('duplicate'); }
 function wp_safe_redirect($url) { check(in_array($url, ['/receipt', '/orders'], true), 'Redirect target'); throw new EndOfRequest('redirect'); }
 function wc_get_account_endpoint_url($endpoint) { return '/orders'; }
 function current_user_can(...$args) { return false; }
@@ -118,7 +130,11 @@ function WC() { static $wc; return $wc ??= new class {
     public function get($key) { return $this->data[$key] ?? null; }
     public $cart;
     public function __construct() { $this->session = $this->cart = $this; }
+    public string $cartHash = 'original-cart';
+    public function get_cart_hash() { return $this->cartHash; }
     public function empty_cart() {}
+    public function mailer() { return $this; }
+    public function get_emails() { return ['WC_Email_Customer_Processing_Order' => new WC_Email()]; }
     public function api_request_url($name) { return 'https://example.invalid/' . $name; }
 }; }
 function wc_get_cart_url() { return site_url(); }
@@ -182,6 +198,23 @@ $calls = $GLOBALS['fixture_transport_calls'] ?? 0;
 check($gateway->process_payment(123)['result'] === 'failure' && !$order->meta, 'Direct issuance cannot mint course evidence');
 check(($GLOBALS['fixture_transport_calls'] ?? 0) === $calls, 'Direct refusal did not call provider');
 $errors = new class { public function has_errors() { return false; } public function add(...$args) { throw new RuntimeException('Unexpected validation refusal'); } };
+// Woo authenticates a newly created customer between validation and processing.
+foreach ([[0, 0, 78], [0, 79, 78], [0, 78, 79], [79, 78, 78], [0, 78, 78]] as [$initial, $created, $current]) {
+    $fixture_user = $initial;
+    do_action('woocommerce_after_checkout_validation', [], $errors);
+    if ($created) {
+        do_action('woocommerce_created_customer', $created);
+    }
+    $fixture_user = $current;
+    try {
+        do_action('woocommerce_checkout_order_processed', 123, [], $order);
+        $allowed = true;
+    } catch (DomainException) {
+        $allowed = false;
+    }
+    check($allowed === ($initial === 0 && $created === 78 && $current === 78), 'Classic inline signup must match the authenticated order owner');
+    Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, null);
+}
 do_action('woocommerce_after_checkout_validation', [], $errors);
 do_action('woocommerce_checkout_order_processed', 123, [], $order);
 $expect_course = true;
@@ -194,6 +227,7 @@ foreach (['order_awaiting_payment', 'store_api_draft_order'] as $pointer) {
     WC()->session->set($pointer, null);
 }
 try { do_action('woocommerce_resume_order', 123); throw new RuntimeException('Frozen resume allowed'); } catch (DomainException) {}
+$frozenOrder = $order;
 unset($expect_course, $fixture_course);
 Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, null);
 class FixtureRouteException extends Exception { public function __construct(public string $errorCode, string $message, int $status) { parent::__construct($message, $status); } }
@@ -218,12 +252,26 @@ foreach (['GET', 'PATCH'] as $method) {
     do_action('woocommerce_store_api_checkout_order_processed', $order);
     check($gateway->process_payment(123)['result'] === 'failure' && !$order->meta, 'Draft request cannot mint evidence');
 }
+class FixtureCartCheckout { public function get_response() {} }
+class_alias(FixtureCartCheckout::class, 'Automattic\\WooCommerce\\StoreApi\\Routes\\V1\\Checkout');
+$cartHandler = ['callback'=>[new FixtureCartCheckout(), 'get_response']];
 $request = new FixtureRequest('POST', '/wc/store/v1/CHECKOUT');
+$fixture_user = 0;
+do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $request);
+do_action('woocommerce_created_customer', 78);
+$fixture_user = 78;
+do_action('woocommerce_store_api_checkout_order_processed', $order);
+check(Voelgoed\PlatformCore\Commerce\CourseCheckout::authorize($order, 'merchant', 'test') !== null, 'Blocks inline signup binds the saved learner');
+Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, $request);
+apply_filters('rest_dispatch_request', null, $request, '', $cartHandler);
+WC()->session->set('store_api_draft_order', 123);
 do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $request);
 do_action('woocommerce_store_api_checkout_order_processed', $order);
 $expect_course = true;
 $initError = ['status' => false, 'type' => 'validation_error', 'code' => 'invalid_email'];
 check($gateway->process_payment(123)['result'] === 'failure', 'Blocks rejection');
+check(apply_filters('woocommerce_order_needs_payment', true, $order), 'New gateway reference is not draft reuse');
+WC()->session->set('store_api_draft_order', null);
 unset($initError);
 Voelgoed\PlatformCore\Commerce\CourseCheckout::restComplete(null, null, $request);
 if (isset($argv[1])) {
@@ -281,11 +329,42 @@ $pre = ['code' => 200];
 check($gateway->process_payment(123)['result'] === 'failure', 'Interrupted initialization fails');
 check(isset($order->meta['_paystack_txn_ref']) && !isset($order->meta['_vgpc_paystack_v1']), 'Interrupted native reference is retained without invented evidence');
 check(Voelgoed\PlatformCore\Commerce\CourseCheckout::orderActions(['pay' => ['url' => '/native-pay']], $order) === [], 'Interrupted native reference hides Pay');
-WC()->session->set('store_api_draft_order', 123);
-class FixtureCartCheckout { public function get_response() {} }
-class_alias(FixtureCartCheckout::class, 'Automattic\\WooCommerce\\StoreApi\\Routes\\V1\\Checkout');
-$cartHandler = ['callback'=>[new FixtureCartCheckout(), 'get_response']];
 $fixture_course = false;
+// Both checkout flows can inherit a pointer from the other flow.
+$legacyOrder = $order;
+$state = static fn($o) => [$o->meta, $o->persistedMeta, $o->status, $o->line->id, $o->line->quantity];
+foreach (['frozen' => $frozenOrder, 'interrupted' => $legacyOrder] as $kind => $order) {
+    $before = $state($order);
+    foreach (['order_awaiting_payment', 'store_api_draft_order'] as $pointer) {
+        WC()->session->set($pointer, 123);
+        foreach (['changed-physical-cart' => false, 'original-cart' => true] as $hash => $same) {
+            WC()->cart->cartHash = $hash;
+            $blocked = new class {
+                public bool $blocked = false;
+                public function has_errors() { return false; }
+                public function add(...$args) { $this->blocked = true; }
+            };
+            do_action('woocommerce_after_checkout_validation', [], $blocked);
+            check($blocked->blocked === $same, "Classic $kind $pointer $hash");
+            foreach (['GET', 'POST'] as $method) {
+                $draft = new FixtureRequest($method, '/wc/store/v1/checkout');
+                apply_filters('rest_dispatch_request', null, $draft, '', $cartHandler);
+                $refused = false;
+                try {
+                    do_action('woocommerce_store_api_checkout_update_customer_from_request', null, $draft);
+                    check(apply_filters('woocommerce_order_needs_payment', true, $order), 'Preserve native payment decision');
+                } catch (FixtureRouteException $e) {
+                    $refused = $e->getCode() === 409 && $e->errorCode === 'vgpc_course_checkout';
+                }
+                check($refused === ($same && ($method === 'POST' || $pointer === 'store_api_draft_order')), "Blocks $method $kind $pointer $hash");
+                apply_filters('rest_request_after_callbacks', null, $cartHandler, $draft);
+            }
+        }
+        WC()->session->set($pointer, null);
+    }
+    check($state($order) === $before, "Preserve $kind order");
+}
+WC()->session->set('store_api_draft_order', 123);
 $variant = new FixtureRequest('POST', '/wc/store/v1/CheckOut/123');
 check(apply_filters('rest_dispatch_request', null, $variant, '', $handler) instanceof WP_Error, 'native reference remains protected without an opt-in');
 foreach (['GET','PUT','PATCH'] as $method) {
@@ -328,14 +407,31 @@ foreach (['invalid_email', 'duplicate_reference', 'unknown'] as $reason) {
         && !$order->paid && $order->stock === 10, 'Rejection classification');
     unset($initError);
 }
-foreach (['under','over','currency','domain','unissued','unpaid','missing','transport','preempt','merchant','valid'] as $case) {
+$paidActions = [];
+add_action('vgpc_paystack_order_paid', static function ($id) use (&$paidActions) {
+    $observed = wc_get_order($id);
+    $ref = $observed->get_transaction_id();
+    check(($observed->persistedMeta['_vgpc_paystack_v1']['attempts'][$ref]['state'] ?? null) === 'paid',
+        'Paid action must observe the saved paid attempt');
+    $paidActions[] = [$id, $ref];
+});
+$registered = array_filter($filters);
+function signedWebhook(string $ref, string $event = 'charge.success', bool $valid = true): void {
+    $GLOBALS['fixture_webhook_body'] = json_encode(['event' => $event, 'data' => ['reference' => $ref]]);
+    $GLOBALS['fixture_webhook_signature'] = hash_hmac('sha512', $GLOBALS['fixture_webhook_body'],
+        $valid ? $GLOBALS['gateway']->secret_key : 'wrong-secret');
+}
+// The CI vendor substitute models signature handling; the guarded VGPC callbacks are real.
+foreach (['under','over','currency','domain','unissued','unpaid','missing','transport','preempt','merchant','valid','webhook-first','webhook-invalid'] as $case) {
     $order = new WC_Order();
+    $paidActions = [];
     $code = 200;
     $pre = false;
     $gateway->secret_key = 'sk_test_' . 'fixture';
     $result = $gateway->process_payment(123);
     check(($result['result'] ?? '') === 'success', 'Redirect initialization');
     $ref = $order->get_meta('_paystack_txn_ref');
+    check($paidActions === [], 'Issuance must not dispatch paid action');
     $_REQUEST = ['reference' => $ref];
     $evidence = ['id' => 77, 'reference' => $ref, 'amount' => 5000, 'currency' => 'ZAR', 'callback_url' => WC()->api_request_url('WC_Gateway_Paystack'), 'domain' => 'test', 'status' => 'success'];
     switch ($case) {
@@ -349,18 +445,43 @@ foreach (['under','over','currency','domain','unissued','unpaid','missing','tran
         case 'transport': $code = 503; break;
         case 'preempt': $pre = ['code' => 200]; break;
         case 'merchant': $gateway->secret_key .= 'changed'; break;
+        case 'webhook-invalid':
+            if (isset($argv[1])) { continue 2; }
+            $evidence['amount']--;
+            signedWebhook($ref);
+            callback('blocked', 'process_webhooks');
+            check($paidActions === [] && $order->paid === 0, 'Invalid verified webhook evidence must not dispatch');
+            continue 2;
+        case 'webhook-first':
+            if (isset($argv[1])) { installedWebhook($ref); continue 2; }
+            signedWebhook($ref, 'charge.success', false);
+            callback('invalid signature', 'process_webhooks');
+            signedWebhook($ref, 'transfer.success');
+            callback('ignored event', 'process_webhooks');
+            check($paidActions === [], 'Invalid webhook must not dispatch paid action');
+            signedWebhook($ref);
+            callback('redirect', 'process_webhooks');
+            check($paidActions === [[123, $ref]], 'Signed webhook dispatches once');
+            callback('redirect');
+            callback('duplicate', 'process_webhooks');
+            check($paidActions === [[123, $ref]], 'Out-of-order and duplicate callbacks do not redispatch');
+            continue 2;
         case 'valid':
             callback('redirect');
+            check($paidActions === [[123, $ref]], 'Return dispatches once');
             callback('redirect');
             WC()->session->set('vgpc_paystack_return', null);
             callback('blocked');
             if (!isset($argv[1])) {
+                signedWebhook($ref);
                 callback('duplicate', 'process_webhooks');
             }
+            check($paidActions === [[123, $ref]], 'Duplicate callbacks must not redispatch');
             check($order->paid === 1 && $order->stock === 8 && $order->transaction === $ref, 'Native effects');
             continue 2;
     }
     callback('blocked');
+    check($paidActions === [], 'Invalid evidence must not dispatch paid action');
     check($order->paid === 0 && $order->status === 'pending' && $order->stock === 10, 'Unexpected native effect');
 }
 echo isset($argv[1]) ? "Installed Paystack 5.9.0 offline checks passed.\n" : "Offline gateway seam checks passed.\n";

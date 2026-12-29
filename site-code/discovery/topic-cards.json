@@ -1,0 +1,712 @@
+{
+  "1859": {
+    "before_sha256": "3e38ff9ea654fdedcfb50fb3e60676d2189fc294cfad42ae0842826c3588ed92",
+    "after_sha256": "f6783bbf5243fc76fcc2d491796d382d12e06957dfcb4e62b695267d5f07f142",
+    "append": [
+      {
+        "id": "vgdc01",
+        "name": "section",
+        "parent": 0,
+        "children": [
+          "vgdc02"
+        ],
+        "settings": {
+          "_padding": {
+            "top": "var(--section-space-s)",
+            "bottom": "var(--section-space-s)"
+          },
+          "_conditions": [
+            [
+              {
+                "id": "vgdcct",
+                "key": "dynamic_data",
+                "dynamic_data": "{query_results_count:vgdc05}",
+                "compare": ">",
+                "value": "0"
+              }
+            ]
+          ]
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc02",
+        "name": "container",
+        "parent": "vgdc01",
+        "children": [
+          "vgdc03",
+          "vgdc04"
+        ],
+        "settings": {
+          "_rowGap": "var(--space-m)"
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc03",
+        "name": "heading",
+        "parent": "vgdc02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Kursusse oor dié onderwerp"
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc04",
+        "name": "block",
+        "parent": "vgdc02",
+        "children": [
+          "vgdc05"
+        ],
+        "settings": {
+          "tag": "ul",
+          "_display": "grid",
+          "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+          "_gridGap": "var(--grid-gap)",
+          "_padding": {
+            "top": "0",
+            "bottom": "0",
+            "left": "0",
+            "right": "0"
+          },
+          "_margin": {
+            "top": "0",
+            "bottom": "0"
+          },
+          "_cssCustom": "#brxe-vgdc04 { list-style: none; }"
+        },
+        "label": "Kursusse oor dié onderwerp lys"
+      },
+      {
+        "id": "vgdc05",
+        "name": "block",
+        "parent": "vgdc04",
+        "children": [
+          "vgdc06"
+        ],
+        "settings": {
+          "tag": "li",
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "mto-course"
+            ],
+            "post_status": [
+              "publish"
+            ],
+            "has_password": false,
+            "posts_per_page": 6,
+            "orderby": [
+              "date",
+              "ID"
+            ],
+            "order": [
+              "DESC",
+              "DESC"
+            ],
+            "disable_query_merge": true,
+            "tax_query_advanced": [
+              {
+                "id": "vgdctx",
+                "taxonomy": "content_topic",
+                "field": "term_id",
+                "terms": "{term_id}",
+                "operator": "IN",
+                "include_children": true
+              },
+              {
+                "id": "vgdcco",
+                "taxonomy": "course_visibility",
+                "field": "slug",
+                "terms": "exclude-from-catalog,outofstock",
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdclc",
+                "taxonomy": "content_category",
+                "field": "term_id",
+                "terms": "46",
+                "include_children": true,
+                "operator": "NOT IN"
+              }
+            ]
+          }
+        },
+        "label": "Kursusse oor dié onderwerp navraag"
+      },
+      {
+        "id": "vgdc06",
+        "name": "text-link",
+        "parent": "vgdc05",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          },
+          "_background": {
+            "color": {
+              "raw": "var(--base-ultra-light)"
+            }
+          },
+          "_typography": {
+            "color": {
+              "raw": "var(--base-ultra-dark)"
+            },
+            "text-decoration": "underline",
+            "font-weight": "600"
+          },
+          "_width": "100%",
+          "_height": "100%",
+          "_padding": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-m)",
+            "left": "var(--space-m)",
+            "right": "var(--space-m)"
+          }
+        },
+        "label": "Kursusse oor dié onderwerp skakel"
+      },
+      {
+        "id": "vgdp01",
+        "name": "section",
+        "parent": 0,
+        "children": [
+          "vgdp02"
+        ],
+        "settings": {
+          "_padding": {
+            "top": "var(--section-space-s)",
+            "bottom": "var(--section-space-s)"
+          },
+          "_conditions": [
+            [
+              {
+                "id": "vgdpct",
+                "key": "dynamic_data",
+                "dynamic_data": "{query_results_count:vgdp05}",
+                "compare": ">",
+                "value": "0"
+              }
+            ]
+          ]
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp02",
+        "name": "container",
+        "parent": "vgdp01",
+        "children": [
+          "vgdp03",
+          "vgdp04"
+        ],
+        "settings": {
+          "_rowGap": "var(--space-m)"
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp03",
+        "name": "heading",
+        "parent": "vgdp02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Produkte oor dié onderwerp"
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp04",
+        "name": "block",
+        "parent": "vgdp02",
+        "children": [
+          "vgdp05"
+        ],
+        "settings": {
+          "tag": "ul",
+          "_display": "grid",
+          "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+          "_gridGap": "var(--grid-gap)",
+          "_padding": {
+            "top": "0",
+            "bottom": "0",
+            "left": "0",
+            "right": "0"
+          },
+          "_margin": {
+            "top": "0",
+            "bottom": "0"
+          },
+          "_cssCustom": "#brxe-vgdp04 { list-style: none; }"
+        },
+        "label": "Produkte oor dié onderwerp lys"
+      },
+      {
+        "id": "vgdp05",
+        "name": "block",
+        "parent": "vgdp04",
+        "children": [
+          "vgdp06"
+        ],
+        "settings": {
+          "tag": "li",
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "product"
+            ],
+            "post_status": [
+              "publish"
+            ],
+            "has_password": false,
+            "posts_per_page": 6,
+            "orderby": [
+              "date",
+              "ID"
+            ],
+            "order": [
+              "DESC",
+              "DESC"
+            ],
+            "disable_query_merge": true,
+            "tax_query_advanced": [
+              {
+                "id": "vgdptx",
+                "taxonomy": "content_topic",
+                "field": "term_id",
+                "terms": "{term_id}",
+                "operator": "IN",
+                "include_children": true
+              },
+              {
+                "id": "vgdppr",
+                "taxonomy": "product_visibility",
+                "field": "slug",
+                "terms": "exclude-from-catalog,outofstock",
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdplc",
+                "taxonomy": "content_category",
+                "field": "term_id",
+                "terms": "46",
+                "include_children": true,
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdppt",
+                "taxonomy": "product_type",
+                "field": "slug",
+                "terms": "mto_course,mto_course_recurring",
+                "operator": "NOT IN"
+              }
+            ],
+            "meta_query": [
+              {
+                "key": "_masteriyo_course_id",
+                "compare": "NOT EXISTS"
+              }
+            ]
+          }
+        },
+        "label": "Produkte oor dié onderwerp navraag"
+      },
+      {
+        "id": "vgdp06",
+        "name": "text-link",
+        "parent": "vgdp05",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          },
+          "_background": {
+            "color": {
+              "raw": "var(--base-ultra-light)"
+            }
+          },
+          "_typography": {
+            "color": {
+              "raw": "var(--base-ultra-dark)"
+            },
+            "text-decoration": "underline",
+            "font-weight": "600"
+          },
+          "_width": "100%",
+          "_height": "100%",
+          "_padding": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-m)",
+            "left": "var(--space-m)",
+            "right": "var(--space-m)"
+          }
+        },
+        "label": "Produkte oor dié onderwerp skakel"
+      }
+    ]
+  },
+  "2541": {
+    "before_sha256": "4c1e073ec0c05d049bc08a8d961d709351fe28ba581e8f6f6ceabacd42822531",
+    "after_sha256": "dceea79b4eed3f09f26bc2303b72b62bdcc737d0dafcfc6735ad7df00693426b",
+    "append": [
+      {
+        "id": "vgdc01",
+        "name": "section",
+        "parent": 0,
+        "children": [
+          "vgdc02"
+        ],
+        "settings": {
+          "_padding": {
+            "top": "var(--section-space-s)",
+            "bottom": "var(--section-space-s)"
+          },
+          "_conditions": [
+            [
+              {
+                "id": "vgdcct",
+                "key": "dynamic_data",
+                "dynamic_data": "{query_results_count:vgdc05}",
+                "compare": ">",
+                "value": "0"
+              }
+            ]
+          ]
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc02",
+        "name": "container",
+        "parent": "vgdc01",
+        "children": [
+          "vgdc03",
+          "vgdc04"
+        ],
+        "settings": {
+          "_rowGap": "var(--space-m)"
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc03",
+        "name": "heading",
+        "parent": "vgdc02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Kursusse oor dié onderwerp"
+        },
+        "label": "Kursusse oor dié onderwerp"
+      },
+      {
+        "id": "vgdc04",
+        "name": "block",
+        "parent": "vgdc02",
+        "children": [
+          "vgdc05"
+        ],
+        "settings": {
+          "tag": "ul",
+          "_display": "grid",
+          "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+          "_gridGap": "var(--grid-gap)",
+          "_padding": {
+            "top": "0",
+            "bottom": "0",
+            "left": "0",
+            "right": "0"
+          },
+          "_margin": {
+            "top": "0",
+            "bottom": "0"
+          },
+          "_cssCustom": "#brxe-vgdc04 { list-style: none; }"
+        },
+        "label": "Kursusse oor dié onderwerp lys"
+      },
+      {
+        "id": "vgdc05",
+        "name": "block",
+        "parent": "vgdc04",
+        "children": [
+          "vgdc06"
+        ],
+        "settings": {
+          "tag": "li",
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "mto-course"
+            ],
+            "post_status": [
+              "publish"
+            ],
+            "has_password": false,
+            "posts_per_page": 6,
+            "orderby": [
+              "date",
+              "ID"
+            ],
+            "order": [
+              "DESC",
+              "DESC"
+            ],
+            "disable_query_merge": true,
+            "tax_query_advanced": [
+              {
+                "id": "vgdctx",
+                "taxonomy": "content_topic",
+                "field": "term_id",
+                "terms": "{term_id}",
+                "operator": "IN",
+                "include_children": true
+              },
+              {
+                "id": "vgdcco",
+                "taxonomy": "course_visibility",
+                "field": "slug",
+                "terms": "exclude-from-catalog,outofstock",
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdclc",
+                "taxonomy": "content_category",
+                "field": "term_id",
+                "terms": "46",
+                "include_children": true,
+                "operator": "NOT IN"
+              }
+            ]
+          }
+        },
+        "label": "Kursusse oor dié onderwerp navraag"
+      },
+      {
+        "id": "vgdc06",
+        "name": "text-link",
+        "parent": "vgdc05",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          },
+          "_background": {
+            "color": {
+              "raw": "var(--base-ultra-light)"
+            }
+          },
+          "_typography": {
+            "color": {
+              "raw": "var(--base-ultra-dark)"
+            },
+            "text-decoration": "underline",
+            "font-weight": "600"
+          },
+          "_width": "100%",
+          "_height": "100%",
+          "_padding": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-m)",
+            "left": "var(--space-m)",
+            "right": "var(--space-m)"
+          }
+        },
+        "label": "Kursusse oor dié onderwerp skakel"
+      },
+      {
+        "id": "vgdp01",
+        "name": "section",
+        "parent": 0,
+        "children": [
+          "vgdp02"
+        ],
+        "settings": {
+          "_padding": {
+            "top": "var(--section-space-s)",
+            "bottom": "var(--section-space-s)"
+          },
+          "_conditions": [
+            [
+              {
+                "id": "vgdpct",
+                "key": "dynamic_data",
+                "dynamic_data": "{query_results_count:vgdp05}",
+                "compare": ">",
+                "value": "0"
+              }
+            ]
+          ]
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp02",
+        "name": "container",
+        "parent": "vgdp01",
+        "children": [
+          "vgdp03",
+          "vgdp04"
+        ],
+        "settings": {
+          "_rowGap": "var(--space-m)"
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp03",
+        "name": "heading",
+        "parent": "vgdp02",
+        "children": [],
+        "settings": {
+          "tag": "h2",
+          "text": "Produkte oor dié onderwerp"
+        },
+        "label": "Produkte oor dié onderwerp"
+      },
+      {
+        "id": "vgdp04",
+        "name": "block",
+        "parent": "vgdp02",
+        "children": [
+          "vgdp05"
+        ],
+        "settings": {
+          "tag": "ul",
+          "_display": "grid",
+          "_gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, 18rem), 1fr))",
+          "_gridGap": "var(--grid-gap)",
+          "_padding": {
+            "top": "0",
+            "bottom": "0",
+            "left": "0",
+            "right": "0"
+          },
+          "_margin": {
+            "top": "0",
+            "bottom": "0"
+          },
+          "_cssCustom": "#brxe-vgdp04 { list-style: none; }"
+        },
+        "label": "Produkte oor dié onderwerp lys"
+      },
+      {
+        "id": "vgdp05",
+        "name": "block",
+        "parent": "vgdp04",
+        "children": [
+          "vgdp06"
+        ],
+        "settings": {
+          "tag": "li",
+          "hasLoop": true,
+          "query": {
+            "objectType": "post",
+            "post_type": [
+              "product"
+            ],
+            "post_status": [
+              "publish"
+            ],
+            "has_password": false,
+            "posts_per_page": 6,
+            "orderby": [
+              "date",
+              "ID"
+            ],
+            "order": [
+              "DESC",
+              "DESC"
+            ],
+            "disable_query_merge": true,
+            "tax_query_advanced": [
+              {
+                "id": "vgdptx",
+                "taxonomy": "content_topic",
+                "field": "term_id",
+                "terms": "{term_id}",
+                "operator": "IN",
+                "include_children": true
+              },
+              {
+                "id": "vgdppr",
+                "taxonomy": "product_visibility",
+                "field": "slug",
+                "terms": "exclude-from-catalog,outofstock",
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdplc",
+                "taxonomy": "content_category",
+                "field": "term_id",
+                "terms": "46",
+                "include_children": true,
+                "operator": "NOT IN"
+              },
+              {
+                "id": "vgdppt",
+                "taxonomy": "product_type",
+                "field": "slug",
+                "terms": "mto_course,mto_course_recurring",
+                "operator": "NOT IN"
+              }
+            ],
+            "meta_query": [
+              {
+                "key": "_masteriyo_course_id",
+                "compare": "NOT EXISTS"
+              }
+            ]
+          }
+        },
+        "label": "Produkte oor dié onderwerp navraag"
+      },
+      {
+        "id": "vgdp06",
+        "name": "text-link",
+        "parent": "vgdp05",
+        "children": [],
+        "settings": {
+          "text": "{post_title}",
+          "link": {
+            "type": "meta",
+            "useDynamicData": "{post_url}"
+          },
+          "_background": {
+            "color": {
+              "raw": "var(--base-ultra-light)"
+            }
+          },
+          "_typography": {
+            "color": {
+              "raw": "var(--base-ultra-dark)"
+            },
+            "text-decoration": "underline",
+            "font-weight": "600"
+          },
+          "_width": "100%",
+          "_height": "100%",
+          "_padding": {
+            "top": "var(--space-m)",
+            "bottom": "var(--space-m)",
+            "left": "var(--space-m)",
+            "right": "var(--space-m)"
+          }
+        },
+        "label": "Produkte oor dié onderwerp skakel"
+      }
+    ]
+  }
+}

@@ -8,6 +8,8 @@ require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Commerce/Pa
 require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Commerce/CoursePurchaseProvenance.php';
 require_once dirname(__DIR__, 3) . '/voelgoed-platform-core/includes/Plugin.php';
 
+function do_action($name, ...$args) { foreach ($GLOBALS['filters'][$name] ?? [] as $fn) { $fn(...$args); } }
+
 function check(bool $ok, string $reason): void
 {
     if (!$ok) {
@@ -28,6 +30,8 @@ function rejected(callable $work): void
 final class OrderLock
 {
     public static bool $available = true;
+    public static bool $loseAfterSave = false;
+    public static int $saves = 0;
     public static $file = null;
     public static function lock_order(int $id, int $timeout): bool
     {
@@ -51,14 +55,19 @@ final class Line
 final class WC_Order
 {
     public array $meta = [];
+    public array $persistedMeta = [];
     public string $status = 'pending';
     public string $transaction = '';
     public string $method = 'paystack';
     public string $total = '50.00';
+    public string $cartHash = 'original-cart';
+    public function has_cart_hash($hash) { return $this->cartHash !== '' && hash_equals($this->cartHash, $hash); }
     public int $customer = 0;
     public int $paid = 0;
     public int $stock = 10;
     public Line $line;
+    public array $extraLines = [];
+    public array $refunds = [];
     public function __construct() { $this->line = new Line(); }
     public function get_id() { return 123; }
     public function get_data_store() { return $this; }
@@ -67,14 +76,16 @@ final class WC_Order
     public function get_user_id() { return $this->customer; }
     public function get_billing_email() { return 'fixture@example.invalid'; }
     public function get_payment_method() { return $this->method; }
-    public function get_items() { return [$this->line]; }
+    public function get_items() { return array_merge([$this->line], $this->extraLines); }
     public function get_currency() { return 'ZAR'; }
     public function get_total() { return $this->total; }
     public function get_status() { return $this->status; }
     public function has_status($statuses) { return in_array($this->status, (array) $statuses, true); }
     public function needs_payment() { return $this->has_status(['pending', 'failed']); }
     public function is_paid() { return $this->status === 'processing'; }
-    public function get_date_paid() { return $this->paid ?: null; }
+    public function get_date_paid() { return $this->paid ? new DateTimeImmutable("2026-12-04T12:01:00Z") : null; }
+    public function get_date_created() { return new DateTimeImmutable("2026-12-04T11:59:00Z"); }
+    public function get_refunds() { return $this->refunds; }
     public function get_transaction_id() { return $this->transaction; }
     public function meta_exists($key) { return isset($this->meta[$key]); }
     public function get_meta($key, $single = true) {
@@ -82,6 +93,9 @@ final class WC_Order
     }
     public function update_meta_data($key, $value) { $this->meta[$key] = $value; }
     public function save_meta_data() {
+        OrderLock::$saves++;
+        $this->persistedMeta = $this->meta;
+        if (OrderLock::$loseAfterSave) OrderLock::$available = false;
         if (OrderLock::$file) {
             ftruncate(OrderLock::$file, 0);
             rewind(OrderLock::$file);
@@ -106,7 +120,7 @@ final class WC_Order
     }
 }
 
-final class WC_Order_Refund {}
+final class WC_Order_Refund { public function get_parent_id() { return 123; } }
 final class WC_Order_Item_Product
 {
     public function __construct(private int $orderId) {}
@@ -326,3 +340,188 @@ try {
     check($end->getMessage() === 'blocked', 'Issued order line protection');
 }
 echo "Refund lines accepted and issued order lines protected.\n";
+
+// Receipt evidence is inactive: the claim records only a single possible handoff.
+function paidReceiptOrder(array $frozen): WC_Order
+{
+    $order = new WC_Order();
+    $order->customer = 78;
+    $order->status = 'processing';
+    $order->paid = 1;
+    $order->transaction = '123_222';
+    $order->meta['_paystack_txn_ref'] = '123_222';
+    $order->meta['_vgpc_paystack_v1'] = [
+        'snapshot' => Attempt::persistedSnapshot($order, 'merchant', 'test'),
+        'attempts' => ['123_222' => ['state' => 'paid', 'transaction' => 71]],
+        'course_lines' => [51 => $frozen],
+    ];
+    return $order;
+}
+$order = paidReceiptOrder($frozen);
+$initial = $order->meta['_vgpc_paystack_v1'];
+$claim = Attempt::claimCourseReceipt(123, 78, '123_222');
+rejected(fn() => Attempt::claimCourseReceipt(123, 78, '123_222')); // interruption after claim
+rejected(fn() => Attempt::acceptCourseReceipt(123, 78, '123_222', str_repeat('0', 32)));
+rejected(fn() => Attempt::acceptCourseReceipt(123, 78, '123_111', $claim));
+$order->refunds = [new stdClass()];
+rejected(fn() => Attempt::acceptCourseReceipt(123, 78, '123_222', $claim));
+$order->refunds = [];
+Attempt::acceptCourseReceipt(123, 78, '123_222', $claim);
+rejected(fn() => Attempt::acceptCourseReceipt(123, 78, '123_222', $claim)); // interruption after acceptance
+rejected(fn() => Attempt::claimCourseReceipt(123, 78, '123_222'));
+$after = Attempt::read($order);
+check($after['course_receipt']['state'] === 'accepted', 'acceptance remains terminal');
+unset($after['course_receipt']);
+check($after === $initial, 'receipt preserves payment and frozen evidence');
+foreach (['refund', 'unpaid', 'drift', 'mixed', 'owner', 'reference'] as $case) {
+    $order = paidReceiptOrder($frozen);
+    if ($case === 'refund') $order->refunds = [new stdClass()];
+    if ($case === 'unpaid') $order->status = 'pending';
+    if ($case === 'drift') $order->total = '51.00';
+    if ($case === 'mixed') {
+        $extra = new Line(); $extra->id = 52; $order->extraLines = [$extra];
+        $order->meta['_vgpc_paystack_v1']['snapshot'] = Attempt::persistedSnapshot($order, 'merchant', 'test');
+    }
+    rejected(fn() => Attempt::claimCourseReceipt(123, $case === 'owner' ? 79 : 78, $case === 'reference' ? '123_111' : '123_222'));
+    check(!isset($order->meta['_vgpc_paystack_v1']['course_receipt']), 'ineligible order remains unclaimed');
+}
+$order = paidReceiptOrder($frozen);
+$path = tempnam(sys_get_temp_dir(), 'vgpc-receipt-race-');
+file_put_contents($path, serialize($order->meta));
+$children = [];
+foreach ([1, 2] as $worker) {
+    [$parent, $child] = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
+    $pid = pcntl_fork();
+    check($pid >= 0, 'fork receipt contender');
+    if ($pid === 0) {
+        OrderLock::$file = fopen($path, 'r+');
+        fread($child, 1);
+        try {
+            Attempt::claimCourseReceipt(123, 78, '123_222');
+            exit(0);
+        } catch (DomainException) { exit(1); }
+    }
+    $children[$pid] = $parent;
+}
+foreach ($children as $socket) fwrite($socket, 'x');
+$wins = 0;
+foreach ($children as $pid => $socket) {
+    pcntl_waitpid($pid, $status);
+    check(pcntl_wifexited($status), 'receipt worker crashed');
+    $wins += pcntl_wexitstatus($status) === 0 ? 1 : 0;
+    fclose($socket);
+}
+$persisted = unserialize(file_get_contents($path), ['allowed_classes' => false]);
+check($wins === 1 && $persisted['_vgpc_paystack_v1']['course_receipt']['state'] === 'claimed', 'one receipt claim wins');
+unlink($path);
+echo "Course receipt claim and acceptance checks passed.\n";
+
+// Only a fresh, correlated Masteriyo read can complete a protected intent.
+$wpdb = new class {
+    public string $prefix = 'wp_';
+    public string $last_error = '';
+    public array $rows = [];
+    public function prepare($sql, ...$args) {
+        check($args === ['_vgpc_activation_123_51', 78, 56], 'native line, learner and course scope');
+        return $sql;
+    }
+    public function get_results($sql) { return $this->rows; }
+};
+$order = paidReceiptOrder($frozen);
+$claim = Attempt::claimCourseReceipt(123, 78, '123_222');
+$original = Attempt::read($order);
+rejected(fn() => Attempt::beginCourseActivation(123, 52, '123_222'));
+rejected(fn() => Attempt::beginCourseActivation(123, 51, '123_111'));
+rejected(fn() => Attempt::confirmCourseActivation(123, 51, '123_222', 'asserted'));
+OrderLock::$loseAfterSave = true;
+rejected(fn() => Attempt::beginCourseActivation(123, 51, '123_222'));
+OrderLock::$available = true;
+OrderLock::$loseAfterSave = false;
+$pending = Attempt::read($order)['course_activations'][51];
+$intent = Attempt::beginCourseActivation(123, 51, '123_222');
+check(!$pending['verified'] && $intent === $pending['intent'], 'recover original intent after lost lease');
+$confirm = fn() => Attempt::confirmCourseActivation(123, 51, '123_222', $intent);
+$native = ['id'=>'91', 'status'=>'active', 'marker'=>$intent, 'date_start'=>gmdate('Y-m-d H:i:s', $pending['proposed_start'])];
+foreach ([[], [(object)$native, (object)$native], [(object)(['marker'=>'other'] + $native)],
+          [(object)(['status'=>'inactive'] + $native)], [(object)(['date_start'=>'2026-12-04 12:00:00'] + $native)],
+          [(object)(['date_start'=>'2999-01-01 00:00:00'] + $native)]] as $rows) {
+    $wpdb->rows = $rows;
+    rejected($confirm);
+    check(Attempt::read($order)['course_activations'][51] === $pending, 'failed native proof stays pending');
+}
+$wpdb->rows = [(object)$native];
+// An interrupted activation had an earlier protected start. A later edit left the marker intact.
+$order->meta['_vgpc_paystack_v1']['course_activations'][51]['proposed_start'] -= 60;
+rejected($confirm);
+check(!Attempt::read($order)['course_activations'][51]['verified'], 'changed native start cannot extend access');
+$order->meta['_vgpc_paystack_v1']['course_activations'][51] = $pending;
+rejected(fn() => Attempt::confirmCourseActivation(123, 51, '123_222', str_repeat('z', 32)));
+$order->refunds = [new WC_Order_Refund()];
+rejected($confirm);
+$order->refunds = [];
+$order->meta['_vgpc_paystack_v1']['attempts']['123_222']['transaction']++;
+rejected($confirm);
+$order->meta['_vgpc_paystack_v1']['attempts']['123_222']['transaction']--;
+OrderLock::$loseAfterSave = true;
+rejected($confirm);
+OrderLock::$available = true;
+OrderLock::$loseAfterSave = false;
+$saves = OrderLock::$saves;
+$wpdb->rows = [];
+$activation = $confirm();
+check($activation['verified'] && $activation['started_at'] === gmdate('Y-m-d\TH:i:s\Z', $pending['proposed_start'])
+    && $activation['enrolment'] === 91 && OrderLock::$saves === $saves, 'post-save replay keeps the first start');
+rejected(fn() => Attempt::beginCourseActivation(123, 51, '123_222'));
+$record = Attempt::read($order);
+unset($record['course_activations']);
+check($record === $original, 'activation preserves receipt and payment');
+Attempt::acceptCourseReceipt(123, 78, '123_222', $claim);
+check($confirm() === $activation, 'receipt acceptance preserves activation');
+
+$order = paidReceiptOrder($frozen);
+$second = clone $order->line;
+$second->id = 52;
+$order->extraLines = [$second];
+$order->total = '100.00';
+$order->meta['_vgpc_paystack_v1']['snapshot'] = Attempt::persistedSnapshot($order, 'merchant', 'test');
+$order->meta['_vgpc_paystack_v1']['course_lines'][52] = $frozen;
+$sibling = Attempt::beginCourseActivation(123, 52, '123_222');
+$intent51 = Attempt::beginCourseActivation(123, 51, '123_222');
+$native['marker'] = $intent51;
+$native['date_start'] = gmdate('Y-m-d H:i:s', Attempt::read($order)['course_activations'][51]['proposed_start']);
+$wpdb->rows = [(object)$native];
+$path = tempnam(sys_get_temp_dir(), 'vgpc-activation-');
+file_put_contents($path, serialize($order->meta));
+$children = [];
+foreach ([1, 2] as $worker) {
+    [$parent, $child] = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, 0);
+    $pid = pcntl_fork();
+    check($pid >= 0, 'fork activation contender');
+    if ($pid === 0) {
+        OrderLock::$file = fopen($path, 'r+');
+        fread($child, 1);
+        $before = OrderLock::$saves;
+        try {
+            Attempt::confirmCourseActivation(123, 51, '123_222', $intent51);
+            exit(OrderLock::$saves === $before + 1 ? 0 : 1);
+        } catch (DomainException) { exit(1); }
+    }
+    $children[$pid] = $parent;
+}
+foreach ($children as $socket) fwrite($socket, 'x');
+$wins = 0;
+foreach ($children as $pid => $socket) {
+    pcntl_waitpid($pid, $status);
+    check(pcntl_wifexited($status) && pcntl_wexitstatus($status) <= 1, 'activation worker crashed');
+    $wins += pcntl_wexitstatus($status) === 0 ? 1 : 0;
+    fclose($socket);
+}
+$order->meta = unserialize(file_get_contents($path), ['allowed_classes'=>false]);
+unlink($path);
+$lines = Attempt::read($order)['course_activations'];
+check($wins === 1 && $lines[51]['verified'] && !$lines[52]['verified'] && $lines[52]['intent'] === $sibling,
+    'one activation write and untouched sibling');
+echo "Protected activation and replay checks passed.\n";
+
+require __DIR__ . '/course-first-activation-tests.php';
+require __DIR__ . '/course-fulfilment-tests.php';

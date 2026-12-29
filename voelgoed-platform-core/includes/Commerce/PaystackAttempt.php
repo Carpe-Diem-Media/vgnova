@@ -198,6 +198,18 @@ final class PaystackAttempt
 
     public static function snapshot(WC_Order $order, string $merchant, string $domain): array
     {
+        $snapshot = self::persistedSnapshot($order, $merchant, $domain);
+        if (class_exists('WC_Subscriptions_Product')) {
+            foreach ($snapshot['lines'] as [$productId, $variationId]) {
+                self::require(!\WC_Subscriptions_Product::is_subscription($variationId ?: $productId));
+            }
+        }
+        return $snapshot;
+    }
+
+    /** Compare a paid purchase without reclassifying products in today's catalogue. */
+    public static function persistedSnapshot(WC_Order $order, string $merchant, string $domain): array
+    {
         self::require(!$order instanceof \WC_Subscription);
         $amount = self::cents((string) $order->get_total('edit'));
         $currency = $order->get_currency('edit');
@@ -206,9 +218,6 @@ final class PaystackAttempt
         foreach ($order->get_items() as $item) {
             $id = $item->get_id();
             self::require($id > 0 && !isset($lines[$id]) && $item->get_product_id() > 0 && $item->get_quantity() > 0);
-            if (class_exists('WC_Subscriptions_Product')) {
-                self::require(!\WC_Subscriptions_Product::is_subscription($item->get_variation_id() ?: $item->get_product_id()));
-            }
             $lines[$id] = [
                 $item->get_product_id('edit'), $item->get_variation_id('edit'), $item->get_quantity('edit'),
                 (string) $item->get_total('edit'), (string) $item->get_total_tax('edit'),
@@ -234,6 +243,34 @@ final class PaystackAttempt
             && is_array($record['attempts'] ?? null) && $record['attempts'] !== []);
         if (array_key_exists('course_lines', $record)) {
             self::validateCourseLines($record['snapshot'], $record['course_lines']);
+        }
+        if (array_key_exists('course_activations', $record)) {
+            self::require(is_array($record['course_activations']) && $record['course_activations'] !== []
+                && ($record['snapshot']['order'] ?? null) === $order->get_id());
+            foreach ($record['course_activations'] as $line => $entry) {
+                self::require(is_int($line) && is_array($entry));
+                $identity = self::activationIdentity($record, $line);
+                self::require(array_intersect_key($entry, $identity) === $identity
+                    && is_string($entry['intent'] ?? null) && preg_match('/^[0-9a-f]{32}$/D', $entry['intent']) === 1
+                    && is_int($entry['proposed_start'] ?? null) && $entry['proposed_start'] > 0
+                    && is_bool($entry['verified'] ?? null));
+                if ($entry['verified']) {
+                    self::require(is_int($entry['enrolment'] ?? null) && $entry['enrolment'] > 0
+                        && is_string($entry['started_at'] ?? null));
+                    $start = strtotime($entry['started_at']);
+                    self::require($start !== false && gmdate('Y-m-d\TH:i:s\Z', $start) === $entry['started_at']
+                        && $start === $entry['proposed_start'] && $start <= time());
+                } else {
+                    self::require(!array_key_exists('started_at', $entry) && !array_key_exists('enrolment', $entry));
+                }
+            }
+        }
+        if (array_key_exists('course_receipt', $record)) {
+            $receipt = $record['course_receipt'];
+            self::require(is_array($receipt) && array_keys($receipt) === ['reference', 'claim', 'state']
+                && is_string($receipt['reference']) && $receipt['reference'] !== ''
+                && is_string($receipt['claim']) && preg_match('/^[0-9a-f]{32}$/D', $receipt['claim']) === 1
+                && in_array($receipt['state'], ['claimed', 'accepted'], true));
         }
         return $record;
     }
@@ -268,6 +305,123 @@ final class PaystackAttempt
         self::require(OrderController::lock_order($order->get_id(), 0));
         $order->read_meta_data(true);
         self::require(self::read($order) === $record);
+    }
+
+    private static function activationIdentity(array $record, int $line): array
+    {
+        $reference = array_key_last($record['attempts']);
+        $paid = $record['attempts'][$reference];
+        $course = $record['course_lines'][$line] ?? null;
+        self::require(is_array($course) && is_string($reference) && $reference !== ''
+            && ($paid['state'] ?? null) === 'paid' && is_int($paid['transaction'] ?? null) && $paid['transaction'] > 0);
+        return [
+            'order' => $record['snapshot']['order'], 'line' => $line,
+            'beneficiary' => $course['beneficiary_user_id'], 'course' => $course['course_id'],
+            'reference' => $reference, 'transaction' => $paid['transaction'],
+        ];
+    }
+
+    private static function activationOrder(int $id, int $line, string $reference): array
+    {
+        require_once __DIR__ . '/CoursePaidEvidence.php';
+        $order = self::locked($id);
+        $record = self::read($order);
+        self::require(isset($record['course_lines'][$line]));
+        $identity = self::activationIdentity($record, $line);
+        $paid = CoursePaidEvidence::qualify($id, $identity['beneficiary'], $reference);
+        self::require($identity['order'] === $id && $identity['reference'] === $reference
+            && $identity['transaction'] === $paid['transaction_id'] && $record['course_lines'] === $paid['course_lines']
+            && self::read($order) === $record);
+        return [$order, $record, $identity];
+    }
+
+    /** Inactive. A pending correlation alone cannot be used as a grant. */
+    public static function beginCourseActivation(int $id, int $line, string $reference): string
+    {
+        [$order, $record, $identity] = self::activationOrder($id, $line, $reference);
+        if (!isset($record['course_activations'][$line])) {
+            $now = time();
+            self::require($now >= $order->get_date_paid('edit')->getTimestamp());
+            $record['course_activations'][$line] = $identity + [
+                'intent' => bin2hex(random_bytes(16)), 'proposed_start' => $now, 'verified' => false,
+            ];
+            self::write($order, $record);
+        }
+        $entry = $record['course_activations'][$line];
+        self::require(!$entry['verified']);
+        return $entry['intent'];
+    }
+
+    /** Read the exact native insert before promotion and again before confirmation. */
+    public static function activationRow(int $id, int $line, array $entry, string $status): object
+    {
+        global $wpdb;
+        // Masteriyo caches both query IDs and model reads. Observe the row and marker together.
+        $rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT u.id, u.status, u.date_start, m.meta_value AS marker
+             FROM {$wpdb->prefix}masteriyo_user_items u
+             LEFT JOIN {$wpdb->prefix}masteriyo_user_itemmeta m ON m.user_item_id = u.id AND m.meta_key = %s
+             WHERE u.user_id = %d AND u.item_id = %d AND u.item_type = 'user_course' LIMIT 2",
+            "_vgpc_activation_{$id}_{$line}", $entry['beneficiary'], $entry['course']
+        ));
+        self::require(!$wpdb->last_error && is_array($rows) && count($rows) === 1);
+        $row = $rows[0];
+        self::require((int) $row->id > 0 && $row->status === $status && $row->marker === $entry['intent'] && is_string($row->date_start));
+        self::require($row->date_start === gmdate('Y-m-d H:i:s', $entry['proposed_start']));
+        return $row;
+    }
+
+    /** Caller must serialize the learner/course pair. No provider write or access decision. */
+    public static function confirmCourseActivation(int $id, int $line, string $reference, string $intent): array
+    {
+        [$order, $record] = self::activationOrder($id, $line, $reference);
+        $entry = $record['course_activations'][$line] ?? null;
+        self::require(is_array($entry) && hash_equals($entry['intent'], $intent));
+        if ($entry['verified']) {
+            return $entry;
+        }
+
+        $row = self::activationRow($id, $line, $entry, 'active');
+        $start = \DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $row->date_start, new \DateTimeZone('UTC'));
+        self::require($start && $start->format('Y-m-d H:i:s') === $row->date_start
+            && $start->getTimestamp() === $entry['proposed_start'] && $start->getTimestamp() <= time()
+            && $start->getTimestamp() >= $order->get_date_paid('edit')->getTimestamp());
+        $entry['verified'] = true;
+        $entry['enrolment'] = (int) $row->id;
+        $entry['started_at'] = $start->format('Y-m-d\TH:i:s\Z');
+        $record['course_activations'][$line] = $entry;
+        self::write($order, $record);
+        return $entry;
+    }
+
+    /** Claiming is durable and deliberately has no automatic retry or sender. */
+    public static function claimCourseReceipt(int $id, int $beneficiaryId, string $reference): string
+    {
+        require_once __DIR__ . '/CoursePaidEvidence.php';
+        $order = self::locked($id);
+        $evidence = CoursePaidEvidence::qualify($id, $beneficiaryId, $reference);
+        $record = self::read($order);
+        self::require(!array_key_exists('course_receipt', $record)
+            && count($record['snapshot']['lines']) === count($evidence['course_lines'])
+            && !array_diff_key($record['snapshot']['lines'], $evidence['course_lines']));
+        $claim = bin2hex(random_bytes(16));
+        $record['course_receipt'] = ['reference' => $reference, 'claim' => $claim, 'state' => 'claimed'];
+        self::write($order, $record);
+        return $claim;
+    }
+
+    /** Acceptance records a transport handoff, not delivery. */
+    public static function acceptCourseReceipt(int $id, int $beneficiaryId, string $reference, string $claim): void
+    {
+        require_once __DIR__ . '/CoursePaidEvidence.php';
+        $order = self::locked($id);
+        $evidence = CoursePaidEvidence::qualify($id, $beneficiaryId, $reference);
+        $record = self::read($order);
+        self::require(count($record['snapshot']['lines']) === count($evidence['course_lines'])
+            && !array_diff_key($record['snapshot']['lines'], $evidence['course_lines'])
+            && ($record['course_receipt'] ?? null) === ['reference' => $reference, 'claim' => $claim, 'state' => 'claimed']);
+        $record['course_receipt']['state'] = 'accepted';
+        self::write($order, $record);
     }
 
     /** Called before the vendor can overwrite its current reference. */
@@ -387,6 +541,7 @@ final class PaystackAttempt
         $record['attempts'][$ref]['state'] = 'paid';
         self::write($order, $record);
         self::releaseClaim();
+        do_action('vgpc_paystack_order_paid', $id);
     }
 }
 

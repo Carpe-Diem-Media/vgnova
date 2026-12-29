@@ -56,8 +56,15 @@ $base = [
     'field_vg_broadcast_guests'=>[], 'field_vg_broadcast_related_content'=>[],
     'field_vg_broadcast_podcast_origin'=>'',
 ];
+// Luisterlys 609 is the documented continuous podcast example.
+$luisterlys = get_term_by('slug', 'luisterlys', 'broadcast_series');
+$luisterlys_origin = get_field('broadcast_podcast_origin', 609, false);
+$luisterlys_source = $luisterlys_origin === 'derived'
+    ? ['field_vg_broadcast_podcast_source'=>get_field('broadcast_podcast_source', 609, false)]
+    : [];
 $cases = [
     'live'=>[],
+    'continuous_luisterlys_podcast'=>['field_vg_broadcast_series'=>$luisterlys ? $luisterlys->term_id : 0, 'field_vg_broadcast_season'=>'', 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>$luisterlys_origin] + $luisterlys_source,
     'independent'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>448, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'independent'],
     'same_episode'=>['field_vg_broadcast_channel'=>[440,441], 'field_vg_broadcast_type'=>[342,343], 'field_vg_broadcast_podcast_origin'=>'same_episode'],
     'derived'=>['field_vg_broadcast_series'=>444, 'field_vg_broadcast_season'=>449, 'field_vg_broadcast_channel'=>[441], 'field_vg_broadcast_type'=>[343], 'field_vg_broadcast_podcast_origin'=>'derived', 'field_vg_broadcast_podcast_source'=>2618],
@@ -168,7 +175,7 @@ def main():
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         print('ERROR: unable to inspect WordPress: ' + str(exc), file=sys.stderr)
         return 2
-    for name in ('live', 'independent', 'same_episode', 'derived'):
+    for name in ('live', 'continuous_luisterlys_podcast', 'independent', 'same_episode', 'derived'):
         check(data['submission'][name] is True, name + ' full ACF submission is accepted')
     for name in ('shared_without_live', 'missing_origin', 'missing_home_channel', 'origin_without_podcast', 'podcast_without_audio', 'wrong_season'):
         check(data['submission'][name] is False, name + ' full ACF submission is rejected')
@@ -210,6 +217,7 @@ def main():
         series_ids = series if isinstance(series, list) else [series]
         check(season is not None and str(season['number']) == str(season_number) and len(row['series']) == 1 and str(row['series'][0]) in [str(value) for value in series_ids], '%s season %s belongs to its series' % (id, season_number))
     episodes = data['episodes']
+    check(episodes['609']['terms']['broadcast_series'] == ['luisterlys'] and not episodes['609']['terms']['broadcast_season'], '609 is the continuous Luisterlys series example')
     for id, channel, kind in [(602,'live','video'),(604,'live','video'),(607,'live','video'),(605,'podsendings','audio'),(609,'podsendings','audio')]:
         row = episodes[str(id)]
         check(row['status'] == 'publish' and row['type'] == 'uitsending', '%s is a published uitsending' % id)
