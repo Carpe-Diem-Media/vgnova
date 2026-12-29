@@ -90,16 +90,27 @@ function vg_pitch_course(int $id): bool
         || ($terms && in_array('exclude-from-catalog', wp_list_pluck($terms, 'name'), true))) {
         return false;
     }
+    $product_id = (int) get_post_meta($id, '_wc_product_id', true);
     $user = get_current_user_id();
     if ($user) {
-        $active = new \Masteriyo\Query\UserCourseQuery([
-            'user_id' => $user, 'course_id' => $id, 'type' => 'course', 'status' => 'active', 'per_page' => 1,
-        ]);
-        if ($active->get_user_courses() || masteriyo_course_order_awaiting_payment($id, $user)) {
+        $record = masteriyo_get_user_course_by_user_and_course($user, $id);
+        // An active row can outlive the enrolment window until the expiry job runs.
+        if (($record && $record->get_status() === 'active' && masteriyo_can_start_course($course, $user))
+            || masteriyo_course_order_awaiting_payment($id, $user)) {
             return false;
         }
+        // Masteriyo's payment helper only checks native orders. Its Woo bridge
+        // records the external order on the enrolment, including inactive rows.
+        $order_id = $record ? (int) $record->get_meta('_wc_order_id') : 0;
+        $order = $product_id && $order_id && function_exists('wc_get_order') ? wc_get_order($order_id) : false;
+        if ($order && (int) $order->get_customer_id() === $user && $order->has_status('on-hold')) {
+            foreach ($order->get_items() as $item) {
+                if ((int) $item->get_product_id() === $product_id) {
+                    return false;
+                }
+            }
+        }
     }
-    $product_id = (int) get_post_meta($id, '_wc_product_id', true);
     if (!$product_id) {
         return $course->get_price_type() === 'free' || $course->get_access_mode() === 'open';
     }

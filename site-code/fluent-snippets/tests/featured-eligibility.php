@@ -5,15 +5,6 @@ namespace Voelgoed\PlatformCore\Taxonomy {
         function get_direct_topics($id) { return [$GLOBALS['topic']]; }
     }
 }
-namespace Masteriyo\Query {
-    class UserCourseQuery {
-        function __construct(private array $args) {}
-        function get_user_courses() {
-            return $this->args['status'] === 'active' && $this->args['course_id'] === 30
-                && $GLOBALS['enrolled'] === $this->args['user_id'] ? [new \stdClass()] : [];
-        }
-    }
-}
 namespace {
 define('ABSPATH', __DIR__);
 require dirname(__DIR__, 2) . '/voelgoed-platform-core/includes/Event/EventParticipationBricks.php';
@@ -80,6 +71,23 @@ function wc_get_product($id) { return $GLOBALS['products'][$id] ?? false; }
 function wc_get_loop_prop($key) { return $GLOBALS['loop']; }
 function wc_get_held_stock_quantity($product) { return $GLOBALS['holds'][$product->id] ?? 0; }
 function wc_get_customer_available_downloads($user) { return $GLOBALS['rights'][$user] ?? []; }
+function masteriyo_get_user_course_by_user_and_course($user, $course) {
+    if ($course !== 30 || $user !== $GLOBALS['enrolled']) return false;
+    return new class {
+        function get_status() { return $GLOBALS['status']; }
+        function get_meta($key) { return $key === '_wc_order_id' ? 90 : ''; }
+    };
+}
+function masteriyo_can_start_course($course, $user) { return $GLOBALS['can_start']; }
+function wc_get_order($id) {
+    return $id === 90 ? new class {
+        function get_customer_id() { return $GLOBALS['customer']; }
+        function has_status($status) { return $status === $GLOBALS['order_status']; }
+        function get_items() { return [new class {
+            function get_product_id() { return $GLOBALS['line_product']; }
+        }]; }
+    } : false;
+}
 function masteriyo_get_course($id) { return $GLOBALS['course']; }
 function masteriyo_course_order_awaiting_payment($id, $user) { return $GLOBALS['pending']; }
 function check($ok, $name) {
@@ -134,8 +142,25 @@ check(vg_article_get_featured_content_post_id() === 12, 'guest');
 $viewer = 7;
 $selected = 30;
 check(vg_article_get_featured_content_post_id() === 30, 'canonical course');
-$enrolled = 7;
+$status = 'active';
+$can_start = true;
+$order_status = 'completed';
+$customer = $enrolled = 7;
+$line_product = 15;
 check(vg_article_get_featured_content_post_id() === 0, 'already enrolled');
+$can_start = false;
+check(vg_article_get_featured_content_post_id() === 30, 'expired before revocation job');
+$status = 'inactive';
+$order_status = 'on-hold';
+check(vg_article_get_featured_content_post_id() === 0, 'linked Woo payment on hold');
+$customer = 8;
+check(vg_article_get_featured_content_post_id() === 30, 'foreign order');
+$customer = 7;
+$line_product = 14;
+check(vg_article_get_featured_content_post_id() === 30, 'different order line');
+$line_product = 15;
+$order_status = 'cancelled';
+check(vg_article_get_featured_content_post_id() === 30, 'abandoned order');
 $enrolled = 8;
 $holds[15] = 1;
 check(vg_article_get_featured_content_post_id() === 0, 'held backing product');
