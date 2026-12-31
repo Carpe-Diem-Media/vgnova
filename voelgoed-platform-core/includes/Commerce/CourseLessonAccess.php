@@ -83,6 +83,32 @@ final class CourseLessonAccess
         return self::inspect($beneficiaryId, $courseId, $lessonId, false);
     }
 
+    /** Checkout checks the signed-in buyer. The anonymous worker must reselect before writing. */
+    public static function firstEligibleLesson(int $learner, int $courseId, bool $checkout): ?int
+    {
+        try {
+            // Native expiry can deactivate a purchased enrolment before its frozen term ends.
+            $course = masteriyo_get_course($courseId);
+            if (!$course || $course->get_enrollment_expiration_enabled()) {
+                return null;
+            }
+            foreach (masteriyo_get_course_contents($courseId) as $item) {
+                if ($item->get_post_type() !== 'mto-lesson') {
+                    continue;
+                }
+                $lessonId = (int) $item->get_id();
+                if ($checkout
+                    ? self::inspectCurrentUser($learner, $courseId, $lessonId, false)
+                    : self::eligibleTarget($learner, $courseId, $lessonId)) {
+                    return $lessonId;
+                }
+            }
+        } catch (\Throwable) {
+            return null;
+        }
+        return null;
+    }
+
     private static function inspect(int $beneficiaryId, int $courseId, int $lessonId, bool $verifyAccess, ?int $enrolment = null): bool
     {
         if ($beneficiaryId <= 0 || $courseId <= 0 || $lessonId <= 0 || get_current_user_id() !== 0 || !empty($_COOKIE)) {
@@ -92,7 +118,18 @@ final class CourseLessonAccess
         $originalUserId = get_current_user_id();
         try {
             wp_set_current_user($beneficiaryId);
-            if (get_current_user_id() !== $beneficiaryId || masteriyo_is_current_user_admin()
+            return self::inspectCurrentUser($beneficiaryId, $courseId, $lessonId, $verifyAccess, $enrolment);
+        } catch (\Throwable) {
+            return false;
+        } finally {
+            wp_set_current_user($originalUserId);
+        }
+    }
+
+    private static function inspectCurrentUser(int $beneficiaryId, int $courseId, int $lessonId, bool $verifyAccess, ?int $enrolment = null): bool
+    {
+        try {
+            if ($lessonId <= 0 || get_current_user_id() !== $beneficiaryId || masteriyo_is_current_user_admin()
                 || masteriyo_is_current_user_manager() || masteriyo_is_current_user_instructor()
                 || user_can($beneficiaryId, 'edit_course', $courseId)) {
                 return false;
@@ -159,8 +196,6 @@ final class CourseLessonAccess
                 && self::staticText($data['description']) === $expected;
         } catch (\Throwable $e) {
             return false;
-        } finally {
-            wp_set_current_user($originalUserId);
         }
     }
 

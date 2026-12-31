@@ -31,6 +31,10 @@
             "classification": "test_only"
         },
         {
+            "path": "site-code/fluent-snippets/tests/broadcast-editor.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/fluent-snippets/tests/campaign-form-isolation.php",
             "classification": "test_only"
         },
