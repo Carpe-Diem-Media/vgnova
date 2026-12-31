@@ -17,6 +17,7 @@ php site-code/voelgoed-platform-core/tests/run-course-purchase-provenance-tests.
 php site-code/voelgoed-platform-core/tests/run-course-refund-attribution-tests.php
 php site-code/voelgoed-platform-core/tests/run-ticket-refund-guard-tests.php
 php site-code/voelgoed-platform-core/tests/run-ticket-refund-admin-tests.php
+node site-code/voelgoed-platform-core/tests/js/ticket-refund-admin.test.js
 php site-code/voelgoed-platform-core/tests/run-course-lesson-access-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-paid-evidence-tests.php
 php site-code/voelgoed-platform-core/tests/run-course-enrollment-guard-tests.php

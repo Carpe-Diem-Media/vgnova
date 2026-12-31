@@ -168,9 +168,10 @@ JS);
         $options = [];
         foreach ($prices as $ticket => $price) {
             if (self::unused($ticket)) {
+                $name = trim(get_post_meta($ticket, 'first_name', true) . ' ' . get_post_meta($ticket, 'last_name', true));
                 foreach (['cancel', 'credit'] as $mode) {
-                    $action = "vgpc:$id:$line:$ticket:$price:$mode:$balance:" . implode(',', $history);
-                    $options["$mode:$ticket:" . wp_create_nonce($action)] = compact('line','ticket','mode','price','balance');
+                    $action = "vgpc:$id:$line:$ticket:$price:$mode:$balance:$name:" . implode(',', $history);
+                    $options["$mode:$ticket:" . wp_create_nonce($action)] = compact('line', 'ticket', 'mode', 'price', 'balance', 'name');
                 }
             }
         }
@@ -197,6 +198,9 @@ JS);
                 $price = number_format($choice['price'] / 100, 2, '.', '');
                 $cancel = $choice['mode'] === 'cancel';
                 $label = $cancel ? "Kanselleer en betaal R$price terug" : "Krediteer minder as R$price sonder kansellasie";
+                if ($choice['name'] !== '') {
+                    $label = $choice['name'] . ' — ' . $label;
+                }
                 printf('<option value="%s" data-amount="%s">#%d — %s</option>', esc_attr($token), $cancel ? $price : '', $choice['ticket'], esc_html($label));
             }
             echo '</select></label><p>Hou die hoeveelheid op 0. Vul die gedeeltelike krediet op die bestelreël in. Gebruik die betaaldiens.</p>';

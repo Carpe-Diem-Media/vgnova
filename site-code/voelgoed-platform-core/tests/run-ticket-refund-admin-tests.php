@@ -102,6 +102,7 @@ function fixture() {
     ]];
     $orders = [10 => $order];
     $tickets = array_fill_keys([101,102,103,104], ['status'=>'publish','parent'=>10,'item_id'=>11,'ticket_type_id'=>31]);
+    $tickets[102] += ['first_name'=>'Mia <A>', 'last_name'=>'Test', 'owner_email'=>'private@example.invalid', 'ticket_code'=>'private-code'];
     $_POST = ['order_id'=>'10','api_refund'=>'true','security'=>wp_create_nonce('order-item')];
 }
 function menu() {
@@ -138,6 +139,10 @@ if (is_file($file)) require $file;
 check(empty($hooks), 'Disabled on load');
 if (class_exists(TicketRefundAdmin::class)) TicketRefundAdmin::register();
 fixture();
+check(str_contains(menu(), '#102 — Mia &lt;A&gt; Test') && !str_contains(menu(), 'private'), 'Escaped name and ID only');
+$authorized = false;
+check(menu() === '', 'No attendee disclosure');
+$authorized = true;
 check(str_contains(menu(), '400.00') && str_contains(menu(), '500.00'), 'Saved member and base prices');
 choose(102);
 check(process(new WC_Order_Refund('400')), 'Exact member refund');
@@ -174,6 +179,7 @@ foreach ([
     'busy' => function () { $GLOBALS['lock'] = false; },
     'manual' => function () { $_POST['api_refund'] = 'false'; },
     'checked in' => function () { $GLOBALS['tickets'][102]['tc_checkins'] = [['direction'=>'in']]; },
+    'changed owner' => function () { $GLOBALS['tickets'][102]['first_name'] = 'New'; },
     'wrong parent' => function () { $GLOBALS['tickets'][102]['parent'] = 12; },
     'wrong item' => function () { $GLOBALS['tickets'][102]['item_id'] = 13; },
     'wrong product' => function () { $GLOBALS['tickets'][102]['ticket_type_id'] = 32; },
