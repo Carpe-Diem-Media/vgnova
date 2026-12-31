@@ -11,6 +11,14 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/includes/Commerce/TicketRefundGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-ticket-refund-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/mu-plugins/vg-masteriyo-course-products.php",
             "classification": "library"
         },
