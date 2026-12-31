@@ -15,7 +15,7 @@ class_alias(NativeWriter::class, 'Masteriyo\Addons\WcIntegration\WcIntegrationAd
 function has_action($name, $callback) { return in_array($callback, $GLOBALS['filters'][$name] ?? [], true) ? 10 : false; }
 function masteriyo_get_course_contents($id) {
     check($id === 56, 'trusted course');
-    return [$GLOBALS['section'], new Model(['post_type'=>'mto-lesson','id'=>30])];
+    return $GLOBALS['hasCurriculum'] ? [$GLOBALS['section'], new Model(['post_type'=>'mto-lesson','id'=>30])] : [];
 }
 function wc_get_logger() { return new class {
     public function error($message, $args) { $GLOBALS['reviews'][] = $args['order_id']; }
@@ -71,6 +71,16 @@ $schedule = false;
 do_action($paidHook, 123);
 check($reviews === [123] && !$jobs && !$wpdb->writes, 'failed enqueue requires review');
 $schedule = true;
+$reviews = [];
+$hasCurriculum = false;
+$before = PaystackAttempt::read($order);
+do_action($paidHook, 123);
+runJob();
+check($reviews === [123] && !$jobs && !$wpdb->writes && !$captures && !$wpdb->refundHeld
+    && PaystackAttempt::read($order) === $before, 'empty curriculum requires review without activation or receipt');
+
+// Recheck the same paid order after the protected lesson becomes available.
+$hasCurriculum = true;
 do_action('woocommerce_order_action_vgpc_check_course', $order);
 do_action($paidHook, 123);
 check(count($jobs) === 1, 'coalesced reconciliation');
