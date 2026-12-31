@@ -43,6 +43,7 @@ php site-code/fluent-snippets/tests/featured-content-tests.php
 php site-code/fluent-snippets/tests/featured-eligibility.php
 node site-code/featured/preview.mjs check
 php site-code/fluent-snippets/tests/featured-updater-tests.php
+php site-code/fluent-snippets/tests/broadcast-editor.php
 php site-code/fluent-snippets/tests/local-public-search.php
 node site-code/fluent-snippets/tests/category-filters.test.js
 python3 -B site-code/discovery/test_search.py
