@@ -139,4 +139,16 @@ catch (LogicException $e) { check($e->getMessage()==='fixture','wrong exception'
 check(renderForm($pair[0],'empty')==='', 'native empty');
 check(quantity($product)===7 && empty($hooks['woocommerce_before_add_to_cart_button'][10])
     && empty($hooks['woocommerce_quantity_input_args'][PHP_INT_MIN]), 'leaked hooks');
+
+// The second campaign reuses the variable product in slot A beside a different simple product.
+$page = 72;
+$products[404] = new WC_Product(404, 'simple', 5);
+$blocks = [panel(202, 'a'), panel(404, 'b')];
+$_POST = ['vgn86_panel'=>'72:a:202', 'add-to-cart'=>'202', 'product_id'=>'202',
+    'variation_id'=>'204', 'attribute_kleur'=>'red', 'quantity'=>'7'];
+check(str_ends_with(renderForm($blocks[0]), 'qty=7'), 'variable retry lost its quantity in slot A');
+check(str_ends_with(renderForm($blocks[1]), 'qty=5'), 'slot B lost its own minimum');
+$_POST = ['vgn86_panel'=>'72:b:404', 'add-to-cart'=>'404', 'quantity'=>'8'];
+check(str_ends_with(renderForm($blocks[0]), 'qty=3'), 'slot A lost the variable extension default');
+check(str_ends_with(renderForm($blocks[1]), 'qty=8'), 'simple retry lost its quantity in slot B');
 echo "Campaign form isolation passed\n";
