@@ -64,7 +64,10 @@ final class TicketRefundGuard
             $item = $items[$itemId] ?? null;
             if ($count > 1 || ($item && $item->get_quantity() > 1
                 && ($count || get_post_meta($item->get_product_id(), '_tc_is_ticket', true) === 'yes'))) {
-                throw new RuntimeException('A shared ticket line requires individual ticket review. No quantity refund was created.');
+                throw new RuntimeException(
+                    'Terugbetaling gestop. Hierdie bestelreël bevat meer as een kaartjie. '
+                    . 'Laat die spesifieke kaartjie eers nagaan. Vir ’n bedragaanpassing sonder kansellasie, laat die hoeveelheid op 0.'
+                );
             }
         }
     }

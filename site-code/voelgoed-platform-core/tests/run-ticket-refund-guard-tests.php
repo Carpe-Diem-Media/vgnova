@@ -55,14 +55,14 @@ function exercise(array $lines, bool $reject): void {
         try {
             $hooks[$name]($refund, ['refund_id' => 0]);
         } catch (RuntimeException $error) {
-            $blocked = str_contains($error->getMessage(), 'ticket');
+            $blocked = str_contains($error->getMessage(), 'kaartjie') && str_contains($error->getMessage(), 'hoeveelheid op 0');
         }
         check($blocked === $reject, "$name unexpected disposition for $original");
         check(serialize($refund) === $original, 'Never rewrite a refund');
     }
 }
 
-exercise([new Line(11, -1)], true);
+exercise(['new:line_items0' => new Line(11, -1)], true);
 exercise([new Line(13, -2), new Line(11, '1')], true);
 exercise([new Line(11, -4)], true);
 exercise([new Line(11, '-0.5')], true);

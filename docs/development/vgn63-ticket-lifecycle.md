@@ -27,3 +27,19 @@ The 2026-12-12 anonymous local checks confirmed HPOS with compatibility sync off
 Order history describes the purchaser's record. A download action proves neither settlement nor admission. An order-level refund cannot identify an individual seat in a partially refunded group booking. Keep the native ticket instance and verified order-line mapping for that decision. Do not guess from email, order totals or product alone.
 
 Under separate fixture approval, verify issuance and retries, per-line reversals, conditional attendee requirements, seating, transfers, admission and offline conflicts against the providers. Include a buyer distinct from the attendee and an unrelated account. Do not invoke the mutating attendance getter during read-only checks. Restrict organisers to assigned-event aggregates. Keep external contracts, migration and global timezone changes separate. Revert the source change to roll back. There is no data migration.
+
+## Shared ticket refunds · disabled source guard
+
+VGN-63 / VGN-60 / VGN-61, EV-02–05 and M-03B. The 31 December offline run on e410326 with Perks 6becd35 cancelled a sibling after a quantity-one credit. A later status change republished the intended ticket. The same quantity with a small partial credit cancelled another sibling.
+
+### NATIVE CAPABILITY REVIEW
+
+WooCommerce 11.4.2 supplies an order item, quantity and amount. Bridge 1.8.2 takes the absolute integer quantity, skips zero and chooses published Tickera 4.0.0.1 instances on that item, preferring empty check-in history. The refund screen and Bridge handler offer no individual selector. WordPress already stores the ticket parent, status and item ID. Bricks, ACF and Perks do not choose the native refund target.
+
+Platform Core does not load or register TicketRefundGuard. If separately enabled, it rejects a new refund containing a nonzero quantity on a shared ticket line, including a whole-line quantity or a mixed request. It never rewrites quantities or processes part of a rejected request. A zero-quantity financial adjustment does not trigger Bridge’s quantity cancellation. Single-ticket and unrelated lines retain their native handling.
+
+Woo adds each provisional product under a temporary key before saving during tax and total calculations. Read the original item from `_refunded_item_id`. The pre-save check protects those writes. Woo catches save exceptions, so the create hook checks again before gateway and stock processing.
+
+Existing refund edits, deletion and order status changes remain outside this guard. Woo can change the order status when a credit exhausts the balance, even without a quantity. Bridge can republish trashed tickets without `_tc_refunded` and can restore marked tickets on refund deletion. Do not rely on trash as durable cancellation. The guard neither chooses a seat nor establishes settlement, cancellation or allowance restoration. Perks holds ambiguous shared allocations, including zero-quantity lines, for review.
+
+Run `php site-code/voelgoed-platform-core/tests/run-ticket-refund-guard-tests.php` for synthetic hook checks. Native lifecycle qualification and any activation require separate approval. At activation, register the guard before CourseRefundLock at the same pre-save priority so rejected mixed orders never acquire the course lock.
