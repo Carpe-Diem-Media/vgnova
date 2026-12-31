@@ -47,7 +47,7 @@ final class MembershipService implements DashboardServiceInterface
 
         $items = [];
         $active_count = 0;
-        $first_active_level_id = null;
+        $active_cancel_action = null;
 
         try {
             foreach ($levels as $level) {
@@ -69,10 +69,6 @@ final class MembershipService implements DashboardServiceInterface
                     $level_id = $this->scalar_value($level, 'id');
                 }
 
-                if ($status === 'active' && $first_active_level_id === null && $level_id !== null && $level_id !== '') {
-                    $first_active_level_id = $level_id;
-                }
-
                 $cancel_action = null;
                 if ($status === 'active' && $level_id !== null && $level_id !== '') {
                     $cancel_url = $this->url(
@@ -89,6 +85,7 @@ final class MembershipService implements DashboardServiceInterface
                 $item_actions = [];
                 if ($cancel_action !== null) {
                     $item_actions['cancel'] = $cancel_action;
+                    $active_cancel_action = $cancel_action;
                 }
 
                 $items[] = [
@@ -125,19 +122,17 @@ final class MembershipService implements DashboardServiceInterface
         $this->append_action($actions, 'manage', 'Bestuur lidmaatskap', $this->url('account'));
         $this->append_action($actions, 'invoice', 'Sien fakture', $this->url('invoice'));
 
-        if ($first_active_level_id !== null) {
-            $this->append_action(
-                $actions,
-                'cancel',
-                'Kanselleer lidmaatskap',
-                $this->url('cancel', 'levelstocancel=' . rawurlencode((string) $first_active_level_id))
-            );
+        // Independent grants can map to the same tier. Never pick one by row order.
+        if ($active_count === 1 && $active_cancel_action !== null) {
+            $actions[] = $active_cancel_action;
         }
 
-        $has_unknown_status = in_array('unknown', array_column($items, 'status'), true);
-        $summary = $active_count > 0
-            ? sprintf('%d aktiewe lidmaatskap', $active_count)
-            : ($has_unknown_status ? 'Lidmaatskapstatus onbekend.' : 'Geen aktiewe lidmaatskap nie.');
+        $summary = match ($active_count) {
+            0 => in_array('unknown', array_column($items, 'status'), true)
+                ? 'Lidmaatskapstatus onbekend.' : 'Geen aktiewe lidmaatskap nie.',
+            1 => '1 aktiewe lidmaatskap',
+            default => 'Aktiewe lidmaatskap',
+        };
 
         return DashboardCard::make(
             'membership',
