@@ -121,16 +121,7 @@ final class CourseFulfilment
         // Preflight the entire curriculum before the first write. Never trust a lesson ID from a request.
         $lessons = [];
         foreach ($courses as $line => $course) {
-            $courseId = $course['course_id'];
-            // Native expiry uses mutable catalogue days and can deactivate the row early.
-            PaystackAttempt::require(!masteriyo_get_course($courseId)->get_enrollment_expiration_enabled());
-            foreach (masteriyo_get_course_contents($courseId) as $item) {
-                if ($item->get_post_type() === 'mto-lesson'
-                    && CourseLessonAccess::eligibleTarget($learner, $courseId, (int) $item->get_id())) {
-                    $lessons[$line] = (int) $item->get_id();
-                    break;
-                }
-            }
+            $lessons[$line] = CourseLessonAccess::firstEligibleLesson($learner, $course['course_id'], checkout: false);
             PaystackAttempt::require(isset($lessons[$line]));
         }
         foreach ($courses as $line => $course) {

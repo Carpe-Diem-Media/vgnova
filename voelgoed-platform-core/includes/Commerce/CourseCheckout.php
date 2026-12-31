@@ -375,6 +375,9 @@ final class CourseCheckout
         }
         if (defined('VGPC_PAID_COURSE_FULFILMENT') && VGPC_PAID_COURSE_FULFILMENT === true) {
             CourseFulfilment::requireReady();
+            foreach ($lines as $line) {
+                PaystackAttempt::require(CourseLessonAccess::firstEligibleLesson($userId, $line['course_id'], checkout: true) !== null);
+            }
         }
         return ['snapshot' => PaystackAttempt::snapshot($order, $merchant, $domain),
             'previous' => $previous, 'course_lines' => $lines];

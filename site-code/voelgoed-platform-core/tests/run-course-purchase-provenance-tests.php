@@ -219,4 +219,31 @@ rejects(fn () => \Voelgoed\PlatformCore\Commerce\CourseCheckout::prepare($order,
 $products[35] = new TestProduct(35, 'variation', 12, []);
 unset($order->meta['_vgpc_paystack_v1']['course_lines']);
 check(\Voelgoed\PlatformCore\Commerce\CourseCheckout::prepare($order, 78, 'merchant', 'test', '2026-12-05T12:00:00Z') === null, 'historical records retain legacy shape');
+
+// The worker suite exercises installation of the native writer guard separately.
+class ReadyCourseWriter { public static function requireReady(): void {} }
+class_alias(ReadyCourseWriter::class, Voelgoed\PlatformCore\Commerce\CourseFulfilment::class);
+require __DIR__ . '/course-lesson-fixture.php';
+define('VGPC_PAID_COURSE_FULFILMENT', true);
+function masteriyo_get_course_contents(int $id): array {
+    check($id === 56, 'inspect the mapped course');
+    return $GLOBALS['curriculum'];
+}
+setup();
+$rows = []; // A first-time buyer has no enrolment yet.
+$fixture_user = 78;
+$_COOKIE['auth'] = 'fixture';
+$course->v['id'] = $lesson->v['course_id'] = $section->v['course_id'] = $section->v['parent_id'] = 56;
+$order = new WC_Order([$paid, $ordinary]);
+$prepare = fn () => Voelgoed\PlatformCore\Commerce\CourseCheckout::prepare($order, 78, 'merchant', 'test', '2026-12-04T12:00:00Z');
+$curriculum = [];
+rejects($prepare, 'empty curriculum must fail before payment');
+$curriculum = [$section, new Model(['post_type'=>'mto-lesson', 'id'=>30])];
+$lesson->v['enable_preview'] = true;
+rejects($prepare, 'a preview alone cannot fulfil a paid course');
+$lesson->v['enable_preview'] = false;
+check($prepare()['course_lines'] === $context['course_lines'] && $fixture_user === 78, 'protected lesson preserves purchaser and terms');
+$order->meta['_vgpc_paystack_v1'] = ['snapshot' => $context['snapshot'], 'attempts' => ['123_1' => ['state' => 'declined']], 'course_lines' => $context['course_lines']];
+$lesson->v['description'] = '<p>&nbsp;</p>';
+rejects($prepare, 'retry must recheck teaching content even when the frozen terms match');
 echo "PASS course purchase provenance contract\n";
