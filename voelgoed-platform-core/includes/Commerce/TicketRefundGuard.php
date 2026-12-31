@@ -66,7 +66,7 @@ final class TicketRefundGuard
                 && ($count || get_post_meta($item->get_product_id(), '_tc_is_ticket', true) === 'yes'))) {
                 throw new RuntimeException(
                     'Terugbetaling gestop. Hierdie bestelreël bevat meer as een kaartjie. '
-                    . 'Laat die spesifieke kaartjie eers nagaan. Vir ’n bedragaanpassing sonder kansellasie, laat die hoeveelheid op 0.'
+                    . 'Laat die spesifieke kaartjie eers nagaan. Kies een kaartjie vir ’n gedeeltelike krediet en laat die hoeveelheid op 0. Laat die volle bestellingsaldo eers nagaan.'
                 );
             }
         }
