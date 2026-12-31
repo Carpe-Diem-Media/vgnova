@@ -20,13 +20,14 @@ function wc_get_order($id) { return $GLOBALS['orders'][$id] ?? false; }
 function wc_get_orders($args) { return array_values(array_filter($GLOBALS['orders'], fn($o) => $o instanceof WC_Order_Refund)); }
 function get_posts($args) { return array_keys($GLOBALS['tickets']); }
 function get_post_meta($id, $key, $single = false) {
-    $data = $GLOBALS['tickets'][$id] ?? ['_tc_is_ticket' => 'yes'];
+    $data = $GLOBALS['postCache'][$id] ??= $GLOBALS['tickets'][$id] ?? ['_tc_is_ticket' => 'yes'];
     return $single ? ($data[$key] ?? '') : (isset($data[$key]) ? [$data[$key]] : []);
 }
+function clean_post_cache($id) { unset($GLOBALS['postCache'][$id]); }
 function get_post_status($id) { return $GLOBALS['tickets'][$id]['status']; }
 function wp_get_post_parent_id($id) { return $GLOBALS['tickets'][$id]['parent']; }
 function get_post_type($id) { return 'tc_tickets_instances'; }
-function update_post_meta($id, $key, $value) { $GLOBALS['tickets'][$id][$key] = $value; return true; }
+function update_post_meta($id, $key, $value) { $GLOBALS['tickets'][$id][$key] = $value; clean_post_cache($id); return true; }
 function wp_trash_post($id) {
     check($GLOBALS['accepted'], 'No pre-trash');
     if ($GLOBALS['trashFails']) return false;
@@ -45,6 +46,7 @@ class Data {
     function delete_meta_data($key) { unset($this->meta[$key]); }
     function save_meta_data() { $GLOBALS['orders'][$this->id] = clone $this; }
     function get_id() { return $this->id; }
+    function read_meta_data($force) { check($force, 'Force metadata readback'); $this->meta = $GLOBALS['orders'][$this->id]->meta; }
     function get_currency() { return 'ZAR'; }
 }
 class Line extends Data {
@@ -91,6 +93,7 @@ class WC_Order_Refund extends Data {
 }
 function fixture() {
     global $orders, $tickets, $lock, $authorized, $accepted, $trashFails, $notes, $tc_woocommerce_bridge;
+    $GLOBALS['postCache'] = [];
     $authorized = $lock = true;
     $accepted = $trashFails = false;
     $notes = [];
@@ -135,9 +138,9 @@ function process(WC_Order_Refund $r, bool $success = true, ?Closure $during = nu
     return true;
 }
 $file = dirname(__DIR__, 3).'/voelgoed-platform-core/includes/Commerce/TicketRefundAdmin.php';
-if (is_file($file)) require $file;
+require $file;
 check(empty($hooks), 'Disabled on load');
-if (class_exists(TicketRefundAdmin::class)) TicketRefundAdmin::register();
+TicketRefundAdmin::register();
 fixture();
 check(str_contains(menu(), '#102 — Mia &lt;A&gt; Test') && !str_contains(menu(), 'private'), 'Escaped name and ID only');
 $authorized = false;
@@ -196,6 +199,7 @@ foreach ([
     fixture();
     choose(102);
     $change();
+    $GLOBALS['postCache'] = []; // New staff AJAX request after the order screen.
     $child = new WC_Order_Refund('400');
     check(!process($child) && !$child->id && !$accepted, $case);
 }
@@ -231,6 +235,12 @@ fixture();
 choose(102);
 check(process(new WC_Order_Refund('400'), true, function () { $GLOBALS['tickets'][102]['tc_checkins'] = [1]; })
     && $notes && $tickets[102]['status'] === 'publish' && isset($orders[91]), 'Scan during payment held');
+fixture();
+choose(102);
+$provisional = new WC_Order_Refund('400');
+$provisional->save();
+$tickets[102]['tc_checkins'] = [1];
+check(!process($provisional), 'Scan after provisional save stops the gateway');
 fixture();
 choose(102);
 $trashFails = true;

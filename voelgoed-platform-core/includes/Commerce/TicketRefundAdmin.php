@@ -241,7 +241,12 @@ JS);
             && ($_POST['api_refund'] ?? '') === 'true' && OrderController::lock_order($id, 0)
             && is_callable([$GLOBALS['tc_woocommerce_bridge'] ?? null, 'invalidate_event_sold_count_cache']));
         [$line, $amount] = self::credit($refund);
-        $choice = self::choices(wc_get_order($id), $line, $refund->get_id())[$token] ?? null;
+        $order->read_meta_data(true);
+        $provisional = $refund->get_meta(self::SELECTION);
+        if ($refund->get_id() && isset($provisional['ticket'])) {
+            clean_post_cache($provisional['ticket']);
+        }
+        $choice = self::choices($order, $line, $refund->get_id())[$token] ?? null;
         self::require($choice && $amount < $choice['balance']
             && ($choice['mode'] === 'cancel' ? $amount === $choice['price'] : $amount < $choice['price']));
         return ['line'=>$line, 'ticket'=>$choice['ticket'], 'mode'=>$choice['mode'], 'amount'=>$amount];
@@ -270,7 +275,8 @@ JS);
         $order = wc_get_order($id);
         $order->update_meta_data(self::PENDING, $rid);
         $order->save_meta_data();
-        self::require((int) wc_get_order($id)->get_meta(self::PENDING) === $rid);
+        $order->read_meta_data(true);
+        self::require((int) $order->get_meta(self::PENDING) === $rid);
         add_action('woocommerce_order_refunded', static function ($parent, $child) use ($id, $rid, $record): void {
             if ($parent === $id && $child === $rid) {
                 self::finish($id, $rid, $record);
@@ -283,6 +289,7 @@ JS);
         // Never throw through wc_create_refund after payment. It deletes the refund on exception.
         try {
             $order = wc_get_order($id);
+            $order->read_meta_data(true);
             if ((int) $order->get_meta(self::PENDING) !== $rid) {
                 return;
             }
@@ -293,6 +300,8 @@ JS);
             self::require(OrderController::lock_order($id, 0));
             if ($record['mode'] === 'cancel') {
                 $ticket = $record['ticket'];
+                // A scanner can update attendance in another request while the gateway runs.
+                clean_post_cache($ticket);
                 self::require(self::unused($ticket) && (self::prices($order, $record['line'])[$ticket] ?? null) === $record['amount']);
                 update_post_meta($ticket, '_tc_refunded', $rid);
                 self::require((int) get_post_meta($ticket, '_tc_refunded', true) === $rid
