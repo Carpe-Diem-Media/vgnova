@@ -115,3 +115,64 @@ $campaign = json_decode(file_get_contents(__DIR__ . '/campaign.json'), true, fla
 $link = array_column($campaign, null, 'id')['vcbook'];
 $conditions = $link['settings']['_conditions'];
 check(count($conditions) === 1 && array_column($conditions[0], 'dynamic_data') === ['{acf_campaign_enabled}', '{acf_campaign_booking}'], 'Booking requires both an active placement and a configured link');
+
+// Reopen a fictional draft. ACF persistence and the provider catalogue are in memory.
+unset($_POST['acf']);
+class FictionalForms {
+    public static function select($columns) { return new self(); }
+    public function get() {
+        return [(object) ['id' => 71, 'title' => 'Toetsvorm'], (object) ['id' => 72, 'title' => 'Ander vorm']];
+    }
+}
+class FictionalFormAccess {
+    public static function hasPermission($permission, $id) {
+        return $permission === 'fluentform_forms_manager' && $id === 71;
+    }
+}
+class_alias(FictionalForms::class, FluentForm\App\Models\Form::class);
+class_alias(FictionalFormAccess::class, FluentForm\App\Modules\Acl\Acl::class);
+
+$group = json_decode(file_get_contents(__DIR__ . '/../acf-json/group_vg_competition_edition.json'), true, flags: JSON_THROW_ON_ERROR);
+$editionFields = array_column($group['fields'], null, 'name');
+$form = $editionFields['competition_form'];
+$prepare = $hooks['acf/prepare_field/key=' . $form['key']];
+$update = $hooks['acf/pre_update_value'];
+check($form['type'] === 'select' && !$form['multiple'] && $form['return_format'] === 'value'
+    && $prepare($form)['choices'] === [71 => 'Toetsvorm'], 'Editor can select only a managed form');
+check($update(null, '72', 5, $form) === false, 'An unmanaged form cannot be linked');
+
+$selection = $editionFields['competition_selection'];
+check(isset($selection['choices']['panel']), 'Panel is a native edition choice');
+$_POST['acf'] = [$form['key'] => '71', $selection['key'] => 'panel'];
+$draft = $save(['post_type' => 'kompetisie', 'post_status' => 'draft'], ['ID' => 5]);
+$posts[5]->post_status = $draft['post_status'];
+foreach ([$form, $selection] as $field) {
+    $value = $_POST['acf'][$field['key']];
+    check($update(null, $value, 5, $field) === null, "ACF may save {$field['name']}");
+    $fields[5][$field['name']] = $value;
+}
+unset($_POST['acf']);
+$reopened = $prepare($form + ['value' => get_field($form['name'], 5, false)]);
+check($reopened['value'] === '71' && $reopened['choices'][$reopened['value']] === 'Toetsvorm'
+    && get_field('competition_selection', 5) === 'panel' && vg_competition_complete(5),
+    'Reopened complete draft retains the managed form and panel choice');
+
+$posts[6] = new WP_Post(6, 'kompetisie_entry');
+$fields[6]['parent_kompetisie'] = 5;
+$entry = $save(['post_type' => 'kompetisie_entry', 'post_status' => 'future'], ['ID' => 6]);
+$posts[6]->post_status = $entry['post_status'];
+check(get_field('parent_kompetisie', 6) === 5 && $entry['post_status'] === 'draft'
+    && !vg_competition_public(6), 'Linked entry stays internal when scheduled');
+$fields[1]['campaign_enabled'] = true;
+// Retain a prior placement. The campaign picker only offers published editions.
+$fields[1]['campaign_editions'] = [5];
+$visible = true;
+check($posts[5]->post_status === 'draft' && !vg_competition_public(5)
+    && vg_competition_labels('{vg_comp_result}', $posts[5]) === ''
+    && $query('v89cmp') === [0] && $query('v89off') === [0],
+    'Reopening exposes no edition, result or inherited product on the campaign');
+
+$archive = json_decode(file_get_contents(__DIR__ . '/archive.json'), true, flags: JSON_THROW_ON_ERROR);
+$card = array_column($archive, null, 'id')['vgcolo'];
+check($card['settings']['hasLoop'] && $card['settings']['query']['post_status'] === ['publish'],
+    'Native archive loop requests published records only');
