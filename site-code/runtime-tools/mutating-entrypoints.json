@@ -11,6 +11,24 @@
             "classification": "test_only"
         },
         {
+            "path": "voelgoed-platform-core/includes/Commerce/TicketRefundAdmin.php",
+            "classification": "explicit_exemption",
+            "reason": "Disabled WooCommerce application workflow for authorised staff refunds.",
+            "reviewed_scope": "No bootstrap registration. The native order editor binds a zero-quantity credit to a selected ticket. Woo metadata holds retries and the Bridge marker and trash apply only to an accepted exact cancellation."
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-ticket-refund-admin-tests.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "voelgoed-platform-core/includes/Commerce/TicketRefundGuard.php",
+            "classification": "library"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/run-ticket-refund-guard-tests.php",
+            "classification": "test_only"
+        },
+        {
             "path": "site-code/mu-plugins/vg-masteriyo-course-products.php",
             "classification": "library"
         },
