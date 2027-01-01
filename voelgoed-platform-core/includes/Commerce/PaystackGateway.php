@@ -11,6 +11,7 @@ require_once __DIR__ . '/CourseCheckout.php';
 final class PaystackGateway extends \WC_Gateway_Paystack
 {
     private const INITIALIZE = 'https://api.paystack.co/transaction/initialize/';
+    private const CHARGE = 'https://api.paystack.co/transaction/charge_authorization';
     private const VERIFY = 'https://api.paystack.co/transaction/verify/';
 
     public function __construct()
@@ -18,6 +19,13 @@ final class PaystackGateway extends \WC_Gateway_Paystack
         parent::__construct();
         $this->supports = ['products', 'refunds'];
         $this->saved_cards = false;
+        if ($this->testmode && PaystackMembership::enabled()) {
+            $this->supports[] = 'subscriptions';
+            $this->supports[] = 'subscription_cancellation';
+            $this->supports[] = 'subscription_suspension';
+            $this->supports[] = 'subscription_reactivation';
+            add_action('woocommerce_scheduled_subscription_payment_paystack', [$this, 'renew'], 10, 2);
+        }
         remove_action('woocommerce_receipt_' . $this->id, [$this, 'receipt_page']);
     }
 
@@ -56,17 +64,119 @@ final class PaystackGateway extends \WC_Gateway_Paystack
     public function process_redirect_payment_option($order_id)
     {
         try {
-            PaystackAttempt::require($this->is_available() && !$this->order_contains_subscription($order_id));
+            PaystackAttempt::require($this->is_available());
+            $membership = $this->order_contains_subscription($order_id);
             [$merchant, $domain] = $this->context();
             $order = PaystackAttempt::locked((int) $order_id);
-            PaystackAttempt::canIssue($order, $merchant, $domain);
+            PaystackAttempt::canIssue($order, $merchant, $domain, $membership);
+            if ($membership) {
+                PaystackAttempt::require(!wcs_order_contains_renewal($order) && get_current_user_id() === $order->get_customer_id());
+            }
             $candidate = CourseCheckout::startIssuance($order, $merchant, $domain);
-            return $this->guard((int) $order_id, fn() => parent::process_redirect_payment_option($order_id), $candidate);
+            return $this->guard((int) $order_id, fn() => parent::process_redirect_payment_option($order_id), $candidate, $membership);
         } catch (DomainException|\InvalidArgumentException) {
             wc_add_notice(__('Payment requires review. Please contact the store before trying again.', 'voelgoed-platform-core'), 'error');
             return ['result' => 'failure'];
         } finally {
             CourseCheckout::endIssuance();
+        }
+    }
+
+    protected function get_gateway_payment_channels($order)
+    {
+        return $this->order_contains_subscription($order) ? ['card'] : parent::get_gateway_payment_channels($order);
+    }
+
+    /** Repeated WCS dispatch while unresolved can only Verify the same renewal. */
+    public function renew($amount, $renewal): void
+    {
+        try {
+            PaystackAttempt::require($this->is_available() && PaystackMembership::enabled() && $this->testmode
+                && $renewal instanceof \WC_Order);
+            [$merchant, $domain] = $this->context();
+            $id = $renewal->get_id();
+            $order = PaystackAttempt::locked($id);
+            $snapshot = PaystackAttempt::snapshot($order, $merchant, $domain, true);
+            $binding = $snapshot['membership'];
+            PaystackAttempt::require($binding['renewal'] && $snapshot['amount'] === PaystackAttempt::cents((string) $amount)
+                && $order->has_status('pending') && $order->needs_payment());
+            PaystackMembership::payable($binding);
+            $record = PaystackAttempt::read($order);
+            $ref = array_key_last($record['attempts'] ?? []);
+            if (($record['attempts'][$ref]['state'] ?? null) !== 'issued') {
+                PaystackAttempt::canIssue($order, $merchant, $domain, true);
+                PaystackMembership::requireSettledHistory($binding, $id);
+                $authorization = $this->originalAuthorization($snapshot);
+                $order = PaystackAttempt::locked($id);
+                PaystackAttempt::canIssue($order, $merchant, $domain, true);
+                PaystackAttempt::require($order->has_status('pending')
+                    && $snapshot === PaystackAttempt::snapshot($order, $merchant, $domain, true));
+                $ref = $id . '_' . random_int(100000000000000, 999999999999999);
+                $this->save_txn_ref($order, $ref);
+                $order->save_meta_data();
+                $body = $authorization + ['reference' => $ref, 'amount' => $snapshot['amount'], 'currency' => 'ZAR'];
+                $order = PaystackAttempt::locked($id);
+                PaystackAttempt::require($snapshot === PaystackAttempt::snapshot($order, $merchant, $domain, true));
+                PaystackAttempt::issue($order, $merchant, $domain, $body, membership: true);
+                // Never use the charge response to authorize effects, including failure.
+                $this->request(self::CHARGE, $body);
+            }
+            $this->guard(null, function () use ($id, $ref) {
+                $response = $this->request(self::VERIFY . $ref);
+                PaystackAttempt::require(!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200);
+                PaystackAttempt::locked($id)->payment_complete($ref);
+            });
+        } catch (DomainException|\InvalidArgumentException) {
+            // An unresolved attempt stays pending. Only an exact Verify decline marks it failed.
+            return;
+        }
+    }
+
+    private function originalAuthorization(array $snapshot): array
+    {
+        $expected = $snapshot['membership'];
+        $expected['renewal'] = false;
+        $parent = PaystackAttempt::locked($expected['parent']);
+        $signup = PaystackAttempt::read($parent);
+        $original = $signup['snapshot'] ?? [];
+        $ref = $parent->get_transaction_id();
+        PaystackAttempt::require(($original['membership'] ?? null) === $expected
+            && $original['customer'] === $snapshot['customer']
+            && array_values($original['lines'])[0][1] === array_values($snapshot['lines'])[0][1]
+            && ($signup['attempts'][$ref]['state'] ?? null) === 'paid'
+            && $parent->is_paid() && !$parent->get_refunds()
+            && preg_match('/^[1-9][0-9]*_[0-9]+$/D', $ref) === 1);
+        $response = $this->request(self::VERIFY . $ref);
+        PaystackAttempt::require(!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200);
+        $body = json_decode(wp_remote_retrieve_body($response), true);
+        PaystackAttempt::require(($body['status'] ?? null) === true && is_array($body['data'] ?? null));
+        try {
+            PaystackAttempt::confirm($ref, $snapshot['merchant'], $snapshot['domain'], $body['data']);
+        } catch (DuplicateConfirmation $paid) {
+            return PaystackMembership::authorization($body['data']);
+        }
+        throw new DomainException('Expected a settled signup.');
+    }
+
+    private function request(string $url, ?array $body = null): mixed
+    {
+        $args = ['headers' => ['Authorization' => 'Bearer ' . $this->secret_key, 'Content-Type' => 'application/json'],
+            'redirection' => 0, 'sslverify' => true, 'timeout' => 60, 'method' => $body ? 'POST' : 'GET'];
+        if ($body) {
+            $args['body'] = wp_json_encode($body);
+        }
+        $before = static function ($pre, $actual, $target) use ($args, $url) {
+            PaystackAttempt::require($pre === false && $target === $url);
+            foreach ($args as $key => $value) {
+                PaystackAttempt::require(($actual[$key] ?? null) === $value);
+            }
+            return false;
+        };
+        add_filter('pre_http_request', $before, PHP_INT_MAX, 3);
+        try {
+            return $body ? wp_remote_post($url, $args) : wp_remote_get($url, $args);
+        } finally {
+            remove_filter('pre_http_request', $before, PHP_INT_MAX);
         }
     }
 
@@ -102,12 +212,12 @@ final class PaystackGateway extends \WC_Gateway_Paystack
     }
 
     /** Filters are scoped to this invocation and the vendor's two exact HTTP operations. */
-    private function guard(?int $issueOrder, callable $native, ?array $candidate = null): mixed
+    private function guard(?int $issueOrder, callable $native, ?array $candidate = null, bool $membership = false): mixed
     {
         [$merchant, $domain] = $this->context();
         $expected = null;
         $issued = null;
-        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, $candidate, &$expected, &$issued) {
+        $before = function ($pre, $args, $url) use ($issueOrder, $merchant, $domain, $candidate, $membership, &$expected, &$issued) {
             if (!str_starts_with($url, 'https://api.paystack.co/transaction/')) {
                 return $pre;
             }
@@ -119,7 +229,9 @@ final class PaystackGateway extends \WC_Gateway_Paystack
                 PaystackAttempt::require(is_array($body) && ($body['callback_url'] ?? null) === WC()->api_request_url('WC_Gateway_Paystack'));
                 $order = PaystackAttempt::locked($issueOrder);
                 PaystackAttempt::require(CourseCheckout::authorize($order, $merchant, $domain, true) === $candidate);
-                PaystackAttempt::issue($order, $merchant, $domain, $body, $candidate);
+                PaystackAttempt::require($membership === $this->order_contains_subscription($order)
+                    && (!$membership || (!wcs_order_contains_renewal($order) && get_current_user_id() === $order->get_customer_id())));
+                PaystackAttempt::issue($order, $merchant, $domain, $body, $candidate, $membership);
                 $issued = $body['reference'];
             } else {
                 PaystackAttempt::require($args['method'] === 'GET' && str_starts_with($url, self::VERIFY)
@@ -150,7 +262,8 @@ final class PaystackGateway extends \WC_Gateway_Paystack
                 WC()->session?->set('vgpc_paystack_return', $issued);
             } else {
                 $ref = substr($url, strlen(self::VERIFY));
-                PaystackAttempt::require(!$this->order_contains_subscription((int) $ref));
+                $record = PaystackAttempt::read(PaystackAttempt::locked((int) $ref));
+                PaystackAttempt::require($this->order_contains_subscription((int) $ref) === isset($record['snapshot']['membership']));
                 PaystackAttempt::confirm($ref, $merchant, $domain, $body['data']);
             }
             return $response;

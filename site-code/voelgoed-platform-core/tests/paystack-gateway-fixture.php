@@ -13,8 +13,10 @@ function get_current_user_id() { return $GLOBALS['fixture_user'] ?? 0; }
 function wc_get_product($id) { return new class($id) {
     public function __construct(private int $id) {}
     public function get_id() { return $this->id; }
+    public function get_parent_id() { return 42; }
     public function get_type() { return 'simple'; }
-    public function get_meta($key, $single, $context) {
+    public function get_meta($key, $single = true, $context = 'view') {
+        if ($key === '_membership_product_level') return 9;
         $value = match ($key) {
             '_masteriyo_course_id' => '56',
             '_vgpc_course_terms_v1' => ['revision' => $GLOBALS['fixture_revision'] ?? 'rev-1', 'duration_seconds' => 3600],
@@ -67,16 +69,19 @@ if (isset($argv[1])) {
     {
         public $testmode, $payment_page, $split_payment, $public_key, $secret_key;
         public function __construct() {
+            $this->testmode = true;
             add_action('woocommerce_receipt_paystack', [$this, 'receipt_page']);
         }
         public function is_available() { return true; }
-        public function order_contains_subscription($id) { return false; }
+        public function order_contains_subscription($id) { return !empty($GLOBALS['membershipFixture']); }
+        protected function get_gateway_payment_channels($order) { return []; }
+        protected function save_txn_ref($order, $ref) { $order->update_meta_data('_paystack_txn_ref', $ref); }
         public function process_redirect_payment_option($id) {
             $ref = $id . '_' . ($GLOBALS['fixture_reference'] ?? '100');
             wc_get_order($id)->update_meta_data('_paystack_txn_ref', $ref);
             wp_remote_post('https://api.paystack.co/transaction/initialize/', [
                 'headers' => ['Authorization' => 'Bearer ' . $this->secret_key],
-                'body' => json_encode(['reference' => $ref, 'amount' => 5000, 'currency' => 'ZAR', 'callback_url' => WC()->api_request_url('WC_Gateway_Paystack')]),
+                'body' => json_encode(['reference' => $ref, 'email' => wc_get_order($id)->get_billing_email(), 'channels' => $this->get_gateway_payment_channels(wc_get_order($id)), 'amount' => 5000, 'currency' => 'ZAR', 'callback_url' => WC()->api_request_url('WC_Gateway_Paystack')]),
             ]);
             return ['result' => 'success'];
         }
@@ -85,7 +90,7 @@ if (isset($argv[1])) {
             $response = wp_remote_get('https://api.paystack.co/transaction/verify/' . $_REQUEST['reference'], [
                 'headers' => ['Authorization' => 'Bearer ' . $this->secret_key],
             ]);
-            wc_get_order(123)->payment_complete(json_decode($response['body'])->data->reference);
+            wc_get_order((int) $_REQUEST['reference'])->payment_complete(json_decode($response['body'])->data->reference);
             wp_safe_redirect('/receipt');
         }
         public function process_webhooks() {
@@ -165,6 +170,9 @@ function fixture_transport($method, $url, $args) {
         'reference' => json_decode($args['body'], true)['reference'],
         'authorization_url' => 'https://checkout.paystack.com/fixture',
     ];
+    if (!empty($GLOBALS['membershipFixture'])) {
+        $data = membershipTransport($url, $args, $data);
+    }
     if ($method === 'POST' && isset($GLOBALS['initError'])) {
         return apply_filters('http_response', ['code' => 400, 'body' => json_encode($GLOBALS['initError'])], $args, $url);
     }
