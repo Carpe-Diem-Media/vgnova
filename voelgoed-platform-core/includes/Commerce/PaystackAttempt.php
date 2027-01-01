@@ -68,6 +68,10 @@ final class PaystackAttempt
 
     public static function register(): void
     {
+        // Rebuilding the cart would replace the protected lines and pending agreement.
+        add_filter('wcs_setup_cart_for_subscription_initial_payment', static function ($rebuild, $order) {
+            return isset(self::read($order)['snapshot']['membership']) ? false : $rebuild;
+        }, PHP_INT_MAX, 2);
         add_filter('wc_subscriptions_object_data', static function (array $data): array {
             if (isset($data[self::META])) {
                 unset($data[self::META], $data['_paystack_txn_ref'], $data['_paystack_txn_refs'],

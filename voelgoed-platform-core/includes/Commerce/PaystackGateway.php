@@ -21,10 +21,16 @@ final class PaystackGateway extends \WC_Gateway_Paystack
         $this->saved_cards = false;
         if ($this->testmode && PaystackMembership::enabled()) {
             $this->supports[] = 'subscriptions';
+            $this->supports[] = 'subscription_date_changes';
             $this->supports[] = 'subscription_cancellation';
             $this->supports[] = 'subscription_suspension';
             $this->supports[] = 'subscription_reactivation';
-            add_action('woocommerce_scheduled_subscription_payment_paystack', [$this, 'renew'], 10, 2);
+            // Multiple gateway instances must not turn one admin retry into consecutive declines.
+            static $registered = false;
+            if (!$registered) {
+                add_action('woocommerce_scheduled_subscription_payment_paystack', [$this, 'renew'], 10, 2);
+                $registered = true;
+            }
         }
         remove_action('woocommerce_receipt_' . $this->id, [$this, 'receipt_page']);
     }
@@ -99,17 +105,22 @@ final class PaystackGateway extends \WC_Gateway_Paystack
             $snapshot = PaystackAttempt::snapshot($order, $merchant, $domain, true);
             $binding = $snapshot['membership'];
             PaystackAttempt::require($binding['renewal'] && $snapshot['amount'] === PaystackAttempt::cents((string) $amount)
-                && $order->has_status('pending') && $order->needs_payment());
+                && $order->needs_payment());
             PaystackMembership::payable($binding);
             $record = PaystackAttempt::read($order);
             $ref = array_key_last($record['attempts'] ?? []);
-            if (($record['attempts'][$ref]['state'] ?? null) !== 'issued') {
+            $state = $record['attempts'][$ref]['state'] ?? null;
+            if ($state !== 'issued') {
+                // The native admin retry dispatches the still-failed renewal synchronously.
+                $status = $state === 'declined' && doing_action('woocommerce_order_action_wcs_retry_renewal_payment')
+                    ? 'failed' : 'pending';
+                PaystackAttempt::require($order->has_status($status));
                 PaystackAttempt::canIssue($order, $merchant, $domain, true);
                 PaystackMembership::requireSettledHistory($binding, $id);
                 $authorization = $this->originalAuthorization($snapshot);
                 $order = PaystackAttempt::locked($id);
                 PaystackAttempt::canIssue($order, $merchant, $domain, true);
-                PaystackAttempt::require($order->has_status('pending')
+                PaystackAttempt::require($order->has_status($status)
                     && $snapshot === PaystackAttempt::snapshot($order, $merchant, $domain, true));
                 $ref = $id . '_' . random_int(100000000000000, 999999999999999);
                 $this->save_txn_ref($order, $ref);
@@ -127,7 +138,7 @@ final class PaystackGateway extends \WC_Gateway_Paystack
                 PaystackAttempt::locked($id)->payment_complete($ref);
             });
         } catch (DomainException|\InvalidArgumentException) {
-            // An unresolved attempt stays pending. Only an exact Verify decline marks it failed.
+            // An unresolved attempt retains its reference. Only an exact Verify decline marks it failed.
             return;
         }
     }

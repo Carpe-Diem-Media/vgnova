@@ -16,6 +16,7 @@ class WC_Subscription {
     public function get_billing_period() { return 'month'; }
     public function get_billing_interval() { return 1; }
     public function get_currency() { return 'ZAR'; }
+    public function payment_method_supports($feature) { return in_array($feature, $GLOBALS['gateway']->supports, true); }
     public function is_manual() { return false; }
     public function get_items() { return [$GLOBALS['order']->line]; }
     public function get_parent_id() { return 123; }
@@ -23,10 +24,14 @@ class WC_Subscription {
     public function get_last_order($fields, $type) { return 125; }
     public function has_status($status) { return $this->status === $status; }
 }
-function wcs_order_contains_subscription($o) { return (is_object($o) ? $o->get_id() : $o) === 123; }
+function wcs_order_contains_subscription($o, $type = 'parent') { return $type === 'parent' && (is_object($o) ? $o->get_id() : $o) === 123; }
 function wcs_order_contains_renewal($o) { return (is_object($o) ? $o->get_id() : $o) === 125; }
 function wcs_order_contains_resubscribe($o) { return false; }
 function wcs_order_contains_switch($o) { return false; }
+function doing_action($hook) { return ($GLOBALS['adminAction'] ?? null) === $hook; }
+function has_action($hook) { return !empty($GLOBALS['filters'][$hook]); }
+function wc_get_payment_gateway_by_order($order) { return $GLOBALS['gateway']; }
+function wcs_get_objects_property($order, $key) { return $key === 'order_key' ? 'fixture-key' : $order->get_payment_method(); }
 function is_email($email) { return filter_var($email, FILTER_VALIDATE_EMAIL); }
 function wcs_get_subscription($id) { return $GLOBALS['agreement']; }
 function wcs_get_subscriptions_for_order($o, $args) { return [$GLOBALS['agreement']]; }
@@ -86,6 +91,30 @@ foreach ([false, true] as $reusable) {
     $evidence = ['id' => 501, 'domain' => 'test', 'amount' => 5000, 'currency' => 'ZAR',
         'reference' => $ref, 'status' => 'success', 'customer' => ['email' => 'fixture@example.invalid'],
         'authorization' => ['reusable' => $reusable, 'channel' => 'card', 'authorization_code' => 'fictional']];
+    if ($reusable) {
+        $evidence['status'] = 'failed';
+        callback('blocked');
+        check(!$order->paid && !apply_filters('wcs_setup_cart_for_subscription_initial_payment', true, $order),
+            'Declined signup preserves the original order-pay path');
+        if (isset($argv[2])) {
+            require $argv[2] . '/includes/class-wcs-cart-renewal.php';
+            require $argv[2] . '/includes/class-wcs-cart-initial-payment.php';
+            $wp = (object) ['query_vars' => ['order-pay' => 123]];
+            $_GET = ['pay_for_order' => 'true', 'key' => 'fixture-key'];
+            (new ReflectionClass(WCS_Cart_Initial_Payment::class))->newInstanceWithoutConstructor()->maybe_setup_cart();
+            $_GET = [];
+        }
+        do_action('woocommerce_before_pay_action', $order);
+        // The vendor uses whole-second references, so simulate the next customer submission.
+        if (isset($argv[1])) sleep(1);
+        $fixture_reference = '901';
+        check($gateway->process_payment(123)['result'] === 'success', 'Signup retry on same order');
+        $ref = $order->get_meta('_paystack_txn_ref');
+        $_REQUEST = ['reference' => $ref];
+        $evidence['reference'] = $ref;
+        $evidence['id']++;
+        $evidence['status'] = 'success';
+    }
     callback($reusable ? 'redirect' : 'blocked');
     check($order->paid === (int) $reusable && !str_contains(serialize($order->meta), 'fictional'), 'Reusable signup only');
 }
@@ -115,9 +144,16 @@ $dispatch();
 check(count($charges) === 1 && $renewal->status === 'failed' && !$renewal->paid, 'Verified decline');
 $dispatch();
 check(count($charges) === 1, 'Failed order requires WCS retry transition');
-$renewal->status = 'pending';
 $outcome = 'pending';
-$dispatch();
+$adminAction = 'woocommerce_order_action_wcs_retry_renewal_payment';
+check($agreement->payment_method_supports('subscription_date_changes'), 'WCS retry eligibility');
+if (isset($argv[2])) {
+    require $argv[2] . '/includes/admin/class-wcs-admin-meta-boxes.php';
+    WCS_Admin_Meta_Boxes::process_retry_renewal_payment_action_request($renewal);
+} else {
+    $dispatch();
+}
+unset($adminAction);
 $dispatch();
 check(count(array_unique($charges)) === 2 && count($charges) === 2 && !$renewal->paid, 'Uncertain charge never reissued');
 $outcome = 'success';

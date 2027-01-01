@@ -138,6 +138,7 @@ function WC() { static $wc; return $wc ??= new class {
     public string $cartHash = 'original-cart';
     public function get_cart_hash() { return $this->cartHash; }
     public function empty_cart() {}
+    public function payment_gateways() { return $this; }
     public function mailer() { return $this; }
     public function get_emails() { return ['WC_Email_Customer_Processing_Order' => new WC_Email()]; }
     public function api_request_url($name) { return 'https://example.invalid/' . $name; }
