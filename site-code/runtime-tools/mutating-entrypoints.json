@@ -997,6 +997,10 @@
             "classification": "library"
         },
         {
+            "path": "voelgoed-platform-core/includes/Commerce/PaystackMembership.php",
+            "classification": "library"
+        },
+        {
             "path": "voelgoed-platform-core/includes/Commerce/PaystackOrderStore.php",
             "classification": "explicit_exemption",
             "reason": "WooCommerce invokes the order store through its native order CRUD lifecycle. The store exposes no standalone administrative command.",
@@ -1004,6 +1008,10 @@
         },
         {
             "path": "site-code/voelgoed-platform-core/tests/paystack-gateway-fixture.php",
+            "classification": "test_only"
+        },
+        {
+            "path": "site-code/voelgoed-platform-core/tests/paystack-membership-tests.php",
             "classification": "test_only"
         },
         {

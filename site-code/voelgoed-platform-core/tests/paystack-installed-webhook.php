@@ -27,7 +27,7 @@ function installedWebhook(string $ref): void {
         $GLOBALS['nativeWebhook'] = true;
         // The vendor exits after payment. Demand positive evidence even on exit(0).
         register_shutdown_function(static function () use ($ref) {
-            if ($GLOBALS['paidActions'] !== [[123, $ref]] || $GLOBALS['order']->paid !== 1) exit(1);
+            if ($GLOBALS['paidActions'] !== [[(int) $ref, $ref]] || wc_get_order((int) $ref)->paid !== 1) exit(1);
         });
         $GLOBALS['gateway']->process_webhooks();
         exit(2);

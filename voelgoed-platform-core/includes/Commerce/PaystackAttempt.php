@@ -12,6 +12,7 @@ use DomainException;
 use WC_Order;
 
 require_once __DIR__ . '/CoursePurchaseProvenance.php';
+require_once __DIR__ . '/PaystackMembership.php';
 
 /** One immutable checkout snapshot, with an append-only sequence of issued references. */
 final class PaystackAttempt
@@ -67,6 +68,17 @@ final class PaystackAttempt
 
     public static function register(): void
     {
+        // Rebuilding the cart would replace the protected lines and pending agreement.
+        add_filter('wcs_setup_cart_for_subscription_initial_payment', static function ($rebuild, $order) {
+            return isset(self::read($order)['snapshot']['membership']) ? false : $rebuild;
+        }, PHP_INT_MAX, 2);
+        add_filter('wc_subscriptions_object_data', static function (array $data): array {
+            if (isset($data[self::META])) {
+                unset($data[self::META], $data['_paystack_txn_ref'], $data['_paystack_txn_refs'],
+                    $data['_paystack_token'], $data['_wc_paystack_save_card']);
+            }
+            return $data;
+        }, PHP_INT_MAX);
         add_filter('woocommerce_order_data_store', [self::class, 'orderStore'], 1000);
         add_action('woocommerce_before_order_object_save', static function ($order) {
             if ($order instanceof WC_Order) {
@@ -129,14 +141,14 @@ final class PaystackAttempt
                 return;
             }
             $snapshot = $record['snapshot'];
-            self::require($snapshot === self::snapshot($order, $snapshot['merchant'], $snapshot['domain']));
+            self::require($snapshot === self::snapshot($order, $snapshot['merchant'], $snapshot['domain'], isset($snapshot['membership'])));
             if ($payment !== null) {
                 self::require($state === 'applying' && $ref === self::$claim && $payment === $ref
                     && $order->has_status(['pending', 'failed']) && !$order->get_date_paid() && !$order->get_transaction_id());
                 return;
             }
             self::require($candidate && $candidate->get_payment_method('edit') === 'paystack'
-                && $snapshot === self::snapshot($candidate, $snapshot['merchant'], $snapshot['domain'])
+                && $snapshot === self::snapshot($candidate, $snapshot['merchant'], $snapshot['domain'], isset($snapshot['membership']))
                 && self::read($candidate) === $record);
             if (array_keys($candidate->get_changes()) === ['date_modified']) {
                 return;
@@ -190,15 +202,19 @@ final class PaystackAttempt
     }
 
     /** ZAR has two minor digits. Never round an inexact order into an acceptable payment. */
-    private static function cents(string $decimal): int
+    public static function cents(string $decimal): int
     {
         self::require(preg_match('/^([0-9]{1,15})(?:\.([0-9]{1,2})0*)?$/D', $decimal, $m) === 1);
         return (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0');
     }
 
-    public static function snapshot(WC_Order $order, string $merchant, string $domain): array
+    public static function snapshot(WC_Order $order, string $merchant, string $domain, bool $membership = false): array
     {
         $snapshot = self::persistedSnapshot($order, $merchant, $domain);
+        if ($membership) {
+            $snapshot['membership'] = PaystackMembership::binding($order, $snapshot);
+            return $snapshot;
+        }
         if (class_exists('WC_Subscriptions_Product')) {
             foreach ($snapshot['lines'] as [$productId, $variationId]) {
                 self::require(!\WC_Subscriptions_Product::is_subscription($variationId ?: $productId));
@@ -425,11 +441,14 @@ final class PaystackAttempt
     }
 
     /** Called before the vendor can overwrite its current reference. */
-    public static function canIssue(WC_Order $order, string $merchant, string $domain): void
+    public static function canIssue(WC_Order $order, string $merchant, string $domain, bool $membership = false): void
     {
         self::require($order->has_status(['pending', 'failed']) && !$order->get_date_paid()
             && !$order->get_transaction_id() && $order->needs_payment());
-        $snapshot = self::snapshot($order, $merchant, $domain);
+        $snapshot = self::snapshot($order, $merchant, $domain, $membership);
+        if ($membership) {
+            PaystackMembership::payable($snapshot['membership']);
+        }
         $record = self::read($order);
         $current = $order->get_meta('_paystack_txn_ref', true, 'edit');
         if (!$record) {
@@ -441,11 +460,14 @@ final class PaystackAttempt
     }
 
     /** Verify the persisted vendor reference and outgoing payload before transport. */
-    public static function issue(WC_Order $order, string $merchant, string $domain, array $body, ?array $context = null): void
+    public static function issue(WC_Order $order, string $merchant, string $domain, array $body, ?array $context = null, bool $membership = false): void
     {
         self::require($order->has_status(['pending', 'failed']) && !$order->get_date_paid()
             && !$order->get_transaction_id() && $order->needs_payment());
-        $snapshot = self::snapshot($order, $merchant, $domain);
+        $snapshot = self::snapshot($order, $merchant, $domain, $membership);
+        if ($membership) {
+            PaystackMembership::payable($snapshot['membership']);
+        }
         $previous = self::read($order);
         if ($context !== null) {
             self::require(($context['snapshot'] ?? null) === $snapshot
@@ -471,6 +493,11 @@ final class PaystackAttempt
             self::require(in_array($last['state'], ['declined', 'rejected'], true));
         }
         $record['attempts'][$ref] = ['state' => 'issued', 'transaction' => null];
+        if ($membership && !$snapshot['membership']['renewal']) {
+            self::require($context === null && ($body['channels'] ?? null) === ['card']
+                && ($body['email'] ?? null) === $order->get_billing_email() && is_email($body['email']));
+            $record['attempts'][$ref]['email_hash'] = hash_hmac('sha256', $body['email'], wp_salt('auth'));
+        }
         self::write($order, $record);
     }
 
@@ -481,7 +508,7 @@ final class PaystackAttempt
         $record = self::read($order);
         self::require($record && array_key_last($record['attempts']) === $ref
             && $order->get_meta('_paystack_txn_ref') === $ref
-            && $record['attempts'][$ref] === ['state' => 'issued', 'transaction' => null]);
+            && $record['attempts'][$ref]['state'] === 'issued' && $record['attempts'][$ref]['transaction'] === null);
         $record['attempts'][$ref] = ['state' => 'rejected', 'transaction' => null, 'code' => $code];
         self::write($order, $record);
     }
@@ -497,11 +524,34 @@ final class PaystackAttempt
         $snapshot = $record['snapshot'];
         $id = $data['id'] ?? null;
         $status = $data['status'] ?? null;
-        $matches = $snapshot === self::snapshot($order, $merchant, $domain)
-            && ($data['reference'] ?? null) === $ref && ($data['domain'] ?? null) === $domain
+        $binding = $snapshot['membership'] ?? null;
+        $matches = ($data['reference'] ?? null) === $ref && ($data['domain'] ?? null) === $domain
             && ($data['amount'] ?? null) === $snapshot['amount'] && ($data['currency'] ?? null) === $snapshot['currency']
             && is_int($id) && $id > 0 && ($attempt['transaction'] === null || $attempt['transaction'] === $id);
-
+        try {
+            $matches = $matches && $snapshot === self::snapshot($order, $merchant, $domain, $binding !== null);
+            if ($binding && $matches) {
+                if ($attempt['state'] !== 'paid') {
+                    PaystackMembership::payable($binding);
+                }
+                if (!$binding['renewal'] && $status === 'success') {
+                    $fingerprint = PaystackMembership::fingerprint($data);
+                    self::require($attempt['email_hash'] === hash_hmac('sha256', $data['customer']['email'], wp_salt('auth')));
+                    if ($attempt['state'] === 'paid') {
+                        self::require($attempt['authorization_hash'] === $fingerprint);
+                    } else {
+                        $attempt['authorization_hash'] = $fingerprint;
+                    }
+                }
+            }
+        } catch (DomainException $error) {
+            if (!$binding || $attempt['state'] !== 'issued') {
+                throw $error;
+            }
+            // Captured after cancellation, or without a usable mandate. Preserve for reconciliation.
+            $attempt['transaction'] = $id;
+            $matches = false;
+        }
         if ($attempt['state'] === 'paid') {
             self::require($matches && $status === 'success' && $order->is_paid() && $order->get_transaction_id() === $ref);
             throw new DuplicateConfirmation($order);
@@ -518,6 +568,9 @@ final class PaystackAttempt
             };
         }
         self::write($order, $record);
+        if (($binding['renewal'] ?? false) && $attempt['state'] === 'declined') {
+            $order->update_status('failed', 'Paystack verified a declined renewal payment.');
+        }
         self::require($attempt['state'] === 'applying');
         self::$claim = $ref;
     }
@@ -528,7 +581,7 @@ final class PaystackAttempt
         $record = self::read($order);
         self::require(self::$claim === $ref && ($record['attempts'][$ref]['state'] ?? null) === 'applying'
             && $order->get_meta('_paystack_txn_ref') === $ref
-            && self::snapshot($order, $record['snapshot']['merchant'], $record['snapshot']['domain']) === $record['snapshot']
+            && self::snapshot($order, $record['snapshot']['merchant'], $record['snapshot']['domain'], isset($record['snapshot']['membership'])) === $record['snapshot']
             && $order->is_paid() && $order->get_transaction_id() === $ref);
         return $order;
     }

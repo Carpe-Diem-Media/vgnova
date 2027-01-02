@@ -46,7 +46,8 @@ final class Line
     public int $id = 51;
     public function get_id() { return $this->id; }
     public function get_product_id() { return 42; }
-    public function get_variation_id() { return 0; }
+    public int $variation = 0;
+    public function get_variation_id() { return $this->variation; }
     public function get_quantity() { return $this->quantity; }
     public function get_total() { return '50'; }
     public function get_total_tax() { return '0'; }
@@ -69,12 +70,15 @@ final class WC_Order
     public array $extraLines = [];
     public array $refunds = [];
     public function __construct() { $this->line = new Line(); }
-    public function get_id() { return 123; }
+    public int $id = 123;
+    public function get_id() { return $this->id; }
+    public function update_status($status, $note) { $this->status = $status; }
     public function get_data_store() { return $this; }
     public function get_current_class_name() { return Voelgoed\PlatformCore\Commerce\PaystackOrderStore::class; }
     public function get_customer_id() { return $this->customer; }
     public function get_user_id() { return $this->customer; }
-    public function get_billing_email() { return 'fixture@example.invalid'; }
+    public string $email = 'fixture@example.invalid';
+    public function get_billing_email() { return $this->email; }
     public function get_payment_method() { return $this->method; }
     public function get_items() { return array_merge([$this->line], $this->extraLines); }
     public function get_currency() { return 'ZAR'; }
@@ -116,7 +120,7 @@ final class WC_Order
         $this->stock -= 2;
         $this->status = 'processing';
         $this->transaction = $ref;
-        apply_filters('woocommerce_payment_complete', 123, $ref);
+        do_action('woocommerce_payment_complete', $this->id, $ref);
     }
 }
 
@@ -131,6 +135,7 @@ function wc_get_order($id) {
     return match ($id) {
         123 => $GLOBALS['order'],
         124 => new WC_Order_Refund(),
+        125 => $GLOBALS['renewal'] ?? false,
         default => false,
     };
 }
@@ -330,6 +335,12 @@ require __DIR__ . '/paystack-gateway-fixture.php';
 
 // Woo saves refund lines through the same product-item hook as new order lines.
 Attempt::register();
+if (($membershipPid = pcntl_fork()) === 0) {
+    require __DIR__ . "/paystack-membership-tests.php";
+    exit(0);
+}
+check($membershipPid > 0 && pcntl_waitpid($membershipPid, $membershipStatus) === $membershipPid
+    && pcntl_wifexited($membershipStatus) && pcntl_wexitstatus($membershipStatus) === 0, "Membership fixture failed");
 $order = new WC_Order();
 issue('123_333');
 apply_filters('woocommerce_before_order_item_object_save', new WC_Order_Item_Product(124));
