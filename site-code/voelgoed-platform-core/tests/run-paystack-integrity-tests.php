@@ -33,7 +33,7 @@ final class OrderLock
     public static bool $loseAfterSave = false;
     public static int $saves = 0;
     public static $file = null;
-    public static function lock_order(int $id, int $timeout): bool
+    public static function lock_order(int $id, int $timeout = 0): bool
     {
         return self::$available && (!self::$file || flock(self::$file, LOCK_EX | LOCK_NB));
     }
@@ -76,6 +76,13 @@ final class WC_Order
     public function get_data_store() { return $this; }
     public function get_current_class_name() { return Voelgoed\PlatformCore\Commerce\PaystackOrderStore::class; }
     public function get_customer_id() { return $this->customer; }
+    public function get_order_key() { return 'fixture-key'; }
+    public function get_billing_country() { return 'ZA'; }
+    public function get_billing_state() { return ''; }
+    public function get_billing_postcode() { return ''; }
+    public function get_billing_city() { return ''; }
+    public function set_payment_method($method) { $this->method = $method->id; }
+    public function get_last_save_error() { return null; }
     public function get_user_id() { return $this->customer; }
     public string $email = 'fixture@example.invalid';
     public function get_billing_email() { return $this->email; }
@@ -135,7 +142,8 @@ function wc_get_order($id) {
     return match ($id) {
         123 => $GLOBALS['order'],
         124 => new WC_Order_Refund(),
-        125 => $GLOBALS['renewal'] ?? false,
+        125 => $GLOBALS['prior'] ?? $GLOBALS['renewal'] ?? false,
+        126 => $GLOBALS['renewal'] ?? false,
         default => false,
     };
 }

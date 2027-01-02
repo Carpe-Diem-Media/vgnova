@@ -49,6 +49,7 @@ class WC_Payment_Gateway_CC
 {
     public $id = 'paystack';
     public $enabled = 'yes';
+    public function validate_fields() { return true; }
     public function init_settings() {}
     public function get_option($key) {
         return ['payment_page' => 'redirect', 'enabled' => 'yes', 'saved_cards' => 'yes', 'testmode' => 'yes',
@@ -81,7 +82,7 @@ if (isset($argv[1])) {
             wc_get_order($id)->update_meta_data('_paystack_txn_ref', $ref);
             wp_remote_post('https://api.paystack.co/transaction/initialize/', [
                 'headers' => ['Authorization' => 'Bearer ' . $this->secret_key],
-                'body' => json_encode(['reference' => $ref, 'email' => wc_get_order($id)->get_billing_email(), 'channels' => $this->get_gateway_payment_channels(wc_get_order($id)), 'amount' => 5000, 'currency' => 'ZAR', 'callback_url' => WC()->api_request_url('WC_Gateway_Paystack')]),
+                'body' => json_encode(['reference' => $ref, 'email' => wc_get_order($id)->get_billing_email(), 'channels' => $this->get_gateway_payment_channels(wc_get_order($id)), 'amount' => (int) (wc_get_order($id)->get_total() * 100), 'currency' => 'ZAR', 'callback_url' => WC()->api_request_url('WC_Gateway_Paystack')]),
             ]);
             return ['result' => 'success'];
         }
@@ -127,14 +128,19 @@ function wp_die(...$args) { throw new EndOfRequest('blocked'); }
 function status_header($code) { if (!empty($GLOBALS['nativeWebhook']) && $code === 200) return; throw new EndOfRequest('duplicate'); }
 function wp_safe_redirect($url) { check(in_array($url, ['/receipt', '/orders'], true), 'Redirect target'); throw new EndOfRequest('redirect'); }
 function wc_get_account_endpoint_url($endpoint) { return '/orders'; }
-function current_user_can(...$args) { return false; }
+function current_user_can(...$args) { return $args === ['pay_for_order', 125] && get_current_user_id() === 78; }
 function WC() { static $wc; return $wc ??= new class {
     public $session;
     private array $data = [];
     public function set($key, $value) { $this->data[$key] = $value; }
     public function get($key) { return $this->data[$key] ?? null; }
-    public $cart;
-    public function __construct() { $this->session = $this->cart = $this; }
+    public $cart, $customer, $payment_gateways;
+    public function set_props($props) {}
+    public function save() {}
+    public function get_available_payment_gateways() {
+        return apply_filters('woocommerce_available_payment_gateways', ['paystack' => $GLOBALS['gateway'], 'other' => new stdClass()]);
+    }
+    public function __construct() { $this->session = $this->cart = $this->customer = $this->payment_gateways = $this; }
     public string $cartHash = 'original-cart';
     public function get_cart_hash() { return $this->cartHash; }
     public function empty_cart() {}

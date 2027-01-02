@@ -15,6 +15,59 @@ final class PaystackMembership
             && function_exists('wcs_get_subscriptions_for_renewal_order');
     }
 
+    /** Keep the protected renewal lines intact on Woo's authenticated order-pay form. */
+    public static function orderPay(): void
+    {
+        global $wp;
+        $id = (int) ($wp->query_vars['order-pay'] ?? 0);
+        if (!$id || !self::enabled() || !class_exists(\WC_Subscriptions_Core_Plugin::class)) {
+            return;
+        }
+        $order = wc_get_order($id);
+        if (!$order instanceof WC_Order || !(PaystackAttempt::read($order)['snapshot']['membership']['renewal'] ?? false)) {
+            return;
+        }
+        $handler = \WC_Subscriptions_Core_Plugin::instance()->get_cart_handler('WCS_Cart_Renewal');
+        remove_action('template_redirect', [$handler, 'maybe_setup_cart'], 100);
+        add_filter('woocommerce_available_payment_gateways', static fn($gateways) =>
+            array_intersect_key($gateways, ['paystack' => true]), PHP_INT_MAX);
+        add_action('woocommerce_pay_order_before_submit', static function () use ($order) {
+            try {
+                $action = self::consentAction($order);
+                $snapshot = PaystackAttempt::read($order)['snapshot'];
+                PaystackAttempt::require($snapshot === PaystackAttempt::snapshot($order, $snapshot['merchant'], 'test', true));
+            } catch (\DomainException) {
+                wc_print_notice(__('Payment requires review. Please contact the store.', 'voelgoed-platform-core'), 'error');
+                return;
+            }
+            $binding = $snapshot['membership'];
+            wp_nonce_field($action, 'vgpc_renewal_nonce', false);
+            printf('<label><input type="checkbox" required name="vgpc_renewal_consent" value="yes"> %s</label>',
+                esc_html(sprintf(__('Ek stem in dat die kaart waarmee ek nou betaal, my vorige kaart vervang. Gebruik dit vir toekomstige outomatiese betalings elke %1$s, slegs vir intekening #%2$d. Ek kan die intekening in My Voelgoed kanselleer.', 'voelgoed-platform-core'),
+                    $binding['period'] === 'month' ? 'maand' : 'jaar', $binding['subscription'])));
+        });
+    }
+
+    private static function consentAction(WC_Order $order): string
+    {
+        global $wp;
+        $record = PaystackAttempt::read($order);
+        $binding = $record['snapshot']['membership'] ?? [];
+        $ref = array_key_last($record['attempts'] ?? []);
+        PaystackAttempt::require(($binding['renewal'] ?? false) && $order->get_id() === (int) ($wp->query_vars['order-pay'] ?? 0)
+            && get_current_user_id() === $order->get_customer_id() && $order->get_customer_id() > 0
+            && $order->needs_payment() && in_array($record['attempts'][$ref]['state'], ['declined', 'rejected'], true));
+        self::payable($binding);
+        return 'vgpc-replace-card-' . $binding['subscription'] . '-' . $order->get_id() . '-' . $ref;
+    }
+
+    public static function requireConsent(WC_Order $order): void
+    {
+        $nonce = $_POST['vgpc_renewal_nonce'] ?? null;
+        PaystackAttempt::require(($_POST['vgpc_renewal_consent'] ?? null) === 'yes'
+            && is_string($nonce) && wp_verify_nonce($nonce, self::consentAction($order)) !== false);
+    }
+
     public static function binding(WC_Order $order, array $snapshot): array
     {
         global $pmprowoo_product_levels;
@@ -63,9 +116,10 @@ final class PaystackMembership
     }
 
     /** A newer renewal must not bypass an unresolved charge for this agreement. */
-    public static function requireSettledHistory(array $binding, int $current): void
+    public static function mandateOrder(array $binding, int $current): int
     {
         $subscription = wcs_get_subscription($binding['subscription']);
+        $replacement = 0;
         foreach ($subscription->get_related_orders('ids', 'renewal') as $id) {
             if ((int) $id === $current) {
                 continue;
@@ -74,9 +128,15 @@ final class PaystackMembership
             PaystackAttempt::require($previous instanceof WC_Order);
             $history = PaystackAttempt::read($previous);
             $attempts = $history['attempts'] ?? [];
-            PaystackAttempt::require(($attempts[array_key_last($attempts)]['state'] ?? null) === 'paid'
+            $last = $attempts[array_key_last($attempts)] ?? [];
+            PaystackAttempt::require(($last['state'] ?? null) === 'paid'
                 && ($history['snapshot']['membership'] ?? null) === $binding && $previous->is_paid());
+            // WCS also identifies the latest renewal by maximum order ID.
+            if (isset($last['replacement_consent'])) {
+                $replacement = max($replacement, (int) $id);
+            }
         }
+        return $replacement ?: $binding['parent'];
     }
 
     /** Re-read the original verified pair at renewal. Never store the reusable code in order metadata. */

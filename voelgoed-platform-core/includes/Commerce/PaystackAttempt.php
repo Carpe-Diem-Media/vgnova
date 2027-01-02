@@ -68,6 +68,7 @@ final class PaystackAttempt
 
     public static function register(): void
     {
+        add_action('wp', [PaystackMembership::class, 'orderPay'], 19);
         // Rebuilding the cart would replace the protected lines and pending agreement.
         add_filter('wcs_setup_cart_for_subscription_initial_payment', static function ($rebuild, $order) {
             return isset(self::read($order)['snapshot']['membership']) ? false : $rebuild;
@@ -460,7 +461,7 @@ final class PaystackAttempt
     }
 
     /** Verify the persisted vendor reference and outgoing payload before transport. */
-    public static function issue(WC_Order $order, string $merchant, string $domain, array $body, ?array $context = null, bool $membership = false): void
+    public static function issue(WC_Order $order, string $merchant, string $domain, array $body, ?array $context = null, bool $membership = false, bool $recovery = false): void
     {
         self::require($order->has_status(['pending', 'failed']) && !$order->get_date_paid()
             && !$order->get_transaction_id() && $order->needs_payment());
@@ -493,7 +494,12 @@ final class PaystackAttempt
             self::require(in_array($last['state'], ['declined', 'rejected'], true));
         }
         $record['attempts'][$ref] = ['state' => 'issued', 'transaction' => null];
-        if ($membership && !$snapshot['membership']['renewal']) {
+        if ($recovery) {
+            self::require($membership && $snapshot['membership']['renewal']);
+            PaystackMembership::requireConsent($order);
+            $record['attempts'][$ref]['replacement_consent'] = get_current_user_id();
+        }
+        if ($membership && (!$snapshot['membership']['renewal'] || $recovery)) {
             self::require($context === null && ($body['channels'] ?? null) === ['card']
                 && ($body['email'] ?? null) === $order->get_billing_email() && is_email($body['email']));
             $record['attempts'][$ref]['email_hash'] = hash_hmac('sha256', $body['email'], wp_salt('auth'));
@@ -534,7 +540,7 @@ final class PaystackAttempt
                 if ($attempt['state'] !== 'paid') {
                     PaystackMembership::payable($binding);
                 }
-                if (!$binding['renewal'] && $status === 'success') {
+                if ((!$binding['renewal'] || isset($attempt['replacement_consent'])) && $status === 'success') {
                     $fingerprint = PaystackMembership::fingerprint($data);
                     self::require($attempt['email_hash'] === hash_hmac('sha256', $data['customer']['email'], wp_salt('auth')));
                     if ($attempt['state'] === 'paid') {
